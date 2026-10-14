@@ -1,2 +1,3 @@
 # agrochem-toxicity
-Exploratory research and data pipelines for an agrochemical toxicity project
+
+A research project for collecting, analyzing, and ultimately modeling the toxicity of agrochemicals and plant derived natural products.
