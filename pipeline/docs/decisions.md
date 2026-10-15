@@ -341,3 +341,37 @@ not duration numbers at this boundary and raise `TypeError`; text extraction is
 a separate responsibility. Zero is preserved as a numeric conversion result,
 while downstream endpoint policies may require a strictly positive duration.
 These helpers do not yet normalize complete annotation records.
+
+## Numeric values and uncertainty
+
+`parse_value` returns an unconverted ParsedValue or `None`. Exact positive finite
+values use qualifier `=`. Inequalities retain their positive numeric threshold
+as `value_numeric`; Unicode ≤/≥ map to ASCII <=/>=. Strictly ascending positive
+ranges use qualifier `range`, separate lower/upper bounds, and null scalar.
+Equal bounds are not silently reclassified as an exact value. Inequality-prefixed
+ranges and error bars are unsupported rather than coerced into another category.
+
+The numeric grammar accepts ASCII digits, correctly grouped three-digit thousands
+commas, dot decimals including a leading decimal point, and scientific notation.
+Exponent signs are supported; unary result signs are not. Zero, negatives,
+nonfinite values, numeric overflow, and underflow to zero are rejected. Malformed
+tokens cannot contribute a convenient trailing numeric substring.
+
+Values require one recognized mass-dose, mass-concentration, or ppm unit. Units
+remain exactly as matched, without factors or endpoint compatibility decisions;
+the unit helper supplies those separately. Ranges support hyphen/en/em dash or
+`to` with one shared trailing unit. Unsupported dimensional extensions such as
+mg/L/day are not shortened to a supported unit.
+
+Endpoint labels are masked before matching so their 50 is context, not a
+competing numeric result. Explicit hour/day durations may accompany the result.
+Other unconsumed numeric content causes rejection, including confidence-interval
+numbers; labelled-field isolation belongs to annotation interpretation. The
+parser does not select a preferred measurement from competing candidates.
+
+Approximation phrases and supported approximation symbols are rejected globally.
+Verbal comparisons such as less-than/at-least are unsupported rather than
+treated as exact. Supported symbolic inequalities must attach to the numeric
+result. Source text remains on the annotation; a failed extraction does not
+delete evidence. Complete/partial/failed annotation statuses are not assigned
+by this numeric helper.

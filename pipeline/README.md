@@ -6,9 +6,9 @@ The project currently provides curated CSV/TXT input loading, chemical query
 validation, compound identity reconciliation, typed tables, atomic JSON storage,
 Parquet persistence with dependency hashes, a PubChem source adapter, synthetic
 test data, resumable batch retrieval, offline annotation flattening and snapshot
-table assembly, unit/duration conversion helpers, and test infrastructure.
-Numeric extraction, annotation normalization, analysis, and a command-line
-interface are planned.
+table assembly, numeric value parsing, unit/duration conversion helpers, and test
+infrastructure. Annotation normalization, analysis, and a command-line interface
+are planned.
 
 ## Setup and verification
 
@@ -377,3 +377,36 @@ zero at this conversion boundary; missing never becomes zero.
 Examples: `normalize_unit("μg / L", "EC50")` returns `("mg/L", 0.001)`, and
 `duration_hours(4, "days")` returns `96.0`. Run the focused checks with
 `uv run pytest tests/test_units.py -q`.
+
+## Numeric values and uncertainty
+
+`agrotox.normalize.parse_value(text)` returns a `ParsedValue` record for one
+positive finite numeric result with a supported unit, or `None` when extraction
+is invalid or ambiguous. It retains the raw unit and does not convert values.
+
+| Text | Qualifier | Scalar | Lower bound | Upper bound |
+| --- | --- | --- | --- | --- |
+| `560 mg/kg` | `=` | 560 | null | null |
+| `≥1e3 mg/kg` | `>=` | 1000 | null | null |
+| `3–5 mg/L` | `range` | null | 3 | 5 |
+
+The record fields are `value_numeric`, `value_lower`, `value_upper`, `qualifier`,
+and `unit_raw`. ASCII inequalities and Unicode `≤`/`≥` retain their thresholds.
+Ranges use a shared trailing unit and an ascending pair separated by a hyphen,
+en dash, em dash, or `to`. No midpoint or bound becomes an exact scalar.
+
+Supported numeric notation includes properly grouped thousands commas, decimal
+points (including `.5`), and scientific exponents. Endpoint labels and explicit
+hour/day durations can accompany a result; other unconsumed numbers cause
+rejection. Numeric boundaries prevent unsigned substrings of negative or
+malformed values from being selected.
+
+Zero, negative/nonfinite values, overflow/underflow to zero, reversed/equal ranges,
+competing values, approximation prose, and error-bar notation return `None`.
+Unsupported verbal comparisons such as `less than` also return `None`, rather
+than becoming exact values. Unary plus signs and inequality-prefixed ranges are
+unsupported. Missing text returns `None`; nontext inputs raise `TypeError`.
+
+Run focused checks with `uv run pytest tests/test_values.py -q`. This helper
+extracts numeric expressions; annotation context and parse-status assignment
+remain separate work.

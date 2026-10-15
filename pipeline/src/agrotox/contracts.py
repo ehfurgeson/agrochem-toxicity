@@ -99,3 +99,16 @@ class Annotation(TypedDict):
     information_json: str
     raw_file: str
     retrieved_at: str
+
+
+ValueQualifier = Literal["=", "<", ">", "<=", ">=", "range"]
+
+
+class ParsedValue(TypedDict):
+    """Unconverted exact result, inequality threshold, or ascending interval."""
+
+    value_numeric: float | None
+    value_lower: float | None
+    value_upper: float | None
+    qualifier: ValueQualifier
+    unit_raw: str
