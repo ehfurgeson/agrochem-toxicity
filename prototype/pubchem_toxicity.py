@@ -1,7 +1,4 @@
-#!/usr/bin/env python3
 """
-pubchem_toxicity.py
-
 Prototype data scraping for Agrochemical Toxicity
 
 Currently this script does the following:
@@ -11,25 +8,8 @@ Currently this script does the following:
 4. retrieves PubChem toxicity annotations
 5. saves the results 
 
-
-`chemicals_example.txt` is an example input list containing:
-- the three representative HRAC Group 1 herbicides
-- the three representative HRAC Group 2 herbicides
-- citrulline
-- solanine
-- Tricolorin A
-- azadirachtin
-
 An example run:
-
-Either run the complete example list
-```bash
-python pubchem_toxicity.py \
-    --file chemicals_example.txt \
-    --out results
-```
-
-Or provide chemicals directly
+Providing chemicals directly (you can also provide them in a file)
 ```bash
 python pubchem_toxicity.py \
     diclofop-methyl \
@@ -39,7 +19,7 @@ python pubchem_toxicity.py \
     --out results
 ```
 
-Either way it will output something like
+This will output something like
 ```text
 results/
 ├── compound_summary.csv
