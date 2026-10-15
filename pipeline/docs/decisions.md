@@ -314,3 +314,30 @@ reads of unchanged inputs yield equal tables. No raw files are modified and no
 network dependency is created. Callers serialize access to the selected cache,
 as with individual snapshot reads. Table persistence remains an explicit separate
 operation using `save_table`; the inspection example only prints previews.
+
+## Unit and duration conversion
+
+Unit helpers return explicit factors, without parsing prose, converting unknown
+context into defaults, or modifying annotation evidence. Supported LD50 doses
+convert g/mg/ug per kg to mg/kg; LC50/EC50 concentrations convert g/mg/ug per liter
+to mg/L. Factors are respectively 1000, 1, and 0.001. Endpoint case/spacing and
+unit case/whitespace are normalized, both Unicode micro symbols are accepted,
+and slash or inverse-denominator forms are supported. Explicit trailing bw/body
+weight labels are recognized only for LD50 dose units. Unsupported endpoints,
+dimensions, or units remain `(None, None)`.
+
+The ppm approximation is permitted only for concentration endpoints with explicit
+medium `water` or `aqueous`, case-insensitively after trimming. It assumes dilute
+aqueous density near 1 kg/L, approximating 1 ppm as 1 mg/L. The helper does not
+infer water from fish, an endpoint, or a desired comparison. Air, seawater, and
+unknown media remain unsupported; gas and molar conversions require additional
+scientific assumptions and are not implemented.
+
+Duration conversion accepts numeric hours or days and returns float hours.
+Days multiply by 24. Missing values or unsupported/missing units remain null.
+Negative and nonfinite values are rejected before examining unit support;
+conversion overflow also raises `ValueError`. Booleans and numeric strings are
+not duration numbers at this boundary and raise `TypeError`; text extraction is
+a separate responsibility. Zero is preserved as a numeric conversion result,
+while downstream endpoint policies may require a strictly positive duration.
+These helpers do not yet normalize complete annotation records.

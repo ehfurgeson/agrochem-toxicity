@@ -6,8 +6,9 @@ The project currently provides curated CSV/TXT input loading, chemical query
 validation, compound identity reconciliation, typed tables, atomic JSON storage,
 Parquet persistence with dependency hashes, a PubChem source adapter, synthetic
 test data, resumable batch retrieval, offline annotation flattening and snapshot
-table assembly, and test infrastructure. Normalization, analysis, and a
-command-line interface are planned.
+table assembly, unit/duration conversion helpers, and test infrastructure.
+Numeric extraction, annotation normalization, analysis, and a command-line
+interface are planned.
 
 ## Setup and verification
 
@@ -346,3 +347,33 @@ illustrates supplying your own files. The example prints compound/status tables
 and a few source-linked annotation previews. It does not fetch missing queries
 or save products. The [checkpoint record](docs/live_retrieval_check.md#offline-ingestion-tables)
 lists the separately verified Parquet outputs from the saved real cache.
+
+## Units and durations
+
+`agrotox.units.normalize_unit(unit, endpoint, medium = None)` returns a standard
+unit and multiplier. It does not extract numbers from text or infer context.
+
+| Endpoint | Accepted mass/denominator | Standard unit | Multipliers for g / mg / ug |
+| --- | --- | --- | --- |
+| LD50 | g/kg, mg/kg, ug/kg | mg/kg | 1000 / 1 / 0.001 |
+| LC50, EC50 | g/L, mg/L, ug/L | mg/L | 1000 / 1 / 0.001 |
+
+Both `µg` and `μg` mean micrograms. Case and whitespace variants and equivalent
+inverse-denominator spellings such as `mg kg-1` and `mg L-1` are accepted. Explicit
+trailing `bw` or `body weight` is accepted for dose units. Dose/concentration
+mismatches and unsupported units return `(None, None)`.
+
+Ppm converts to mg/L only for LC50/EC50 with an explicit `water` or `aqueous`
+medium. This is an approximation for a dilute solution with density near 1 kg/L,
+not a general ppm conversion. Air, seawater, unknown media, and organism labels
+do not enable it. No molecular-weight-based or gas conversions are implemented.
+
+`duration_hours(value, unit)` converts numeric hours (`h`, `hr`, `hrs`, `hour`,
+`hours`) or days (`d`, `day`, `days`) into Float64-compatible hours. Missing values
+and unsupported units return `None`. Negative, nonfinite, or overflowing durations
+raise `ValueError`; Boolean and nonnumeric values raise `TypeError`. Zero remains
+zero at this conversion boundary; missing never becomes zero.
+
+Examples: `normalize_unit("μg / L", "EC50")` returns `("mg/L", 0.001)`, and
+`duration_hours(4, "days")` returns `96.0`. Run the focused checks with
+`uv run pytest tests/test_units.py -q`.
