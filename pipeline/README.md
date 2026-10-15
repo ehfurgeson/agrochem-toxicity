@@ -221,8 +221,29 @@ Successful property and toxicity responses use the same envelope validators as
 the cache reader. The adapter performs no storage writes or toxicity-value
 interpretation.
 
-The current adapter makes one HTTP attempt per operation, with redirects
-disabled. It accepts HTTP 200 as a successful response; redirects and asynchronous
-responses raise errors. Pacing and retry policies are planned. Run its offline
-checks with `uv run pytest tests/test_pubchem.py -q`; these tests use fake HTTP
-responses and make no live PubChem requests.
+Redirects are disabled. HTTP 200 is accepted as successful; redirects and
+asynchronous responses raise errors.
+
+The default retry policy allows four retries after the first attempt, with
+backoff delays of 1, 2, 4, and 8 seconds. It retries HTTP 429/500/502/503/504,
+timeouts, and connection failures. SSL errors, permanent HTTP failures, malformed
+JSON, and invalid envelopes do not retry. Exhaustion raises the final error.
+`retries = 0` disables retries.
+
+Request starts are paced at least 0.25 seconds apart, including failed attempts
+and successive operations on the same client. The first request starts
+immediately. A valid `Retry-After` integer-seconds or HTTP-date value can extend
+backoff; malformed or expired values never shorten backoff. Pacing and retry
+delays overlap, rather than being added together.
+
+The constructor accepts `interval`, `retries`, and injected `clock`, `wall_clock`,
+and `sleep` callables. The clock returns monotonic seconds; the wall clock returns
+Unix epoch seconds for date headers. Production defaults use Python's time
+functions. Requests session adapter retries are explicitly disabled, including
+when a configured session is supplied. Other injected transports must perform
+one attempt per `get` call. A client coordinates sequential calls; it is not a
+shared concurrent rate limiter.
+
+Run offline checks with `uv run pytest tests/test_pubchem.py -q`. Tests use fake
+HTTP responses and fake clocks, forbid real sleeping, and make no live PubChem
+requests.

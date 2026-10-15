@@ -173,9 +173,45 @@ Name/property 404s and all other HTTP or transport failures propagate. A
 successful HTTP response containing an absence marker, fault envelope, or invalid
 JSON never becomes missing data. Connect/read timeouts are fixed at 10/40 seconds.
 
-Each operation currently makes one attempt, using Requests' default zero-retry
-adapter when a transport is not supplied. Redirects are disabled to avoid hidden
-requests; only HTTP 200 is accepted as successful. Asynchronous or redirected
-responses are errors. Pacing and application-owned retry handling are pending;
-transport tests inject fakes and never contact the provider. Injected transports
-must not add their own retries if attempts are to remain observable.
+Redirects are disabled to avoid hidden requests; only HTTP 200 is accepted as
+successful. Asynchronous or redirected responses are errors. Transport tests
+inject fakes and never contact the provider.
+
+## Pacing and retry ownership
+
+The application owns retries. Standard Requests session adapters, including
+adapters on a supplied session, have their retry policy reset to zero during
+client construction. Other custom transports must not retry internally. Each
+`get` call represents one observable attempt, with its own finite timeout.
+
+HTTP 429/500/502/503/504, Requests timeouts, and connection errors are retryable.
+SSL errors are excluded from connection-error retries. Permanent errors, identity
+404s, invalid JSON, and invalid envelopes are never retried. Toxicity 404 remains
+observed absence, including when it follows a transient failure. Exhausting the
+retry budget propagates the final HTTP or transport error; it never becomes
+missing data.
+
+Defaults allow four retries after the initial attempt, using exponential backoff
+of 1, 2, 4, and 8 seconds. The budget resets for each operation. Retry counts must
+be nonnegative integers, excluding Booleans. Intervals must be nonnegative finite
+numbers, excluding Booleans; zero disables inter-attempt pacing.
+
+Each client tracks the start of every HTTP attempt using a monotonic clock.
+The first request starts immediately; subsequent starts are separated by at
+least the configured interval, defaulting to 0.25 seconds. Request duration counts
+toward this interval. Failed attempts retain their start time. Numeric CID
+passthrough performs no request and does not alter pacing state.
+
+Before a retry, the next start waits until both the prior-start pacing deadline
+and a response-relative backoff deadline have passed. Backoff is the greater of
+the exponential delay and valid Retry-After delay. Integer ASCII seconds and
+timezone-aware HTTP dates are supported. The date delay uses the injected Unix
+epoch wall clock at response handling time. Malformed, nonfinite, negative, or
+timezone-less headers fall back to exponential backoff; past dates and zero
+seconds cannot shorten it. No sleep occurs after the final exhausted attempt.
+
+Monotonic clock, epoch wall clock, and sleep are injectable; tests forbid actual
+sleeping and assert attempt counts and start times. Wall-clock changes do not
+affect ordinary pacing. A client is intended for sequential operations; it does
+not coordinate concurrent callers or other client instances. Current provider
+guidance must be reviewed separately before live validation.
