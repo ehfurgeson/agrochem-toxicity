@@ -4,9 +4,9 @@ Agrotox is a Python project for auditable agrochemical toxicity analysis.
 
 The project currently provides curated CSV/TXT input loading, chemical query
 validation, compound identity reconciliation, typed tables, atomic JSON storage,
-Parquet persistence with dependency hashes, synthetic test data, and offline
-test infrastructure.
-Data retrieval, parsing, analysis, and a command-line interface are planned.
+Parquet persistence with dependency hashes, a PubChem source adapter, synthetic
+test data, and offline test infrastructure. Batch retrieval, parsing, analysis,
+and a command-line interface are planned.
 
 ## Setup and verification
 
@@ -195,3 +195,34 @@ schema without an expected-schema check. This reader does not validate sidecars.
 Table and sidecar files are replaced individually, not as a transaction. See
 [table persistence decisions](docs/decisions.md#typed-table-persistence) for the
 failure boundary. Run the focused checks with `uv run pytest tests/test_tables.py -q`.
+
+## PubChem source adapter
+
+`agrotox.sources.pubchem.PubChemClient` provides three operations:
+
+- `resolve(query)`: return a positive integer CID. Numeric queries bypass HTTP;
+  name lookup requires exactly one CID. Empty results raise `LookupError`, while
+  ambiguous or malformed results raise `ValueError`.
+- `properties(cid)`: request Title, MolecularFormula, MolecularWeight, SMILES,
+  ConnectivitySMILES, InChI, InChIKey, and IUPACName, returning the validated
+  original REST envelope.
+- `toxicity(cid)`: retrieve the PUG-View Toxicity section. Its HTTP 404 returns
+  `None`; successful responses return the validated original envelope.
+
+The adapter accepts an injected HTTP client, and `agrotox.contracts.Source`
+defines the smaller resolve/properties/toxicity boundary for orchestration and
+fake sources. Construction performs no network request. Requests use a finite
+connect/read timeout of `(10, 40)` seconds. Names are trimmed and URL-encoded as
+one path segment, preserving punctuation and Unicode.
+
+Only the Toxicity section's 404 means observed absence. Identity 404s and other
+HTTP failures propagate as errors, as do transport failures and malformed JSON.
+Successful property and toxicity responses use the same envelope validators as
+the cache reader. The adapter performs no storage writes or toxicity-value
+interpretation.
+
+The current adapter makes one HTTP attempt per operation, with redirects
+disabled. It accepts HTTP 200 as a successful response; redirects and asynchronous
+responses raise errors. Pacing and retry policies are planned. Run its offline
+checks with `uv run pytest tests/test_pubchem.py -q`; these tests use fake HTTP
+responses and make no live PubChem requests.

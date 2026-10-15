@@ -14,6 +14,7 @@ import polars as pl
 from .contracts import Snapshot
 from .identity import compound_key
 from .inputs import classify_query, query_key
+from .sources.pubchem_payloads import validate_properties, validate_toxicity
 
 
 def query_path(root: Path, query: str) -> Path:
@@ -80,13 +81,7 @@ def _matching_cid(value: object, cid: int) -> bool:
 
 def _read_bundle(root: Path, cid: int) -> Snapshot:
     envelope = _read_json(compound_path(root, cid, "properties"))
-    table = envelope.get("PropertyTable")
-    records = table.get("Properties") if isinstance(table, dict) else None
-    if (
-        not isinstance(records, list) or len(records) != 1
-        or not isinstance(records[0], dict) or not _matching_cid(records[0].get("CID"), cid)
-    ):
-        raise ValueError(f"Expected exactly one property record matching CID {cid}")
+    properties = validate_properties(envelope, cid)
     metadata = _read_json(compound_path(root, cid, "metadata"))
     if not _matching_cid(metadata.get("cid"), cid) or metadata.get("source") != "PubChem":
         raise ValueError(f"Metadata identity does not match PubChem CID {cid}")
@@ -100,7 +95,7 @@ def _read_bundle(root: Path, cid: int) -> Snapshot:
     if status not in ("found", "missing", "pending"):
         raise ValueError(f"Invalid toxicity_status for CID {cid}: {status!r}")
     snapshot: Snapshot = {
-        "cid": cid, "properties": records[0], "metadata": metadata, "toxicity": None,
+        "cid": cid, "properties": properties, "metadata": metadata, "toxicity": None,
     }
     if status == "pending":
         return snapshot
@@ -109,15 +104,7 @@ def _read_bundle(root: Path, cid: int) -> Snapshot:
         if toxicity != {"missing_section": "Toxicity"}:
             raise ValueError(f"Missing status requires a Toxicity absence marker for CID {cid}")
     else:
-        record = toxicity.get("Record")
-        if (
-            "missing_section" in toxicity or not isinstance(record, dict)
-            or not _matching_cid(record.get("RecordNumber"), cid)
-            or record.get("RecordType") != "CID"
-            or "Section" not in record
-            or (record["Section"] is not None and not isinstance(record["Section"], list))
-        ):
-            raise ValueError(f"Invalid PUG-View Toxicity record for CID {cid}")
+        validate_toxicity(toxicity, cid)
     snapshot["toxicity"] = toxicity
     return snapshot
 

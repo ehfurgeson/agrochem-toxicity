@@ -151,3 +151,31 @@ export must be rerun before publishing or relying on its provenance. The table
 reader validates the supplied schema, not sidecar consistency or dependency
 freshness. Concurrent input mutation and concurrent exports require caller
 coordination. Native Parquet replacement does not promise power-loss durability.
+
+## PubChem source boundary
+
+The source protocol exposes name resolution, property retrieval, and toxicity
+retrieval without cache management or scientific interpretation. PubChemClient
+accepts a minimal HTTP transport implementing `get`; its default transport is a
+Requests session. Construction performs no requests, and positive ASCII CID
+queries bypass name lookup. Name equivalence does not authorize selecting one
+CID from an ambiguous response, even when returned CIDs are duplicated.
+
+Name lookup requires a well-formed IdentifierList with positive integer CIDs:
+an empty list is unresolved (`LookupError`), multiple entries are ambiguous
+(`ValueError`), and malformed envelopes are errors. Property responses require
+exactly one matching CID. Toxicity responses require the matching PUG-View CID
+record. Shared pure validators keep these rules identical for HTTP responses and
+saved cache envelopes; raw source content is retained without modification.
+
+Only an HTTP 404 from the explicit Toxicity-section request maps to `None`.
+Name/property 404s and all other HTTP or transport failures propagate. A
+successful HTTP response containing an absence marker, fault envelope, or invalid
+JSON never becomes missing data. Connect/read timeouts are fixed at 10/40 seconds.
+
+Each operation currently makes one attempt, using Requests' default zero-retry
+adapter when a transport is not supplied. Redirects are disabled to avoid hidden
+requests; only HTTP 200 is accepted as successful. Asynchronous or redirected
+responses are errors. Pacing and application-owned retry handling are pending;
+transport tests inject fakes and never contact the provider. Injected transports
+must not add their own retries if attempts are to remain observable.

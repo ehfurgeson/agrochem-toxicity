@@ -1,6 +1,6 @@
 """Shared input record types."""
 
-from typing import Any, Literal, NotRequired, TypedDict
+from typing import Any, Literal, NotRequired, Protocol, TypedDict
 
 
 class Query(TypedDict):
@@ -46,3 +46,17 @@ class Compound(TypedDict):
     iupac_name: str | None
     resolution_status: Literal["resolved", "unresolved"]
     toxicity_status: Literal["found", "missing", "pending", "not_retrieved"]
+
+
+class Source(Protocol):
+    """Injectable identity and toxicity source, without storage or interpretation."""
+
+    def resolve(self, query: str) -> int: ...
+
+    def properties(self, cid: int) -> dict[str, Any]:
+        """Return the original property response envelope for this CID."""
+        ...
+
+    def toxicity(self, cid: int) -> dict[str, Any] | None:
+        """Return a toxicity envelope, or None for an observed missing section."""
+        ...
