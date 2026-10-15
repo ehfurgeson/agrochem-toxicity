@@ -1,6 +1,9 @@
 """Resumable retrieval and refresh recovery using synthetic sources."""
 
 import json
+import runpy
+import sys
+from pathlib import Path
 
 import pytest
 import requests
@@ -36,6 +39,28 @@ class FakeSource:
         if self.missing:
             return None
         return {"Record": {"RecordNumber": cid, "RecordType": "CID", "Section": []}}
+
+
+@pytest.mark.parametrize("failure", [None, "resolve"])
+def test_fetch_example_reports_outcomes_and_exit_status(tmp_path, monkeypatch, capsys, failure):
+    from agrotox.sources import pubchem
+
+    source = FakeSource(failure = failure)
+    monkeypatch.setattr(pubchem, "PubChemClient", lambda: source)
+    example = Path(__file__).resolve().parents[1] / "examples" / "fetch_snapshots.py"
+    monkeypatch.setattr(sys, "argv", [str(example), "--data", str(tmp_path), "alpha"])
+    if failure:
+        with pytest.raises(SystemExit) as error:
+            runpy.run_path(str(example), run_name = "__main__")
+        assert error.value.code == 1
+        assert json.loads(capsys.readouterr().out)["status"] == "error"
+    else:
+        runpy.run_path(str(example), run_name = "__main__")
+        assert json.loads(capsys.readouterr().out)["status"] == "fetched"
+        source.calls.clear()
+        runpy.run_path(str(example), run_name = "__main__")
+        assert json.loads(capsys.readouterr().out)["status"] == "skipped"
+        assert not source.calls
 
 
 def test_complete_cache_reuse_preserves_bundle_and_updates_alias_metadata(tmp_path):

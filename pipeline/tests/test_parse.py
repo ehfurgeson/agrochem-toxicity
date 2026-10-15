@@ -159,6 +159,7 @@ def test_runnable_example_composes_selected_snapshots_offline(snapshot_cache, mo
     query_file.write_text("alpha\nbeta\ngamma\n", encoding = "utf-8")
     monkeypatch.setattr(sys, "argv", [
         str(example), "--data", str(snapshot_cache), "--input", str(query_file), "unknown",
+        "--definitions", str(example.parent / "endpoints.yaml"),
     ])
     runpy.run_path(str(example), run_name = "__main__")
     output = capsys.readouterr().out
@@ -166,4 +167,7 @@ def test_runnable_example_composes_selected_snapshots_offline(snapshot_cache, mo
     assert "Normalized rows: 7 (complete: 5, partial: 1, failed: 1)" in output
     assert "https://example.org/a" in output
     assert "1 g/kg" in output
+    assert '"endpoint": "mammal_oral_ld50", "compounds_with_data": 2' in output
+    assert '"endpoint": "trout_lc50_96h", "compounds_with_data": 1' in output
+    assert '"total_compounds": 4' in output
     assert raw_hashes(snapshot_cache) == before

@@ -1,0 +1,27 @@
+mammal_oral_ld50:
+  endpoint: LD50
+  organism_group: mammal
+  preferred_route: oral
+  standard_unit: mg/kg
+  label: Mammalian oral LD50 availability
+  context_note: Broad availability across mammalian species; not a potency comparison.
+fish_lc50:
+  endpoint: LC50
+  organism_group: fish
+  standard_unit: mg/L
+  label: Fish LC50 availability
+  context_note: Broad availability across fish species and durations.
+trout_lc50_96h:
+  endpoint: LC50
+  species: rainbow_trout
+  preferred_duration_hours: 96
+  standard_unit: mg/L
+  label: Rainbow-trout 96-hour LC50 availability
+  context_note: Requires explicit matching species and duration.
+daphnia_ec50_48h:
+  endpoint: EC50
+  species: daphnia_magna
+  preferred_duration_hours: 48
+  standard_unit: mg/L
+  label: Daphnia magna 48-hour EC50 availability
+  context_note: Requires explicit matching species and duration.

@@ -153,3 +153,62 @@ def matches(record: Mapping, definition: Mapping) -> bool:
     except (TypeError, ValueError, OverflowError):
         return False
     return frame.select(predicate).item()
+
+
+def coverage_tables(
+    compounds: pl.DataFrame, measurements: pl.DataFrame, definitions: Mapping,
+) -> tuple[pl.DataFrame, pl.DataFrame]:
+    """Return binary compound availability and counts per selected chemical group.
+
+    Denominators include unresolved and zero-data compounds. Identical duplicate
+    compound rows collapse; conflicting identities and orphan measurements raise.
+    Rows retain compound selection order; summaries sort by group (null last) and
+    definition insertion order. Inputs are never modified.
+    """
+    rules = validate_definitions(definitions)
+    identity_schema = {
+        "compound_id": pl.String, "input_queries": pl.List(pl.String),
+        "chemical_group": pl.String,
+    }
+    summary_schema = {
+        "chemical_group": pl.String, "endpoint": pl.String,
+        "compounds_with_data": pl.Int64, "total_compounds": pl.Int64,
+    }
+    if set(rules) & set(identity_schema):
+        raise ValueError("Definition names collide with coverage identity columns")
+    for label, frame, schema in [
+        ("compounds", compounds, identity_schema),
+        ("measurements", measurements, {
+            field: MEASUREMENT_SCHEMA[field] for field in ("compound_id", *_COLUMNS)
+        }),
+    ]:
+        if any(frame.schema.get(field) != dtype for field, dtype in schema.items()):
+            raise ValueError(f"Invalid {label} schema")
+        if frame["compound_id"].null_count():
+            raise ValueError(f"{label} identities must be nonnull")
+    universe = compounds.unique(maintain_order = True)
+    if universe["compound_id"].is_duplicated().any():
+        raise ValueError("Compound rows contain conflicting duplicate identities")
+    if measurements.select("compound_id").unique().join(
+        universe.select("compound_id"), on = "compound_id", how = "anti",
+    ).height:
+        raise ValueError("Measurements reference compounds outside the selected universe")
+    matrix = universe.select(*identity_schema)
+    summaries = []
+    for position, (name, rule) in enumerate(rules.items()):
+        available = measurements.filter(matching_expr(rule)).select("compound_id").unique()
+        available = available.with_columns(pl.lit(1, dtype = pl.Int64).alias(name))
+        matrix = matrix.join(available, on = "compound_id", how = "left",
+                             validate = "1:1", maintain_order = "left").with_columns(
+            pl.col(name).fill_null(0),
+        )
+        summaries.append(matrix.group_by("chemical_group").agg(
+            pl.col(name).sum().alias("compounds_with_data"),
+            pl.len().cast(pl.Int64).alias("total_compounds"),
+        ).with_columns(
+            pl.lit(name).alias("endpoint"), pl.lit(position).alias("_definition_order"),
+        ))
+    summary = pl.concat(summaries).sort(
+        "chemical_group", "_definition_order", nulls_last = True,
+    ).select(*summary_schema)
+    return matrix, summary

@@ -501,3 +501,24 @@ changes rows or fills context from policy metadata.
 Small synthetic policies are in `tests/fixtures/endpoints.yaml` and
 `tests/fixtures/comparisons.yaml`. Run focused checks with
 `uv run pytest tests/test_definitions.py tests/test_matching.py -q`.
+
+## Compound endpoint coverage
+
+`agrotox.coverage.coverage_tables(compounds, measurements, definitions)` returns
+two Polars tables. The matrix retains `compound_id`, `input_queries`, and
+`chemical_group`, followed by one Int64 binary column per named policy. A one
+means at least one eligible annotation, including valid thresholds and ranges.
+Repeated annotations and aliases cannot increase a compound's availability.
+
+The group table contains `chemical_group`, `endpoint` (the policy name),
+`compounds_with_data`, and `total_compounds`. Denominators come from the selected
+compound universe, including unresolved queries and resolved compounds with no
+matching evidence. Null groups and groups with zero matches remain present.
+Identical duplicate compound rows collapse; conflicting duplicate identities,
+null IDs, invalid schemas, orphan measurements, and policy names colliding with
+matrix identity columns raise `ValueError`. Reconcile aliases before counting.
+Empty inputs retain typed columns, and neither input table is modified.
+
+For a hands-on demonstration, see the [walkthrough](docs/walkthrough.md). It covers
+retrieval, offline inspection, matching evidence, and the seven-chemical
+[candidate review](docs/candidate_review.md), with reproducible commands.

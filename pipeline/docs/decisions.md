@@ -447,3 +447,18 @@ unit. Intervals cannot simultaneously supply a scalar.
 Configured preferred route and duration are requirements, never imputed values.
 Broad endpoint coverage and narrower species/duration comparisons can therefore
 select different rows without changing any normalization or source evidence.
+
+## Compound coverage denominators
+
+Coverage starts with the selected compound universe. Each named policy filters
+normalized measurements with the shared matching predicate, selects distinct
+compound IDs, and left-joins binary availability onto that universe. Group counts
+sum those flags and count selected compounds, retaining null groups and zero-data
+groups. Unresolved query identities remain denominator members until resolved.
+
+Exact duplicate compound rows can collapse; conflicting duplicate identities
+raise, including conflicting alias lists or metadata. Alias reconciliation belongs
+before coverage. Measurements outside the universe raise rather than silently
+disappearing. Coverage reports availability of eligible evidence, not independent
+study counts, study quality, or comparative safety. An interval or threshold can
+establish availability without becoming an exact toxicity value.

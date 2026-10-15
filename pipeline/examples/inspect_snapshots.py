@@ -6,6 +6,7 @@ from pathlib import Path
 
 import polars as pl
 
+from agrotox.coverage import coverage_tables, load_definitions, matching_expr
 from agrotox.inputs import load_queries, merge_queries
 from agrotox.normalize import normalize_rows
 from agrotox.workflow import parse_snapshots
@@ -15,6 +16,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description = __doc__)
     parser.add_argument("--data", type = Path, required = True, help = "Existing data root")
     parser.add_argument("--input", type = Path, help = "Curated CSV or TXT query file")
+    parser.add_argument("--definitions", type = Path, help = "YAML coverage policies")
     parser.add_argument("queries", nargs = "*", help = "Additional selected names or CIDs")
     args = parser.parse_args()
     queries = load_queries(args.input) if args.input is not None else []
@@ -35,6 +37,41 @@ def main() -> None:
     print(compounds.select(
         "compound_id", "input_queries", "resolution_status", "toxicity_status",
     ))
+    print("Per-compound extraction counts (annotations are not independent studies):")
+    for compound in compounds.to_dicts():
+        rows = measurements.filter(pl.col("compound_id") == compound["compound_id"])
+        print(json.dumps({
+            "compound_id": compound["compound_id"], "input_queries": compound["input_queries"],
+            "preferred_name": compound["preferred_name"], "annotations": rows.height,
+            **{status: rows.filter(pl.col("parse_status") == status).height
+               for status in ["complete", "partial", "failed"]},
+        }, ensure_ascii = False))
+    if args.definitions is not None:
+        definitions = load_definitions(args.definitions)
+        matrix, groups = coverage_tables(compounds, measurements, definitions)
+        print("Coverage matrix (1 = at least one eligible annotation; 0 = no match):")
+        for row in matrix.to_dicts():
+            print(json.dumps(row, ensure_ascii = False))
+        print("Group counts (denominators include unresolved and zero-data compounds):")
+        for row in groups.to_dicts():
+            print(json.dumps(row, ensure_ascii = False))
+        print("Matching evidence (up to one example per compound and policy):")
+        for name, definition in definitions.items():
+            selected = measurements.filter(matching_expr(definition)).unique(
+                subset = "compound_id", keep = "first", maintain_order = True,
+            )
+            for row in selected.to_dicts():
+                print(json.dumps({
+                    "policy": name, **{field: row[field] for field in [
+                        "compound_id", "annotation_id", "endpoint", "species", "exposure_route",
+                        "duration_hours", "qualifier", "value_standardized",
+                        "value_lower_standardized", "value_upper_standardized", "unit_standardized",
+                        "value_raw", "reference_numbers", "raw_file",
+                    ]},
+                    "sources": [{key: source[key] for key in (
+                        "reference_number", "source_name", "source_url",
+                    )} for source in row["sources"]],
+                }, ensure_ascii = False, indent = 2))
     print("Normalization previews (one per category, source text limited to 200 characters):")
     complete = pl.col("parse_status") == "complete"
     categories = [
