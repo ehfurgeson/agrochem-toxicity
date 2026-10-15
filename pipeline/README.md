@@ -2,9 +2,9 @@
 
 Agrotox is a Python project for auditable agrochemical toxicity analysis.
 
-The project currently provides package tooling, synthetic test data, and offline
-test infrastructure. Data retrieval, parsing, analysis, and a command-line
-interface are planned.
+The project currently provides chemical query validation and stable identity
+keys, package tooling, synthetic test data, and offline test infrastructure.
+Data retrieval, parsing, analysis, and a command-line interface are planned.
 
 ## Setup and verification
 
@@ -41,3 +41,25 @@ If the default uv cache is unavailable in a sandbox, prefix each uv command with
 
 Synthetic data is for testing only and must never be submitted as live chemical
 queries or cited as measured toxicity.
+
+## Chemical queries
+
+`agrotox.inputs.classify_query` strips surrounding whitespace and returns a
+`(kind, value)` pair. ASCII decimal strings represent positive PubChem CIDs:
+`"009750"` and `"9750"` both return `("cid", "9750")`. Blank inputs and all-zero
+CIDs raise `ValueError`. All other nonblank strings are names, including
+`"1,8-cineole"` and strings containing non-ASCII digits.
+
+`agrotox.inputs.query_key` returns the full SHA-256 hex digest of the query kind
+and canonical text, separated by a colon. Names use stripped, casefolded text;
+internal whitespace remains significant. Keys are safe filename components and
+stable across processes. Different chemical synonyms retain distinct keys until
+their compound identities are resolved.
+
+The `Query` type in `agrotox.contracts` keeps the trimmed input spelling in
+`query`, separately from its derived key, and allows optional curated group,
+subgroup, HRAC group, and source-note fields. Combining equivalent input records
+must retain the first spelling. Input-file loading and metadata reconciliation
+are planned.
+
+Run the focused query checks with `uv run pytest tests/test_inputs.py -q`.
