@@ -3,8 +3,8 @@
 Agrotox is a Python project for auditable agrochemical toxicity analysis.
 
 The project currently provides curated CSV/TXT input loading, chemical query
-validation and stable identity keys, package tooling, synthetic test data, and
-offline test infrastructure.
+validation, compound identity reconciliation, typed compound tables, synthetic
+test data, and offline test infrastructure.
 Data retrieval, parsing, analysis, and a command-line interface are planned.
 
 ## Setup and verification
@@ -95,3 +95,30 @@ trimmed spelling. Blank or absent metadata can be enriched by a nonempty value;
 conflicting nonempty values in any curated field raise `ValueError` naming the
 query and field. Metadata comparisons are case-sensitive after trimming. Input
 records are not mutated, and unsupported fields or nonstring values are rejected.
+
+## Compound identities
+
+`agrotox.identity.reconcile_compounds(queries, snapshots)` combines selected
+queries with hand-built or retrieved identity snapshots. Each snapshot is keyed
+by its input query spelling and contains a positive integer `cid`, a single
+`properties` record, and a `metadata` mapping. The properties record is not a
+REST response envelope. This function performs no disk or network operations.
+
+Aliases resolving to the same CID share one `PUBCHEM:<CID>` compound row.
+Queries without snapshots remain unresolved as `QUERY:<query_key>`, preserving
+their place in the selected compound universe. Rows retain `input_queries` and
+distinct `source_notes` as lists in first-seen order. Blank classifications can
+be enriched; conflicting nonempty group, subgroup, or HRAC labels raise errors.
+Distinct CIDs remain distinct, including salts and esters.
+
+Missing structures remain null. Stereochemical and connectivity SMILES occupy
+separate fields. Molecular weight is a positive finite float when supplied.
+Retrieval status comes from snapshot metadata, independently of identity status;
+a resolved compound can have pending or missing toxicity data.
+
+`agrotox.tables.compound_table(rows)` constructs a Polars DataFrame with an
+explicit nullable schema, including typed lists, integer CIDs, and Float64
+molecular weights. Empty inputs retain the same schema.
+
+See [identity decisions](docs/decisions.md) for field precedence and conflict
+policies. Run the focused checks with `uv run pytest tests/test_identity.py -q`.

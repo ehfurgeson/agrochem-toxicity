@@ -1,6 +1,6 @@
 """Shared input record types."""
 
-from typing import NotRequired, TypedDict
+from typing import Any, Literal, NotRequired, TypedDict
 
 
 class Query(TypedDict):
@@ -15,3 +15,34 @@ class Query(TypedDict):
     subgroup: NotRequired[str]
     hrac_group: NotRequired[str]
     source_note: NotRequired[str]
+
+
+class Snapshot(TypedDict):
+    """Resolved identity with one property record and explicit retrieval metadata."""
+
+    cid: int
+    properties: dict[str, Any]
+    metadata: dict[str, Any]
+    toxicity: NotRequired[dict[str, Any] | None]
+
+
+class Compound(TypedDict):
+    """One resolved CID or unresolved query identity, retaining all input aliases."""
+
+    compound_id: str
+    pubchem_cid: int | None
+    input_queries: list[str]
+    preferred_name: str | None
+    chemical_group: str | None
+    subgroup: str | None
+    hrac_group: str | None
+    source_notes: list[str]
+    inchi: str | None
+    inchikey: str | None
+    smiles: str | None
+    connectivity_smiles: str | None
+    molecular_formula: str | None
+    molecular_weight: float | None
+    iupac_name: str | None
+    resolution_status: Literal["resolved", "unresolved"]
+    toxicity_status: Literal["found", "missing", "pending", "not_retrieved"]
