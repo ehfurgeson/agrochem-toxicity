@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from agrotox.inputs import query_key
-from agrotox.storage import compound_path, query_path, write_json
+from agrotox.storage import complete_record, compound_path, query_path, read_snapshot, write_json
 
 
 def test_json_round_trip_creates_parents_and_preserves_unicode(tmp_path):
@@ -42,6 +42,182 @@ def test_replacement_publishes_complete_json_using_unique_sibling_files(tmp_path
     assert json.loads(path.read_text()) == {"version": 2}
     assert len(temporary_paths) == 2
     assert list(tmp_path.iterdir()) == [path]
+
+
+@pytest.fixture
+def cached_bundle(tmp_path):
+    write_json(query_path(tmp_path, "alpha"), {"query": "Alpha", "cid": 101})
+    write_json(compound_path(tmp_path, 101, "properties"), {
+        "PropertyTable": {"Properties": [{"CID": 101, "Title": "Synthetic Alpha"}]}
+    })
+    write_json(compound_path(tmp_path, 101, "metadata"), {
+        "cid": 101, "source": "PubChem", "retrieved_at": "2026-01-01T00:00:00Z",
+        "toxicity_status": "found",
+    })
+    write_json(compound_path(tmp_path, 101, "toxicity"), {
+        "Record": {"RecordNumber": 101, "RecordType": "CID", "Section": []}
+    })
+    return tmp_path
+
+
+def test_found_snapshot_unwraps_properties_without_modifying_raw(cached_bundle):
+    root = cached_bundle
+    before = {path: path.read_bytes() for path in root.rglob("*.json")}
+    snapshot = read_snapshot(root, " ALPHA ")
+    assert snapshot["cid"] == 101
+    assert snapshot["properties"] == {"CID": 101, "Title": "Synthetic Alpha"}
+    assert snapshot["toxicity"]["Record"]["RecordNumber"] == 101
+    assert snapshot["metadata"]["toxicity_status"] == "found"
+    assert complete_record(root, 101)
+    assert {path: path.read_bytes() for path in root.rglob("*.json")} == before
+
+
+def test_missing_section_is_complete(cached_bundle):
+    root = cached_bundle
+    metadata_path = compound_path(root, 101, "metadata")
+    metadata = json.loads(metadata_path.read_text())
+    metadata["toxicity_status"] = "missing"
+    write_json(metadata_path, metadata)
+    write_json(compound_path(root, 101, "toxicity"), {"missing_section": "Toxicity"})
+    assert complete_record(root, 101)
+    assert read_snapshot(root, "alpha")["toxicity"] == {"missing_section": "Toxicity"}
+
+
+@pytest.mark.parametrize("old_toxicity", ["valid", "corrupt", "absent"])
+def test_pending_hides_old_toxicity(cached_bundle, old_toxicity):
+    root = cached_bundle
+    path = compound_path(root, 101, "metadata")
+    metadata = json.loads(path.read_text())
+    metadata["toxicity_status"] = "pending"
+    write_json(path, metadata)
+    toxicity_path = compound_path(root, 101, "toxicity")
+    if old_toxicity == "corrupt":
+        toxicity_path.write_text("{truncated", encoding = "utf-8")
+    elif old_toxicity == "absent":
+        toxicity_path.unlink()
+    snapshot = read_snapshot(root, "alpha")
+    assert snapshot["properties"]["CID"] == 101
+    assert snapshot["toxicity"] is None
+    assert not complete_record(root, 101)
+
+
+def test_absent_alias_is_unresolved_and_completion_is_alias_independent(cached_bundle):
+    root = cached_bundle
+    assert read_snapshot(root, "unknown") is None
+    query_path(root, "alpha").unlink()
+    assert read_snapshot(root, "alpha") is None
+    assert complete_record(root, 101)
+    assert not complete_record(root, 102)
+
+
+@pytest.mark.parametrize("component", ["properties", "metadata", "toxicity"])
+@pytest.mark.parametrize("damage", ["absent", "truncated", "not-object", "invalid-utf8"])
+def test_damaged_bundle_is_not_complete(cached_bundle, component, damage):
+    path = compound_path(cached_bundle, 101, component)
+    if damage == "absent":
+        path.unlink()
+    else:
+        path.write_bytes({"truncated": b"{", "not-object": b"[]", "invalid-utf8": b"\xff"}[damage])
+    assert not complete_record(cached_bundle, 101)
+    with pytest.raises(ValueError):
+        read_snapshot(cached_bundle, "alpha")
+
+
+@pytest.mark.parametrize("component, payload", [
+    ("properties", {"PropertyTable": {"Properties": []}}),
+    ("properties", {"PropertyTable": {"Properties": [{"CID": 101}, {"CID": 101}]}}),
+    ("properties", {"PropertyTable": {"Properties": [{"CID": 102}]}}),
+    ("properties", {"PropertyTable": {"Properties": [{"CID": True}]}}),
+    ("properties", {"CID": 101}),
+    ("toxicity", {"Record": {"RecordNumber": 102, "RecordType": "CID", "Section": []}}),
+    ("toxicity", {"Record": {"RecordNumber": 101, "RecordType": "SID", "Section": []}}),
+    ("toxicity", {"Record": {"Section": []}}),
+    ("toxicity", {"Record": {"RecordNumber": 101, "RecordType": "CID", "Section": "bad"}}),
+    ("toxicity", {"missing_section": "Toxicity"}),
+    ("toxicity", {"Fault": {"Message": "remote failure"}}),
+])
+def test_invalid_envelopes_and_status_payload_mismatches(cached_bundle, component, payload):
+    write_json(compound_path(cached_bundle, 101, component), payload)
+    assert not complete_record(cached_bundle, 101)
+    with pytest.raises(ValueError):
+        read_snapshot(cached_bundle, "alpha")
+
+
+@pytest.mark.parametrize("field, value", [
+    ("cid", 102), ("cid", "101"), ("toxicity_status", "not_retrieved"),
+    ("source", "other"), ("retrieved_at", "invalid"),
+    ("retrieved_at", "2026-01-01T00:00:00"),
+])
+def test_invalid_metadata(cached_bundle, field, value):
+    path = compound_path(cached_bundle, 101, "metadata")
+    metadata = json.loads(path.read_text())
+    metadata[field] = value
+    write_json(path, metadata)
+    assert not complete_record(cached_bundle, 101)
+    with pytest.raises(ValueError):
+        read_snapshot(cached_bundle, "alpha")
+
+
+@pytest.mark.parametrize("payload", [
+    {"query": "beta", "cid": 101}, {"query": "alpha", "cid": 0},
+    {"query": "alpha", "cid": "101"}, {"cid": 101}, [],
+])
+def test_corrupt_alias_raises(cached_bundle, payload):
+    write_json(query_path(cached_bundle, "alpha"), payload)
+    with pytest.raises(ValueError):
+        read_snapshot(cached_bundle, "alpha")
+
+
+def test_missing_status_cannot_publish_found_payload(cached_bundle):
+    path = compound_path(cached_bundle, 101, "metadata")
+    metadata = json.loads(path.read_text())
+    metadata["toxicity_status"] = "missing"
+    write_json(path, metadata)
+    assert not complete_record(cached_bundle, 101)
+    with pytest.raises(ValueError):
+        read_snapshot(cached_bundle, "alpha")
+
+
+@pytest.mark.parametrize("field", ["cid", "source", "retrieved_at", "toxicity_status"])
+def test_required_metadata_fields(cached_bundle, field):
+    path = compound_path(cached_bundle, 101, "metadata")
+    metadata = json.loads(path.read_text())
+    del metadata[field]
+    write_json(path, metadata)
+    assert not complete_record(cached_bundle, 101)
+    with pytest.raises(ValueError):
+        read_snapshot(cached_bundle, "alpha")
+
+
+@pytest.mark.parametrize("content", ["{", "NaN", '{"query":"alpha","cid":NaN}'])
+def test_invalid_alias_json(cached_bundle, content):
+    query_path(cached_bundle, "alpha").write_text(content, encoding = "utf-8")
+    with pytest.raises(ValueError):
+        read_snapshot(cached_bundle, "alpha")
+
+
+def test_numeric_alias_cannot_resolve_to_a_different_cid(cached_bundle):
+    write_json(query_path(cached_bundle, "102"), {"query": "00102", "cid": 101})
+    with pytest.raises(ValueError, match = "CID"):
+        read_snapshot(cached_bundle, "102")
+
+
+def test_first_fetch_interrupted_between_properties_and_metadata(cached_bundle):
+    compound_path(cached_bundle, 101, "metadata").unlink()
+    assert not complete_record(cached_bundle, 101)
+    with pytest.raises(ValueError, match = "Incomplete bundle"):
+        read_snapshot(cached_bundle, "alpha")
+
+
+def test_readers_do_not_hide_permission_errors(cached_bundle, monkeypatch):
+    def denied(*args, **kwargs):
+        raise PermissionError("simulated permission error")
+
+    monkeypatch.setattr(Path, "read_text", denied)
+    with pytest.raises(PermissionError):
+        complete_record(cached_bundle, 101)
+    with pytest.raises(PermissionError):
+        read_snapshot(cached_bundle, "alpha")
 
 
 @pytest.mark.parametrize("existing", [False, True])

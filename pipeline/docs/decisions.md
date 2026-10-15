@@ -73,3 +73,45 @@ writers; the last successful replacement wins. The parent directory is not
 synchronized, so this is not a guarantee of durability across power loss.
 Abrupt process termination can leave an unpublished temporary file behind;
 consumers use the named JSON destination, not temporary files.
+
+## Cache state and recovery
+
+An absent query alias returns `None`. A present alias must contain a query with
+the expected canonical key and a positive integer CID. Numeric queries must
+agree with the alias CID. A referenced bundle with absent or malformed components
+raises `ValueError`; `complete_record` returns false for such bundles. Permission
+and other filesystem access errors propagate. JSON objects are required, and
+nonstandard NaN/infinity tokens are rejected.
+
+Properties must use the REST `PropertyTable.Properties` envelope with exactly one
+record matching the CID. Metadata requires the same integer CID, `source` equal
+to `PubChem`, a timezone-aware UTC timestamp, and an explicit cache status.
+Found toxicity requires a PUG-View record with the matching CID and a Section
+list or null. Missing toxicity requires exactly the Toxicity absence marker.
+Neither an HTTP error envelope nor a malformed response counts as absence.
+
+| Saved state | Reader behavior | Complete? | Recovery |
+| --- | --- | --- | --- |
+| No alias | `read_snapshot` returns `None` | CID bundle checked separately | Resolve or restore the query alias |
+| Alias and properties, no metadata | Raises `ValueError` | No | Resume identity setup and publish pending metadata |
+| Valid properties and pending metadata | Exposes identity; toxicity is null | No | Retry toxicity retrieval |
+| Pending metadata with old, corrupt, or absent toxicity | Never reads toxicity; exposes identity | No | Replace toxicity before publishing terminal metadata |
+| Found metadata and matching PUG-View payload | Exposes validated snapshot | Yes | Reuse |
+| Missing metadata and explicit absence marker | Exposes validated snapshot | Yes | Reuse |
+| Terminal metadata with absent, corrupt, or mismatched payload | Raises `ValueError` | No | Repair or refetch the bundle |
+
+For a first fetch, interruption between writing properties and metadata leaves
+an incomplete bundle. For refresh of an existing bundle, pending metadata must
+be committed **before overwriting properties**. Until properties are replaced,
+readers may expose the prior identity but no toxicity. After the new properties
+and toxicity are saved, terminal found/missing metadata publishes completion.
+Interruption after saving toxicity but before terminal metadata leaves the bundle
+pending and retryable.
+
+Overwriting properties while retaining old terminal metadata is prohibited: a
+CID-matching reader cannot distinguish that mixed generation from a complete
+bundle. Per-file atomicity alone cannot detect or prevent that sequence. The
+retrieval writer must enforce the pending-first refresh protocol; cache readers
+do not infer generations from file timestamps. Reads and refreshes must be
+serialized by the caller; these checks do not provide a multi-file transaction
+or protection against a concurrent writer changing files during a read.

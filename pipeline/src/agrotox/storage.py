@@ -3,11 +3,13 @@
 import json
 import os
 import tempfile
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Literal
 
+from .contracts import Snapshot
 from .identity import compound_key
-from .inputs import query_key
+from .inputs import classify_query, query_key
 
 
 def query_path(root: Path, query: str) -> Path:
@@ -51,3 +53,105 @@ def write_json(path: Path, payload: dict[str, Any]) -> None:
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok = True)
+
+
+def _reject_constant(value: str) -> None:
+    raise ValueError(f"Nonstandard JSON number: {value}")
+
+
+def _read_json(path: Path) -> dict[str, Any]:
+    try:
+        payload = json.loads(path.read_text(encoding = "utf-8"), parse_constant = _reject_constant)
+    except (UnicodeError, ValueError) as error:
+        raise ValueError(f"Invalid JSON in {path}: {error}") from error
+    if not isinstance(payload, dict):
+        # Persisted malformed data is a ValueError under the cache-read contract.
+        raise ValueError(f"Expected a JSON object in {path}")  # noqa: TRY004
+    return payload
+
+
+def _matching_cid(value: object, cid: int) -> bool:
+    return type(value) is int and value == cid
+
+
+def _read_bundle(root: Path, cid: int) -> Snapshot:
+    envelope = _read_json(compound_path(root, cid, "properties"))
+    table = envelope.get("PropertyTable")
+    records = table.get("Properties") if isinstance(table, dict) else None
+    if (
+        not isinstance(records, list) or len(records) != 1
+        or not isinstance(records[0], dict) or not _matching_cid(records[0].get("CID"), cid)
+    ):
+        raise ValueError(f"Expected exactly one property record matching CID {cid}")
+    metadata = _read_json(compound_path(root, cid, "metadata"))
+    if not _matching_cid(metadata.get("cid"), cid) or metadata.get("source") != "PubChem":
+        raise ValueError(f"Metadata identity does not match PubChem CID {cid}")
+    try:
+        retrieved_at = datetime.fromisoformat(metadata["retrieved_at"])
+    except (KeyError, TypeError, ValueError) as error:
+        raise ValueError(f"Invalid retrieved_at for CID {cid}") from error
+    if retrieved_at.utcoffset() != timedelta(0):
+        raise ValueError(f"retrieved_at must be timezone-aware UTC for CID {cid}")
+    status = metadata.get("toxicity_status")
+    if status not in ("found", "missing", "pending"):
+        raise ValueError(f"Invalid toxicity_status for CID {cid}: {status!r}")
+    snapshot: Snapshot = {
+        "cid": cid, "properties": records[0], "metadata": metadata, "toxicity": None,
+    }
+    if status == "pending":
+        return snapshot
+    toxicity = _read_json(compound_path(root, cid, "toxicity"))
+    if status == "missing":
+        if toxicity != {"missing_section": "Toxicity"}:
+            raise ValueError(f"Missing status requires a Toxicity absence marker for CID {cid}")
+    else:
+        record = toxicity.get("Record")
+        if (
+            "missing_section" in toxicity or not isinstance(record, dict)
+            or not _matching_cid(record.get("RecordNumber"), cid)
+            or record.get("RecordType") != "CID"
+            or "Section" not in record
+            or (record["Section"] is not None and not isinstance(record["Section"], list))
+        ):
+            raise ValueError(f"Invalid PUG-View Toxicity record for CID {cid}")
+    snapshot["toxicity"] = toxicity
+    return snapshot
+
+
+def read_snapshot(root: Path, query: str) -> Snapshot | None:
+    """Read a selected alias and validated bundle; return None for absent aliases.
+
+    Invalid aliases and missing or corrupt bundle components raise ValueError.
+    Pending bundles expose identity but never read or expose saved toxicity.
+    Raw property envelopes remain unchanged; consumers get the single record.
+    """
+    path = query_path(root, query)
+    try:
+        alias = _read_json(path)
+    except FileNotFoundError:
+        return None
+    spelling, cid = alias.get("query"), alias.get("cid")
+    if not isinstance(spelling, str) or query_key(spelling) != query_key(query):
+        raise ValueError(f"Alias query does not match {path}")
+    if type(cid) is not int or cid <= 0:
+        raise ValueError(f"Alias requires a positive integer CID: {path}")
+    kind, value = classify_query(query)
+    if kind == "cid" and value != str(cid):
+        raise ValueError(f"Numeric query CID does not match alias CID: {path}")
+    try:
+        return _read_bundle(root, cid)
+    except FileNotFoundError as error:
+        raise ValueError(f"Incomplete bundle for CID {cid}: {error.filename}") from error
+
+
+def complete_record(root: Path, cid: int) -> bool:
+    """Return whether a CID has a valid found/missing bundle, independently of aliases.
+
+    Absent, corrupt, and pending bundles return False. Filesystem access errors
+    other than absent files propagate to the caller.
+    """
+    try:
+        snapshot = _read_bundle(root, cid)
+    except (FileNotFoundError, ValueError):
+        return False
+    return snapshot["metadata"]["toxicity_status"] in ("found", "missing")

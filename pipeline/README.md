@@ -141,3 +141,27 @@ These path helpers validate identifiers and do not create directories. Each JSON
 write is atomic on its own; writing a multi-file snapshot is not a transaction.
 See [storage guarantees](docs/decisions.md#json-storage) for details. Run the
 focused checks with `uv run pytest tests/test_storage.py -q`.
+
+## Cache validation
+
+`agrotox.storage.read_snapshot(root, query)` reads the selected query alias and
+validates its CID, raw property envelope, metadata, and toxicity envelope. A
+missing alias returns `None`; a present alias referencing missing or corrupt
+bundle files raises `ValueError`. Filesystem permission errors propagate.
+The returned snapshot contains the single property record while saved raw JSON
+remains unchanged.
+
+`complete_record(root, cid)` checks a bundle independently of aliases. Valid
+`found` and `missing` records are complete; absent, corrupt, and `pending` records
+are not. Pending snapshots expose identity properties with `toxicity = None`,
+without reading an older toxicity file. Missing sections require the explicit
+`{"missing_section": "Toxicity"}` payload; malformed responses are errors.
+
+Metadata must identify PubChem and the matching CID, supply a timezone-aware UTC
+`retrieved_at`, and declare `found`, `missing`, or `pending`. Property responses
+must contain exactly one matching CID. Found toxicity responses require a
+PUG-View `Record` with the matching `RecordNumber`, `RecordType` of `CID`, and a
+`Section` list or null.
+
+The [cache recovery table](docs/decisions.md#cache-state-and-recovery) describes
+interrupted writes and the required refresh ordering.
