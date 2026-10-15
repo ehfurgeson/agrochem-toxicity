@@ -5,8 +5,8 @@ Agrotox is a Python project for auditable agrochemical toxicity analysis.
 The project currently provides curated CSV/TXT input loading, chemical query
 validation, compound identity reconciliation, typed tables, atomic JSON storage,
 Parquet persistence with dependency hashes, a PubChem source adapter, synthetic
-test data, and offline test infrastructure. Batch retrieval, parsing, analysis,
-and a command-line interface are planned.
+test data, resumable batch retrieval, and offline test infrastructure. Parsing,
+analysis, and a command-line interface are planned.
 
 ## Setup and verification
 
@@ -247,3 +247,34 @@ shared concurrent rate limiter.
 Run offline checks with `uv run pytest tests/test_pubchem.py -q`. Tests use fake
 HTTP responses and fake clocks, forbid real sleeping, and make no live PubChem
 requests.
+
+## Resumable retrieval
+
+`agrotox.retrieval.fetch_one(source, root, query, force = False)` retrieves one
+curated query. `fetch_batch(source, root, queries, force = False)` validates and
+merges the full selection before any requests, then continues independent queries
+after remote or storage failures. Empty batches return an empty list; invalid or
+conflicting batch inputs raise before writing files.
+
+Each result contains `query`, nullable `cid`, `status` (`fetched`, `skipped`, or
+`error`), `stage`, `error_type`, and `message`. Successful results have null error
+fields. Error stages identify validation, cache access, resolution, property
+retrieval, or the specific bundle write/request that failed.
+
+Complete found/missing bundles are reused. Aliases that resolve to the same CID
+share a bundle, and a new alias can reuse a complete bundle after resolution.
+Alias files retain their first spelling and save the current curated input in
+`input_metadata`. Corrupt cache content is repaired; filesystem access failures
+are reported as errors. Pending snapshots reuse valid identity properties and
+retry toxicity without another name or properties request.
+
+`force = True` re-resolves the query and refreshes its evidence. Pending metadata
+is committed before properties are replaced, followed by the alias, toxicity,
+and terminal found/missing metadata. A failed toxicity request leaves readable
+identity and hides any older toxicity file. Archive the selected data root before
+force refresh when retaining evidence for a publication or report. Serialize
+access to the data root; multi-file bundles are not transactions.
+
+Run offline checks with `uv run pytest tests/test_retrieval.py -q`. A separate
+[live checkpoint record](docs/live_retrieval_check.md) describes reviewed real
+queries, snapshots, and cache reuse; live data is not a test fixture.

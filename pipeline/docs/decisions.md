@@ -215,3 +215,38 @@ sleeping and assert attempt counts and start times. Wall-clock changes do not
 affect ordinary pacing. A client is intended for sequential operations; it does
 not coordinate concurrent callers or other client instances. Current provider
 guidance must be reviewed separately before live validation.
+
+## Resumable retrieval and failure outcomes
+
+Retrieval accepts a Source and explicit data root. A batch first validates and
+merges curated queries; conflicting inputs raise before any requests or writes.
+Single-query domain, HTTP, and filesystem errors become structured outcomes with
+query, nullable CID, failing stage, exception type, and message. Batches preserve
+selection order and continue after these errors. Unexpected programming errors
+outside the handled exception types propagate.
+
+Aliases are validated independently of bundle content. A valid alias retains its
+CID when a corrupt bundle needs repair; a corrupt alias is re-resolved. Complete
+found/missing bundles need no remote calls. A newly resolved alias may reuse an
+existing complete CID bundle. Reusing a bundle updates only the alias's current
+curated metadata while retaining its first spelling. Curated-input conflict
+checks apply within the selected batch; a later run may explicitly update saved
+input metadata.
+
+Valid pending snapshots retain properties, so resumption requests only toxicity.
+Otherwise properties are fetched and validated in memory before publication.
+Once the replacement identity is ready, pending metadata is committed before
+overwriting properties, followed by alias publication, toxicity retrieval/write,
+and terminal found/missing metadata. Invalid source payloads cannot complete a
+bundle, even when a fake or alternate source bypasses HTTP-adapter validation.
+
+A properties request or pending-write failure during refresh leaves the prior
+complete snapshot intact. After pending commits, later failures leave toxicity
+hidden and the bundle retryable. If force re-resolution changes the CID, the old
+CID bundle is retained; the alias switches only after the new properties have
+been saved. Interrupted identity setup with no usable alias may need resolution
+again. Missing-section results use the explicit absence marker and are reusable.
+
+Force refresh always re-resolves, even if the alias or resulting CID already has
+a complete cache. No automatic cache expiry is inferred. Archive a data root
+before force refresh when a prior evidence generation must remain reproducible.

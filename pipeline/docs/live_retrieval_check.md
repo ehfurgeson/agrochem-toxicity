@@ -1,0 +1,51 @@
+# Live retrieval checkpoint
+
+Checked October 15, 2026, separately from the synthetic offline test suite.
+
+## Provider guidance and selection
+
+Reviewed PubChem's [PUG REST usage policy](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest)
+and [dynamic throttling guidance](https://pubchem.ncbi.nlm.nih.gov/pcfe/docs/markdown/dynamic-request-throttling.md).
+The policy limits clients to five requests per second; the throttling guidance
+also describes changing service load and HTTP 503 responses. This small check
+used sequential calls with `interval = 1.0`, the default bounded retry policy,
+and no force refresh.
+
+Selected names were checked against the compound pages for
+[Caffeine](https://pubchem.ncbi.nlm.nih.gov/compound/2519) and
+[Citric Acid](https://pubchem.ncbi.nlm.nih.gov/compound/311). Numeric CID 2244
+was reviewed as Aspirin using PubChem's
+[compound-page documentation](https://pubchem.ncbi.nlm.nih.gov/docs/compound-page).
+These are retrieval examples, not the curated analysis selection.
+
+## Observations
+
+| Input | Returned CID | Property title | Formula | Toxicity status |
+| --- | --- | --- | --- | --- |
+| caffeine | 2519 | Caffeine | C8H10N4O2 | found |
+| citric acid | 311 | Citric Acid | C6H8O7 | found |
+| 2244 | 2244 | Aspirin | C9H8O4 | found |
+
+Eight HTTP requests returned 200: two name lookups, three property requests, and
+three Toxicity-section requests. Property envelopes each contained one matching
+CID. PUG-View envelopes had matching RecordNumber/RecordType and a Toxicity
+heading. No absence or remote error occurred; synthetic tests cover these states
+deterministically. Request-count/time feedback remained green; service-load
+feedback varied, including red and black responses. No further live fetches were
+needed after this small checkpoint.
+
+The second pass returned `skipped` for all three queries with **zero HTTP
+requests** and unchanged raw-file hashes. Snapshot counts and source values are
+observations, not permanent regression expectations or toxicity conclusions.
+
+## Local evidence
+
+The separate data root is `.live-smoke/2026-10-15/`, ignored by Git. It contains:
+
+- `raw/pubchem/queries/<key>.json`: query aliases and input metadata.
+- `raw/pubchem/2519/`, `311/`, and `2244/`: property, toxicity, and metadata JSON.
+- `observations.json`: outcomes, repeat-run results, identity inspection, HTTP
+  statuses, and throttling feedback.
+
+Review these files locally; the ignored directory is not distributed in a fresh
+checkout. The checkpoint does not add live-response assertions to pytest.

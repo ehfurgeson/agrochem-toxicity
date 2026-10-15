@@ -60,3 +60,14 @@ class Source(Protocol):
     def toxicity(self, cid: int) -> dict[str, Any] | None:
         """Return a toxicity envelope, or None for an observed missing section."""
         ...
+
+
+class Outcome(TypedDict):
+    """One retrieval result, retaining enough context to review a batch failure."""
+
+    query: str
+    cid: int | None
+    status: Literal["fetched", "skipped", "error"]
+    stage: str
+    error_type: str | None
+    message: str | None

@@ -109,13 +109,8 @@ def _read_bundle(root: Path, cid: int) -> Snapshot:
     return snapshot
 
 
-def read_snapshot(root: Path, query: str) -> Snapshot | None:
-    """Read a selected alias and validated bundle; return None for absent aliases.
-
-    Invalid aliases and missing or corrupt bundle components raise ValueError.
-    Pending bundles expose identity but never read or expose saved toxicity.
-    Raw property envelopes remain unchanged; consumers get the single record.
-    """
+def read_alias(root: Path, query: str) -> dict[str, Any] | None:
+    """Read and validate an alias independently of its possibly incomplete bundle."""
     path = query_path(root, query)
     try:
         alias = _read_json(path)
@@ -129,6 +124,20 @@ def read_snapshot(root: Path, query: str) -> Snapshot | None:
     kind, value = classify_query(query)
     if kind == "cid" and value != str(cid):
         raise ValueError(f"Numeric query CID does not match alias CID: {path}")
+    return alias
+
+
+def read_snapshot(root: Path, query: str) -> Snapshot | None:
+    """Read a selected alias and validated bundle; return None for absent aliases.
+
+    Invalid aliases and missing or corrupt bundle components raise ValueError.
+    Pending bundles expose identity but never read or expose saved toxicity.
+    Raw property envelopes remain unchanged; consumers get the single record.
+    """
+    alias = read_alias(root, query)
+    if alias is None:
+        return None
+    cid = alias["cid"]
     try:
         return _read_bundle(root, cid)
     except FileNotFoundError as error:
