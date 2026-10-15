@@ -2,8 +2,9 @@
 
 Agrotox is a Python project for auditable agrochemical toxicity analysis.
 
-The project currently provides chemical query validation and stable identity
-keys, package tooling, synthetic test data, and offline test infrastructure.
+The project currently provides curated CSV/TXT input loading, chemical query
+validation and stable identity keys, package tooling, synthetic test data, and
+offline test infrastructure.
 Data retrieval, parsing, analysis, and a command-line interface are planned.
 
 ## Setup and verification
@@ -58,8 +59,39 @@ their compound identities are resolved.
 
 The `Query` type in `agrotox.contracts` keeps the trimmed input spelling in
 `query`, separately from its derived key, and allows optional curated group,
-subgroup, HRAC group, and source-note fields. Combining equivalent input records
-must retain the first spelling. Input-file loading and metadata reconciliation
-are planned.
+subgroup, HRAC group, and source-note fields. Merging equivalent records retains
+the first spelling.
 
 Run the focused query checks with `uv run pytest tests/test_inputs.py -q`.
+
+## Curated input files
+
+Use `agrotox.inputs.load_queries(Path("chemicals.csv"))` to load a CSV or TXT
+file. Files use UTF-8, with an optional BOM. Empty files return an empty list;
+missing files raise `FileNotFoundError`. Blank rows and comments beginning with
+`#` in the first cell or at the start of a TXT line are ignored.
+
+Headered CSV uses `query` and any of `chemical_group`, `subgroup`, `hrac_group`,
+and `source_note`, in any order. Headers and values are trimmed. The first
+noncomment row is treated as a header when any cell matches one of these field
+names; it must include `query`. Duplicate or unsupported headers, missing or
+extra cells, blank queries, and malformed quoting raise `ValueError` with the
+input path. Quote names containing commas in CSV:
+
+```csv
+query,chemical_group,source_note
+"1,8-cineole",natural_product,curated selection
+009750,,numeric CID
+```
+
+Headerless CSV uses its first column and ignores subsequent columns. TXT uses
+one whole query per line, so `1,8-cineole` needs no quoting. Only `.csv` and
+`.txt` extensions are supported, case-insensitively.
+
+`agrotox.inputs.merge_queries` accepts an iterable of `Query` records, including
+combined file inputs and manually supplied queries. Both loading and merging
+return one record per canonical key in first-seen order, keeping the first
+trimmed spelling. Blank or absent metadata can be enriched by a nonempty value;
+conflicting nonempty values in any curated field raise `ValueError` naming the
+query and field. Metadata comparisons are case-sensitive after trimming. Input
+records are not mutated, and unsupported fields or nonstring values are rejected.

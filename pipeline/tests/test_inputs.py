@@ -8,7 +8,7 @@ import sys
 
 import pytest
 
-from agrotox.inputs import classify_query, query_key
+from agrotox.inputs import classify_query, load_queries, merge_queries, query_key
 
 
 @pytest.mark.parametrize(
@@ -84,3 +84,139 @@ def test_keys_are_stable_across_processes(tmp_path):
             check = True,
         )
         assert json.loads(result.stdout) == expected
+
+
+@pytest.mark.parametrize(
+    "suffix, content, expected",
+    [
+        (".csv", "\ufeffquery,chemical_group\n Alpha , herbicide \nalpha,herbicide\n",
+         [{"query": "Alpha", "chemical_group": "herbicide"}]),
+        (".csv", "source_note,query\n curated ,009750\n curated ,9750\n",
+         [{"query": "009750", "source_note": "curated"}]),
+        (".CSV", '# comment\n\nalpha,ignored\n"1,8-cineole",ignored\n',
+         [{"query": "alpha"}, {"query": "1,8-cineole"}]),
+        (".txt", "\ufeff# comment\n Alpha \n\nalpha\n009750\n9750\n1,8-cineole\n",
+         [{"query": "Alpha"}, {"query": "009750"}, {"query": "1,8-cineole"}]),
+        (".csv", 'query,source_note\nalpha,"line one\nline two, quoted"\n',
+         [{"query": "alpha", "source_note": "line one\nline two, quoted"}]),
+        (".csv", "# before header\n query , chemical_group \n\n# comment\nalpha,h\n",
+         [{"query": "alpha", "chemical_group": "h"}]),
+    ],
+)
+def test_load_queries(tmp_path, suffix, content, expected):
+    path = tmp_path / f"queries{suffix}"
+    path.write_text(content, encoding = "utf-8")
+    assert load_queries(path) == expected
+
+
+@pytest.mark.parametrize("suffix", [".csv", ".txt"])
+@pytest.mark.parametrize("content", ["", "\ufeff", "\n  \n# comment\n"])
+def test_empty_inputs(tmp_path, suffix, content):
+    path = tmp_path / f"queries{suffix}"
+    path.write_text(content, encoding = "utf-8")
+    assert load_queries(path) == []
+
+
+def test_missing_input(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        load_queries(tmp_path / "missing.csv")
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        "query,query\nalpha,beta\n",
+        "query, query \nalpha,beta\n",
+        "chemical_group,source_note\nh,curated\n",
+        "query,unexpected\nalpha,value\n",
+        "query,chemical_group\nalpha,h,extra\n",
+        "query,chemical_group\nalpha\n",
+        "query,chemical_group\n,h\n",
+        'query,source_note\nalpha,"unterminated\n',
+        "query\n000\n",
+        "query,chemical_group\nAlpha,h\nalpha,n\n",
+        "query,chemical_group\n009750,h\n9750,n\n",
+    ],
+)
+def test_invalid_csv(tmp_path, content):
+    path = tmp_path / "queries.csv"
+    path.write_text(content, encoding = "utf-8")
+    with pytest.raises(ValueError):
+        load_queries(path)
+
+
+def test_load_enriches_metadata(tmp_path):
+    path = tmp_path / "queries.csv"
+    path.write_text("query,chemical_group\n Alpha ,\nalpha,h\nALPHA,\n", encoding = "utf-8")
+    assert load_queries(path) == [{"query": "Alpha", "chemical_group": "h"}]
+
+
+@pytest.mark.parametrize("field", ["chemical_group", "subgroup", "hrac_group", "source_note"])
+def test_merge_enriches_without_mutating_inputs(field):
+    first = {"query": " Alpha ", field: " "}
+    second = {"query": "alpha", field: " curated "}
+    assert merge_queries([first, second, {"query": "ALPHA", field: ""}]) == [
+        {"query": "Alpha", field: "curated"}
+    ]
+    assert first == {"query": " Alpha ", field: " "}
+    assert second == {"query": "alpha", field: " curated "}
+
+
+@pytest.mark.parametrize("field", ["chemical_group", "subgroup", "hrac_group", "source_note"])
+def test_merge_conflicts_identify_query_and_field(field):
+    with pytest.raises(ValueError, match = f"Alpha.*{field}"):
+        merge_queries([{"query": "Alpha", field: "one"}, {"query": "alpha", field: "two"}])
+
+
+def test_merge_combines_file_and_positional_queries(tmp_path):
+    path = tmp_path / "queries.txt"
+    path.write_text("009750\nbeta\n", encoding = "utf-8")
+    assert merge_queries([
+        {"query": "9750", "chemical_group": "h"},
+        *load_queries(path),
+        {"query": "Alpha"},
+    ]) == [
+        {"query": "9750", "chemical_group": "h"},
+        {"query": "beta"},
+        {"query": "Alpha"},
+    ]
+
+
+@pytest.mark.parametrize("row", [{}, {"query": " "}, {"query": "0"}])
+def test_merge_requires_valid_query(row):
+    with pytest.raises(ValueError):
+        merge_queries([row])
+
+
+@pytest.mark.parametrize(
+    "row",
+    [{"query": "alpha", "unexpected": "x"}, {"query": 101},
+     {"query": "alpha", "source_note": None}],
+)
+def test_merge_rejects_unsupported_fields_and_nonstring_values(row):
+    with pytest.raises(ValueError):
+        merge_queries([row])
+
+
+def test_empty_merge():
+    assert merge_queries([]) == []
+
+
+def test_header_only_input(tmp_path):
+    path = tmp_path / "queries.csv"
+    path.write_text("query,chemical_group\n", encoding = "utf-8")
+    assert load_queries(path) == []
+
+
+def test_unsupported_input_format(tmp_path):
+    path = tmp_path / "queries.json"
+    path.write_text("[]", encoding = "utf-8")
+    with pytest.raises(ValueError, match = r"\.csv or \.txt"):
+        load_queries(path)
+
+
+def test_invalid_txt_query_reports_path(tmp_path):
+    path = tmp_path / "queries.txt"
+    path.write_text("alpha\n000\n", encoding = "utf-8")
+    with pytest.raises(ValueError, match = "queries.txt.*positive"):
+        load_queries(path)
