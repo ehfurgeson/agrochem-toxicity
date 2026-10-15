@@ -115,3 +115,39 @@ retrieval writer must enforce the pending-first refresh protocol; cache readers
 do not infer generations from file timestamps. Reads and refreshes must be
 serialized by the caller; these checks do not provide a multi-file transaction
 or protection against a concurrent writer changing files during a read.
+
+## Typed table persistence
+
+Record-to-table construction requires an explicit schema and uses strict Polars
+construction. Parquet persistence preserves the caller's schema, column order,
+nulls, and nested lists/structs using the native engine. It neither converts
+tables through pandas/PyArrow nor introduces inferred stage schemas. Additional
+stage schemas are defined when their producers are implemented.
+
+Required table reads propagate missing-file and corrupt-Parquet errors. An
+optional expected schema is compared exactly, including column order; mismatches
+raise `ValueError`. No columns are selected away, values cast, NaNs converted to
+nulls, or missing files replaced with empty tables. An actual zero-row typed
+table is valid. Scientific validation remains the producing stage's responsibility.
+
+Each saved table has a `.metadata.json` sidecar replacing the `.parquet` suffix.
+It records `generated_at` as timezone-aware UTC, explicit `code_version`,
+`row_count`, and SHA-256 `input_hashes`. Dependency keys preserve the caller's
+path spelling. The caller supplies all consumed aliases, metadata, raw/processed
+inputs, configs, and implementation files; the writer cannot infer those
+dependencies from a DataFrame. Dependencies must remain unchanged from stage
+computation through hashing. A code version supplements implementation hashes;
+it does not replace them.
+
+All dependency hashes are computed before writing. Missing inputs raise without
+modifying existing products, and a dependency cannot also be either output path.
+Parquet is written to a unique sibling temporary file and atomically replaced;
+failed writes or replacement remove the temporary file and preserve the previous
+table. The sidecar is then written with the atomic JSON writer.
+
+The two files are not a transaction: a sidecar failure after table replacement
+can leave the new table with an absent or older sidecar. Such an interrupted
+export must be rerun before publishing or relying on its provenance. The table
+reader validates the supplied schema, not sidecar consistency or dependency
+freshness. Concurrent input mutation and concurrent exports require caller
+coordination. Native Parquet replacement does not promise power-loss durability.

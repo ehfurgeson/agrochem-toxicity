@@ -1,11 +1,15 @@
 """Explicit raw storage paths and atomic JSON replacement."""
 
+import hashlib
 import json
 import os
 import tempfile
-from datetime import datetime, timedelta
+from collections.abc import Iterable
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any, Literal
+
+import polars as pl
 
 from .contracts import Snapshot
 from .identity import compound_key
@@ -155,3 +159,41 @@ def complete_record(root: Path, cid: int) -> bool:
     except (FileNotFoundError, ValueError):
         return False
     return snapshot["metadata"]["toxicity_status"] in ("found", "missing")
+
+
+def save_table(
+    path: Path, frame: pl.DataFrame, sources: Iterable[Path], *, code_version: str
+) -> None:
+    """Save native Parquet and a JSON sidecar hashing every supplied dependency.
+
+    Hash dependencies before modifying outputs. Callers must list all consumed
+    inputs, configs, and implementation files. Preserve the frame's own schema.
+    Table and sidecar replacement are individually atomic, not a transaction.
+    """
+    sidecar = path.with_suffix(".metadata.json")
+    outputs = {path.resolve(), sidecar.resolve()}
+    input_hashes = {}
+    for source in sources:
+        if source.resolve() in outputs:
+            raise ValueError(f"Output would overwrite a consumed dependency: {source}")
+        with source.open("rb") as stream:
+            input_hashes[str(source)] = hashlib.file_digest(stream, "sha256").hexdigest()
+    metadata = {
+        "generated_at": datetime.now(UTC).isoformat(),
+        "code_version": code_version,
+        "row_count": frame.height,
+        "input_hashes": input_hashes,
+    }
+    path.parent.mkdir(parents = True, exist_ok = True)
+    temporary: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            dir = path.parent, prefix = ".agrotox-", suffix = ".parquet.tmp", delete = False,
+        ) as stream:
+            temporary = Path(stream.name)
+        frame.write_parquet(temporary, use_pyarrow = False)
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok = True)
+    write_json(sidecar, metadata)

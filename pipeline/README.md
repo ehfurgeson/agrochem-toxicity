@@ -3,8 +3,9 @@
 Agrotox is a Python project for auditable agrochemical toxicity analysis.
 
 The project currently provides curated CSV/TXT input loading, chemical query
-validation, compound identity reconciliation, typed compound tables, atomic JSON
-storage, synthetic test data, and offline test infrastructure.
+validation, compound identity reconciliation, typed tables, atomic JSON storage,
+Parquet persistence with dependency hashes, synthetic test data, and offline
+test infrastructure.
 Data retrieval, parsing, analysis, and a command-line interface are planned.
 
 ## Setup and verification
@@ -165,3 +166,32 @@ PUG-View `Record` with the matching `RecordNumber`, `RecordType` of `CID`, and a
 
 The [cache recovery table](docs/decisions.md#cache-state-and-recovery) describes
 interrupted writes and the required refresh ordering.
+
+## Typed tables and provenance
+
+`agrotox.tables.frame_from_rows(rows, schema)` builds a Polars table against an
+explicit schema. Empty and all-null columns retain their specified types;
+invalid numeric text raises rather than becoming null. Stage schemas are
+defined as their corresponding data products are introduced.
+
+`agrotox.storage.save_table(path, frame, sources, code_version = "0.1.0")` writes
+native Parquet using the frame's own column order and types, including nested
+lists and structs. No pandas or PyArrow installation is required. It also writes
+a sibling sidecar: `compounds.parquet` produces `compounds.metadata.json`.
+The sidecar contains a UTC generation timestamp, code version, row count, and
+SHA-256 hashes keyed by the supplied dependency paths.
+
+Supply every file consumed by the stage, including query aliases, metadata, raw
+and processed inputs, configuration, and implementation files. Hashes are
+computed before outputs change. Missing dependencies raise; output paths may not
+overwrite dependencies. Callers keep dependencies stable during computation and
+saving so the hashes describe the inputs actually used.
+
+`agrotox.tables.read_table(path, schema)` reads a required Parquet file and checks
+exact column names, order, and types without casting. Missing or corrupt files
+raise; a valid typed empty table succeeds. Omit `schema` to read the file's own
+schema without an expected-schema check. This reader does not validate sidecars.
+
+Table and sidecar files are replaced individually, not as a transaction. See
+[table persistence decisions](docs/decisions.md#typed-table-persistence) for the
+failure boundary. Run the focused checks with `uv run pytest tests/test_tables.py -q`.
