@@ -1,0 +1,10 @@
+These fixtures are hand-authored synthetic PUG-View shapes. Names, CIDs 101–103,
+URLs and toxicity values are test placeholders, not chemical evidence. Never
+submit them to PubChem or cite them as measured toxicity. Test helpers seed cache
+files in temporary directories; no network is needed.
+
+Alpha: rat oral exact 1000/3000 mg/kg (median 2000), lower threshold >8000,
+trout 96h interval 2–4 mg/L, unsupported numeric array and custom narrative.
+Beta: rat oral exact 10000 mg/kg. Gamma: resolved identity, missing section.
+Unknown: no identity. Rat group medians: herbicide 2000, natural_product 10000;
+natural-product denominator 3, including Gamma and Unknown.
