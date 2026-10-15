@@ -2,9 +2,22 @@
 
 import math
 import re
+from copy import deepcopy
 from typing import cast
 
-from .contracts import ParsedValue, ValueQualifier
+import polars as pl
+
+from ._context import extract_context
+from .contracts import Annotation, Measurement, ParsedValue, ValueQualifier
+from .tables import (
+    ANNOTATION_SCHEMA,
+    COMPOUND_CONTEXT_SCHEMA,
+    COMPOUND_SCHEMA,
+    MEASUREMENT_SCHEMA,
+    NORMALIZED_ANNOTATION_SCHEMA,
+    frame_from_rows,
+)
+from .units import normalize_unit
 
 NUMBER = r"(?:(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?"
 MASS = r"(?:mg|ug|[µμ]g|g)"
@@ -89,3 +102,110 @@ def parse_value(text: str | None) -> ParsedValue | None:
         "qualifier": scalar_qualifier,
         "unit_raw": match.group("unit"),
     }
+
+
+def normalize_annotation(annotation: Annotation) -> Measurement:
+    """Preserve source evidence and assign complete/partial/failed extraction status."""
+    raw = annotation["value_raw"]
+    text = " ".join([
+        *annotation["section_path"], annotation["information_name"] or "",
+        annotation["description"] or "", raw,
+    ])
+    labels = list(re.finditer(r"\bConcentration\s*:", raw, re.IGNORECASE))
+    measured = raw
+    if len(labels) == 1:
+        measured = re.split(r"[;(]", raw[labels[0].end():], maxsplit = 1)[0].strip()
+    context = extract_context(text, measured if len(labels) == 1 else text)
+    notes = context.pop("notes")
+    has_supported_endpoint = context.pop("has_supported_endpoint")
+    formulation = re.search(
+        r"\b(?:mixtures?|formulations?|formulated|extracts?)\b", text, re.IGNORECASE,
+    ) is not None
+    result = {
+        **deepcopy(annotation), **context,
+        **dict.fromkeys([
+            "value_numeric", "value_lower", "value_upper", "qualifier", "unit_raw",
+            "unit_standardized", "value_standardized", "value_lower_standardized",
+            "value_upper_standardized",
+        ]),
+        "formulation_flag": formulation,
+    }
+    blocked = False
+    if len(labels) > 1:
+        notes.append("multiple Concentration fields")
+        blocked = True
+    elif not labels and re.search(
+        r"\b(?:hardness|age|confidence\s+interval|CI)\b", raw, re.IGNORECASE,
+    ):
+        notes.append("result mixed with ancillary context; no isolated Concentration field")
+        blocked = True
+    if annotation["value_kind"] not in {"String", "StringWithMarkup", "Number"}:
+        notes.append("unsupported value representation: " + annotation["value_kind"])
+        blocked = True
+    if formulation:
+        notes.append("formulation or mixture context")
+    if (not labels and re.search(r"[.!?]\s+\S", raw)) or any(
+        "interaction" in heading.casefold() for heading in annotation["section_path"]
+    ):
+        notes.append("narrative or interaction evidence requires attribution review")
+    if context["endpoint"] is not None and not blocked:
+        parsed = parse_value(measured)
+        if parsed is None:
+            notes.append("no single supported positive numeric result")
+        else:
+            result.update(parsed)
+            unit, factor = normalize_unit(parsed["unit_raw"], context["endpoint"], context["medium"])
+            result["unit_standardized"] = unit
+            if factor is None:
+                notes.append("unsupported or incompatible unit/medium")
+            else:
+                converted = {
+                    target: parsed[source] * factor if parsed[source] is not None else None
+                    for source, target in [
+                        ("value_numeric", "value_standardized"),
+                        ("value_lower", "value_lower_standardized"),
+                        ("value_upper", "value_upper_standardized"),
+                    ]
+                }
+                if any(
+                    value is not None and (not math.isfinite(value) or value <= 0)
+                    for value in converted.values()
+                ):
+                    notes.append("converted value is nonpositive or nonfinite")
+                else:
+                    result.update(converted)
+    result["parse_status"] = (
+        "failed" if not has_supported_endpoint else "partial" if notes else "complete"
+    )
+    result["parse_note"] = "; ".join(dict.fromkeys(notes))
+    return cast(Measurement, result)
+
+
+def normalize_rows(annotations: pl.DataFrame, compounds: pl.DataFrame) -> pl.DataFrame:
+    """Normalize each annotation and join compound labels without multiplying rows."""
+    for label, frame, schema in [
+        ("annotations", annotations, ANNOTATION_SCHEMA), ("compounds", compounds, COMPOUND_SCHEMA),
+    ]:
+        if any(frame.schema.get(field) != dtype for field, dtype in schema.items()):
+            raise ValueError(f"Invalid {label} schema")
+    reserved = set(annotations.columns) & (set(MEASUREMENT_SCHEMA) - set(ANNOTATION_SCHEMA))
+    if reserved:
+        raise ValueError(f"Annotation columns collide with derived fields: {sorted(reserved)}")
+    if compounds["compound_id"].null_count() or compounds["compound_id"].is_duplicated().any():
+        raise ValueError("Compound identities must be nonnull and unique")
+    missing = annotations.select("compound_id").unique().join(
+        compounds.select("compound_id"), on = "compound_id", how = "anti",
+    )
+    if missing.height:
+        raise ValueError("Annotations reference compounds outside the selected universe")
+    extras = {
+        field: dtype for field, dtype in annotations.schema.items() if field not in ANNOTATION_SCHEMA
+    }
+    normalized = frame_from_rows(
+        [normalize_annotation(row) for row in annotations.iter_rows(named = True)],
+        {**NORMALIZED_ANNOTATION_SCHEMA, **extras},
+    )
+    return normalized.join(
+        compounds.select("compound_id", *COMPOUND_CONTEXT_SCHEMA), on = "compound_id",
+        how = "left", validate = "m:1", maintain_order = "left",
+    ).select(*MEASUREMENT_SCHEMA, *extras)

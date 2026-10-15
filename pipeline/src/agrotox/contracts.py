@@ -112,3 +112,28 @@ class ParsedValue(TypedDict):
     value_upper: float | None
     qualifier: ValueQualifier
     unit_raw: str
+
+
+class Measurement(Annotation):
+    """One normalized or reviewable row for one source annotation."""
+
+    endpoint: str | None
+    species: str | None
+    organism_group: str | None
+    exposure_route: str | None
+    medium: str | None
+    duration_value: float | None
+    duration_unit: str | None
+    duration_hours: float | None
+    value_numeric: float | None
+    value_lower: float | None
+    value_upper: float | None
+    qualifier: ValueQualifier | None
+    unit_raw: str | None
+    unit_standardized: str | None
+    value_standardized: float | None
+    value_lower_standardized: float | None
+    value_upper_standardized: float | None
+    formulation_flag: bool
+    parse_status: Literal["complete", "partial", "failed"]
+    parse_note: str

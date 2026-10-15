@@ -340,7 +340,8 @@ conversion overflow also raises `ValueError`. Booleans and numeric strings are
 not duration numbers at this boundary and raise `TypeError`; text extraction is
 a separate responsibility. Zero is preserved as a numeric conversion result,
 while downstream endpoint policies may require a strictly positive duration.
-These helpers do not yet normalize complete annotation records.
+These helpers perform unit/duration conversion; annotation interpretation
+composes them separately.
 
 ## Numeric values and uncertainty
 
@@ -375,3 +376,55 @@ treated as exact. Supported symbolic inequalities must attach to the numeric
 result. Source text remains on the annotation; a failed extraction does not
 delete evidence. Complete/partial/failed annotation statuses are not assigned
 by this numeric helper.
+
+## Annotation interpretation and review rows
+
+Each annotation produces exactly one normalized or reviewable row. The normalizer
+deep-copies provenance and retains all original source fields. Context is read
+only from section headings, Information name/description, and value text. Record
+titles, compound names/classifications, reference metadata, and serialized JSON
+are excluded from interpretation so chemical identity and source labels cannot
+impute desired exposure context.
+
+Supported endpoints are LD50, LC50, and EC50. Multiple or competing supported/
+unsupported endpoint labels are ambiguous. Species aliases use an explicit
+vocabulary, with specific rainbow-trout, fathead-minnow, and Daphnia-magna names
+overriding generic matches. Species and routes are never selected arbitrarily
+from conflicting hits. A shared organism group can remain known even when its
+species are ambiguous, but the row remains partial.
+
+Exposure durations use explicit hours/days. Equivalent representations agree
+after conversion; the first equivalent raw value/unit is retained alongside the
+canonical hours. Conflicting durations leave duration fields null. Unlike the
+basic duration helper, annotation exposure requires a strictly positive value;
+invalid, overflowing, or unsupported duration context produces a partial row.
+Explicit age and follow-up/observation periods are excluded from exposure duration.
+
+A unique Concentration field isolates its numeric result and duration until a
+semicolon or opening parenthesis. The full annotation still supplies species,
+route, medium, endpoint, and formulation checks. Hardness, age, or confidence
+intervals outside that field cannot supply a missing result or replace an
+ambiguous concentration. Multiple or empty labelled fields remain partial.
+
+Only String, StringWithMarkup, and scalar Number representations are eligible
+for numeric interpretation. NumberArray and unfamiliar shapes remain review
+rows. Formulation, mixture, and extract terms force partial status. Unstructured
+multi-sentence narratives and Interactions sections require attribution review,
+even when they contain one syntactically valid numeric range. Such ranges may
+describe administered doses or other substances rather than the selected
+compound's endpoint; they are never promoted to complete solely by numeric fit.
+
+Valid numeric fields and qualifiers are retained even in partial rows when
+available. One factor converts the scalar or both bounds; any resulting
+nonpositive/nonfinite quantity prevents publishing standardized quantities.
+Ranges retain null scalar fields, and inequalities retain their qualifiers.
+Missing optional context alone does not prevent completeness. Complete means
+supported numeric extraction and compatible conversion with no detected review
+condition, not study validation or a safety conclusion.
+
+The Polars wrapper validates schemas and the unique compound universe before
+joining metadata by compound_id. Orphan annotations and duplicate compound IDs
+raise instead of disappearing or multiplying rows. Canonical measurement types
+remain explicit for empty and all-null outputs; structured provenance and
+noncolliding extra annotation columns survive. Reserved derived/context column
+collisions raise rather than overwriting input provenance.

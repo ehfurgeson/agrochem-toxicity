@@ -6,9 +6,9 @@ The project currently provides curated CSV/TXT input loading, chemical query
 validation, compound identity reconciliation, typed tables, atomic JSON storage,
 Parquet persistence with dependency hashes, a PubChem source adapter, synthetic
 test data, resumable batch retrieval, offline annotation flattening and snapshot
-table assembly, numeric value parsing, unit/duration conversion helpers, and test
-infrastructure. Annotation normalization, analysis, and a command-line interface
-are planned.
+table assembly, numeric value parsing, unit/duration conversion, annotation
+normalization, and test infrastructure. Endpoint matching, analysis, and a
+command-line interface are planned.
 
 ## Setup and verification
 
@@ -39,7 +39,7 @@ If the default uv cache is unavailable in a sandbox, prefix each uv command with
 - `pyproject.toml`: package metadata, dependencies, and tool configuration.
 - `uv.lock`: pinned dependencies.
 - `src/agrotox/`: package source code.
-- `examples/inspect_snapshots.py`: runnable offline ingestion and source previews.
+- `examples/inspect_snapshots.py`: runnable offline ingestion, normalization, and source previews.
 - `tests/conftest.py`: shared fixtures and Requests network blocking.
 - `tests/test_setup.py`: package installation and offline infrastructure checks.
 - `tests/fixtures/`: synthetic JSON and [fixture documentation](tests/fixtures/README.md).
@@ -343,8 +343,10 @@ uv run python examples/inspect_snapshots.py --data data --input chemicals.csv
 ```
 
 Use the first command with the locally saved checkpoint cache; the second
-illustrates supplying your own files. The example prints compound/status tables
-and a few source-linked annotation previews. It does not fetch missing queries
+illustrates supplying your own files. The example prints compound/status tables,
+normalization counts, and source-linked exact, threshold, range, and review
+previews when available. Check each preview's parse status: a parsed range or
+threshold can still require review. The example does not fetch missing queries
 or save products. The [checkpoint record](docs/live_retrieval_check.md#offline-ingestion-tables)
 lists the separately verified Parquet outputs from the saved real cache.
 
@@ -409,4 +411,51 @@ unsupported. Missing text returns `None`; nontext inputs raise `TypeError`.
 
 Run focused checks with `uv run pytest tests/test_values.py -q`. This helper
 extracts numeric expressions; annotation context and parse-status assignment
-remain separate work.
+are handled separately by `normalize_annotation`.
+
+## Annotation normalization
+
+`agrotox.normalize.normalize_annotation(annotation)` returns one row retaining
+all source fields, with endpoint, species/group, exposure route, duration,
+medium, numeric values, standardized units/values, formulation flag, status,
+and review notes. It does not modify the input or consult comparison definitions.
+
+- `complete`: one supported endpoint and a valid compatible conversion, with no
+  detected ambiguity or formulation context. Optional context may remain null.
+- `partial`: a supported endpoint is present, but the value, conversion,
+  attribution, or context requires review.
+- `failed`: no supported endpoint can be identified. The annotation remains
+  available, with its source evidence and review reason.
+
+Context comes from section headings, Information name/description, and raw value
+text. Chemical titles, compound metadata, reference names, and serialized metadata
+do not supply context. Specific trout/minnow/Daphnia aliases override generic
+names. Conflicting species, routes, durations, endpoints, or media remain partial,
+with ambiguous fields left null. Missing or unrecognized species/route alone can
+still accompany a complete numeric extraction; nothing defaults to rat, oral,
+96 hours, or water.
+
+A single `Concentration:` field isolates the value and duration until the next
+semicolon or opening parenthesis, excluding age, hardness, and confidence-interval
+numbers. Multiple or empty concentration fields cannot fall back to ancillary
+values. Explicit age and follow-up/observation periods are not exposure durations.
+Equivalent explicit durations such as four days and 96 hours agree; conflicting,
+nonpositive, nonfinite, or unsupported exposure durations require review.
+
+Numeric arrays, unfamiliar value shapes, formulations/mixtures/extracts, and
+unstructured multi-sentence or interaction evidence cannot become complete
+measurements. Scalar thresholds and both range bounds use the same conversion
+factor. Conversion overflow or underflow leaves standardized quantities null.
+`complete` describes extraction, not study quality, safety, or independent studies.
+
+`normalize_rows(annotations, compounds)` applies the same rules and joins selected
+compound metadata by ID, returning one typed row per annotation in source order.
+It preserves structured provenance and noncolliding extra annotation columns.
+Missing compound identities, duplicate compound rows, malformed schemas, and
+columns colliding with derived fields raise errors. Empty inputs retain the
+measurement schema, including Float64 values and Boolean formulation flags.
+
+Run focused checks with `uv run pytest tests/test_normalize.py -q`. The synthetic
+integration produces seven rows: five complete, one partial array, and one failed
+narrative. Saved real-cache observations are recorded in the
+[normalization checkpoint](docs/live_retrieval_check.md#offline-annotation-normalization).

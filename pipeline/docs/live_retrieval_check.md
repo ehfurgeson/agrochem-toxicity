@@ -79,3 +79,38 @@ Each product sidecar hashes the selection, selected aliases, bundle files, and
 local implementation dependencies (24 files). These local outputs document this
 checkpoint; fresh checkouts can always run the synthetic integration test without
 the ignored cache.
+
+## Offline annotation normalization
+
+The saved real cache was normalized without new requests. Its 379 annotation
+rows produced 13 complete, 14 partial, and 352 failed extraction rows. All source
+rows remained present. Repeat frames and native Parquet round-trips were equal,
+including nested provenance, and raw-file hashes were unchanged. These counts
+describe this snapshot and vocabulary, not endpoint coverage or safety.
+
+Inspected examples included:
+
+- Caffeine annotation `sha256:46b5f2b82efa740080a4f758919f8d14928a7c7e5d90615738c41b717af4345d`:
+  a direct rat intraperitoneal LD50 statement retained its source value and mg/kg
+  unit, with reference 63 and the saved CID 2519 toxicity path.
+- Citric-acid annotation `sha256:0b3b0a8b9771929b5b886b17597bb3a207893fbc134f6f53965e1854e01c7b9b`:
+  a multi-compound interaction narrative contains a dose range for administered
+  aluminum nitrate, not a direct citric-acid LD50 result. It remains partial for
+  attribution review; its survival follow-up is not exposure duration. The full
+  narrative, range, reference 63, source URL, and CID 311 raw-file path survive.
+- An estimated human LD50 narrative remains partial because it contains
+  approximation prose and competing values. General safety narrative without a
+  supported endpoint remains failed rather than becoming a numeric result.
+
+The real cache provided a reviewable range but no complete inequality threshold
+under these rules. Synthetic cases independently verify exact, threshold, and
+range conversions, including keeping the range scalar null. No unsupported case
+was forced into the complete set to match a desired comparison.
+
+Additional ignored local artifacts are
+`processed/toxicity_standardized.parquet`, its `.metadata.json` sidecar, and
+`normalization_observations.json` under `.live-smoke/2026-10-15/`. The observations
+include full source/structured examples and verification results. Sidecar hashes
+cover the explicit selection, raw bundle/alias inputs, and local implementation
+files. The runnable inspection example displays these classifications and source
+links without saving products or fetching data.

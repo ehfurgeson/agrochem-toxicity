@@ -163,6 +163,7 @@ def test_runnable_example_composes_selected_snapshots_offline(snapshot_cache, mo
     runpy.run_path(str(example), run_name = "__main__")
     output = capsys.readouterr().out
     assert "Compounds: 4; annotations: 7" in output
+    assert "Normalized rows: 7 (complete: 5, partial: 1, failed: 1)" in output
     assert "https://example.org/a" in output
     assert "1 g/kg" in output
     assert raw_hashes(snapshot_cache) == before

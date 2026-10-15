@@ -54,6 +54,35 @@ ANNOTATION_SCHEMA = {
     "retrieved_at": pl.String,
 }
 
+NORMALIZED_ANNOTATION_SCHEMA = {
+    **ANNOTATION_SCHEMA,
+    "endpoint": pl.String,
+    "species": pl.String,
+    "organism_group": pl.String,
+    "exposure_route": pl.String,
+    "medium": pl.String,
+    "duration_value": pl.Float64,
+    "duration_unit": pl.String,
+    "duration_hours": pl.Float64,
+    "value_numeric": pl.Float64,
+    "value_lower": pl.Float64,
+    "value_upper": pl.Float64,
+    "qualifier": pl.String,
+    "unit_raw": pl.String,
+    "unit_standardized": pl.String,
+    "value_standardized": pl.Float64,
+    "value_lower_standardized": pl.Float64,
+    "value_upper_standardized": pl.Float64,
+    "formulation_flag": pl.Boolean,
+    "parse_status": pl.String,
+    "parse_note": pl.String,
+}
+COMPOUND_CONTEXT_SCHEMA = {field: COMPOUND_SCHEMA[field] for field in (
+    "pubchem_cid", "preferred_name", "chemical_group", "subgroup", "hrac_group",
+    "input_queries", "source_notes",
+)}
+MEASUREMENT_SCHEMA = {**NORMALIZED_ANNOTATION_SCHEMA, **COMPOUND_CONTEXT_SCHEMA}
+
 
 def compound_table(rows: Iterable[Compound]) -> pl.DataFrame:
     """Construct a typed compound table, including empty and all-null columns."""
