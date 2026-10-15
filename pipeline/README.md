@@ -5,8 +5,8 @@ Agrotox is a Python project for auditable agrochemical toxicity analysis.
 The project currently provides curated CSV/TXT input loading, chemical query
 validation, compound identity reconciliation, typed tables, atomic JSON storage,
 Parquet persistence with dependency hashes, a PubChem source adapter, synthetic
-test data, resumable batch retrieval, offline annotation flattening, and test
-infrastructure. Snapshot table assembly, normalization, analysis, and a
+test data, resumable batch retrieval, offline annotation flattening and snapshot
+table assembly, and test infrastructure. Normalization, analysis, and a
 command-line interface are planned.
 
 ## Setup and verification
@@ -38,6 +38,7 @@ If the default uv cache is unavailable in a sandbox, prefix each uv command with
 - `pyproject.toml`: package metadata, dependencies, and tool configuration.
 - `uv.lock`: pinned dependencies.
 - `src/agrotox/`: package source code.
+- `examples/inspect_snapshots.py`: runnable offline ingestion and source previews.
 - `tests/conftest.py`: shared fixtures and Requests network blocking.
 - `tests/test_setup.py`: package installation and offline infrastructure checks.
 - `tests/fixtures/`: synthetic JSON and [fixture documentation](tests/fixtures/README.md).
@@ -309,3 +310,39 @@ standardized toxicity measurements.
 
 See [annotation decisions](docs/decisions.md#annotation-content-and-provenance).
 Run focused checks with `uv run pytest tests/test_flatten.py -q`.
+
+## Selected snapshot tables
+
+`agrotox.workflow.parse_snapshots(root, queries)` returns `(annotations, compounds)`
+as typed Polars DataFrames. It validates the selection, reads its query aliases,
+loads each referenced CID bundle once, reconciles identities, and flattens each
+found toxicity payload once. It performs no requests or writes.
+
+Only selected queries contribute rows. Aliases resolving to the same CID share
+one compound row and do not multiply annotations. Missing aliases remain
+unresolved, even when an unrelated CID directory exists. Pending and missing
+toxicity retain compound identities and explicit statuses without annotations.
+Classification comes from the current curated selection, rather than saved alias
+input metadata. Corrupt selected evidence raises; unrelated caches are not read.
+
+The annotation schema retains typed section/reference lists and a List(Struct)
+`sources` column, including complete reference JSON. Empty selections and found
+records without annotations produce typed empty annotation tables. Compound
+denominators include unresolved queries and compounds with no annotation data.
+
+Run the synthetic integration checks with `uv run pytest tests/test_parse.py -q`.
+They establish four compounds and seven annotations under a blocked network,
+including alias invariance, nested Parquet round-trips, and unchanged raw hashes.
+
+The runnable example accepts a curated input file and/or positional names/CIDs:
+
+```bash
+uv run python examples/inspect_snapshots.py --data .live-smoke/2026-10-15 caffeine "citric acid" 2244
+uv run python examples/inspect_snapshots.py --data data --input chemicals.csv
+```
+
+Use the first command with the locally saved checkpoint cache; the second
+illustrates supplying your own files. The example prints compound/status tables
+and a few source-linked annotation previews. It does not fetch missing queries
+or save products. The [checkpoint record](docs/live_retrieval_check.md#offline-ingestion-tables)
+lists the separately verified Parquet outputs from the saved real cache.

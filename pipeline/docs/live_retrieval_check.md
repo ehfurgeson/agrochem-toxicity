@@ -56,3 +56,26 @@ The saved snapshots were subsequently flattened without network access. Caffeine
 produced 170 annotation representations, citric acid 73, and Aspirin 136. Raw
 toxicity-file SHA-256 hashes were unchanged. These counts describe only the saved
 snapshots; they are not measurement counts or permanent test expectations.
+
+## Offline ingestion tables
+
+Selected queries caffeine, citric acid, and 2244 were assembled using
+`parse_snapshots`, without new HTTP requests. The result was three compound rows
+and 379 annotation representations. Example previews retained source text,
+section paths, reference numbers, source URLs, and the matching raw-file paths.
+These are source annotations, including narrative, rather than standardized
+measurements.
+
+Repeated execution produced equal frames. Native Parquet round-trips preserved
+both schemas, including nested provenance. SHA-256 hashes of all 12 raw JSON files
+were unchanged. The ignored local data root additionally contains:
+
+- `ingestion_selection.json`: the explicit query selection used for assembly.
+- `interim/pubchem_annotations.parquet` and `interim/pubchem_annotations.metadata.json`.
+- `processed/compounds.parquet` and `processed/compounds.metadata.json`.
+- `ingestion_observations.json`: counts, output paths, and verification results.
+
+Each product sidecar hashes the selection, selected aliases, bundle files, and
+local implementation dependencies (24 files). These local outputs document this
+checkpoint; fresh checkouts can always run the synthetic integration test without
+the ignored cache.

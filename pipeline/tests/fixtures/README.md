@@ -8,3 +8,8 @@ trout 96h interval 2–4 mg/L, unsupported numeric array and custom narrative.
 Beta: rat oral exact 10000 mg/kg. Gamma: resolved identity, missing section.
 Unknown: no identity. Rat group medians: herbicide 2000, natural_product 10000;
 natural-product denominator 3, including Gamma and Unknown.
+
+The `snapshot_cache` fixture seeds validated raw envelopes for Alpha, Beta, and
+Gamma under pytest's temporary directory. The `curated_queries` fixture also
+selects unresolved Unknown. Offline table assembly yields four compounds and
+seven annotations; selecting an additional Alpha alias adds no annotation rows.

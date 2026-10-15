@@ -6,7 +6,7 @@ from typing import Any
 
 import polars as pl
 
-from .contracts import Compound
+from .contracts import Annotation, Compound
 
 TableSchema = Mapping[str, pl.DataType | type[pl.DataType]]
 
@@ -30,10 +30,39 @@ COMPOUND_SCHEMA = {
     "toxicity_status": pl.String,
 }
 
+SOURCE_REFERENCE_SCHEMA = {
+    "reference_number": pl.Int64,
+    "source_name": pl.String,
+    "source_url": pl.String,
+    "reference_json": pl.String,
+}
+
+ANNOTATION_SCHEMA = {
+    "annotation_id": pl.String,
+    "compound_id": pl.String,
+    "record_title": pl.String,
+    "section_path": pl.List(pl.String),
+    "information_name": pl.String,
+    "description": pl.String,
+    "value_raw": pl.String,
+    "value_kind": pl.String,
+    "reference_numbers": pl.List(pl.Int64),
+    "sources": pl.List(pl.Struct(SOURCE_REFERENCE_SCHEMA)),
+    "information_url": pl.String,
+    "information_json": pl.String,
+    "raw_file": pl.String,
+    "retrieved_at": pl.String,
+}
+
 
 def compound_table(rows: Iterable[Compound]) -> pl.DataFrame:
     """Construct a typed compound table, including empty and all-null columns."""
     return frame_from_rows(rows, COMPOUND_SCHEMA)
+
+
+def annotation_table(rows: Iterable[Annotation]) -> pl.DataFrame:
+    """Construct typed annotation tables with structured source provenance."""
+    return frame_from_rows(rows, ANNOTATION_SCHEMA)
 
 
 def frame_from_rows(

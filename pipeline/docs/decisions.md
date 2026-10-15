@@ -287,3 +287,30 @@ therefore leave unchanged annotation IDs stable. Changing the heading context,
 source metadata, or content changes identity. Repeated equal content may share an
 ID, but rows and their provenance are retained. These IDs do not establish study
 independence.
+
+## Selected offline ingestion
+
+`parse_snapshots` validates and merges the curated selection before reading any
+cache. Every selected alias is validated, but each CID's property, metadata, and
+toxicity files are loaded once. The resulting snapshots feed existing compound
+reconciliation and annotation extraction. Returned table order is annotations,
+then compounds; both use explicit schemas, including empty results.
+
+The workflow does not scan cache directories or infer resolution from numeric
+queries without an alias. Missing aliases remain unresolved. Corrupt selected
+aliases/bundles raise, while unselected cache content is irrelevant. Current
+selection metadata supplies classifications and source notes; saved alias
+input_metadata does not override it. Classification conflicts among aliases of
+one CID remain visible errors.
+
+Compound rows retain resolution and toxicity status for downstream audit without
+filesystem rereads. Pending and missing bundles contribute identities without
+annotations; a found but empty section remains distinct from a missing section.
+Each found CID is flattened once regardless of alias count. Equal-content
+repeated source annotations remain separate rows as defined by the parser.
+
+Rows preserve first-seen selection/CID order and source traversal order. Repeated
+reads of unchanged inputs yield equal tables. No raw files are modified and no
+network dependency is created. Callers serialize access to the selected cache,
+as with individual snapshot reads. Table persistence remains an explicit separate
+operation using `save_table`; the inspection example only prints previews.
