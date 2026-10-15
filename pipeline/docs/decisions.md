@@ -250,3 +250,40 @@ again. Missing-section results use the explicit absence marker and are reusable.
 Force refresh always re-resolves, even if the alias or resulting CID already has
 a complete cache. No automatic cache expiry is inferred. Archive a data root
 before force refresh when a prior evidence generation must remain reproducible.
+
+## Annotation content and provenance
+
+Flattening operates on supplied PUG-View dictionaries and produces records without
+I/O or scientific interpretation. A caller-supplied positive CID establishes the
+compound identity; upstream envelope validation establishes agreement with the
+source record. Missing/null Section and Information lists are empty; malformed
+traversal containers raise `ValueError` rather than silently dropping content.
+
+Each Information value representation yields an annotation. StringWithMarkup
+items retain their text individually. Scalar numbers and singleton numeric lists
+retain units; multi-number arrays stay one `NumberArray`. Unknown or malformed
+value representations are serialized as JSON. `information_json` retains the
+entire original Information object, including markup and unrecognized metadata.
+This allows review without reconstructing source content from extracted text.
+
+Reference numbers are positive integers and are stored as a sorted unique list.
+Malformed reference identifiers raise `ValueError`. Sources retain structured
+number/name/URL fields and complete canonical `reference_json`; dangling references
+retain the number with null metadata. Different source records sharing one number
+are all retained, while exact duplicate reference records collapse. SourceName
+takes precedence over Name for the display field, and both remain in raw JSON.
+Information URLs are stored separately from source URLs.
+
+IDs use SHA-256 over canonical JSON containing the compound, record title,
+heading path, full Information content except its original ReferenceNumber field,
+the extracted value text/kind, normalized reference numbers, and source records.
+Dictionary keys and source records are ordered canonically. Reference order and
+duplicate reference numbers do not affect identity. Original Value array order
+is preserved and remains part of content identity.
+
+Query aliases, raw-file location, retrieval time, and traversal indices are
+excluded. Sibling-section, Information-entry, and reference-table reordering
+therefore leave unchanged annotation IDs stable. Changing the heading context,
+source metadata, or content changes identity. Repeated equal content may share an
+ID, but rows and their provenance are retained. These IDs do not establish study
+independence.

@@ -49,3 +49,10 @@ The separate data root is `.live-smoke/2026-10-15/`, ignored by Git. It contains
 
 Review these files locally; the ignored directory is not distributed in a fresh
 checkout. The checkpoint does not add live-response assertions to pytest.
+
+## Offline annotation inspection
+
+The saved snapshots were subsequently flattened without network access. Caffeine
+produced 170 annotation representations, citric acid 73, and Aspirin 136. Raw
+toxicity-file SHA-256 hashes were unchanged. These counts describe only the saved
+snapshots; they are not measurement counts or permanent test expectations.

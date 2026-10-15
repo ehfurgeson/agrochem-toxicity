@@ -71,3 +71,31 @@ class Outcome(TypedDict):
     stage: str
     error_type: str | None
     message: str | None
+
+
+class SourceReference(TypedDict):
+    """A referenced source, including raw metadata or nulls for a dangling number."""
+
+    reference_number: int
+    source_name: str | None
+    source_url: str | None
+    reference_json: str | None
+
+
+class Annotation(TypedDict):
+    """One value representation with stable identity and original source context."""
+
+    annotation_id: str
+    compound_id: str
+    record_title: str | None
+    section_path: list[str]
+    information_name: str | None
+    description: str | None
+    value_raw: str
+    value_kind: str
+    reference_numbers: list[int]
+    sources: list[SourceReference]
+    information_url: str | None
+    information_json: str
+    raw_file: str
+    retrieved_at: str

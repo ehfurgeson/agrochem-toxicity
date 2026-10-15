@@ -5,8 +5,9 @@ Agrotox is a Python project for auditable agrochemical toxicity analysis.
 The project currently provides curated CSV/TXT input loading, chemical query
 validation, compound identity reconciliation, typed tables, atomic JSON storage,
 Parquet persistence with dependency hashes, a PubChem source adapter, synthetic
-test data, resumable batch retrieval, and offline test infrastructure. Parsing,
-analysis, and a command-line interface are planned.
+test data, resumable batch retrieval, offline annotation flattening, and test
+infrastructure. Snapshot table assembly, normalization, analysis, and a
+command-line interface are planned.
 
 ## Setup and verification
 
@@ -278,3 +279,33 @@ access to the data root; multi-file bundles are not transactions.
 Run offline checks with `uv run pytest tests/test_retrieval.py -q`. A separate
 [live checkpoint record](docs/live_retrieval_check.md) describes reviewed real
 queries, snapshots, and cache reuse; live data is not a test fixture.
+
+## Source annotations
+
+`agrotox.parsers.pubchem.flatten_sections(payload, cid = 101, raw_file = "saved.json",
+retrieved_at = "2026-01-01T00:00:00Z")` walks nested PUG-View sections without
+reading files or making requests. It returns annotation records with section
+paths, record title, Information name/description, raw value and representation
+kind, references, source URLs, Information URL, file location, and retrieval time.
+Missing or null child sections and Information lists are empty.
+
+`extract_values(value)` preserves StringWithMarkup text and numeric units.
+Singleton numeric lists produce one scalar representation; lists with multiple
+numbers stay together as `NumberArray`. Unknown representations remain
+JSON-serialized for review. The full original Information object is also retained
+in `information_json`, including markup and unfamiliar fields.
+
+Each referenced source has its number, name, URL, and original `reference_json`.
+Dangling reference numbers retain null source metadata. Distinct source records
+sharing a reference number are all retained. Reference lists and source ordering
+are canonicalized for stable identities, independently of traversal order.
+
+Annotation IDs hash the compound, source context, full Information/value content,
+and references. They exclude query aliases, file paths, timestamps, and traversal
+positions. Reordering sections, Information entries, or reference declarations
+does not change IDs for unchanged annotations. Repeated content keeps its rows
+and can share an ID. Flattening does not identify independent studies or extract
+standardized toxicity measurements.
+
+See [annotation decisions](docs/decisions.md#annotation-content-and-provenance).
+Run focused checks with `uv run pytest tests/test_flatten.py -q`.
