@@ -1,4 +1,4 @@
-# Identity policies
+# Design decisions
 
 ## Queries and resolved compounds
 
@@ -51,3 +51,25 @@ Compound tables use explicit Polars types, including nullable Int64
 `source_notes`. Other fields are strings. Empty and all-null tables retain these
 types. Table construction uses strict conversion; identity reconciliation
 validates scientific property values before table construction.
+
+## JSON storage
+
+All raw storage paths take a caller-supplied data root. Path helpers perform no
+I/O, use canonical query keys, require positive integer CIDs for compound paths,
+and restrict bundle components to properties, toxicity, and metadata. They do
+not select a default directory from the process working directory.
+
+JSON is UTF-8 with readable Unicode, indentation, and a trailing newline.
+Nonfinite floats are rejected. Each write creates a unique temporary file in
+the destination's parent directory, ensuring replacement stays on the same
+filesystem. The temporary file is flushed, synchronized, and closed before
+`os.replace` publishes it. Serialization, write, and replacement failures leave
+any prior destination intact and clean up the temporary file during exception
+handling.
+
+Atomic replacement protects one file from partial writes. It does not make a
+properties/toxicity/metadata bundle transactional or serialize concurrent
+writers; the last successful replacement wins. The parent directory is not
+synchronized, so this is not a guarantee of durability across power loss.
+Abrupt process termination can leave an unpublished temporary file behind;
+consumers use the named JSON destination, not temporary files.

@@ -3,8 +3,8 @@
 Agrotox is a Python project for auditable agrochemical toxicity analysis.
 
 The project currently provides curated CSV/TXT input loading, chemical query
-validation, compound identity reconciliation, typed compound tables, synthetic
-test data, and offline test infrastructure.
+validation, compound identity reconciliation, typed compound tables, atomic JSON
+storage, synthetic test data, and offline test infrastructure.
 Data retrieval, parsing, analysis, and a command-line interface are planned.
 
 ## Setup and verification
@@ -122,3 +122,22 @@ molecular weights. Empty inputs retain the same schema.
 
 See [identity decisions](docs/decisions.md) for field precedence and conflict
 policies. Run the focused checks with `uv run pytest tests/test_identity.py -q`.
+
+## Raw JSON storage
+
+`agrotox.storage.write_json(path, payload)` creates missing parent directories
+and writes UTF-8 JSON with readable Unicode. It flushes a unique temporary file
+beside the destination, then atomically replaces the destination. A failed write
+or replacement leaves any prior destination intact and removes the temporary
+file. Nonfinite numbers such as NaN or infinity are rejected.
+
+Paths are always derived from an explicit data root:
+
+- `query_path(root, query)`: `raw/pubchem/queries/<query_key>.json`.
+- `compound_path(root, cid, component)`: `raw/pubchem/<CID>/<component>.json`,
+  where `component` is `properties`, `toxicity`, or `metadata`.
+
+These path helpers validate identifiers and do not create directories. Each JSON
+write is atomic on its own; writing a multi-file snapshot is not a transaction.
+See [storage guarantees](docs/decisions.md#json-storage) for details. Run the
+focused checks with `uv run pytest tests/test_storage.py -q`.
