@@ -1,0 +1,155 @@
+"""Validated endpoint policies and conservative measurement matching."""
+
+from collections.abc import Mapping
+from copy import deepcopy
+from math import isfinite
+from pathlib import Path
+from sys import float_info
+
+import polars as pl
+import yaml
+
+from agrotox.tables import MEASUREMENT_SCHEMA
+
+Definitions = dict[str, dict[str, str | float | int]]
+_UNITS = {"LD50": "mg/kg", "LC50": "mg/L", "EC50": "mg/L"}
+_CONTEXT = {
+    "organism_group": "organism_group",
+    "species": "species",
+    "preferred_route": "exposure_route",
+    "preferred_duration_hours": "duration_hours",
+    "standard_unit": "unit_standardized",
+}
+_DISPLAY = {"endpoint_family", "label", "context_note"}
+_NUMERIC = (
+    "value_standardized", "value_lower_standardized", "value_upper_standardized",
+    "duration_hours",
+)
+_COLUMNS = (
+    "endpoint", "organism_group", "species", "exposure_route", "duration_hours",
+    "unit_standardized", "parse_status", "formulation_flag", "qualifier",
+    *_NUMERIC[:3],
+)
+
+
+class _UniqueLoader(yaml.SafeLoader):
+    """Safe YAML loader that rejects silently overwritten mapping keys."""
+
+
+def _unique_mapping(loader, node):
+    result = {}
+    for key_node, value_node in node.value:
+        key = loader.construct_object(key_node, deep = True)
+        try:
+            if key in result:
+                raise ValueError(f"Duplicate YAML key: {key!r}")
+            result[key] = loader.construct_object(value_node, deep = True)
+        except TypeError as error:
+            raise ValueError("YAML mapping keys must be scalar values") from error
+    return result
+
+
+_UniqueLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _unique_mapping)
+
+
+def validate_definitions(definitions: object) -> Definitions:
+    """Return an independent validated copy; reject unknown or malformed fields."""
+    if not isinstance(definitions, Mapping) or not definitions:
+        raise ValueError("Definitions must be a nonempty mapping")
+    for name, definition in definitions.items():
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("Definition names must be nonempty strings")
+        if not isinstance(definition, Mapping):
+            # Configuration errors use one exception type, including YAML types.
+            raise ValueError(f"Definition {name!r} must be a mapping")  # noqa: TRY004
+        unknown = set(definition) - {"endpoint", *_CONTEXT, *_DISPLAY}
+        if unknown:
+            raise ValueError(f"Unknown fields in {name!r}: {unknown!r}")
+        endpoint = definition.get("endpoint")
+        if not isinstance(endpoint, str) or endpoint not in _UNITS:
+            raise ValueError(f"Definition {name!r} requires LD50, LC50, or EC50 endpoint")
+        for field, value in definition.items():
+            if field == "preferred_duration_hours":
+                if (type(value) not in (int, float) or value <= 0
+                        or value > float_info.max or not isfinite(value)):
+                    raise ValueError(f"{name}.{field} must be positive finite hours")
+            elif not isinstance(value, str) or not value.strip():
+                raise ValueError(f"{name}.{field} must be a nonempty string")
+        if "standard_unit" in definition and definition["standard_unit"] != _UNITS[endpoint]:
+            raise ValueError(f"{name}.standard_unit must be {_UNITS[endpoint]}")
+    return deepcopy({name: dict(rule) for name, rule in definitions.items()})
+
+
+def load_definitions(path: Path) -> Definitions:
+    """Read safe UTF-8 YAML, rejecting duplicate keys and invalid policies.
+
+    File I/O errors propagate; YAML syntax and policy errors raise ValueError.
+    """
+    try:
+        definitions = yaml.load(Path(path).read_text(encoding = "utf-8-sig"),
+                                Loader = _UniqueLoader)
+    except yaml.YAMLError as error:
+        raise ValueError(f"Invalid definitions YAML in {path}: {error}") from error
+    return validate_definitions(definitions)
+
+
+def matching_expr(definition: Mapping) -> pl.Expr:
+    """Match complete converted results and every configured context equality.
+
+    Requires normalized measurement columns. Missing context values fail required
+    equalities. Display metadata has no effect; no value is imputed or changed.
+    """
+    rule = validate_definitions({"policy": definition})["policy"]
+    scalar = pl.col("value_standardized")
+    lower = pl.col("value_lower_standardized")
+    upper = pl.col("value_upper_standardized")
+    qualifier = pl.col("qualifier")
+
+    def positive_finite(value):
+        return value.is_not_null() & value.is_finite() & (value > 0)
+
+    scalar_result = (
+        qualifier.is_in(["=", "<", ">", "<=", ">="])
+        & positive_finite(scalar) & lower.is_null() & upper.is_null()
+    )
+    range_result = (
+        (qualifier == "range") & scalar.is_null()
+        & positive_finite(lower) & positive_finite(upper) & (lower < upper)
+    )
+    predicate = (
+        (pl.col("parse_status") == "complete")
+        & ~pl.col("formulation_flag")
+        & (pl.col("endpoint") == rule["endpoint"])
+        & (pl.col("unit_standardized") == _UNITS[rule["endpoint"]])
+        & (scalar_result | range_result)
+    )
+    for field, column in _CONTEXT.items():
+        if field in rule:
+            predicate = predicate & (pl.col(column) == rule[field])
+    return predicate.fill_null(False).alias("matches")
+
+
+def matches(record: Mapping, definition: Mapping) -> bool:
+    """Evaluate the shared predicate for one row without modifying either input.
+
+    Absent fields become null. Malformed measurement types are ineligible.
+    Use matching_expr for table filtering to avoid constructing a frame per row.
+    """
+    predicate = matching_expr(definition)
+    row = {key: record.get(key) for key in _COLUMNS}
+    for key, value in row.items():
+        if value is None:
+            continue
+        if key in _NUMERIC:
+            if type(value) not in (int, float):
+                return False
+        elif key == "formulation_flag":
+            if type(value) is not bool:
+                return False
+        elif not isinstance(value, str):
+            return False
+    try:
+        frame = pl.DataFrame([row], schema = {key: MEASUREMENT_SCHEMA[key] for key in row})
+    except (TypeError, ValueError, OverflowError):
+        return False
+    return frame.select(predicate).item()

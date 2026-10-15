@@ -13,3 +13,8 @@ The `snapshot_cache` fixture seeds validated raw envelopes for Alpha, Beta, and
 Gamma under pytest's temporary directory. The `curated_queries` fixture also
 selects unresolved Unknown. Offline table assembly yields four compounds and
 seven annotations; selecting an additional Alpha alias adds no annotation rows.
+
+`endpoints.yaml` and `comparisons.yaml` contain synthetic matching policies. The
+first selects broad fish LC50 results; the second requires rainbow trout and
+96-hour exposure. Display labels and notes are illustrative, not scientific
+recommendations. Neither file supplies missing context to measurement rows.

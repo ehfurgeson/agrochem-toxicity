@@ -459,3 +459,45 @@ Run focused checks with `uv run pytest tests/test_normalize.py -q`. The syntheti
 integration produces seven rows: five complete, one partial array, and one failed
 narrative. Saved real-cache observations are recorded in the
 [normalization checkpoint](docs/live_retrieval_check.md#offline-annotation-normalization).
+
+## Endpoint definitions and matching
+
+`agrotox.coverage.load_definitions(path)` loads a nonempty YAML mapping of named
+policies. `validate_definitions(mapping)` validates an in-memory mapping and
+returns an independent copy. Invalid YAML, duplicate keys, unknown fields, and
+invalid policy values raise `ValueError`; file I/O errors propagate.
+
+Every policy requires `endpoint` (`LD50`, `LC50`, or `EC50`). Optional matching
+fields are `organism_group`, `species`, `preferred_route`,
+`preferred_duration_hours`, and `standard_unit`. Durations must be positive finite
+numeric hours; units must be canonical and endpoint-compatible (`mg/kg` for LD50,
+`mg/L` for LC50/EC50). String fields must be nonempty. `endpoint_family`, `label`,
+and `context_note` are display metadata and do not affect matching. Context names
+use the canonical normalized spelling; definitions do not normalize aliases.
+
+`matches(record, definition)` checks one row. `matching_expr(definition)` builds
+the same predicate for a normalized Polars measurement table:
+
+```python
+from agrotox.coverage import load_definitions, matching_expr
+
+rules = load_definitions("tests/fixtures/comparisons.yaml")
+selected = measurements.filter(matching_expr(rules["trout_96h"]))
+```
+
+Matching requires a complete, explicitly non-formulation row with a compatible
+standardized unit and a positive finite scalar/threshold or ascending pair of
+range bounds. Ranges must have a null scalar; scalar results must have null range
+bounds. Qualifiers retain their meaning. Missing values and invalid numeric
+shapes are ineligible. The row helper rejects malformed field types; the
+expression expects normalized measurement columns and their declared types.
+
+Every configured context is a required equality. In particular, `preferred_*`
+does not supply a default: absent route or duration fails a rule that requires
+it. Unconfigured context can remain missing. Thus a fish LC50 row can satisfy a
+broad fish rule while failing a rainbow-trout 96-hour comparison. Neither API
+changes rows or fills context from policy metadata.
+
+Small synthetic policies are in `tests/fixtures/endpoints.yaml` and
+`tests/fixtures/comparisons.yaml`. Run focused checks with
+`uv run pytest tests/test_definitions.py tests/test_matching.py -q`.

@@ -428,3 +428,22 @@ raise instead of disappearing or multiplying rows. Canonical measurement types
 remain explicit for empty and all-null outputs; structured provenance and
 noncolliding extra annotation columns survive. Reserved derived/context column
 collisions raise rather than overwriting input provenance.
+
+## Definition validation and required matching context
+
+Policies use a closed vocabulary, positive finite numeric exposure hours, and
+canonical endpoint-compatible units. Safe YAML loading rejects duplicate keys
+instead of allowing later values to overwrite earlier policies. Display fields
+endpoint_family, label, and context_note are retained but never interpreted as
+measurement context. Unknown fields and malformed configuration raise ValueError.
+
+One Polars predicate defines eligibility and required context equality. The
+single-row helper adapts a record to that predicate with explicit measurement
+types; table consumers use the expression directly. Complete status alone is
+insufficient: the row must explicitly exclude formulations and contain a valid
+converted scalar/threshold or ascending interval in the endpoint's canonical
+unit. Intervals cannot simultaneously supply a scalar.
+
+Configured preferred route and duration are requirements, never imputed values.
+Broad endpoint coverage and narrower species/duration comparisons can therefore
+select different rows without changing any normalization or source evidence.
