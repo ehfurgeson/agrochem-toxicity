@@ -3,3 +3,5 @@ pipeline/
 notes.md
 todo.md
 .DS_Store
+.venv/
+results/
