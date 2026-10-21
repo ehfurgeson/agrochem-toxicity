@@ -186,12 +186,20 @@ class ComptoxClient:
         return [item for item in payload if isinstance(item, dict)]
 
     def assay(self, aeid: int) -> dict[str, Any] | None:
-        """Return the annotation of one ToxCast assay endpoint."""
+        """Return the annotation of one ToxCast assay endpoint.
+
+        The provider serves this endpoint as a list holding the single
+        annotation, so the list is unwrapped here.
+        """
         if type(aeid) is not int or aeid <= 0:
             raise ValueError("A ToxCast assay endpoint ID must be a positive integer")
         payload = self._get(f"/bioactivity/assay/search/by-aeid/{aeid}")
         if payload is None:
             return None
+        if isinstance(payload, list):
+            if not payload:
+                return None
+            payload = payload[0]
         if not isinstance(payload, dict):
             # Malformed source data follows the adapter's ValueError contract.
             raise ValueError("Expected a single EPA assay annotation object")  # noqa: TRY004

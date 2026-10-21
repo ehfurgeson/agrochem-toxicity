@@ -151,6 +151,29 @@ def test_an_untested_assay_is_absent_rather_than_inactive():
     assert coverage["assays_inactive"].to_list() == [0]
 
 
+def test_the_client_unwraps_the_assay_annotation_list():
+    from agrotox.sources.comptox import ComptoxClient
+
+    class Response:
+        status_code = 200
+
+        def __init__(self):
+            self.headers = {}
+
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return [ANNOTATION]
+
+    class HTTP:
+        def get(self, url, *, params, headers, timeout, allow_redirects):
+            return Response()
+
+    annotation = ComptoxClient(HTTP(), api_key = "secret-key").assay(12345)
+    assert annotation["aeid"] == 12345
+
+
 def test_the_evidence_table_has_no_acute_toxicity_endpoint():
     schema = toxcast_assays([]).schema
     for forbidden in ("ld50", "lc50", "ec50", "endpoint"):
