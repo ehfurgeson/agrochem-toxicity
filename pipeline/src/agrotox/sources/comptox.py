@@ -176,6 +176,28 @@ class ComptoxClient:
             raise ValueError("Expected a list of EPA hazard records")  # noqa: TRY004
         return [item for item in payload if isinstance(item, dict)]
 
+    def property_experimental(self, dtxsid: str) -> list[dict[str, Any]]:
+        """Return the experimental property records recorded for one substance."""
+        return self._property_list("experimental", dtxsid)
+
+    def property_predicted(self, dtxsid: str) -> list[dict[str, Any]]:
+        """Return the computed property predictions recorded for one substance."""
+        return self._property_list("predicted", dtxsid)
+
+    def _property_list(self, kind: str, dtxsid: str) -> list[dict[str, Any]]:
+        if not isinstance(dtxsid, str) or not dtxsid.strip():
+            raise ValueError("A DTXSID must be a nonempty string")
+        path = f"/chemical/property/{kind}/search/by-dtxsid/{quote(dtxsid.strip(), safe = '')}"
+        payload = self._get(path)
+        if payload is None:
+            return []
+        if isinstance(payload, dict):
+            payload = [payload]
+        if not isinstance(payload, list):
+            # Malformed source data follows the adapter's ValueError contract.
+            raise ValueError("Expected a list of EPA property records")  # noqa: TRY004
+        return [item for item in payload if isinstance(item, dict)]
+
     def details(self, dtxsid: str) -> dict[str, Any] | None:
         """Return the chemical record for one DTXSID, or None when absent."""
         if not isinstance(dtxsid, str) or not dtxsid.strip():

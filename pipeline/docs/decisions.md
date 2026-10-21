@@ -661,3 +661,28 @@ key.
 Equal values from different studies are not deduplicated here. A hazard record
 is a study observation, and whether two records are independent is a question
 for the analysis stage, not for the parser.
+
+## EPA chemical properties
+
+Properties are recorded in long form: one row per compound, property, and
+source, so a value that two sources report differently keeps both rather than
+one overwriting the other. A PubChem value and an EPA value for the same
+property are two rows with two sources, and neither is silently preferred.
+
+The origin of a value is not guessed. The source separates measured properties
+from computed ones by the endpoint that serves them, so `property_origin` is
+`measured` for a record from the experimental property endpoint and
+`calculated` for a record from the predicted property endpoint. The endpoint is
+kept in the row, so a reader can check the basis of every value, and the
+model name and identifier are kept for a calculated value so the model is
+known.
+
+A missing optional trait is null. It is never replaced by zero, and a property
+the source does not report is simply absent. A value is never reinterpreted
+into a different quantity, and the applicability domain fields are kept
+beside a calculated value so a prediction outside the model's domain is
+visible rather than hidden.
+
+The cache holds the response and its retrieval time, never the API key. The
+experimental and the predicted responses are cached separately, so a rerun
+makes no request for a response that was already retrieved.

@@ -700,3 +700,33 @@ experimental records, distinct endpoints, distinct species, and distinct
 references for each compound.
 
 Run the focused checks with `uv run pytest tests/test_epa_hazard.py -q`.
+
+## EPA chemical properties
+
+`agrotox.epa_properties.fetch_properties(root, crosswalk, client)` retrieves the
+experimental and the predicted property records of every approved compound and
+returns the long-form property table and its coverage. Only an approved DTXSID
+is requested, the two responses are cached separately, and a rerun makes no
+request for a response that was already retrieved.
+
+`agrotox.epa_properties.parse_properties(records, compound_id, origin,
+retrieved_at)` keeps one row per property per source. A row holds the property
+name, the value and its unit, the original text, the source name and
+description, the public source URL, the dataset, the model name and identifier,
+and the applicability domain fields when the source supplies them.
+
+`property_origin` is `measured` for a record from the experimental property
+endpoint and `calculated` for a record from the predicted property endpoint.
+The endpoint each row came from is kept in `source_endpoint`, so the basis of
+every value is visible. A missing optional trait is null; a value is never
+replaced by zero.
+
+The PubChem property values are not touched. The EPA and the PubChem values
+for the same compound both exist, each in its own row with its own source, and
+neither overwrites the other.
+
+`agrotox.epa_properties.property_coverage(properties)` reports the number of
+properties, measured properties, calculated properties, and distinct sources
+for each compound.
+
+Run the focused checks with `uv run pytest tests/test_epa_properties.py -q`.

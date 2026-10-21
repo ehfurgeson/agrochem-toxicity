@@ -295,6 +295,39 @@ COMPARISON_INPUT_SCHEMA = {
     "value_upper_standardized": pl.Float64,
 }
 
+EPA_PROPERTY_SCHEMA = {
+    "compound_id": pl.String,
+    "dtxsid": pl.String,
+    "property_name": pl.String,
+    "property_value": pl.Float64,
+    "property_value_text": pl.String,
+    "property_unit": pl.String,
+    "property_origin": pl.String,
+    "source_endpoint": pl.String,
+    "source_name": pl.String,
+    "source_description": pl.String,
+    "public_source_url": pl.String,
+    "dataset": pl.String,
+    "model_name": pl.String,
+    "model_id": pl.Int64,
+    "property_category": pl.String,
+    "property_description": pl.String,
+    "ad_method": pl.String,
+    "ad_value": pl.Float64,
+    "ad_conclusion": pl.String,
+    "ad_reasoning": pl.String,
+    "retrieved_at": pl.String,
+}
+
+EPA_PROPERTY_COVERAGE_SCHEMA = {
+    "compound_id": pl.String,
+    "dtxsid": pl.String,
+    "properties": pl.Int64,
+    "measured_properties": pl.Int64,
+    "calculated_properties": pl.Int64,
+    "distinct_sources": pl.Int64,
+}
+
 
 def compound_table(rows: Iterable[Compound]) -> pl.DataFrame:
     """Construct a typed compound table, including empty and all-null columns."""
