@@ -486,3 +486,32 @@ Records are ordered by definition order and then by the consolidation fields,
 with nulls last, so the same inputs always produce the same rows. Missing
 required measurement columns, null compound identities, and invalid policy
 definitions raise `ValueError`.
+
+## Two-level summaries
+
+Summaries are computed at two levels. The compound level counts the
+consolidated records for one compound in one comparison and reports the median,
+minimum, and maximum of the exact results. The group level is then derived from
+the compound summaries, so each compound contributes exactly one value however
+many studies or annotations it has.
+
+The group median is the median of compound medians, never the median of pooled
+records. The two differ when studies are unevenly distributed, so the pooled
+value is not interchangeable with the compound-weighted one. As a numeric
+counterexample, one compound with three records at 1000 mg/kg and a second
+compound with one record at 9000 mg/kg give a pooled record median of 1000
+mg/kg, while the median of the two compound medians is 5000 mg/kg. Only the
+second number answers "what is the middle compound in this group".
+
+Thresholds and ranges are counted separately from exact values and never enter
+the median. A compound with only censored or interval results therefore has a
+typed null exact median rather than a substituted value. Compound and
+uncertainty counts may overlap at the compound level, because one compound can
+have both an exact result and a threshold.
+
+Every observed chemical group appears for every comparison, including groups
+that were not anticipated, groups with a null label, and groups with no
+matching evidence. Group denominators come from the selected compound
+universe, so unresolved queries and compounds without data remain counted.
+Conflicting duplicate compound identities raise rather than depend on row
+order.

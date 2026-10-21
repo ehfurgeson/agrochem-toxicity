@@ -3,7 +3,12 @@
 import polars as pl
 import pytest
 
-from agrotox.analysis import comparison_records
+from agrotox.analysis import (
+    comparison_records,
+    comparison_tables,
+    compound_summaries,
+    group_summaries,
+)
 from agrotox.tables import MEASUREMENT_SCHEMA, frame_from_rows
 
 RULES = {
@@ -189,3 +194,163 @@ def test_empty_inputs_return_typed_empty_records():
     assert records.schema["compound_id"] == pl.String
     with pytest.raises(ValueError, match = "nonempty"):
         comparison_records(frame(measurement()), {})
+
+
+def compound_row(compound_id, chemical_group, name = "Alpha"):
+    return {
+        "compound_id": compound_id,
+        "pubchem_cid": None,
+        "preferred_name": name,
+        "chemical_group": chemical_group,
+        "subgroup": None,
+        "hrac_group": None,
+        "input_queries": [compound_id],
+        "source_notes": [],
+    }
+
+
+def compounds_frame(*rows):
+    return frame_from_rows(rows, {
+        "compound_id": pl.String,
+        "pubchem_cid": pl.Int64,
+        "preferred_name": pl.String,
+        "chemical_group": pl.String,
+        "subgroup": pl.String,
+        "hrac_group": pl.String,
+        "input_queries": pl.List(pl.String),
+        "source_notes": pl.List(pl.String),
+    })
+
+
+def test_compound_summary_separates_exact_censored_and_range():
+    rows = frame(
+        measurement(annotation_id = "ann-1", value_standardized = 1000.0),
+        measurement(annotation_id = "ann-2", value_standardized = 1000.0),
+        measurement(annotation_id = "ann-3", value_standardized = 3000.0),
+        measurement(annotation_id = "ann-4", qualifier = ">", value_standardized = 8000.0),
+        measurement(
+            annotation_id = "ann-5", qualifier = "range", value_standardized = None,
+            value_lower_standardized = 2000.0, value_upper_standardized = 4000.0,
+        ),
+    )
+    records = comparison_records(rows, RULES)
+    summaries = compound_summaries(records)
+    assert summaries.height == 1
+    summary = summaries.row(0, named = True)
+    assert summary["n_records"] == 4
+    assert summary["n_exact"] == 2
+    assert summary["n_censored"] == 1
+    assert summary["n_ranges"] == 1
+    assert summary["exact_median"] == 2000.0
+    assert summary["exact_min"] == 1000.0
+    assert summary["exact_max"] == 3000.0
+
+
+def test_group_summary_weights_compounds_equally():
+    compounds = compounds_frame(
+        compound_row("PUBCHEM:1", "herbicide", "Alpha"),
+        compound_row("PUBCHEM:2", "herbicide", "Beta"),
+    )
+    rows = frame(
+        measurement(annotation_id = "ann-1", value_standardized = 1000.0),
+        measurement(annotation_id = "ann-2", value_standardized = 3000.0),
+        measurement(annotation_id = "ann-3", value_standardized = 3000.0),
+        measurement(annotation_id = "ann-4", compound_id = "PUBCHEM:2",
+                    value_standardized = 10000.0),
+    )
+    records, summaries, groups = comparison_tables(compounds, rows, RULES)
+    assert records.height == 3
+    alpha = summaries.filter(pl.col("compound_id") == "PUBCHEM:1").row(0, named = True)
+    assert alpha["n_records"] == 2
+    herbicide = groups.filter(
+        (pl.col("comparison") == "rat_oral") & (pl.col("chemical_group") == "herbicide")
+    ).row(0, named = True)
+    assert herbicide["total_compounds"] == 2
+    assert herbicide["compounds_with_data"] == 2
+    assert herbicide["compounds_with_exact"] == 2
+    assert herbicide["median_of_compound_exact_medians"] == 6000.0
+
+
+def test_group_median_is_not_a_pooled_record_median():
+    compounds = compounds_frame(
+        compound_row("PUBCHEM:1", "herbicide", "Alpha"),
+        compound_row("PUBCHEM:2", "herbicide", "Beta"),
+    )
+    rows = frame(
+        measurement(annotation_id = "ann-1", value_standardized = 1000.0),
+        measurement(annotation_id = "ann-2", value_standardized = 1000.0),
+        measurement(annotation_id = "ann-3", value_standardized = 1000.0),
+        measurement(annotation_id = "ann-4", compound_id = "PUBCHEM:2",
+                    value_standardized = 9000.0),
+    )
+    records, summaries, groups = comparison_tables(compounds, rows, RULES)
+    assert records.height == 2
+    alpha = summaries.filter(pl.col("compound_id") == "PUBCHEM:1").row(0, named = True)
+    assert alpha["exact_median"] == 1000.0
+    herbicide = groups.filter(
+        (pl.col("comparison") == "rat_oral") & (pl.col("chemical_group") == "herbicide")
+    ).row(0, named = True)
+    # The pooled record median is 1000.0; the median of compound medians is 5000.0.
+    assert herbicide["median_of_compound_exact_medians"] == 5000.0
+
+
+def test_unexpected_and_zero_data_groups_keep_denominators():
+    compounds = compounds_frame(
+        compound_row("PUBCHEM:1", "herbicide", "Alpha"),
+        compound_row("PUBCHEM:2", None, "Ungrouped"),
+        compound_row("PUBCHEM:3", "synthetic_analogue", "Gamma"),
+    )
+    rows = frame(measurement(annotation_id = "ann-1", value_standardized = 1000.0))
+    records, summaries, groups = comparison_tables(compounds, rows, RULES)
+    assert records.height == 1
+    assert summaries.height == 1
+    assert groups.height == 6
+    assert {row["chemical_group"] for row in groups.to_dicts()} == {
+        "herbicide", None, "synthetic_analogue",
+    }
+    assert all(row["compounds_with_data"] == 0 for row in groups.to_dicts() if
+               row["comparison"] == "fish_96h")
+    ungrouped = groups.filter(pl.col("chemical_group").is_null()).row(0, named = True)
+    assert ungrouped["total_compounds"] == 1
+    assert ungrouped["median_of_compound_exact_medians"] is None
+
+
+def test_censored_only_compound_has_a_typed_null_median():
+    compounds = compounds_frame(compound_row("PUBCHEM:1", "herbicide", "Alpha"))
+    rows = frame(
+        measurement(annotation_id = "ann-1", qualifier = ">", value_standardized = 8000.0),
+    )
+    _records, summaries, groups = comparison_tables(compounds, rows, RULES)
+    assert summaries.schema["exact_median"] == pl.Float64
+    assert summaries["exact_median"].to_list() == [None]
+    assert summaries["n_censored"].to_list() == [1]
+    assert summaries["n_exact"].to_list() == [0]
+    herbicide = groups.filter(
+        (pl.col("comparison") == "rat_oral") & (pl.col("chemical_group") == "herbicide")
+    ).row(0, named = True)
+    assert herbicide["median_of_compound_exact_medians"] is None
+    assert herbicide["compounds_with_censoring"] == 1
+    assert herbicide["compounds_with_exact"] == 0
+
+
+def test_empty_measurements_give_typed_empty_summaries():
+    compounds = compounds_frame(compound_row("PUBCHEM:1", "herbicide", "Alpha"))
+    empty = frame_from_rows([], MEASUREMENT_SCHEMA)
+    records, summaries, groups = comparison_tables(compounds, empty, RULES)
+    assert records.is_empty() and summaries.is_empty()
+    assert summaries.schema["exact_median"] == pl.Float64
+    assert groups.height == 2
+    assert groups["total_compounds"].to_list() == [1, 1]
+    assert groups["compounds_with_data"].to_list() == [0, 0]
+
+
+def test_conflicting_compound_identities_are_rejected():
+    compounds = compounds_frame(
+        compound_row("PUBCHEM:1", "herbicide", "Alpha"),
+        compound_row("PUBCHEM:1", "natural_product", "Alpha"),
+    )
+    with pytest.raises(ValueError, match = "conflicting"):
+        group_summaries(
+            compound_summaries(comparison_records(frame(measurement()), RULES)),
+            compounds, RULES,
+        )

@@ -546,3 +546,27 @@ produce the same rows. Missing required measurement columns and null compound
 identities raise `ValueError`.
 
 Run the focused checks with `uv run pytest tests/test_comparisons.py -q`.
+
+## Compound and group summaries
+
+`agrotox.analysis.compound_summaries(records)` returns one row per compound
+and comparison: `n_records`, `n_exact`, `n_censored`, `n_ranges`, and the
+`exact_median`, `exact_min`, and `exact_max` of the consolidated exact
+results. Thresholds and ranges are counted separately and never enter the
+median. A compound with many studies contributes one summary row.
+
+`agrotox.analysis.group_summaries(summaries, compounds, definitions)` describes
+each comparison and chemical group: `total_compounds`,
+`compounds_with_data`, `compounds_with_exact`, `compounds_with_censoring`,
+`compounds_with_ranges`, and the `median_of_compound_exact_medians` with its
+minimum and maximum. Every observed group appears for every comparison,
+including unexpected groups and groups with no matching evidence, and the
+denominators come from the selected compound universe. The group median is the
+median of compound medians, so a heavily studied compound cannot dominate the
+group description. A group with no exact values keeps a typed null median.
+
+`agrotox.analysis.comparison_tables(compounds, measurements, definitions)`
+returns the records, compound summaries, and group summaries together.
+Conflicting duplicate compound identities raise `ValueError`.
+
+Run the focused checks with `uv run pytest tests/test_comparisons.py -q`.

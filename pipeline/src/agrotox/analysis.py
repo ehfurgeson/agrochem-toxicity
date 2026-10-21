@@ -5,7 +5,12 @@ from collections.abc import Mapping
 import polars as pl
 
 from .coverage import matching_expr, validate_definitions
-from .tables import COMPARISON_RECORD_SCHEMA, frame_from_rows
+from .tables import (
+    COMPARISON_RECORD_SCHEMA,
+    COMPOUND_SUMMARY_SCHEMA,
+    GROUP_SUMMARY_SCHEMA,
+    frame_from_rows,
+)
 
 # The consolidation key separates records that differ in comparison context or
 # in the result itself. ``organism_group`` is deliberately absent: a definition
@@ -91,3 +96,101 @@ def comparison_records(
         *[(record[field] is None, record[field]) for field in _CONSOLIDATION_FIELDS],
     ))
     return frame_from_rows(rows, COMPARISON_RECORD_SCHEMA)
+
+
+def compound_summaries(records: pl.DataFrame) -> pl.DataFrame:
+    """Summarize each compound's consolidated records for one comparison.
+
+    Exact medians use the unique consolidated exact results only. Thresholds and
+    ranges are counted separately and never enter the median. A compound with
+    many studies contributes one summary row.
+    """
+    if records.is_empty():
+        return frame_from_rows([], COMPOUND_SUMMARY_SCHEMA)
+    exact = pl.col("value_standardized").filter(
+        (pl.col("qualifier") == "=") & pl.col("value_standardized").is_not_null()
+    )
+    return (
+        records.group_by("comparison", "compound_id", maintain_order = True)
+        .agg(
+            pl.col("preferred_name").first(),
+            pl.col("chemical_group").first(),
+            pl.len().cast(pl.Int64).alias("n_records"),
+            exact.len().cast(pl.Int64).alias("n_exact"),
+            pl.col("qualifier").is_in(["<", ">", "<=", ">="]).sum().cast(pl.Int64)
+            .alias("n_censored"),
+            (pl.col("qualifier") == "range").sum().cast(pl.Int64).alias("n_ranges"),
+            exact.median().alias("exact_median"),
+            exact.min().alias("exact_min"),
+            exact.max().alias("exact_max"),
+        )
+        .select(*COMPOUND_SUMMARY_SCHEMA)
+        .sort("comparison", "compound_id")
+    )
+
+
+def group_summaries(
+    summaries: pl.DataFrame, compounds: pl.DataFrame,
+    definitions: Mapping[str, Mapping[str, str | float | int]],
+) -> pl.DataFrame:
+    """Describe each comparison and chemical group from equally weighted compounds.
+
+    Every observed chemical group appears for every comparison, including groups
+    with no matching evidence and groups that were not anticipated. The group
+    median is the median of compound medians, so a heavily studied compound
+    cannot dominate the group description.
+    """
+    rules = validate_definitions(definitions)
+    identity = compounds.select("compound_id", "chemical_group")
+    if identity["compound_id"].null_count():
+        raise ValueError("Compound identities must be nonnull")
+    conflicting = identity.group_by("compound_id").agg(
+        pl.col("chemical_group").n_unique().alias("groups")
+    )
+    if (conflicting["groups"].max() or 0) > 1:
+        raise ValueError("Compound rows contain conflicting duplicate identities")
+    universe = identity.unique(subset = ["compound_id"], keep = "first", maintain_order = True)
+    totals = universe.group_by("chemical_group", maintain_order = True).agg(
+        pl.len().cast(pl.Int64).alias("total_compounds")
+    )
+    group_values = totals["chemical_group"].to_list()
+    grid = pl.DataFrame({
+        "comparison": [name for name in rules for _ in group_values],
+        "chemical_group": [group for _ in rules for group in group_values],
+    }, schema = {"comparison": pl.String, "chemical_group": pl.String})
+    if summaries.is_empty():
+        aggregates = frame_from_rows([], {
+            key: dtype for key, dtype in GROUP_SUMMARY_SCHEMA.items()
+            if key not in {"total_compounds"}
+        })
+    else:
+        aggregates = summaries.group_by("comparison", "chemical_group", maintain_order = True).agg(
+            pl.len().cast(pl.Int64).alias("compounds_with_data"),
+            (pl.col("n_exact") > 0).sum().cast(pl.Int64).alias("compounds_with_exact"),
+            (pl.col("n_censored") > 0).sum().cast(pl.Int64).alias("compounds_with_censoring"),
+            (pl.col("n_ranges") > 0).sum().cast(pl.Int64).alias("compounds_with_ranges"),
+            pl.col("exact_median").median().alias("median_of_compound_exact_medians"),
+            pl.col("exact_median").min().alias("min_compound_exact_median"),
+            pl.col("exact_median").max().alias("max_compound_exact_median"),
+        )
+    return (
+        grid.join(totals, on = "chemical_group", how = "left", maintain_order = "left",
+                  nulls_equal = True)
+        .join(aggregates, on = ["comparison", "chemical_group"], how = "left",
+              maintain_order = "left", nulls_equal = True)
+        .with_columns(pl.col([
+            "total_compounds", "compounds_with_data", "compounds_with_exact",
+            "compounds_with_censoring", "compounds_with_ranges",
+        ]).fill_null(0))
+        .select(*GROUP_SUMMARY_SCHEMA)
+    )
+
+
+def comparison_tables(
+    compounds: pl.DataFrame, measurements: pl.DataFrame,
+    definitions: Mapping[str, Mapping[str, str | float | int]],
+) -> tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame]:
+    """Return comparison records, compound summaries, and group summaries."""
+    records = comparison_records(measurements, definitions)
+    summaries = compound_summaries(records)
+    return records, summaries, group_summaries(summaries, compounds, definitions)

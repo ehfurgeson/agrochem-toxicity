@@ -112,6 +112,33 @@ COMPARISON_RECORD_SCHEMA = {
     "supports": pl.List(pl.Struct(SUPPORT_SCHEMA)),
 }
 
+COMPOUND_SUMMARY_SCHEMA = {
+    "comparison": pl.String,
+    "compound_id": pl.String,
+    "preferred_name": pl.String,
+    "chemical_group": pl.String,
+    "n_records": pl.Int64,
+    "n_exact": pl.Int64,
+    "n_censored": pl.Int64,
+    "n_ranges": pl.Int64,
+    "exact_median": pl.Float64,
+    "exact_min": pl.Float64,
+    "exact_max": pl.Float64,
+}
+
+GROUP_SUMMARY_SCHEMA = {
+    "comparison": pl.String,
+    "chemical_group": pl.String,
+    "total_compounds": pl.Int64,
+    "compounds_with_data": pl.Int64,
+    "compounds_with_exact": pl.Int64,
+    "compounds_with_censoring": pl.Int64,
+    "compounds_with_ranges": pl.Int64,
+    "median_of_compound_exact_medians": pl.Float64,
+    "min_compound_exact_median": pl.Float64,
+    "max_compound_exact_median": pl.Float64,
+}
+
 
 def compound_table(rows: Iterable[Compound]) -> pl.DataFrame:
     """Construct a typed compound table, including empty and all-null columns."""
