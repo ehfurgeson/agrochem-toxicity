@@ -592,3 +592,26 @@ reviewer can read the original evidence beside the reason extraction did not
 succeed. Complete rows are excluded.
 
 Run the focused checks with `uv run pytest tests/test_audit.py -q`.
+
+## Offline workflow
+
+`agrotox.workflow.build_offline(root, queries, definitions)` composes every
+analysis table from the selected snapshots and returns an `OfflineAnalysis` with
+the named tables and the raw files they were built from.
+
+The tables are `compounds`, `annotations`, `measurements`, `coverage`,
+`coverage_by_group`, `comparison_records`, `compound_summary`, `group_summary`,
+`audit`, and `review_queue`. The same selection, evidence, and definitions
+always produce the same rows, and the composition makes no network request.
+
+`analysis.dependencies` maps every consumed raw file to its SHA-256 digest, so a
+manifest can record exactly which evidence produced a result. The workflow only
+reads: it never writes to, moves, or refreshes the raw cache. A pending bundle
+contributes its identity and its properties, but its toxicity file is not read
+and is not listed as a dependency.
+
+A selected query without a saved alias still belongs to the compound universe
+as an unresolved identity, so the denominators keep it while the evidence
+tables stay empty for it. Unselected cached records never enter the output.
+
+Run the focused checks with `uv run pytest tests/test_workflow.py -q`.

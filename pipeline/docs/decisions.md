@@ -540,3 +540,29 @@ and full nested source provenance, so a reviewer can read the original evidence
 beside the reason extraction did not succeed. Complete measurements are not
 queued. The queue is a worklist, not a result: nothing in it is evidence of
 either hazard or safety.
+
+## Offline composition
+
+`build_offline` composes the analysis tables from the selected snapshots in one
+pass, without network access, reporting, plotting, or command-line
+orchestration. The stage tables are the compounds, annotations, measurements,
+coverage matrix, coverage group summary, comparison records, compound summary,
+group summary, extraction audit, and review queue.
+
+The composition is deterministic. The same selection, the same raw evidence, and
+the same definitions produce the same rows in the same order, because the
+underlying stages are ordered and the consolidation key is content based. This
+is what makes a rerun comparable to the run before it, and it is checked by
+comparing whole tables rather than timestamps.
+
+Raw evidence is only read. The workflow never writes, refreshes, or moves the
+cache, and the returned dependency hashes identify every file that was
+consumed, so a manifest can state which evidence produced a result. A pending
+bundle contributes its identity and its properties, but its toxicity file is
+neither read nor listed as a dependency, because nothing in it was used.
+
+Selection is consistent across every table. A selected query without a saved
+alias remains in the compound universe as an unresolved identity, which keeps
+it in the denominators while the evidence tables stay empty for it. Cached
+records outside the selection never enter the output, and adding an alias for
+an already selected compound does not add a compound or an annotation.
