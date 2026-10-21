@@ -515,3 +515,28 @@ matching evidence. Group denominators come from the selected compound
 universe, so unresolved queries and compounds without data remain counted.
 Conflicting duplicate compound identities raise rather than depend on row
 order.
+
+## Extraction audit and review queue
+
+Every selected compound gets one audit row explaining why comparable data is
+present or absent. The reasons are evaluated in a fixed priority order, and the
+first applicable reason is reported: `unresolved_query`,
+`toxicity_request_failed_or_pending`, `toxicity_section_missing`,
+`no_annotations_in_saved_section`,
+`annotations_present_no_supported_complete_measurement`,
+`complete_measurements_outside_comparison_contexts`, and
+`comparison_data_available`.
+
+A compound that is both unresolved and pending is reported as unresolved,
+because the earlier state explains the later one. A compound whose toxicity
+request was never completed is reported with the pending and failure reason
+rather than with an empty-section reason, since nothing was ever saved to
+inspect. These states describe the PubChem retrieval for the selected
+compounds only. They are not a general statement about a chemical, and the
+absence of comparable data never means the absence of hazard.
+
+The review queue holds every partial and failed measurement with its parse note
+and full nested source provenance, so a reviewer can read the original evidence
+beside the reason extraction did not succeed. Complete measurements are not
+queued. The queue is a worklist, not a result: nothing in it is evidence of
+either hazard or safety.

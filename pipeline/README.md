@@ -570,3 +570,25 @@ returns the records, compound summaries, and group summaries together.
 Conflicting duplicate compound identities raise `ValueError`.
 
 Run the focused checks with `uv run pytest tests/test_comparisons.py -q`.
+
+## Extraction audit and review queue
+
+`agrotox.analysis.extraction_audit(compounds, annotations, measurements, records)`
+returns one row per selected compound with the counts of saved annotations,
+complete, partial, and failed measurements, the number of comparison records,
+and an `availability_reason`. The reasons are applied in a fixed order: an
+unresolved query, an unfinished or failed toxicity request, an absent toxicity
+section, an empty saved section, no supported complete measurement, complete
+measurements outside every comparison context, and finally comparable data.
+The first applicable reason explains the compound, so a compound that is both
+unresolved and pending is reported as unresolved.
+
+These states describe PubChem retrieval. They are not a general statement
+about a chemical, and "no comparable data" never means "no hazard".
+
+`agrotox.analysis.review_queue(measurements)` returns the partial and failed
+measurement rows with their parse notes and full source provenance, so a
+reviewer can read the original evidence beside the reason extraction did not
+succeed. Complete rows are excluded.
+
+Run the focused checks with `uv run pytest tests/test_audit.py -q`.

@@ -6,9 +6,11 @@ import polars as pl
 
 from .coverage import matching_expr, validate_definitions
 from .tables import (
+    AUDIT_SCHEMA,
     COMPARISON_RECORD_SCHEMA,
     COMPOUND_SUMMARY_SCHEMA,
     GROUP_SUMMARY_SCHEMA,
+    REVIEW_QUEUE_SCHEMA,
     frame_from_rows,
 )
 
@@ -194,3 +196,68 @@ def comparison_tables(
     records = comparison_records(measurements, definitions)
     summaries = compound_summaries(records)
     return records, summaries, group_summaries(summaries, compounds, definitions)
+
+
+def extraction_audit(
+    compounds: pl.DataFrame, annotations: pl.DataFrame, measurements: pl.DataFrame,
+    records: pl.DataFrame,
+) -> pl.DataFrame:
+    """Explain, for every selected compound, why comparable data is or is not there.
+
+    The reasons are applied in a fixed order, so the first applicable state
+    explains the compound. The states describe PubChem retrieval: an unresolved
+    query, an unfinished or failed toxicity request, an absent toxicity section,
+    an empty saved section, no supported complete measurement, complete
+    measurements outside every comparison context, and comparable data.
+    """
+    rows = []
+    selected = compounds.unique(subset = ["compound_id"], keep = "first", maintain_order = True)
+    for compound in selected.iter_rows(named = True):
+        compound_id = compound["compound_id"]
+        subset = measurements.filter(pl.col("compound_id") == compound_id)
+        annotation_count = annotations.filter(pl.col("compound_id") == compound_id).height
+        complete = subset.filter(pl.col("parse_status") == "complete").height
+        partial = subset.filter(pl.col("parse_status") == "partial").height
+        failed = subset.filter(pl.col("parse_status") == "failed").height
+        comparable = records.filter(pl.col("compound_id") == compound_id).height
+        status = compound["toxicity_status"]
+        if compound["resolution_status"] != "resolved":
+            reason = "unresolved_query"
+        elif status in {"pending", "not_retrieved"}:
+            reason = "toxicity_request_failed_or_pending"
+        elif status == "missing":
+            reason = "toxicity_section_missing"
+        elif not annotation_count:
+            reason = "no_annotations_in_saved_section"
+        elif not complete:
+            reason = "annotations_present_no_supported_complete_measurement"
+        elif not comparable:
+            reason = "complete_measurements_outside_comparison_contexts"
+        else:
+            reason = "comparison_data_available"
+        rows.append({
+            "compound_id": compound_id,
+            "preferred_name": compound["preferred_name"],
+            "chemical_group": compound["chemical_group"],
+            "resolution_status": compound["resolution_status"],
+            "toxicity_status": status,
+            "annotations": annotation_count,
+            "complete": complete,
+            "partial": partial,
+            "failed": failed,
+            "comparison_records": comparable,
+            "availability_reason": reason,
+        })
+    return frame_from_rows(rows, AUDIT_SCHEMA)
+
+
+def review_queue(measurements: pl.DataFrame) -> pl.DataFrame:
+    """Return the partial and failed measurement rows that need human review.
+
+    Each row keeps its parse note and its full source provenance, so a reviewer
+    can read the original evidence beside the reason extraction did not succeed.
+    """
+    if measurements.is_empty():
+        return frame_from_rows([], REVIEW_QUEUE_SCHEMA)
+    queue = measurements.filter(pl.col("parse_status").is_in(["partial", "failed"]))
+    return queue.select(*REVIEW_QUEUE_SCHEMA)
