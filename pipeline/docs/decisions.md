@@ -597,3 +597,35 @@ cached response, a URL, a log, or an error message, and the cached envelope
 records the search term, the path, the retrieval time, and the response
 status. Cached searches are reused, so a rerun makes no request for a term that
 was already retrieved, and the crosswalk can be rebuilt entirely offline.
+
+## ToxCast assay evidence
+
+In-vitro bioactivity and acute toxicity are different kinds of evidence. An
+assay result is a fitted measurement of a cellular or biochemical response at
+a set of concentrations. It is not an LD50, an LC50, or a statement about the
+harm a chemical does to an organism, and the pipeline never converts one into
+the other or merges the assays into a single toxicity number.
+
+Each row records the source fields as they were provided, including the hit
+call, the activity value, the benchmark dose, the concentration range and its
+unit, the response range, the fitted model, and the fit category. Units are
+carried through unchanged. Nothing is reinterpreted, because the source does
+not label the activity value with a unit, and inventing one would be a
+fabrication.
+
+Absence and inactivity are different states. A substance that was never tested
+in an assay has no row for that assay. A substance that was tested and showed
+no activity keeps its row and is marked `inactive`. The coverage table
+therefore reports assays with a result and assays with a hit separately, and
+neither number is read as safety.
+
+`measurement_kind` distinguishes a fitted assay metric from a directly
+observed endpoint, and `evidence_class` records that the evidence is
+experimental. Only an approved DTXSID is retrieved, so a compound awaiting
+identity review never receives another substance's evidence.
+
+The bioactivity API does not report the invitrodb release it serves, so the
+source is named explicitly as the CompTox bioactivity API rather than
+implying a pinned release. A bulk import of a pinned invitrodb release would
+be a separate source with its own version, and the two must not be silently
+combined.

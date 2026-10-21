@@ -181,6 +181,51 @@ EPA_IDENTITY_CROSSWALK_SCHEMA = {
     "reason": pl.String,
 }
 
+TOXCAST_ASSAY_SCHEMA = {
+    "compound_id": pl.String,
+    "dtxsid": pl.String,
+    "aeid": pl.Int64,
+    "aid": pl.Int64,
+    "assay_component_endpoint_name": pl.String,
+    "assay_function_type": pl.String,
+    "intended_target_type": pl.String,
+    "intended_target_family": pl.String,
+    "biological_process_target": pl.String,
+    "detection_technology": pl.String,
+    "assay_format_type": pl.String,
+    "organism": pl.String,
+    "taxon_name": pl.String,
+    "tissue": pl.String,
+    "cell_format": pl.String,
+    "timepoint_hours": pl.Float64,
+    "hit_call": pl.Float64,
+    "activity_value": pl.Float64,
+    "benchmark_dose": pl.Float64,
+    "concentration_min": pl.Float64,
+    "concentration_max": pl.Float64,
+    "concentration_unit": pl.String,
+    "response_min": pl.Float64,
+    "response_max": pl.Float64,
+    "model": pl.String,
+    "fit_category": pl.Int64,
+    "n_concentrations": pl.Int64,
+    "n_replicates": pl.Float64,
+    "n_points": pl.Int64,
+    "measurement_kind": pl.String,
+    "evidence_class": pl.String,
+    "source_release": pl.String,
+    "retrieved_at": pl.String,
+}
+
+TOXCAST_COVERAGE_SCHEMA = {
+    "compound_id": pl.String,
+    "dtxsid": pl.String,
+    "assays_with_result": pl.Int64,
+    "assays_with_hit": pl.Int64,
+    "assays_inactive": pl.Int64,
+    "distinct_targets": pl.Int64,
+}
+
 
 def compound_table(rows: Iterable[Compound]) -> pl.DataFrame:
     """Construct a typed compound table, including empty and all-null columns."""

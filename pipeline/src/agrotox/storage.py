@@ -49,6 +49,20 @@ def epa_detail_path(root: Path, dtxsid: str) -> Path:
     return root / "raw" / "comptox" / "chemical" / "detail" / f"{dtxsid.strip()}.json"
 
 
+def epa_bioactivity_path(root: Path, dtxsid: str) -> Path:
+    """Locate a cached EPA bioactivity response without creating anything."""
+    if not isinstance(dtxsid, str) or not dtxsid.strip():
+        raise ValueError("A DTXSID must be a nonempty string")
+    return root / "raw" / "comptox" / "bioactivity" / f"{dtxsid.strip()}.json"
+
+
+def epa_assay_path(root: Path, aeid: int) -> Path:
+    """Locate a cached EPA assay annotation without creating anything."""
+    if type(aeid) is not int or aeid <= 0:
+        raise ValueError("A ToxCast assay endpoint ID must be a positive integer")
+    return root / "raw" / "comptox" / "assay" / f"{aeid}.json"
+
+
 def write_json(path: Path, payload: dict[str, Any]) -> None:
     """Publish UTF-8 JSON by replacing the destination with a complete sibling.
 

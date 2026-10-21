@@ -128,6 +128,37 @@ class ComptoxClient:
             raise ValueError("Expected a list of EPA chemical search results")  # noqa: TRY004
         return [item for item in payload if isinstance(item, dict)]
 
+    def bioactivity(self, dtxsid: str) -> list[dict[str, Any]]:
+        """Return the in-vitro bioactivity records for one substance.
+
+        The response holds one row per tested chemical and assay endpoint. A
+        substance that was never tested in an assay has no row for it, which is
+        different from a row that records an inactive result.
+        """
+        if not isinstance(dtxsid, str) or not dtxsid.strip():
+            raise ValueError("A DTXSID must be a nonempty string")
+        payload = self._get(
+            f"/bioactivity/data/search/by-dtxsid/{quote(dtxsid.strip(), safe = '')}"
+        )
+        if payload is None:
+            return []
+        if not isinstance(payload, list):
+            # Malformed source data follows the adapter's ValueError contract.
+            raise ValueError("Expected a list of EPA bioactivity records")  # noqa: TRY004
+        return [item for item in payload if isinstance(item, dict)]
+
+    def assay(self, aeid: int) -> dict[str, Any] | None:
+        """Return the annotation of one ToxCast assay endpoint."""
+        if type(aeid) is not int or aeid <= 0:
+            raise ValueError("A ToxCast assay endpoint ID must be a positive integer")
+        payload = self._get(f"/bioactivity/assay/search/by-aeid/{aeid}")
+        if payload is None:
+            return None
+        if not isinstance(payload, dict):
+            # Malformed source data follows the adapter's ValueError contract.
+            raise ValueError("Expected a single EPA assay annotation object")  # noqa: TRY004
+        return payload
+
     def details(self, dtxsid: str) -> dict[str, Any] | None:
         """Return the chemical record for one DTXSID, or None when absent."""
         if not isinstance(dtxsid, str) or not dtxsid.strip():

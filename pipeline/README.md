@@ -644,3 +644,32 @@ downstream retrieval. The raw EPA responses are cached under
 `raw/comptox/chemical/search/` and can rebuild the crosswalk offline.
 
 Run the focused checks with `uv run pytest tests/test_epa_identity.py -q`.
+
+## ToxCast assay evidence
+
+`agrotox.toxcast.fetch_toxcast(root, crosswalk, client)` retrieves the in-vitro
+bioactivity records of every approved compound and returns the assay evidence
+table and its coverage table. Only a compound with an approved DTXSID is
+requested, so an ambiguous identity never attaches the wrong evidence to the
+wrong chemical. Cached responses are reused, and the same cached response
+always reparses to the same rows.
+
+`agrotox.toxcast.parse_bioactivity(records, compound_id, dtxsid, annotations,
+retrieved_at)` reads the source records into typed evidence. Each row keeps the
+assay endpoint, its function, target, technology, organism, tissue, cell
+format, and timepoint, together with the hit call, activity value, benchmark
+dose, concentration range and unit, response range, model, and fit category.
+
+A substance that was never tested in an assay has no row for it. A substance
+that was tested and showed no activity keeps its row and is marked `inactive`,
+so the two are never confused. `measurement_kind` distinguishes a fitted
+assay metric from a directly observed endpoint, and `evidence_class` records
+that the evidence is experimental. An assay result is never converted into an
+LD50, an LC50, or any other acute toxicity endpoint, and the assays are never
+merged into a single toxicity number.
+
+`agrotox.toxcast.toxcast_coverage(assays)` reports the number of assays with a
+result, the number with a hit, the number inactive, and the number of distinct
+target families, for each compound.
+
+Run the focused checks with `uv run pytest tests/test_toxcast.py -q`.
