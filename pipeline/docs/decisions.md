@@ -686,3 +686,27 @@ visible rather than hidden.
 The cache holds the response and its retrieval time, never the API key. The
 experimental and the predicted responses are cached separately, so a rerun
 makes no request for a response that was already retrieved.
+
+## EPA TEST predictions
+
+Predicted values are not measurements. They are kept in their own table, every
+row records `evidence_class` as `predicted`, and no prediction ever enters a
+measured endpoint median, the experimental coverage, or the comparison
+records.
+
+This stage reads the predictions the provider has already stored. It does not
+post a SMILES or an InChIKey to any service, and it provides no function that
+runs a model on a novel structure. Predicting a compound that the provider has
+no stored prediction for would need a separate integration with the standalone
+TEST service, and that is a different piece of work with its own validation
+and its own versioning. Until that exists, the honest answer for an
+unsupported compound is that no prediction is available, not a fabricated one.
+
+Only the records the source attributes to a TEST model are kept, and the
+applicability domain method, value, conclusion, and reasoning travel with the
+prediction, so a prediction the source places outside the model's domain stays
+visible. A missing prediction is absent, and a missing value is null; neither
+is ever recorded as zero.
+
+The predictions are read from the cached predicted-property response, so
+re-running this stage costs no request.

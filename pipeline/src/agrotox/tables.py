@@ -328,6 +328,33 @@ EPA_PROPERTY_COVERAGE_SCHEMA = {
     "distinct_sources": pl.Int64,
 }
 
+EPA_TEST_SCHEMA = {
+    "compound_id": pl.String,
+    "dtxsid": pl.String,
+    "model_name": pl.String,
+    "model_id": pl.Int64,
+    "endpoint": pl.String,
+    "predicted_value": pl.Float64,
+    "predicted_value_text": pl.String,
+    "predicted_unit": pl.String,
+    "ad_method": pl.String,
+    "ad_value": pl.Float64,
+    "ad_conclusion": pl.String,
+    "ad_reasoning": pl.String,
+    "has_qmrf": pl.Boolean,
+    "qmrf_url": pl.String,
+    "evidence_class": pl.String,
+    "retrieved_at": pl.String,
+}
+
+EPA_TEST_COVERAGE_SCHEMA = {
+    "compound_id": pl.String,
+    "dtxsid": pl.String,
+    "predictions": pl.Int64,
+    "models": pl.Int64,
+    "outside_applicability_domain": pl.Int64,
+}
+
 
 def compound_table(rows: Iterable[Compound]) -> pl.DataFrame:
     """Construct a typed compound table, including empty and all-null columns."""

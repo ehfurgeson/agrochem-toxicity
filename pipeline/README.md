@@ -730,3 +730,31 @@ properties, measured properties, calculated properties, and distinct sources
 for each compound.
 
 Run the focused checks with `uv run pytest tests/test_epa_properties.py -q`.
+
+## EPA TEST predictions
+
+`agrotox.epa_test.fetch_test_predictions(root, crosswalk, client)` reads the
+TEST predictions the provider has already stored for the approved identities,
+and returns the prediction table and its coverage.
+
+This stage never predicts a new molecule. It does not post a SMILES or an
+InChIKey anywhere, and there is no function that runs a model on a novel
+structure. The only input is a stored prediction for a compound whose EPA
+identity is already approved, and the cached predicted-property response is
+reused when there is one.
+
+`agrotox.epa_test.parse_test_predictions(records, compound_id, retrieved_at)`
+keeps only the records the source attributes to a TEST model, and keeps the
+model name and identifier, the endpoint, the predicted value and its unit, the
+applicability domain method, value, conclusion, and reasoning, and the quality
+reference. Every row records `evidence_class` as `predicted`.
+
+`agrotox.epa_test.prediction_coverage(predictions)` reports the number of
+predictions, the number of distinct models, and the number of predictions the
+source places outside the model's applicability domain.
+
+A prediction is never included in a measured endpoint median or in the
+experimental coverage. A compound with no stored prediction has none, and that
+absence is never recorded as a value of zero.
+
+Run the focused checks with `uv run pytest tests/test_epa_test.py -q`.
