@@ -19,19 +19,43 @@ from .units import duration_hours, normalize_unit
 
 # The source's organism categories are mapped to the pipeline's vocabulary.
 # An unmapped category stays null, and the original text is kept.
+# The source names its organism categories in the plural, and a single value may
+# arrive with either form, so both are accepted. An unmapped category stays
+# null and the original text is kept in the hazard table.
 ORGANISM_GROUPS = {
-    "mammal": "mammal",
-    "fish": "fish",
+    "mammal": "mammal", "mammals": "mammal",
+    "fish": "fish", "fishes": "fish",
     "aquatic invertebrate": "aquatic_invertebrate",
-    "algae": "algae",
-    "plant": "plant",
-    "bird": "bird",
-    "amphibian": "amphibian",
-    "reptile": "reptile",
-    "invertebrate": "invertebrate",
+    "aquatic invertebrates": "aquatic_invertebrate",
+    "algae": "algae", "algae ": "algae",
+    "plant": "plant", "plants": "plant",
+    "bird": "bird", "birds": "bird",
+    "amphibian": "amphibian", "amphibians": "amphibian",
+    "reptile": "reptile", "reptiles": "reptile",
+    "invertebrate": "invertebrate", "invertebrates": "invertebrate",
 }
+# The source marks a record as experimental, as not experimental, or as
+# undetermined. Only the first is a measured observation.
+EXPERIMENTAL = "experimental"
 # The endpoints the existing unit and comparison rules understand.
 SUPPORTED_ENDPOINTS = {"LD50", "LC50", "EC50"}
+
+
+def _duration_hours(value: float | None, unit: str | None) -> float | None:
+    """Return the duration in hours, or unknown when the source has no duration.
+
+    The source uses a negative sentinel and a placeholder unit for a missing
+    duration, and it may report a unit the pipeline does not convert. None of
+    those is an error: the duration is simply unknown.
+    """
+    if value is None or value <= 0:
+        return None
+    if unit is None or not unit.strip() or unit.strip() == "-":
+        return None
+    try:
+        return duration_hours(value, unit)
+    except (TypeError, ValueError):
+        return None
 
 
 def _text(value: Any) -> str | None:
@@ -115,7 +139,7 @@ def hazard_coverage(hazards: pl.DataFrame) -> pl.DataFrame:
         hazards.group_by("compound_id", "dtxsid", maintain_order = True)
         .agg(
             pl.len().cast(pl.Int64).alias("records"),
-            (pl.col("experimental_record") == "Y").sum().cast(pl.Int64)
+            (pl.col("experimental_record") == EXPERIMENTAL).sum().cast(pl.Int64)
             .alias("experimental_records"),
             pl.col("toxval_type").drop_nulls().n_unique().cast(pl.Int64)
             .alias("distinct_endpoints"),
@@ -149,9 +173,7 @@ def as_comparison_input(hazards: pl.DataFrame) -> pl.DataFrame:
         if unit is None or factor is None:
             continue
         group = ORGANISM_GROUPS.get((record["species_supercategory"] or "").casefold())
-        hours = duration_hours(
-            record["study_duration_value"], record["study_duration_units"]
-        )
+        hours = _duration_hours(record["study_duration_value"], record["study_duration_units"])
         rows.append({
             "compound_id": record["compound_id"],
             "endpoint": endpoint,

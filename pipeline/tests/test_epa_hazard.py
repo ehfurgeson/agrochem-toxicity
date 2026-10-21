@@ -48,7 +48,7 @@ def record(**overrides):
         "exposureForm": "Whole",
         "media": "",
         "toxicologicalEffect": "Mortality",
-        "experimentalRecord": "Y",
+        "experimentalRecord": "experimental",
         "quality": "Acceptable",
         "qcCategory": "Complete",
         "guideline": "OECD 401",
@@ -90,14 +90,19 @@ def test_a_hazard_record_keeps_its_context_and_provenance():
     assert row["latin_name"] == "Rattus norvegicus"
     assert row["exposure_route"] == "Oral"
     assert row["study_duration_value"] == 14.0
-    assert row["experimental_record"] == "Y"
+    assert row["experimental_record"] == "experimental"
     assert row["reference"] == "Ref-1"
     assert row["doi"] == "10.1000/example"
 
 
 def test_a_predicted_record_is_kept_and_marked():
-    rows = parse_toxval([record(experimentalRecord = "N")], "PUBCHEM:1", "now")
-    assert rows[0]["experimental_record"] == "N"
+    rows = parse_toxval([record(experimentalRecord = "not experimental")], "PUBCHEM:1", "now")
+    assert rows[0]["experimental_record"] == "not experimental"
+
+
+def test_the_experimental_marking_follows_the_source_wording():
+    rows = parse_toxval([record(experimentalRecord = "experimental")], "PUBCHEM:1", "now")
+    assert rows[0]["experimental_record"] == "experimental"
 
 
 def test_a_missing_value_stays_null():
@@ -114,11 +119,11 @@ def test_coverage_counts_records_endpoints_species_and_references():
     hazards = hazard_table(parse_toxval([
         record(), record(toxvalType = "LC50", toxvalNumeric = 10.0, toxvalUnits = "mg/L",
                          latinName = "Oncorhynchus mykiss"),
-        record(longRef = "Ref-2"),
+        record(longRef = "Ref-2", experimentalRecord = "not experimental"),
     ], "PUBCHEM:1", "now"))
     coverage = hazard_coverage(hazards)
     assert coverage["records"].to_list() == [3]
-    assert coverage["experimental_records"].to_list() == [3]
+    assert coverage["experimental_records"].to_list() == [2]
     assert coverage["distinct_endpoints"].to_list() == [2]
     assert coverage["distinct_species"].to_list() == [2]
     assert coverage["distinct_references"].to_list() == [2]
@@ -136,6 +141,31 @@ def test_a_matching_record_becomes_comparison_input():
     assert row["unit_standardized"] == "mg/kg"
     assert row["value_standardized"] == 5000.0
     assert row["parse_status"] == "complete"
+
+
+def test_a_missing_duration_sentinel_leaves_the_duration_unknown():
+    hazards = hazard_table(parse_toxval([
+        record(studyDurationValue = -999.0, studyDurationUnits = "-"),
+    ], "PUBCHEM:1", "now"))
+    comparison = as_comparison_input(hazards)
+    assert comparison.height == 1
+    assert comparison["duration_hours"].to_list() == [None]
+
+
+def test_an_unconvertible_duration_leaves_the_duration_unknown():
+    hazards = hazard_table(parse_toxval([
+        record(studyDurationValue = 2.0, studyDurationUnits = "years"),
+    ], "PUBCHEM:1", "now"))
+    comparison = as_comparison_input(hazards)
+    assert comparison["duration_hours"].to_list() == [None]
+
+
+def test_the_plural_organism_category_is_mapped():
+    hazards = hazard_table(parse_toxval([
+        record(speciesSupercategory = "Mammals"),
+    ], "PUBCHEM:1", "now"))
+    comparison = as_comparison_input(hazards)
+    assert comparison["organism_group"].to_list() == ["mammal"]
 
 
 def test_an_incompatible_unit_stays_outside_the_comparison():

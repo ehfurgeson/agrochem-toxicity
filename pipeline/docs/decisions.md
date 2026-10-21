@@ -660,9 +660,16 @@ nothing is silently dropped and nothing is silently reinterpreted.
 
 The duration is converted to hours through the same validated helper the
 normalization stage uses, and an unsupported duration unit leaves the duration
-unknown rather than assuming one. The organism category is mapped to the
-pipeline's vocabulary, and an unmapped category stays null while the original
-text is kept.
+unknown rather than assuming one. The source marks a missing duration with a
+negative sentinel and a placeholder unit, so a missing duration is unknown and
+is never an error. The organism category is mapped to the pipeline's
+vocabulary, including the plural forms the source uses, and an unmapped
+category stays null while the original text is kept.
+
+A record states whether it is experimental, not experimental, or
+undetermined. Only the first is a measured observation, and the three states
+are counted separately, so an undetermined record is never presented as a
+measurement.
 
 Only an approved DTXSID is retrieved, so a compound awaiting identity review
 never receives another substance's hazard evidence. Cached responses are

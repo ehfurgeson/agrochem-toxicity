@@ -703,7 +703,10 @@ itself.
 pipeline's comparison contract. Only LD50, LC50, and EC50 are mapped, and only
 when the unit converts cleanly through the existing unit rules. A record with
 an incompatible unit or an unsupported endpoint stays outside the comparison,
-where it remains inspectable in the hazard table.
+where it remains inspectable in the hazard table. The source marks a record as
+`experimental`, `not experimental`, or `undetermined`, and the duration is
+often absent: a negative sentinel or a unit the pipeline does not convert
+leaves the duration unknown rather than failing.
 
 `agrotox.epa_hazard.hazard_coverage(hazards)` reports the number of records,
 experimental records, distinct endpoints, distinct species, and distinct
