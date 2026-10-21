@@ -592,6 +592,15 @@ The same substance can be found by more than one search. It is recorded once,
 described by its strongest evidence, so a substance found by both InChIKey and
 name is not mistaken for two ambiguous candidates.
 
+The structure comparison uses the candidate's own chemical record, not the
+search response. The search response identifies the candidate but does not
+carry its structure, so comparing against it would approve a candidate whose
+InChIKey was never seen. A candidate whose record cannot be read keeps a null
+structure and is never approved. The provider's near-miss suggestions are kept
+for a search that found nothing, because they usually name the alternative
+structure of the same compound, which is exactly the case a reviewer needs to
+see.
+
 The EPA API key travels in a request header only. It is never written to a
 cached response, a URL, a log, or an error message, and the cached envelope
 records the search term, the path, the retrieval time, and the response

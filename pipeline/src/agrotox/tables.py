@@ -165,8 +165,15 @@ EPA_IDENTITY_CANDIDATE_SCHEMA = {
     "casrn": pl.String,
     "inchikey": pl.String,
     "smiles": pl.String,
+    "inchi": pl.String,
+    "molecular_formula": pl.String,
+    "molecular_weight": pl.Float64,
+    "total_assays": pl.Int64,
+    "active_assays": pl.Int64,
+    "detail_status": pl.String,
     "rank": pl.Int64,
     "match_strength": pl.String,
+    "provider_suggestions": pl.List(pl.String),
 }
 
 EPA_IDENTITY_CROSSWALK_SCHEMA = {

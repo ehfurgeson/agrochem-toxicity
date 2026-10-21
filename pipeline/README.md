@@ -622,7 +622,10 @@ Run the focused checks with `uv run pytest tests/test_workflow.py -q`.
 It sends the API key in a request header only, so the key never appears in a
 URL, a cached snapshot, or an error message. Construction performs no request,
 and the client needs `COMPTOX_API_KEY` in the environment or an explicit
-`api_key` argument before it can be used.
+`api_key` argument before it can be used. The exact-search endpoint documents
+its 400 response as "data not found", so a term with no match is an empty
+result and not an error; the near-miss identifiers the provider offers with it
+are returned alongside the result.
 
 `agrotox.epa_identity.resolve_identities(root, compounds, client)` searches EPA
 for every selected compound, reusing any cached search, and returns the
@@ -631,7 +634,11 @@ first and by its preferred name afterwards.
 
 `agrotox.epa_identity.identity_candidates(compounds, evidence)` keeps every
 candidate with its identifiers and the strength of its match: `exact_structure`,
-`connectivity_only`, `name_only`, or `none`.
+`connectivity_only`, `name_only`, or `none`. The strength compares the
+compound's InChIKey with the candidate's own chemical record, because the
+search response does not carry a structure. The candidate row keeps that
+record's formula, structure, and assay counts, and the provider's near-miss
+suggestions are kept for a search that found nothing.
 `agrotox.epa_identity.identity_crosswalk(compounds, candidates)` gives each
 compound one status: `approved`, `unresolved`, or `needs_review`, with the
 reason and the number of candidates. Only a single candidate with the same

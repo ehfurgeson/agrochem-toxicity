@@ -4,13 +4,20 @@ import math
 import os
 import time
 from collections.abc import Callable, Mapping
-from typing import Any, Protocol
+from typing import Any, NamedTuple, Protocol
 from urllib.parse import quote
 
 import requests
 
 CTX_API = "https://comptox.epa.gov/ctx-api"
 API_KEY_ENVIRONMENT = "COMPTOX_API_KEY"
+
+
+class SearchResult(NamedTuple):
+    """The candidates of one exact search and the provider's near misses."""
+
+    candidates: list[dict[str, Any]]
+    suggestions: list[str]
 
 
 class HTTPResponse(Protocol):
@@ -22,6 +29,20 @@ class HTTPResponse(Protocol):
     def raise_for_status(self) -> None: ...
 
     def json(self) -> Any: ...
+
+
+def _suggestions(response: HTTPResponse) -> list[str]:
+    """Read the near-miss identifiers the provider offers for a failed search."""
+    try:
+        payload = response.json()
+    except ValueError:
+        return []
+    if not isinstance(payload, dict):
+        return []
+    suggestions = payload.get("suggestions")
+    if not isinstance(suggestions, list):
+        return []
+    return [item for item in suggestions if isinstance(item, str)]
 
 
 class HTTPClient(Protocol):
@@ -112,21 +133,38 @@ class ComptoxClient:
             )
         return response.json()
 
-    def search_equal(self, term: str) -> list[dict[str, Any]]:
+    def search_equal(self, term: str) -> SearchResult:
         """Return the chemicals whose identifier equals the supplied term.
 
         The term may be a chemical name, DTXSID, DTXCID, CAS Registry Number,
-        or InChIKey. An empty result is an empty list, not an error.
+        or InChIKey. This endpoint documents its 400 response as "data not
+        found", so a term with no match is an empty result rather than an
+        error. The provider's near-miss suggestions are kept, because they
+        often name the alternative structure of the same compound.
         """
         if not isinstance(term, str) or not term.strip():
             raise ValueError("An EPA search term must be a nonempty string")
-        payload = self._get(f"/chemical/search/equal/{quote(term.strip(), safe = '')}")
-        if payload is None:
-            return []
+        response = self._request(
+            f"{CTX_API}/chemical/search/equal/{quote(term.strip(), safe = '')}"
+        )
+        if response.status_code == 400:
+            return SearchResult(candidates = [], suggestions = _suggestions(response))
+        if response.status_code == 404:
+            return SearchResult(candidates = [], suggestions = [])
+        response.raise_for_status()
+        if response.status_code != 200:
+            raise requests.HTTPError(
+                f"Unexpected CompTox HTTP {response.status_code}", response = response,
+            )
+        payload = response.json()
         if not isinstance(payload, list):
             # Malformed source data follows the adapter's ValueError contract.
             raise ValueError("Expected a list of EPA chemical search results")  # noqa: TRY004
-        return [item for item in payload if isinstance(item, dict)]
+        return SearchResult(
+            candidates = [item for item in payload if isinstance(item, dict)],
+            suggestions = [],
+        )
+
 
     def bioactivity(self, dtxsid: str) -> list[dict[str, Any]]:
         """Return the in-vitro bioactivity records for one substance.

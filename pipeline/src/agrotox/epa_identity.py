@@ -8,7 +8,7 @@ from typing import Any
 
 import polars as pl
 
-from .storage import epa_search_path, write_json
+from .storage import epa_detail_path, epa_search_path, write_json
 from .tables import (
     EPA_IDENTITY_CANDIDATE_SCHEMA,
     EPA_IDENTITY_CROSSWALK_SCHEMA,
@@ -85,10 +85,13 @@ def identity_candidates(
     for entry in evidence:
         inchikey = entry.get("inchikey")
         for search in entry.get("searches", []):
+            found_in_search = 0
             for candidate in search.get("candidates", []):
                 if not isinstance(candidate, dict):
                     continue
-                candidate_inchikey = candidate.get("inchikey")
+                found_in_search += 1
+                detail = candidate.get("detail") or {}
+                candidate_inchikey = detail.get("inchikey")
                 if not isinstance(candidate_inchikey, str) or not candidate_inchikey.strip():
                     candidate_inchikey = None
                     strength = NAME_ONLY if search.get("search_basis") == "name" else NO_MATCH
@@ -104,9 +107,16 @@ def identity_candidates(
                     "preferred_name": candidate.get("preferredName"),
                     "casrn": candidate.get("casrn"),
                     "inchikey": candidate_inchikey,
-                    "smiles": candidate.get("smiles"),
+                    "smiles": detail.get("smiles") or candidate.get("smiles"),
+                    "inchi": detail.get("inchiString"),
+                    "molecular_formula": detail.get("molFormula"),
+                    "molecular_weight": detail.get("averageMass"),
+                    "total_assays": detail.get("totalAssays"),
+                    "active_assays": detail.get("activeAssays"),
+                    "detail_status": "resolved" if detail else "unavailable",
                     "rank": candidate.get("rank"),
                     "match_strength": strength,
+                    "provider_suggestions": search.get("suggestions", []),
                 }
                 # The same substance can be found by more than one search. It is
                 # one candidate, described by its strongest evidence.
@@ -116,6 +126,32 @@ def identity_candidates(
                     strongest[strength] > strongest[existing["match_strength"]]
                 ):
                     rows[key] = row
+    # A search that found nothing still carries the provider's near misses, so
+    # a reviewer can see which alternative structure the provider offered.
+    for entry in evidence:
+        for search in entry.get("searches", []):
+            if search.get("candidates"):
+                continue
+            rows[(entry["compound_id"], f"search:{search.get('search_term')}")] = {
+                "compound_id": entry["compound_id"],
+                "pubchem_cid": entry.get("pubchem_cid"),
+                "search_basis": search.get("search_basis"),
+                "search_term": search.get("search_term"),
+                "dtxsid": None,
+                "preferred_name": None,
+                "casrn": None,
+                "inchikey": None,
+                "smiles": None,
+                "inchi": None,
+                "molecular_formula": None,
+                "molecular_weight": None,
+                "total_assays": None,
+                "active_assays": None,
+                "detail_status": "unavailable",
+                "rank": None,
+                "match_strength": NO_MATCH,
+                "provider_suggestions": search.get("suggestions", []),
+            }
     ordered = sorted(
         rows.values(),
         key = lambda row: (row["compound_id"], row["search_basis"], row["search_term"],
@@ -172,7 +208,9 @@ def identity_crosswalk(
             "status": status,
             "match_strength": strength,
             "inchikey": compound.get("inchikey"),
-            "candidate_count": len(found),
+            "candidate_count": sum(
+                1 for row in found if isinstance(row.get("dtxsid"), str)
+            ),
             "reason": reason,
         })
     return frame_from_rows(rows, EPA_IDENTITY_CROSSWALK_SCHEMA)
@@ -208,6 +246,37 @@ def _store_search(
     })
 
 
+def _read_cached(path: Path) -> Any:
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding = "utf-8")).get("response")
+
+
+def candidate_detail(root: Path, dtxsid: str, client: Any) -> dict[str, Any] | None:
+    """Return the candidate's own chemical record, reusing the cache.
+
+    The search response does not carry the candidate's structure, so the
+    structure comparison needs this record. A candidate whose record cannot be
+    read keeps a null structure and is never approved.
+    """
+    if not isinstance(dtxsid, str) or not dtxsid.strip():
+        return None
+    path = epa_detail_path(root, dtxsid.strip())
+    cached = _read_cached(path)
+    if cached is None:
+        cached = client.details(dtxsid.strip())
+        if cached is not None:
+            write_json(path, {
+                "dtxsid": dtxsid.strip(),
+                "provider": "EPA CompTox",
+                "retrieved_at": datetime.now(UTC).isoformat(),
+                "url": f"/chemical/detail/search/by-dtxsid/{dtxsid.strip()}",
+                "status": 200,
+                "response": cached,
+            })
+    return cached
+
+
 def resolve_identities(
     root: Path, compounds: pl.DataFrame, client: Any,
 ) -> tuple[pl.DataFrame, pl.DataFrame]:
@@ -223,11 +292,29 @@ def resolve_identities(
         searches = []
         for plan in search_plan(compound):
             term = plan["search_term"]
-            candidates = _cached_search(root, term)
-            if candidates is None:
-                candidates = client.search_equal(term)
-                _store_search(root, term, plan["search_basis"], candidates)
-            searches.append({**plan, "candidates": candidates})
+            path = epa_search_path(root, term)
+            cached = _read_cached(path)
+            if cached is None:
+                result = client.search_equal(term)
+                cached = {"candidates": result.candidates, "suggestions": result.suggestions}
+                write_json(path, {
+                    "search_term": term,
+                    "search_basis": plan["search_basis"],
+                    "provider": "EPA CompTox",
+                    "retrieved_at": datetime.now(UTC).isoformat(),
+                    "url": f"/chemical/search/equal/{term}",
+                    "status": 200,
+                    "response": cached,
+                })
+            candidates = []
+            for candidate in cached.get("candidates", []):
+                detail = candidate_detail(root, candidate.get("dtxsid"), client)
+                candidates.append({**candidate, "detail": detail})
+            searches.append({
+                **plan,
+                "candidates": candidates,
+                "suggestions": cached.get("suggestions", []),
+            })
         evidence.append({
             "compound_id": compound["compound_id"],
             "pubchem_cid": compound.get("pubchem_cid"),
