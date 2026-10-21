@@ -566,3 +566,34 @@ alias remains in the compound universe as an unresolved identity, which keeps
 it in the denominators while the evidence tables stay empty for it. Cached
 records outside the selection never enter the output, and adding an alias for
 an already selected compound does not add a compound or an annotation.
+
+## EPA identity crosswalk
+
+A PubChem compound and an EPA substance are different records of the same
+thing. The PubChem CID remains the internal compound key, and a DTXSID is an
+external identifier that is only attached when the match is defensible.
+
+A match is approved only when exactly one EPA candidate has the same full
+InChIKey as the compound. A candidate that shares the connection layer of the
+InChIKey but not the full key differs in stereochemistry, tautomer, or
+protonation; a candidate with a different connection layer is a different
+substance, such as a salt or an ester. Both are recorded and both are sent to
+review. A candidate found by name alone is never approved, because a shared
+name is not evidence of a shared structure.
+
+Ambiguity is never resolved by choosing the first or the highest ranked
+candidate. Several candidates with the same full InChIKey, a connectivity-only
+match, and a name-only match all produce `needs_review`, and the candidate
+evidence is kept so a reviewer can decide. A compound with no defensible
+candidate stays `unresolved`, and a compound whose PubChem identity is itself
+unresolved stays unresolved without a search.
+
+The same substance can be found by more than one search. It is recorded once,
+described by its strongest evidence, so a substance found by both InChIKey and
+name is not mistaken for two ambiguous candidates.
+
+The EPA API key travels in a request header only. It is never written to a
+cached response, a URL, a log, or an error message, and the cached envelope
+records the search term, the path, the retrieval time, and the response
+status. Cached searches are reused, so a rerun makes no request for a term that
+was already retrieved, and the crosswalk can be rebuilt entirely offline.

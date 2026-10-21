@@ -615,3 +615,32 @@ as an unresolved identity, so the denominators keep it while the evidence
 tables stay empty for it. Unselected cached records never enter the output.
 
 Run the focused checks with `uv run pytest tests/test_workflow.py -q`.
+
+## EPA compound identity
+
+`agrotox.sources.comptox.ComptoxClient` reads EPA CompTox chemical records.
+It sends the API key in a request header only, so the key never appears in a
+URL, a cached snapshot, or an error message. Construction performs no request,
+and the client needs `COMPTOX_API_KEY` in the environment or an explicit
+`api_key` argument before it can be used.
+
+`agrotox.epa_identity.resolve_identities(root, compounds, client)` searches EPA
+for every selected compound, reusing any cached search, and returns the
+candidate table and the crosswalk. A compound is searched by its full InChIKey
+first and by its preferred name afterwards.
+
+`agrotox.epa_identity.identity_candidates(compounds, evidence)` keeps every
+candidate with its identifiers and the strength of its match: `exact_structure`,
+`connectivity_only`, `name_only`, or `none`.
+`agrotox.epa_identity.identity_crosswalk(compounds, candidates)` gives each
+compound one status: `approved`, `unresolved`, or `needs_review`, with the
+reason and the number of candidates. Only a single candidate with the same
+full InChIKey is approved. `agrotox.epa_identity.identity_review_queue` returns
+the rows that need a human decision.
+
+The PubChem CID stays the internal compound key. A DTXSID is an external
+resolved identifier, and an unresolved or ambiguous mapping never triggers
+downstream retrieval. The raw EPA responses are cached under
+`raw/comptox/chemical/search/` and can rebuild the crosswalk offline.
+
+Run the focused checks with `uv run pytest tests/test_epa_identity.py -q`.

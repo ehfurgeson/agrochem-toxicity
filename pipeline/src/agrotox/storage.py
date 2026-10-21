@@ -34,6 +34,21 @@ def compound_path(
     return root / "raw" / "pubchem" / str(cid) / f"{component}.json"
 
 
+def epa_search_path(root: Path, term: str) -> Path:
+    """Locate a cached EPA chemical search by term without creating anything."""
+    if not isinstance(term, str) or not term.strip():
+        raise ValueError("An EPA search term must be a nonempty string")
+    digest = hashlib.sha256(term.strip().encode("utf-8")).hexdigest()
+    return root / "raw" / "comptox" / "chemical" / "search" / f"{digest}.json"
+
+
+def epa_detail_path(root: Path, dtxsid: str) -> Path:
+    """Locate a cached EPA chemical detail record without creating anything."""
+    if not isinstance(dtxsid, str) or not dtxsid.strip():
+        raise ValueError("A DTXSID must be a nonempty string")
+    return root / "raw" / "comptox" / "chemical" / "detail" / f"{dtxsid.strip()}.json"
+
+
 def write_json(path: Path, payload: dict[str, Any]) -> None:
     """Publish UTF-8 JSON by replacing the destination with a complete sibling.
 

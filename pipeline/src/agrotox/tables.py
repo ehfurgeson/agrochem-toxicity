@@ -155,6 +155,32 @@ AUDIT_SCHEMA = {
 
 REVIEW_QUEUE_SCHEMA = MEASUREMENT_SCHEMA
 
+EPA_IDENTITY_CANDIDATE_SCHEMA = {
+    "compound_id": pl.String,
+    "pubchem_cid": pl.Int64,
+    "search_basis": pl.String,
+    "search_term": pl.String,
+    "dtxsid": pl.String,
+    "preferred_name": pl.String,
+    "casrn": pl.String,
+    "inchikey": pl.String,
+    "smiles": pl.String,
+    "rank": pl.Int64,
+    "match_strength": pl.String,
+}
+
+EPA_IDENTITY_CROSSWALK_SCHEMA = {
+    "compound_id": pl.String,
+    "pubchem_cid": pl.Int64,
+    "input_queries": pl.List(pl.String),
+    "dtxsid": pl.String,
+    "status": pl.String,
+    "match_strength": pl.String,
+    "inchikey": pl.String,
+    "candidate_count": pl.Int64,
+    "reason": pl.String,
+}
+
 
 def compound_table(rows: Iterable[Compound]) -> pl.DataFrame:
     """Construct a typed compound table, including empty and all-null columns."""
