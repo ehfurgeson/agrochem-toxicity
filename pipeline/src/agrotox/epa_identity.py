@@ -294,6 +294,9 @@ def resolve_identities(
             term = plan["search_term"]
             path = epa_search_path(root, term)
             cached = _read_cached(path)
+            if not isinstance(cached, dict) or "candidates" not in cached:
+                # A cache written in an older format is refetched rather than read.
+                cached = None
             if cached is None:
                 result = client.search_equal(term)
                 cached = {"candidates": result.candidates, "suggestions": result.suggestions}
