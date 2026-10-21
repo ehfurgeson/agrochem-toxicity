@@ -18,6 +18,7 @@ SOURCE_RELEASE = "comptox-bioactivity-api"
 EXPERIMENTAL = "experimental"
 ASSAY_FIT = "assay_fit"
 INACTIVE = "inactive"
+# A hit call of exactly zero is neither an active nor an inactive curve.
 
 _ASSAY_FIELDS = {
     "aeid": "aeid",
@@ -45,6 +46,7 @@ _DATA_FIELDS = {
     "respMin": "response_min",
     "respMax": "response_max",
     "modl": "model",
+    "modelType": "model_type",
     "fitc": "fit_category",
     "nconc": "n_concentrations",
     "nrep": "n_replicates",
@@ -109,7 +111,7 @@ def parse_bioactivity(
             row["aid"] = _integer(record.get("aid"))
         for source, target in _DATA_FIELDS.items():
             value = record.get(source)
-            if target in {"fit_category", "n_concentrations", "n_points"}:
+            if target in {"fit_category", "n_concentrations", "n_points", "model_type"}:
                 row[target] = _integer(value)
             elif target in {"n_replicates"}:
                 row[target] = _number(value)
@@ -117,7 +119,13 @@ def parse_bioactivity(
                 row[target] = _text(value)
             else:
                 row[target] = _number(value)
-        row["measurement_kind"] = INACTIVE if row.get("hit_call") == 0 else ASSAY_FIT
+        hit_call = row.get("hit_call")
+        # The hit call is a continuous value: a positive call is an active
+        # curve, a negative call is an inactive one, and a call of exactly zero
+        # is neither.
+        row["measurement_kind"] = (
+            INACTIVE if hit_call is not None and hit_call < 0 else ASSAY_FIT
+        )
         row["evidence_class"] = EXPERIMENTAL
         row["source_release"] = SOURCE_RELEASE
         row["retrieved_at"] = retrieved_at
@@ -139,7 +147,8 @@ def toxcast_coverage(assays: pl.DataFrame) -> pl.DataFrame:
         .agg(
             pl.col("aeid").n_unique().cast(pl.Int64).alias("assays_with_result"),
             pl.col("hit_call").gt(0).sum().cast(pl.Int64).alias("assays_with_hit"),
-            pl.col("hit_call").eq(0).sum().cast(pl.Int64).alias("assays_inactive"),
+            pl.col("hit_call").lt(0).sum().cast(pl.Int64).alias("assays_inactive"),
+            pl.col("hit_call").eq(0).sum().cast(pl.Int64).alias("assays_inconclusive"),
             pl.col("intended_target_family").drop_nulls().n_unique().cast(pl.Int64)
             .alias("distinct_targets"),
         )

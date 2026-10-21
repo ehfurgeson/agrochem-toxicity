@@ -95,10 +95,18 @@ def test_assay_evidence_keeps_the_source_fields():
 
 
 def test_an_inactive_result_is_kept_and_marked():
-    rows = parse_bioactivity([record(hitc = 0, actp = None)], "PUBCHEM:1",
+    # The hit call is continuous: a negative call is an inactive curve.
+    rows = parse_bioactivity([record(hitc = -0.87, actp = None)], "PUBCHEM:1",
                               "DTXSID7020182", {12345: ANNOTATION}, "2026-01-01T00:00:00Z")
     assert rows[0]["measurement_kind"] == INACTIVE
     assert rows[0]["activity_value"] is None
+    assert rows[0]["hit_call"] == -0.87
+
+
+def test_a_zero_hit_call_is_neither_active_nor_inactive():
+    rows = parse_bioactivity([record(hitc = 0.0)], "PUBCHEM:1", "DTXSID7020182",
+                              {12345: ANNOTATION}, "2026-01-01T00:00:00Z")
+    assert rows[0]["measurement_kind"] != INACTIVE
 
 
 def test_missing_and_nonfinite_metrics_become_null():
@@ -119,6 +127,21 @@ def test_several_assays_for_one_chemical_are_kept():
     coverage = toxcast_coverage(assays)
     assert coverage["assays_with_result"].to_list() == [2]
     assert coverage["assays_with_hit"].to_list() == [2]
+    assert coverage["assays_inactive"].to_list() == [0]
+
+
+def test_the_coverage_separates_active_inactive_and_inconclusive():
+    rows = parse_bioactivity([
+        record(aeid = 1, hitc = 3.4),
+        record(aeid = 2, hitc = -0.87),
+        record(aeid = 3, hitc = 0.0),
+    ], "PUBCHEM:1", "DTXSID7020182", {1: ANNOTATION, 2: ANNOTATION, 3: ANNOTATION},
+        "2026-01-01T00:00:00Z")
+    coverage = toxcast_coverage(toxcast_assays(rows))
+    assert coverage["assays_with_result"].to_list() == [3]
+    assert coverage["assays_with_hit"].to_list() == [1]
+    assert coverage["assays_inactive"].to_list() == [1]
+    assert coverage["assays_inconclusive"].to_list() == [1]
 
 
 def test_an_untested_assay_is_absent_rather_than_inactive():

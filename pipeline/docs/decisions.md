@@ -624,9 +624,11 @@ fabrication.
 
 Absence and inactivity are different states. A substance that was never tested
 in an assay has no row for that assay. A substance that was tested and showed
-no activity keeps its row and is marked `inactive`. The coverage table
-therefore reports assays with a result and assays with a hit separately, and
-neither number is read as safety.
+no activity keeps its row and is marked `inactive`. The hit call is a
+continuous value rather than a count, so a positive call is an active curve, a
+negative call is an inactive one, and a call of exactly zero is neither. The
+coverage table reports those three states separately, and none of them is read
+as safety.
 
 `measurement_kind` distinguishes a fitted assay metric from a directly
 observed endpoint, and `evidence_class` records that the evidence is

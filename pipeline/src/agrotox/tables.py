@@ -214,6 +214,7 @@ TOXCAST_ASSAY_SCHEMA = {
     "response_min": pl.Float64,
     "response_max": pl.Float64,
     "model": pl.String,
+    "model_type": pl.Int64,
     "fit_category": pl.Int64,
     "n_concentrations": pl.Int64,
     "n_replicates": pl.Float64,
@@ -230,6 +231,7 @@ TOXCAST_COVERAGE_SCHEMA = {
     "assays_with_result": pl.Int64,
     "assays_with_hit": pl.Int64,
     "assays_inactive": pl.Int64,
+    "assays_inconclusive": pl.Int64,
     "distinct_targets": pl.Int64,
 }
 

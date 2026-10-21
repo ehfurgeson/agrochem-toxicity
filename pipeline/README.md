@@ -669,15 +669,18 @@ dose, concentration range and unit, response range, model, and fit category.
 
 A substance that was never tested in an assay has no row for it. A substance
 that was tested and showed no activity keeps its row and is marked `inactive`,
-so the two are never confused. `measurement_kind` distinguishes a fitted
-assay metric from a directly observed endpoint, and `evidence_class` records
-that the evidence is experimental. An assay result is never converted into an
-LD50, an LC50, or any other acute toxicity endpoint, and the assays are never
-merged into a single toxicity number.
+so the two are never confused. The hit call is a continuous value: a positive
+call is an active curve, a negative call is an inactive one, and a call of
+exactly zero is neither, and the coverage table counts the three states
+separately. `measurement_kind` distinguishes a fitted assay metric from a
+directly observed endpoint, and `evidence_class` records that the evidence is
+experimental. An assay result is never converted into an LD50, an LC50, or any
+other acute toxicity endpoint, and the assays are never merged into a single
+toxicity number.
 
 `agrotox.toxcast.toxcast_coverage(assays)` reports the number of assays with a
-result, the number with a hit, the number inactive, and the number of distinct
-target families, for each compound.
+result, the number with a hit, the number inactive, the number whose call is
+exactly zero, and the number of distinct target families, for each compound.
 
 Run the focused checks with `uv run pytest tests/test_toxcast.py -q`.
 
