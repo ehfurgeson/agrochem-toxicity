@@ -522,3 +522,27 @@ Empty inputs retain typed columns, and neither input table is modified.
 For a hands-on demonstration, see the [walkthrough](docs/walkthrough.md). It covers
 retrieval, offline inspection, matching evidence, and the seven-chemical
 [candidate review](docs/candidate_review.md), with reproducible commands.
+
+## Comparison records
+
+`agrotox.analysis.comparison_records(measurements, definitions)` returns one
+Polars table of comparable records. Eligibility is shared with
+`agrotox.coverage.matching_expr`, so a record exists only where a configured
+comparison applies.
+
+Records consolidate by comparison, compound, endpoint, species, exposure route,
+duration, standardized unit, qualifier, and the standardized value or bounds.
+Equal values from different studies collapse into one record that keeps
+`support_ids` (unique annotation identifiers), `support_count`, and `supports`,
+a nested list of the original value text and source reference for every
+supporter. Thresholds and ranges keep their own qualifiers and are never
+reclassified as exact values. `organism_group` is not part of the consolidation
+key, because a definition that constrains it already fixes that value.
+
+Consolidation is equal-value consolidation. It is not evidence of independent
+studies, and repeated observations are not removed. Records are ordered by
+definition order and then by the consolidation fields, so the same inputs always
+produce the same rows. Missing required measurement columns and null compound
+identities raise `ValueError`.
+
+Run the focused checks with `uv run pytest tests/test_comparisons.py -q`.

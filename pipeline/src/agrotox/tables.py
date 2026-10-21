@@ -84,6 +84,35 @@ COMPOUND_CONTEXT_SCHEMA = {field: COMPOUND_SCHEMA[field] for field in (
 MEASUREMENT_SCHEMA = {**NORMALIZED_ANNOTATION_SCHEMA, **COMPOUND_CONTEXT_SCHEMA}
 
 
+SUPPORT_SCHEMA = {
+    "annotation_id": pl.String,
+    "value_raw": pl.String,
+    "reference_number": pl.Int64,
+    "source_name": pl.String,
+    "source_url": pl.String,
+    "reference_json": pl.String,
+}
+
+COMPARISON_RECORD_SCHEMA = {
+    "comparison": pl.String,
+    "compound_id": pl.String,
+    "preferred_name": pl.String,
+    "chemical_group": pl.String,
+    "endpoint": pl.String,
+    "species": pl.String,
+    "exposure_route": pl.String,
+    "duration_hours": pl.Float64,
+    "unit_standardized": pl.String,
+    "qualifier": pl.String,
+    "value_standardized": pl.Float64,
+    "value_lower_standardized": pl.Float64,
+    "value_upper_standardized": pl.Float64,
+    "support_ids": pl.List(pl.String),
+    "support_count": pl.Int64,
+    "supports": pl.List(pl.Struct(SUPPORT_SCHEMA)),
+}
+
+
 def compound_table(rows: Iterable[Compound]) -> pl.DataFrame:
     """Construct a typed compound table, including empty and all-null columns."""
     return frame_from_rows(rows, COMPOUND_SCHEMA)

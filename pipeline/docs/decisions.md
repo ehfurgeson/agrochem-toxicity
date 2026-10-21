@@ -462,3 +462,27 @@ before coverage. Measurements outside the universe raise rather than silently
 disappearing. Coverage reports availability of eligible evidence, not independent
 study counts, study quality, or comparative safety. An interval or threshold can
 establish availability without becoming an exact toxicity value.
+
+## Comparison record consolidation
+
+A comparison record is one eligible value in one context. Eligibility is the
+shared matching predicate, so a record cannot exist for a context the
+comparison does not define. Consolidation groups by comparison, compound,
+endpoint, species, exposure route, duration, standardized unit, qualifier, and
+the standardized scalar or bounds. `organism_group` is excluded from the key: a
+definition that constrains it already fixes that value, and splitting on it
+would fragment otherwise equal evidence. Inequalities and ranges keep distinct
+qualifiers. A threshold is never reclassified as an exact value, and a range
+never becomes a scalar.
+
+Consolidation is equal-value consolidation, not study deduplication. Equal
+numbers from different sources become one record with several support
+identifiers. That record does not claim independent studies, and it does not
+discard a repeated observation. Every supporter keeps its annotation identifier,
+original value text, and nested source reference, so a reviewer can trace the
+record back to the saved evidence.
+
+Records are ordered by definition order and then by the consolidation fields,
+with nulls last, so the same inputs always produce the same rows. Missing
+required measurement columns, null compound identities, and invalid policy
+definitions raise `ValueError`.
