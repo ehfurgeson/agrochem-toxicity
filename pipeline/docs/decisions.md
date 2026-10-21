@@ -629,3 +629,35 @@ source is named explicitly as the CompTox bioactivity API rather than
 implying a pinned release. A bulk import of a pinned invitrodb release would
 be a separate source with its own version, and the two must not be silently
 combined.
+
+## EPA hazard evidence
+
+Hazard observations are a different kind of evidence from PubChem annotations.
+An observation is one study result with a full context: the endpoint, the
+species, the route, the duration, the value and its unit, the formulation, and
+the reference. Every field is taken from the record, including whether the
+record is experimental or predicted, which the source states explicitly. A
+record whose value cannot be read keeps a null value; it is not dropped and it
+does not become zero.
+
+The mapping to the pipeline's comparison contract is deliberately narrow. Only
+the three endpoints the existing unit and matching rules understand are
+mapped, and only when the unit converts cleanly and the value is positive. A
+record with an incompatible unit, an unsupported endpoint, or a missing value
+stays outside the comparison and remains inspectable in the hazard table, so
+nothing is silently dropped and nothing is silently reinterpreted.
+
+The duration is converted to hours through the same validated helper the
+normalization stage uses, and an unsupported duration unit leaves the duration
+unknown rather than assuming one. The organism category is mapped to the
+pipeline's vocabulary, and an unmapped category stays null while the original
+text is kept.
+
+Only an approved DTXSID is retrieved, so a compound awaiting identity review
+never receives another substance's hazard evidence. Cached responses are
+reused, and the cache holds the response and its retrieval time, never the API
+key.
+
+Equal values from different studies are not deduplicated here. A hazard record
+is a study observation, and whether two records are independent is a question
+for the analysis stage, not for the parser.

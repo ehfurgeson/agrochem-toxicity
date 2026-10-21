@@ -226,6 +226,75 @@ TOXCAST_COVERAGE_SCHEMA = {
     "distinct_targets": pl.Int64,
 }
 
+EPA_HAZARD_SCHEMA = {
+    "compound_id": pl.String,
+    "dtxsid": pl.String,
+    "toxval_type": pl.String,
+    "toxval_type_definition": pl.String,
+    "human_eco": pl.String,
+    "source": pl.String,
+    "subsource": pl.String,
+    "qualifier": pl.String,
+    "value_numeric": pl.Float64,
+    "value_units": pl.String,
+    "value_numeric_original": pl.Float64,
+    "value_units_original": pl.String,
+    "species_common": pl.String,
+    "latin_name": pl.String,
+    "species_supercategory": pl.String,
+    "exposure_route": pl.String,
+    "exposure_method": pl.String,
+    "exposure_form": pl.String,
+    "media": pl.String,
+    "strain": pl.String,
+    "sex": pl.String,
+    "lifestage": pl.String,
+    "study_type": pl.String,
+    "study_duration_value": pl.Float64,
+    "study_duration_units": pl.String,
+    "study_duration_class": pl.String,
+    "toxicological_effect": pl.String,
+    "experimental_record": pl.String,
+    "quality": pl.String,
+    "qc_category": pl.String,
+    "guideline": pl.String,
+    "reference": pl.String,
+    "doi": pl.String,
+    "title": pl.String,
+    "author": pl.String,
+    "year": pl.String,
+    "source_url": pl.String,
+    "external_source_id": pl.String,
+    "source_hash": pl.String,
+    "retrieved_at": pl.String,
+}
+
+EPA_HAZARD_COVERAGE_SCHEMA = {
+    "compound_id": pl.String,
+    "dtxsid": pl.String,
+    "records": pl.Int64,
+    "experimental_records": pl.Int64,
+    "distinct_endpoints": pl.Int64,
+    "distinct_species": pl.Int64,
+    "distinct_references": pl.Int64,
+}
+
+COMPARISON_INPUT_SCHEMA = {
+    "compound_id": pl.String,
+    "endpoint": pl.String,
+    "species": pl.String,
+    "organism_group": pl.String,
+    "exposure_route": pl.String,
+    "duration_hours": pl.Float64,
+    "unit_standardized": pl.String,
+    "parse_status": pl.String,
+    "formulation_flag": pl.Boolean,
+    "qualifier": pl.String,
+    "value_standardized": pl.Float64,
+    "value_lower_standardized": pl.Float64,
+    "value_upper_standardized": pl.Float64,
+}
+
 
 def compound_table(rows: Iterable[Compound]) -> pl.DataFrame:
     """Construct a typed compound table, including empty and all-null columns."""

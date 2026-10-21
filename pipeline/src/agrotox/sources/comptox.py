@@ -159,6 +159,23 @@ class ComptoxClient:
             raise ValueError("Expected a single EPA assay annotation object")  # noqa: TRY004
         return payload
 
+    def hazard(self, dtxsid: str) -> list[dict[str, Any]]:
+        """Return the hazard observations recorded for one substance.
+
+        Each record is one study observation with its own context: endpoint,
+        species, route, duration, value, and its bibliographic reference. The
+        record also states whether it is experimental or predicted.
+        """
+        if not isinstance(dtxsid, str) or not dtxsid.strip():
+            raise ValueError("A DTXSID must be a nonempty string")
+        payload = self._get(f"/hazard/toxval/search/by-dtxsid/{quote(dtxsid.strip(), safe = '')}")
+        if payload is None:
+            return []
+        if not isinstance(payload, list):
+            # Malformed source data follows the adapter's ValueError contract.
+            raise ValueError("Expected a list of EPA hazard records")  # noqa: TRY004
+        return [item for item in payload if isinstance(item, dict)]
+
     def details(self, dtxsid: str) -> dict[str, Any] | None:
         """Return the chemical record for one DTXSID, or None when absent."""
         if not isinstance(dtxsid, str) or not dtxsid.strip():

@@ -673,3 +673,30 @@ result, the number with a hit, the number inactive, and the number of distinct
 target families, for each compound.
 
 Run the focused checks with `uv run pytest tests/test_toxcast.py -q`.
+
+## EPA experimental hazard
+
+`agrotox.epa_hazard.fetch_hazard(root, crosswalk, client)` retrieves the hazard
+observations of every approved compound and returns three tables: the hazard
+evidence, its coverage, and the comparison input the existing matching rules
+use. Only an approved DTXSID is requested, and a cached response is reused.
+
+`agrotox.epa_hazard.parse_toxval(records, compound_id, retrieved_at)` keeps
+the source fields of each observation: the endpoint and its definition, the
+value and its unit, the qualifier, the species, the exposure route, method,
+form, and medium, the study duration, the study type, the effect, the
+guideline, the quality flags, the bibliographic reference, and whether the
+record is experimental or predicted. That classification comes from the record
+itself.
+
+`agrotox.epa_hazard.as_comparison_input(hazards)` maps the records onto the
+pipeline's comparison contract. Only LD50, LC50, and EC50 are mapped, and only
+when the unit converts cleanly through the existing unit rules. A record with
+an incompatible unit or an unsupported endpoint stays outside the comparison,
+where it remains inspectable in the hazard table.
+
+`agrotox.epa_hazard.hazard_coverage(hazards)` reports the number of records,
+experimental records, distinct endpoints, distinct species, and distinct
+references for each compound.
+
+Run the focused checks with `uv run pytest tests/test_epa_hazard.py -q`.
