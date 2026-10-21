@@ -519,9 +519,9 @@ null IDs, invalid schemas, orphan measurements, and policy names colliding with
 matrix identity columns raise `ValueError`. Reconcile aliases before counting.
 Empty inputs retain typed columns, and neither input table is modified.
 
-For a hands-on demonstration, see the [walkthrough](docs/walkthrough.md). It covers
-retrieval, offline inspection, matching evidence, and the seven-chemical
-[candidate review](docs/candidate_review.md), with reproducible commands.
+For a hands-on demonstration, run the scripts in `examples/`. They cover
+retrieval, offline inspection, and matching evidence, with reproducible
+commands.
 
 ## Comparison records
 
