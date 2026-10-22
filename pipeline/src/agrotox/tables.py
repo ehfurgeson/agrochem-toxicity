@@ -315,6 +315,18 @@ COMPARISON_INPUT_SCHEMA = {
     "value_upper_standardized": pl.Float64,
 }
 
+EPA_HAZARD_AUDIT_SCHEMA = {
+    "compound_id": pl.String,
+    "dtxsid": pl.String,
+    "epa_identity_status": pl.String,
+    "records": pl.Int64,
+    "complete": pl.Int64,
+    "partial": pl.Int64,
+    "failed": pl.Int64,
+    "comparison_records": pl.Int64,
+    "availability_reason": pl.String,
+}
+
 EPA_PROPERTY_SCHEMA = {
     "compound_id": pl.String,
     "dtxsid": pl.String,

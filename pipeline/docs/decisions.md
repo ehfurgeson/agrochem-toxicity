@@ -812,3 +812,20 @@ model, confidence level, or partner result. These missing fields block potency
 summaries under the comparison contract while allowing availability counts.
 NOAEL/LOAEL preserve reported qualifiers rather than acquiring invented bound
 semantics. Source variants such as LOAEL (HEC) remain unsupported for review.
+
+## Source-specific offline EPA analysis
+
+EPA hazard analysis reads only selected approved identity caches, preserving
+the full selected compound universe as its denominator. An unapproved identity
+is a distinct audit state from an approved identity with an explicitly empty
+response. A missing approved cache raises instead of masquerading as an empty
+response. Envelope and record substance identifiers must agree with the
+approved crosswalk. Crosswalk duplicates for selected compounds are rejected.
+
+EPA extraction and review states are source-specific; PubChem section-missing
+and request-pending states cannot explain EPA evidence. Comparison and summary
+rules are shared, with point of departure definitions defaulting to availability
+only. Source tables stay separate: assay bioactivity and TEST predictions are
+not inputs to organism-level hazard comparisons. The workflow rebuilds from
+raw caches, preserves them unchanged, and records hashes for consumed evidence;
+the runnable export example also hashes selection, policies, and implementation.

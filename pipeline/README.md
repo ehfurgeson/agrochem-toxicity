@@ -802,6 +802,45 @@ references for each compound.
 
 Run the focused checks with `uv run pytest tests/test_epa_hazard.py -q`.
 
+## Offline EPA hazard analysis
+
+`agrotox.epa_workflow.build_epa_hazard_offline(root, queries, definitions)`
+returns an `OfflineAnalysis` from selected PubChem identities, the required
+`epa_identity_crosswalk.parquet`, and the raw hazard JSON of selected approved
+DTXSIDs. It makes no requests and changes no input files. It rebuilds normalized
+rows from raw evidence instead of trusting previously saved comparison inputs.
+Selected approved identities require a cached response; missing files raise
+`FileNotFoundError`, and invalid envelopes or mismatched substance identifiers
+raise `ValueError`. Unapproved and unselected hazard caches are not read.
+
+The eleven tables are `compounds`, `hazards`, `annotations`, `measurements`,
+`coverage`, `coverage_by_group`, `comparison_records`, `compound_summary`,
+`group_summary`, `audit`, and `review_queue`. Coverage denominators include
+every selected compound. The EPA-specific audit distinguishes unapproved or
+absent crosswalk identities, empty saved responses, reviewable extraction,
+context mismatches, and matching evidence. It does not reuse PubChem retrieval
+states. Raw-file paths and source JSON accompany review rows; dependency hashes
+cover the selected evidence and crosswalk.
+
+`examples/endpoints.yaml` includes the existing acute policies plus four
+oral mammalian daily-dose point of departure availability policies, covering
+all seven endpoint types. It does not include an algal policy. Run the offline
+example from the repository root:
+
+```bash
+uv run --project pipeline python pipeline/examples/analyze_epa_hazards.py \
+  --data experiments/data --input experiments/data/compounds.csv \
+  --output pipeline/.live-smoke/chronic-endpoints
+```
+
+Omit `--output` to inspect without writing. With an output directory, each table
+is written as Parquet with a dependency-hash metadata sidecar, including input
+selection, policies, and implementation files. These products are separate from
+existing experimental results; regenerate older comparison products before
+using them with the expanded schema.
+
+Run the focused checks with `uv run pytest tests/test_epa_workflow.py -q`.
+
 ## EPA chemical properties
 
 `agrotox.epa_properties.fetch_properties(root, crosswalk, client)` retrieves the

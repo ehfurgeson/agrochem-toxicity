@@ -25,3 +25,35 @@ daphnia_ec50_48h:
   standard_unit: mg/L
   label: Daphnia magna 48-hour EC50 availability
   context_note: Requires explicit matching species and duration.
+mammal_oral_noael_daily:
+  endpoint: NOAEL
+  organism_group: mammal
+  preferred_route: oral
+  standard_unit: mg/kg-day
+  summary_mode: availability
+  label: Mammalian oral daily-dose NOAEL availability
+  context_note: Availability across effects and study durations; no potency median.
+mammal_oral_loael_daily:
+  endpoint: LOAEL
+  organism_group: mammal
+  preferred_route: oral
+  standard_unit: mg/kg-day
+  summary_mode: availability
+  label: Mammalian oral daily-dose LOAEL availability
+  context_note: Availability across effects and study durations; no potency median.
+mammal_oral_bmd_daily:
+  endpoint: BMD
+  organism_group: mammal
+  preferred_route: oral
+  standard_unit: mg/kg-day
+  summary_mode: availability
+  label: Mammalian oral daily-dose BMD availability
+  context_note: Model-derived results; response and model context may be incomplete.
+mammal_oral_bmdl_daily:
+  endpoint: BMDL
+  organism_group: mammal
+  preferred_route: oral
+  standard_unit: mg/kg-day
+  summary_mode: availability
+  label: Mammalian oral daily-dose BMDL availability
+  context_note: Standalone lower bounds are retained without inventing a paired BMD.
