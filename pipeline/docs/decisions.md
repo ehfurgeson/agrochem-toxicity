@@ -829,3 +829,13 @@ only. Source tables stay separate: assay bioactivity and TEST predictions are
 not inputs to organism-level hazard comparisons. The workflow rebuilds from
 raw caches, preserves them unchanged, and records hashes for consumed evidence;
 the runnable export example also hashes selection, policies, and implementation.
+
+## Experiment endpoint evidence
+
+Experiment consumers rebuild EPA endpoint tables from selected raw caches using
+the offline workflow rather than trusting legacy processed products. PubChem and
+EPA coverage use the same full selected denominator. Unapproved identities remain
+visible through the EPA audit and are not interpreted as evidence of no hazard.
+Chronic availability policies retain the pipeline's prohibition on potency
+medians without comparable study context; model-derived BMD/BMDL observations
+are not interchangeable with TEST predictions.
