@@ -393,8 +393,8 @@ daily doses convert to `mg/kg-day`. Supported daily spellings include
 `mg/kg-day`, `mg/kg/day`, `mg/kg/d`, `mg kg-1 day-1`, and `mg/kg bw/day`,
 with g/mg/ug and Unicode microgram variants. A daily dose is never converted
 to a total dose. Concentrations, ppm, and weekly doses remain unsupported
-for these endpoints and return `(None, None)`. This conversion contract alone
-does not admit these endpoints to source extraction or comparison definitions.
+for these endpoints and return `(None, None)`. Source extraction requires its
+own endpoint recognition rules.
 
 | Endpoint | Accepted mass/denominator | Standard unit | Multipliers for g / mg / ug |
 | --- | --- | --- | --- |
@@ -501,6 +501,30 @@ integration produces seven rows: five complete, one partial array, and one faile
 narrative. Saved real-cache observations are recorded in the
 [normalization checkpoint](docs/live_retrieval_check.md#offline-annotation-normalization).
 
+## Point of departure comparisons
+
+NOAEL, LOAEL, BMD, and BMDL definitions require an explicit `standard_unit`
+(`mg/kg` or `mg/kg-day`). Matching also requires `evidence_basis` to be
+`observed` for NOAEL/LOAEL or `model_derived` for BMD/BMDL. Reported qualifiers
+are preserved: an exact NOAEL or BMDL is not rewritten as an inequality.
+
+These definitions default to `summary_mode: availability`: comparison records
+and exact/censored/range counts remain available, while medians/minima/maxima
+stay null. Records expose this choice as `summary_eligible`. Acute definitions
+retain their default `summary_mode: potency`; either mode can be set explicitly.
+
+A point of departure definition requesting `summary_mode: potency` must specify
+`species`, `preferred_route`, `preferred_duration_hours`, `study_type`, and
+`effect`. BMD/BMDL also require `benchmark_response`, `benchmark_response_type`,
+and `model_name`; BMDL additionally requires `confidence_level`. Invalid or
+incomplete policies raise `ValueError`. Every configured field must match the
+observation, so a missing duration or unknown benchmark interpretation cannot
+silently enter a potency summary. These requirements constrain comparisons;
+they do not establish study quality or justify a safety conclusion. A BMDL
+summary describes reported lower bounds, not BMD point estimates.
+
+Run the focused checks with `uv run pytest tests/test_pod_comparisons.py -q`.
+
 ## Endpoint definitions and matching
 
 `agrotox.coverage.load_definitions(path)` loads a nonempty YAML mapping of named
@@ -508,7 +532,8 @@ policies. `validate_definitions(mapping)` validates an in-memory mapping and
 returns an independent copy. Invalid YAML, duplicate keys, unknown fields, and
 invalid policy values raise `ValueError`; file I/O errors propagate.
 
-Every policy requires `endpoint` (`LD50`, `LC50`, or `EC50`). Optional matching
+Every policy requires `endpoint` (`LD50`, `LC50`, `EC50`, `NOAEL`, `LOAEL`,
+`BMD`, or `BMDL`). Optional matching
 fields are `organism_group`, `species`, `preferred_route`,
 `preferred_duration_hours`, and `standard_unit`. Durations must be positive finite
 numeric hours; units must be canonical and endpoint-compatible (`mg/kg` for LD50,

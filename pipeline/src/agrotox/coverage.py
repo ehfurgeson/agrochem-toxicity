@@ -9,7 +9,7 @@ from sys import float_info
 import polars as pl
 import yaml
 
-from agrotox.endpoints import ENDPOINT_UNITS
+from agrotox.endpoints import ENDPOINT_UNITS, POINT_OF_DEPARTURE_UNITS
 from agrotox.tables import MEASUREMENT_SCHEMA, STUDY_CONTEXT_SCHEMA
 
 Definitions = dict[str, dict[str, str | float | int]]
@@ -63,12 +63,12 @@ def validate_definitions(definitions: object) -> Definitions:
         if not isinstance(definition, Mapping):
             # Configuration errors use one exception type, including YAML types.
             raise ValueError(f"Definition {name!r} must be a mapping")  # noqa: TRY004
-        unknown = set(definition) - {"endpoint", *_CONTEXT, *_DISPLAY}
+        unknown = set(definition) - {"endpoint", "summary_mode", *_CONTEXT, *_DISPLAY}
         if unknown:
             raise ValueError(f"Unknown fields in {name!r}: {unknown!r}")
         endpoint = definition.get("endpoint")
-        if not isinstance(endpoint, str) or endpoint not in ENDPOINT_UNITS:
-            raise ValueError(f"Definition {name!r} requires LD50, LC50, or EC50 endpoint")
+        if not isinstance(endpoint, str) or endpoint not in {*ENDPOINT_UNITS, *POINT_OF_DEPARTURE_UNITS}:
+            raise ValueError(f"Definition {name!r} requires a supported endpoint")
         for field, value in definition.items():
             if field == "preferred_duration_hours":
                 if (type(value) not in (int, float) or value <= 0
@@ -76,8 +76,29 @@ def validate_definitions(definitions: object) -> Definitions:
                     raise ValueError(f"{name}.{field} must be positive finite hours")
             elif not isinstance(value, str) or not value.strip():
                 raise ValueError(f"{name}.{field} must be a nonempty string")
-        if "standard_unit" in definition and definition["standard_unit"] != ENDPOINT_UNITS[endpoint]:
-            raise ValueError(f"{name}.standard_unit must be {ENDPOINT_UNITS[endpoint]}")
+        units = POINT_OF_DEPARTURE_UNITS.get(endpoint, (ENDPOINT_UNITS.get(endpoint),))
+        if "standard_unit" in definition and definition["standard_unit"] not in units:
+            raise ValueError(f"{name}.standard_unit must be one of {units}")
+        mode = definition.get("summary_mode", "availability" if endpoint in POINT_OF_DEPARTURE_UNITS
+                              else "potency")
+        if mode not in {"availability", "potency"}:
+            raise ValueError(f"{name}.summary_mode must be availability or potency")
+        if endpoint in POINT_OF_DEPARTURE_UNITS:
+            if "standard_unit" not in definition:
+                raise ValueError(f"{name}.standard_unit is required for a point of departure")
+            basis = "model_derived" if endpoint in {"BMD", "BMDL"} else "observed"
+            if "evidence_basis" in definition and definition["evidence_basis"] != basis:
+                raise ValueError(f"{name}.evidence_basis must be {basis}")
+            if mode == "potency":
+                required = {"species", "preferred_route", "preferred_duration_hours",
+                            "study_type", "effect"}
+                if endpoint in {"BMD", "BMDL"}:
+                    required.update({"benchmark_response", "benchmark_response_type", "model_name"})
+                if endpoint == "BMDL":
+                    required.add("confidence_level")
+                missing = required - set(definition)
+                if missing:
+                    raise ValueError(f"{name} potency summary requires {', '.join(sorted(missing))}")
     return deepcopy({name: dict(rule) for name, rule in definitions.items()})
 
 
@@ -105,6 +126,7 @@ def matching_expr(definition: Mapping) -> pl.Expr:
     lower = pl.col("value_lower_standardized")
     upper = pl.col("value_upper_standardized")
     qualifier = pl.col("qualifier")
+    standard_unit = rule.get("standard_unit", ENDPOINT_UNITS.get(rule["endpoint"]))
 
     def positive_finite(value):
         return value.is_not_null() & value.is_finite() & (value > 0)
@@ -121,9 +143,12 @@ def matching_expr(definition: Mapping) -> pl.Expr:
         (pl.col("parse_status") == "complete")
         & ~pl.col("formulation_flag")
         & (pl.col("endpoint") == rule["endpoint"])
-        & (pl.col("unit_standardized") == ENDPOINT_UNITS[rule["endpoint"]])
+        & (pl.col("unit_standardized") == standard_unit)
         & (scalar_result | range_result)
     )
+    if rule["endpoint"] in POINT_OF_DEPARTURE_UNITS:
+        basis = "model_derived" if rule["endpoint"] in {"BMD", "BMDL"} else "observed"
+        predicate = predicate & (pl.col("evidence_basis") == basis)
     for field, column in _CONTEXT.items():
         if field in rule:
             predicate = predicate & (pl.col(column) == rule[field])
@@ -170,6 +195,8 @@ def coverage_tables(
     context_columns = {
         column for rule in rules.values() for field, column in _CONTEXT.items() if field in rule
     }
+    if any(rule["endpoint"] in POINT_OF_DEPARTURE_UNITS for rule in rules.values()):
+        context_columns.add("evidence_basis")
     identity_schema = {
         "compound_id": pl.String, "input_queries": pl.List(pl.String),
         "chemical_group": pl.String,

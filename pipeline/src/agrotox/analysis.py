@@ -5,6 +5,7 @@ from collections.abc import Mapping
 import polars as pl
 
 from .coverage import matching_expr, validate_definitions
+from .endpoints import POINT_OF_DEPARTURE_UNITS
 from .tables import (
     AUDIT_SCHEMA,
     COMPARISON_RECORD_SCHEMA,
@@ -58,6 +59,10 @@ def comparison_records(
             if record is None:
                 record = {
                     "comparison": name,
+                    "summary_eligible": rule.get(
+                        "summary_mode", "availability" if rule["endpoint"] in POINT_OF_DEPARTURE_UNITS
+                        else "potency",
+                    ) == "potency",
                     "compound_id": row["compound_id"],
                     "preferred_name": row["preferred_name"],
                     "chemical_group": row["chemical_group"],
@@ -114,6 +119,10 @@ def compound_summaries(records: pl.DataFrame) -> pl.DataFrame:
     exact = pl.col("value_standardized").filter(
         (pl.col("qualifier") == "=") & pl.col("value_standardized").is_not_null()
     )
+    summarizable = pl.col("value_standardized").filter(
+        (pl.col("qualifier") == "=") & pl.col("value_standardized").is_not_null()
+        & pl.col("summary_eligible")
+    )
     return (
         records.group_by("comparison", "compound_id", maintain_order = True)
         .agg(
@@ -124,9 +133,9 @@ def compound_summaries(records: pl.DataFrame) -> pl.DataFrame:
             pl.col("qualifier").is_in(["<", ">", "<=", ">="]).sum().cast(pl.Int64)
             .alias("n_censored"),
             (pl.col("qualifier") == "range").sum().cast(pl.Int64).alias("n_ranges"),
-            exact.median().alias("exact_median"),
-            exact.min().alias("exact_min"),
-            exact.max().alias("exact_max"),
+            summarizable.median().alias("exact_median"),
+            summarizable.min().alias("exact_min"),
+            summarizable.max().alias("exact_max"),
         )
         .select(*COMPOUND_SUMMARY_SCHEMA)
         .sort("comparison", "compound_id")

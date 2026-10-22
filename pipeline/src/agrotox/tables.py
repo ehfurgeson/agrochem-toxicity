@@ -102,6 +102,7 @@ SUPPORT_SCHEMA = {
 
 COMPARISON_RECORD_SCHEMA = {
     "comparison": pl.String,
+    "summary_eligible": pl.Boolean,
     "compound_id": pl.String,
     "preferred_name": pl.String,
     "chemical_group": pl.String,

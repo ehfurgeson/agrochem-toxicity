@@ -772,3 +772,23 @@ different effects or benchmark/model context do not collapse. Existing acute
 rows without this information retain null context. Adding the fields changes
 persisted measurement and comparison schemas; regenerate those products from
 raw caches instead of casting older tables into the new schema.
+
+
+## Point of departure availability and potency
+
+NOAEL/LOAEL observations and model-derived BMD/BMDL results are distinct
+endpoint comparisons. Their definitions must select either mg/kg or mg/kg-day;
+these unit bases never share a comparison. Matching enforces the expected
+evidence basis as well as any configured context. Source-reported qualifiers
+retain their numeric meaning; endpoint semantics do not invent inequalities.
+
+Point of departure definitions default to availability-only summaries. All
+eligible observations remain inspectable as comparison records with counts,
+but no median, minimum, or maximum is produced unless the definition explicitly
+requests potency and constrains species, route, exact exposure hours, study
+type, and effect. Benchmark results additionally require an explicit response
+interpretation and model, with confidence level required for BMDL. This is a
+conservative contract: incomplete source metadata can support availability
+without supporting a potency comparison. Existing acute summary defaults are
+unchanged. The label "exact" counts reported scalar values, including a
+reported BMDL; it does not change a lower confidence bound into a point estimate.
