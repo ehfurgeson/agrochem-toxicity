@@ -245,6 +245,7 @@ TOXCAST_COVERAGE_SCHEMA = {
 }
 
 EPA_HAZARD_SCHEMA = {
+    "source_record_json": pl.String,
     "compound_id": pl.String,
     "dtxsid": pl.String,
     "toxval_type": pl.String,

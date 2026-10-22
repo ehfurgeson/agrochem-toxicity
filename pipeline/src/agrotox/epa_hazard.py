@@ -1,6 +1,9 @@
 """EPA experimental hazard observations, mapped for the existing comparisons."""
 
+import hashlib
 import json
+import math
+import re
 from collections.abc import Iterable, Mapping
 from datetime import UTC, datetime
 from pathlib import Path
@@ -8,12 +11,14 @@ from typing import Any
 
 import polars as pl
 
-from .endpoints import ENDPOINT_UNITS
+from .endpoints import ENDPOINT_UNITS, POINT_OF_DEPARTURE_UNITS
 from .storage import epa_hazard_path, write_json
 from .tables import (
     COMPARISON_INPUT_SCHEMA,
     EPA_HAZARD_COVERAGE_SCHEMA,
     EPA_HAZARD_SCHEMA,
+    NORMALIZED_ANNOTATION_SCHEMA,
+    STUDY_CONTEXT_SCHEMA,
     frame_from_rows,
 )
 from .units import duration_hours, normalize_unit
@@ -39,7 +44,7 @@ ORGANISM_GROUPS = {
 # undetermined. Only the first is a measured observation.
 EXPERIMENTAL = "experimental"
 # Retain the adapter's existing endpoint set, derived from the shared policy.
-SUPPORTED_ENDPOINTS = set(ENDPOINT_UNITS)
+SUPPORTED_ENDPOINTS = {*ENDPOINT_UNITS, *POINT_OF_DEPARTURE_UNITS}
 
 
 def _duration_hours(value: float | None, unit: str | None) -> float | None:
@@ -83,6 +88,7 @@ def parse_toxval(
         if not isinstance(record, Mapping):
             raise TypeError("A hazard record must be a mapping")
         rows.append({
+            "source_record_json": json.dumps(record, sort_keys = True, ensure_ascii = False),
             "compound_id": compound_id,
             "dtxsid": _text(record.get("dtxsid")),
             "toxval_type": _text(record.get("toxvalType")),
@@ -154,46 +160,103 @@ def hazard_coverage(hazards: pl.DataFrame) -> pl.DataFrame:
     )
 
 
-def as_comparison_input(hazards: pl.DataFrame) -> pl.DataFrame:
-    """Map the hazard records onto the pipeline's comparison input contract.
+def _context_text(value: str | None) -> str | None:
+    """Normalize source context without treating placeholders as known values."""
+    text = (value or "").strip().casefold()
+    return None if text in {"", "-", "nr", "not specified", "unknown"} else text
 
-    Only explicitly experimental records with supported endpoints are mapped,
-    and only when the unit converts cleanly. An unsupported endpoint or an
-    incompatible unit stays outside the comparison, where it remains
-    inspectable in the hazard table.
+
+def normalize_hazards(hazards: pl.DataFrame) -> pl.DataFrame:
+    """Normalize every hazard row, retaining excluded evidence for review.
+
+    Study and benchmark metadata absent from the source stays null. BMD/BMDL
+    parenthetical numbers are response tokens, without an inferred risk scale.
     """
-    rows: list[dict[str, Any]] = []
+    rows = []
     for record in hazards.iter_rows(named = True):
-        if record["experimental_record"] != EXPERIMENTAL:
-            continue
-        endpoint = record["toxval_type"]
-        if endpoint not in SUPPORTED_ENDPOINTS:
-            continue
+        source_json = record.get("source_record_json") or json.dumps(
+            {key: value for key, value in record.items()
+             if key not in {"retrieved_at", "source_record_json"}},
+            sort_keys = True, ensure_ascii = False,
+        )
+        identity = record["compound_id"] + ":" + source_json
+        label = (record["toxval_type"] or "").strip()
+        benchmark = re.fullmatch(r"(BMDL|BMD)(?:\s*\((\d+(?:\.\d+)?)\))?", label)
+        endpoint = benchmark[1] if benchmark else label if label in SUPPORTED_ENDPOINTS else None
         value = record["value_numeric"]
-        if value is None or value <= 0:
-            continue
+        qualifier = record["qualifier"] or "="
         unit, factor = normalize_unit(record["value_units"], endpoint, record["media"])
-        if unit is None or factor is None:
-            continue
-        group = ORGANISM_GROUPS.get((record["species_supercategory"] or "").casefold())
-        hours = _duration_hours(record["study_duration_value"], record["study_duration_units"])
-        rows.append({
-            "compound_id": record["compound_id"],
-            "endpoint": endpoint,
-            "species": (record["latin_name"] or record["species_common"] or "").casefold()
-            or None,
-            "organism_group": group,
-            "exposure_route": (record["exposure_route"] or "").casefold() or None,
-            "duration_hours": hours,
-            "unit_standardized": unit,
-            "parse_status": "complete",
-            "formulation_flag": False,
-            "qualifier": record["qualifier"] or "=",
-            "value_standardized": value * factor,
-            "value_lower_standardized": None,
-            "value_upper_standardized": None,
+        notes = []
+        if endpoint is None:
+            notes.append("unsupported endpoint")
+        if record["experimental_record"] != EXPERIMENTAL:
+            notes.append("record is not explicitly experimental")
+        if value is None or not math.isfinite(value) or value <= 0:
+            notes.append("no positive finite numeric result")
+        if factor is None:
+            notes.append("unsupported or incompatible unit/medium")
+        converted = value * factor if value is not None and factor is not None else None
+        if converted is not None and (not math.isfinite(converted) or converted <= 0):
+            notes.append("converted value is nonpositive or nonfinite")
+            converted = None
+        if qualifier not in {"=", "<", ">", "<=", ">="}:
+            notes.append("unsupported qualifier")
+        formulation = re.search(
+            r"\b(?:mixtures?|formulations?|formulated|extracts?)\b",
+            record["exposure_form"] or "", re.IGNORECASE,
+        ) is not None
+        if formulation:
+            notes.append("formulation or mixture context")
+        raw_value = f"{qualifier} {value} {record['value_units'] or ''}".strip()
+        row = dict.fromkeys(NORMALIZED_ANNOTATION_SCHEMA)
+        row.update({
+            **dict.fromkeys(STUDY_CONTEXT_SCHEMA),
+            "annotation_id": "EPA:" + hashlib.sha256(identity.encode()).hexdigest(),
+            "compound_id": record["compound_id"], "record_title": record["title"],
+            "section_path": ["EPA CompTox", "Hazard"],
+            "information_name": record["toxval_type"],
+            "description": record["toxval_type_definition"],
+            "value_raw": raw_value, "value_kind": "Number", "reference_numbers": [1],
+            "sources": [{"reference_number": 1, "source_name": record["source"],
+                         "source_url": record["source_url"], "reference_json": source_json}],
+            "information_url": record["source_url"], "information_json": source_json,
+            "retrieved_at": record["retrieved_at"], "endpoint": endpoint,
+            "species": _context_text(record["latin_name"]) or _context_text(record["species_common"]),
+            "organism_group": ORGANISM_GROUPS.get(
+                (record["species_supercategory"] or "").strip().casefold(),
+            ),
+            "exposure_route": _context_text(record["exposure_route"]),
+            "medium": _context_text(record["media"]),
+            "duration_value": record["study_duration_value"],
+            "duration_unit": record["study_duration_units"],
+            "duration_hours": _duration_hours(
+                record["study_duration_value"], record["study_duration_units"],
+            ),
+            "study_type": _context_text(record["study_type"]),
+            "duration_class": _context_text(record["study_duration_class"]),
+            "effect": _context_text(record["toxicological_effect"]),
+            "evidence_basis": "model_derived" if endpoint in {"BMD", "BMDL"} else
+            "observed" if record["experimental_record"] == EXPERIMENTAL else None,
+            "benchmark_response": benchmark[2] if benchmark else None,
+            "qualifier": qualifier, "value_numeric": value,
+            "unit_raw": record["value_units"], "unit_standardized": unit,
+            "value_standardized": converted, "formulation_flag": formulation,
+            "parse_status": "failed" if endpoint is None else "partial" if notes else "complete",
+            "parse_note": "; ".join(notes),
         })
-    return frame_from_rows(rows, COMPARISON_INPUT_SCHEMA)
+        rows.append(row)
+    return frame_from_rows(rows, NORMALIZED_ANNOTATION_SCHEMA)
+
+
+def as_comparison_input(hazards: pl.DataFrame) -> pl.DataFrame:
+    """Return complete normalized experimental hazard rows for coverage.
+
+    All other records remain inspectable through normalize_hazards, including
+    unsupported units/endpoints and uncertain source experimental status.
+    """
+    return normalize_hazards(hazards).filter(
+        (pl.col("parse_status") == "complete") & ~pl.col("formulation_flag"),
+    ).select(*COMPARISON_INPUT_SCHEMA)
 
 
 def _read_cached(path: Path) -> Any:

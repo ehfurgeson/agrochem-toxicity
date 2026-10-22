@@ -11,6 +11,7 @@ from agrotox.epa_hazard import (
     fetch_hazard,
     hazard_coverage,
     hazard_table,
+    normalize_hazards,
     parse_toxval,
 )
 from agrotox.storage import epa_hazard_path
@@ -189,7 +190,7 @@ def test_an_incompatible_unit_stays_outside_the_comparison():
 
 def test_an_unsupported_endpoint_stays_outside_the_comparison():
     hazards = hazard_table(parse_toxval([
-        record(toxvalType = "NOAEL", toxvalNumeric = 100.0),
+        record(toxvalType = "NOEC", toxvalNumeric = 100.0),
     ], "PUBCHEM:1", "now"))
     assert as_comparison_input(hazards).is_empty()
 
@@ -244,3 +245,67 @@ def test_an_empty_selection_gives_typed_empty_tables(tmp_path):
     assert comparison.is_empty()
     assert hazards.schema["value_numeric"] == pl.Float64
     assert comparison.schema["value_standardized"] == pl.Float64
+
+
+@pytest.mark.parametrize("label, endpoint, basis, response", [
+    ("NOAEL", "NOAEL", "observed", None),
+    ("LOAEL", "LOAEL", "observed", None),
+    ("BMD", "BMD", "model_derived", None),
+    ("BMDL (10)", "BMDL", "model_derived", "10"),
+])
+def test_point_of_departure_rows_keep_source_context(label, endpoint, basis, response):
+    original = record(toxvalType = label, toxvalUnits = "ug/kg/day", toxvalNumeric = 500.0,
+                      studyType = "chronic", studyDurationClass = "chronic",
+                      toxicologicalEffect = "body weight", unfamiliarField = {"keep": True})
+    hazards = hazard_table(parse_toxval([original], "PUBCHEM:1", "now"))
+    normalized = normalize_hazards(hazards)
+    row = normalized.row(0, named = True)
+    assert row["endpoint"] == endpoint
+    assert row["evidence_basis"] == basis
+    assert row["information_name"] == label
+    assert row["value_standardized"] == 0.5
+    assert row["unit_standardized"] == "mg/kg-day"
+    assert row["qualifier"] == "="
+    assert row["study_type"] == "chronic"
+    assert row["duration_class"] == "chronic"
+    assert row["effect"] == "body weight"
+    assert row["benchmark_response"] == response
+    assert row["benchmark_response_type"] is None
+    assert row["model_name"] is None
+    assert row["confidence_level"] is None
+    assert json.loads(row["information_json"]) == original
+    assert json.loads(row["sources"][0]["reference_json"]) == original
+    comparison = as_comparison_input(hazards)
+    assert comparison["endpoint"].to_list() == [endpoint]
+    assert comparison["evidence_basis"].to_list() == [basis]
+    assert normalized.height == 1  # A standalone BMDL never fabricates a BMD.
+
+
+@pytest.mark.parametrize("changes, reason", [
+    ({"experimentalRecord": "undetermined"}, "not explicitly experimental"),
+    ({"toxvalNumeric": None}, "positive finite"),
+    ({"toxvalNumeric": float("nan")}, "positive finite"),
+    ({"toxvalNumeric": float("inf")}, "positive finite"),
+    ({"toxvalNumeric": 1e308, "toxvalUnits": "g/kg-day"}, "converted value"),
+    ({"toxvalUnits": "ppm"}, "unsupported or incompatible unit"),
+    ({"qualifier": "approximately"}, "unsupported qualifier"),
+    ({"exposureForm": "formulation"}, "formulation or mixture"),
+    ({"toxvalType": "LOAEL (HEC)"}, "unsupported endpoint"),
+])
+def test_ineligible_hazards_remain_reviewable(changes, reason):
+    original = record(**{"toxvalType": "NOAEL", "toxvalUnits": "mg/kg-day", **changes})
+    hazards = hazard_table(parse_toxval([original], "PUBCHEM:1", "now"))
+    normalized = normalize_hazards(hazards)
+    assert normalized.height == 1
+    assert normalized["parse_status"][0] in {"partial", "failed"}
+    assert reason in normalized["parse_note"][0]
+    assert as_comparison_input(hazards).is_empty()
+
+
+def test_hazard_annotation_ids_are_stable_but_compound_specific():
+    def normalize(compound, time):
+        return normalize_hazards(hazard_table(parse_toxval([record()], compound, time)))
+
+    first = normalize("PUBCHEM:1", "before")
+    assert first["annotation_id"].to_list() == normalize("PUBCHEM:1", "after")["annotation_id"].to_list()
+    assert first["annotation_id"].to_list() != normalize("PUBCHEM:2", "before")["annotation_id"].to_list()

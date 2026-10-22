@@ -652,8 +652,8 @@ record whose value cannot be read keeps a null value; it is not dropped and it
 does not become zero.
 
 The mapping to the pipeline's comparison contract is deliberately narrow. Only
-the three endpoints the existing unit and matching rules understand are
-mapped, and only when the unit converts cleanly and the value is positive. A
+LD50, LC50, EC50, NOAEL, LOAEL, BMD, and BMDL are mapped, and only when the
+unit converts cleanly and the value and converted result are positive and finite. A
 record with an incompatible unit, an unsupported endpoint, or a missing value
 stays outside the comparison and remains inspectable in the hazard table, so
 nothing is silently dropped and nothing is silently reinterpreted.
@@ -792,3 +792,23 @@ conservative contract: incomplete source metadata can support availability
 without supporting a potency comparison. Existing acute summary defaults are
 unchanged. The label "exact" counts reported scalar values, including a
 reported BMDL; it does not change a lower confidence bound into a point estimate.
+
+
+## EPA point of departure normalization
+
+Every structured hazard record has a normalized annotation, including an
+explicit review reason when source status, endpoint, units, numeric result,
+qualifier, or formulation prevents completeness. The original source record is
+retained as JSON in the hazard table and normalized provenance. Retrieval time
+is excluded from content-derived annotation identities, while compound identity
+is included. Older typed hazard tables remain readable by the normalizer, but
+full original metadata requires rebuilding from raw caches.
+
+BMD/BMDL carry a model-derived evidence basis independently of the source's
+experimental flag. Explicit experimental status remains necessary for admission
+to comparison inputs. A parenthetical numeric response in a BMD/BMDL label is
+retained as a string token without an inferred percent/risk interpretation,
+model, confidence level, or partner result. These missing fields block potency
+summaries under the comparison contract while allowing availability counts.
+NOAEL/LOAEL preserve reported qualifiers rather than acquiring invented bound
+semantics. Source variants such as LOAEL (HEC) remain unsupported for review.

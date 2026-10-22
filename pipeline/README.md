@@ -769,13 +769,32 @@ itself.
 pipeline's comparison contract. Only records explicitly marked `experimental`
 are eligible; nonexperimental, undetermined, and unmarked records remain in the
 hazard evidence table but are excluded from comparisons.
-Only LD50, LC50, and EC50 are mapped, and only
-when the unit converts cleanly through the existing unit rules. A record with
+LD50, LC50, EC50, NOAEL, LOAEL, BMD, and BMDL are mapped when the unit
+converts cleanly through the endpoint unit rules. A record with
 an incompatible unit or an unsupported endpoint stays outside the comparison,
 where it remains inspectable in the hazard table. The source marks a record as
 `experimental`, `not experimental`, or `undetermined`, and the duration is
 often absent: a negative sentinel or a unit the pipeline does not convert
 leaves the duration unknown rather than failing.
+
+`agrotox.epa_hazard.normalize_hazards(hazards)` returns one normalized annotation
+per source record, including partial/failed rows with `parse_note` review reasons.
+`source_record_json` in the hazard table preserves every source field, including
+unrecognized metadata; normalized `information_json` and source provenance keep
+that original record. Stable annotation IDs include compound identity and source
+content, excluding retrieval time. Older hazard tables without this JSON field
+can still normalize using their retained typed fields; rebuilding from raw caches
+recovers the full original record.
+
+Study type, duration class, and effect use trimmed lowercase source text;
+placeholder values stay null. Species use lowercase Latin names when supplied,
+otherwise common names, so EPA-specific species definitions must use that
+spelling. BMD/BMDL are tagged `evidence_basis: model_derived` even when the source
+marks them experimental. A label such as `BMDL (10)` retains the response token
+`"10"` and the original label, without assuming its risk interpretation. The
+current adapter leaves model, confidence, response interpretation, and study
+link fields null because the source contract does not supply them explicitly.
+It never fabricates a BMD to accompany a BMDL.
 
 `agrotox.epa_hazard.hazard_coverage(hazards)` reports the number of records,
 experimental records, distinct endpoints, distinct species, and distinct
