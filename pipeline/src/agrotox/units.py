@@ -3,7 +3,7 @@
 import math
 import re
 
-from .endpoints import ENDPOINT_UNITS
+from .endpoints import ENDPOINT_UNITS, POINT_OF_DEPARTURE_UNITS
 
 
 def normalize_unit(
@@ -18,6 +18,18 @@ def normalize_unit(
     if unit is None or endpoint is None:
         return None, None
     kind = re.sub(r"\s+", "", endpoint.upper())
+    if kind in POINT_OF_DEPARTURE_UNITS:
+        cleaned = re.sub(
+            r"\s+(?:bw|body\s*weight)(?=\s*(?:/|$))", "", unit.casefold(),
+        )
+        cleaned = re.sub(r"\s+", "", cleaned.replace("µ", "u").replace("μ", "u"))
+        match = re.fullmatch(
+            r"(mg|ug|g)(?:/kg|kg-1)(?P<daily>/day|/d|-day|day-1)?", cleaned,
+        )
+        if match:
+            standard = "mg/kg-day" if match["daily"] else "mg/kg"
+            return standard, {"g": 1000.0, "mg": 1.0, "ug": 0.001}[match[1]]
+        return None, None
     standard = ENDPOINT_UNITS.get(kind)
     cleaned = unit.casefold()
     if standard == "mg/kg":

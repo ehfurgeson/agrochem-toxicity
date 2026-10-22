@@ -721,6 +721,18 @@ merely because they share an endpoint and unit. Numeric parsing and accepted
 unit spellings remain separate rules. This organization preserves existing
 eligibility, conversion, validation, and summary behavior.
 
+## Point of departure dose units
+
+NOAEL, LOAEL, BMD, and BMDL conversions preserve the reported dose time basis:
+`mg/kg` and `mg/kg-day` are distinct standard units. Mass scaling changes only
+g/mg/ug, never the exposure period. `POINT_OF_DEPARTURE_UNITS` records these
+allowed units separately from the acute endpoint policy.
+
+Inhalation concentrations and dietary ppm require context and conversions
+beyond mass scaling, so they remain unsupported for these endpoints. Exposure
+duration is not used to multiply a daily dose into a total dose. Existing acute
+endpoint conversions continue to reject daily dose units.
+
 ## EPA TEST predictions
 
 Predicted values are not measurements. They are kept in their own table, every

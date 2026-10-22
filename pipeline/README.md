@@ -370,6 +370,14 @@ Run the focused checks with `uv run pytest tests/test_units.py tests/test_defini
 `agrotox.units.normalize_unit(unit, endpoint, medium = None)` returns a standard
 unit and multiplier. It does not extract numbers from text or infer context.
 
+For NOAEL, LOAEL, BMD, and BMDL, mass doses convert to `mg/kg`; explicitly
+daily doses convert to `mg/kg-day`. Supported daily spellings include
+`mg/kg-day`, `mg/kg/day`, `mg/kg/d`, `mg kg-1 day-1`, and `mg/kg bw/day`,
+with g/mg/ug and Unicode microgram variants. A daily dose is never converted
+to a total dose. Concentrations, ppm, and weekly doses remain unsupported
+for these endpoints and return `(None, None)`. This conversion contract alone
+does not admit these endpoints to source extraction or comparison definitions.
+
 | Endpoint | Accepted mass/denominator | Standard unit | Multipliers for g / mg / ug |
 | --- | --- | --- | --- |
 | LD50 | g/kg, mg/kg, ug/kg | mg/kg | 1000 / 1 / 0.001 |

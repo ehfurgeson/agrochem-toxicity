@@ -85,3 +85,30 @@ def test_duration_conversion_overflow_raises():
 def test_duration_requires_a_numeric_value(value):
     with pytest.raises(TypeError):
         duration_hours(value, "h")
+
+
+@pytest.mark.parametrize("endpoint", ["NOAEL", "LOAEL", "BMD", "BMDL"])
+@pytest.mark.parametrize("unit, standard, factor", [
+    ("g/kg", "mg/kg", 1000.0),
+    ("mg/kg bw", "mg/kg", 1.0),
+    ("ug/kg", "mg/kg", 0.001),
+    ("g/kg-day", "mg/kg-day", 1000.0),
+    ("mg/kg/day", "mg/kg-day", 1.0),
+    ("µg / kg / d", "mg/kg-day", 0.001),
+    ("mg/kg bw/day", "mg/kg-day", 1.0),
+    ("mg / kg body weight / day", "mg/kg-day", 1.0),
+    ("mg kg-1 day-1", "mg/kg-day", 1.0),
+])
+def test_point_of_departure_units_preserve_daily_dose(endpoint, unit, standard, factor):
+    assert normalize_unit(unit, endpoint) == (standard, factor)
+
+
+@pytest.mark.parametrize("endpoint", ["NOAEL", "LOAEL", "BMD", "BMDL"])
+@pytest.mark.parametrize("unit", ["ppm", "mg/m3", "mg/L", "mg/kg/week", "mg/day"])
+def test_point_of_departure_units_do_not_infer_doses(endpoint, unit):
+    assert normalize_unit(unit, endpoint, "water") == (None, None)
+
+
+@pytest.mark.parametrize("endpoint", ["LD50", "LC50", "EC50"])
+def test_daily_dose_does_not_change_acute_unit_policy(endpoint):
+    assert normalize_unit("mg/kg-day", endpoint) == (None, None)
