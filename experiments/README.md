@@ -171,3 +171,12 @@ Unadjusted permutation p-values remain exploratory; the actual trait count is
 reported dynamically. Sparse BMD/BMDL targets do not establish group differences.
 
 Run `pipeline/.venv/bin/python -m pytest pipeline/tests/test_experiment_distributions.py -q`.
+
+## Classifier preprocessing
+
+Cross-validation learns median imputation and scaling on training folds only,
+then applies those parameters to held-out compounds. A target requires at least
+five examples of each class for five-fold validation; otherwise accuracy is null.
+Old classifier accuracy products must be regenerated after this correction.
+
+Run `pipeline/.venv/bin/python -m pytest pipeline/tests/test_experiment_models.py -q`.

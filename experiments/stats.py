@@ -129,34 +129,32 @@ def impute(rows, columns, medians = None):
         new = dict(row)
         for column in columns:
             value = row.get(column)
-            if not isinstance(value, (int, float)) or isinstance(value, bool):
+            if (not isinstance(value, (int, float)) or isinstance(value, bool)
+                    or not math.isfinite(value)):
                 new[column] = medians.get(column, 0.0)
         filled.append(new)
     return filled, medians
 
 
-def standardize(rows, columns):
-    """Return the rows with each column replaced by its z-score."""
-    columns = [column for column in columns if column in rows[0]] if rows else []
-    statistics = {}
-    for column in columns:
-        values = clean(row.get(column) for row in rows)
-        if not values:
-            continue
-        average = mean(values)
-        spread = stdev(values) or 0.0
-        statistics[column] = (average, spread)
+def standardize(rows, columns, parameters = None):
+    """Scale using supplied training parameters, or fit them on these rows."""
+    if parameters is None:
+        parameters = {}
+        for column in columns:
+            values = clean(row.get(column) for row in rows)
+            if values:
+                parameters[column] = (mean(values), stdev(values) or 0.0)
     scaled = []
     for row in rows:
         new = dict(row)
-        for column, (average, spread) in statistics.items():
+        for column, (average, spread) in parameters.items():
             value = row.get(column)
             if isinstance(value, (int, float)) and not isinstance(value, bool) and spread:
                 new[column] = (value - average) / spread
             else:
                 new[column] = 0.0
         scaled.append(new)
-    return scaled, list(statistics)
+    return scaled, parameters
 
 
 def logistic_regression(rows, columns, target, *, learning_rate = 0.1, epochs = 2000,
@@ -194,6 +192,8 @@ def cross_validated_accuracy(rows, columns, target, folds = 5, seed = 20261021):
         return None
     positives = [row for row in rows if row[target] == 1]
     negatives = [row for row in rows if row[target] == 0]
+    if min(len(positives), len(negatives)) < folds:
+        return None
     generator = random.Random(seed)
     generator.shuffle(positives)
     generator.shuffle(negatives)
@@ -212,8 +212,8 @@ def cross_validated_accuracy(rows, columns, target, folds = 5, seed = 20261021):
             continue
         training, medians = impute(training, columns)
         held_out, _ = impute(held_out, columns, medians)
-        scaled, _ = standardize(training, columns)
-        scaled_held_out, _ = standardize(held_out, columns)
+        scaled, parameters = standardize(training, columns)
+        scaled_held_out, _ = standardize(held_out, columns, parameters = parameters)
         weights, bias = logistic_regression(scaled, columns, target)
         for row in scaled_held_out:
             probability = predict(weights, bias, row, columns)

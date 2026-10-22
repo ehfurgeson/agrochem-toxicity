@@ -856,3 +856,11 @@ including all-null and all-zero flags. Its category is endpoint availability,
 not molecular property or potency. Missing groups yield null estimates and
 explicit sample counts. No endpoint dose distributions are pooled across the
 heterogeneous chronic contexts in the example availability definitions.
+
+## Experiment classifier validation
+
+Held-out compounds use training-fold medians, means, and standard deviations.
+No held-out distribution is used to fit preprocessing. Five-fold accuracy is
+unavailable for targets with fewer than five examples of either class. This
+limits unsupported claims for absent BMD or sparse BMDL evidence; it does not
+make the purposive compound selection representative of a population.
