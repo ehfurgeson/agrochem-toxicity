@@ -864,3 +864,11 @@ No held-out distribution is used to fit preprocessing. Five-fold accuracy is
 unavailable for targets with fewer than five examples of either class. This
 limits unsupported claims for absent BMD or sparse BMDL evidence; it does not
 make the purposive compound selection representative of a population.
+
+## Experiment endpoint classifier targets
+
+Every configured source-specific or combined endpoint flag is a potential
+classifier target. Only assessed labels enter that target's sample; descriptor
+imputation never invents a label. Sparse and absent targets remain explicit
+result rows with unavailable accuracy. Endpoint doses and predictions are not
+used as classifier features or converted into safety categories.

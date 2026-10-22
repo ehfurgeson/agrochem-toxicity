@@ -180,3 +180,15 @@ five examples of each class for five-fold validation; otherwise accuracy is null
 Old classifier accuracy products must be regenerated after this correction.
 
 Run `pipeline/.venv/bin/python -m pytest pipeline/tests/test_experiment_models.py -q`.
+
+## Seven-endpoint availability models
+
+`07_classifiers.py` builds a target for every `has_<policy>`,
+`has_pubchem_<policy>`, and `has_epa_<policy>` flag present in the trait table.
+Missing target labels are excluded, never imputed to zero. Descriptors remain
+the predictors; endpoint flags never enter the feature vector. Group membership
+and the two original PubChem study-coverage models remain separate targets.
+Outputs include assessed sample counts, positives, baseline, accuracy, and an
+explicit status. Targets with insufficient class support retain a result row
+with null accuracy and no fitted weights. These are availability models, not
+models predicting endpoint doses or safety; TEST predictions remain separate.
