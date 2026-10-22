@@ -40,3 +40,14 @@ def test_sparse_endpoint_flags_are_reported_as_availability(tmp_path, monkeypatc
         sparse = result.filter(pl.col("trait") == "has_epa_NOAEL").row(0, named = True)
         assert sparse["n_natural"] == 0
         assert sparse["median_difference"] is None
+
+
+def test_molecular_atom_counts_remain_chemical_traits(monkeypatch):
+    monkeypatch.syspath_prepend(str(EXPERIMENTS))
+    from endpoint_analysis import trait_kind
+
+    for name in ["hbond_donor_count", "hbond_acceptor_count", "heavy_atom_count",
+                 "rotatable_bond_count", "defined_atom_stereo_count",
+                 "isotope_atom_count", "covalent_unit_count"]:
+        assert trait_kind(name) == "molecular_property"
+    assert trait_kind("annotation_count") == "study_coverage"

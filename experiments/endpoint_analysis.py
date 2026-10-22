@@ -74,7 +74,9 @@ def trait_kind(name):
         return "endpoint_availability"
     if name == "toxcast_inactive_fraction":
         return "assay_activity"
-    if name.startswith(("epa_", "toxcast_", "distinct_")) or name.endswith("_count"):
+    if name.startswith(("epa_", "toxcast_", "distinct_")) or name in {
+        "annotation_count", "complete_count", "partial_count", "failed_count",
+    }:
         return "study_coverage"
     return "molecular_property"
 
