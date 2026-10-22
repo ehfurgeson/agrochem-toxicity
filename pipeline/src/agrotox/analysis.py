@@ -51,7 +51,7 @@ def comparison_records(
     for name, rule in rules.items():
         matched = measurements.filter(matching_expr(rule))
         for row in matched.iter_rows(named = True):
-            key = (name, *(row[field] for field in _CONSOLIDATION_FIELDS))
+            key = (name, row["compound_id"], *(row[field] for field in _CONSOLIDATION_FIELDS))
             record = records.get(key)
             if record is None:
                 record = {

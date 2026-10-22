@@ -99,6 +99,24 @@ def test_equal_values_from_different_sources_consolidate():
     assert record["supports"][0]["value_raw"] == "LD50 rat oral 1000 mg/kg"
 
 
+def test_equal_results_for_different_compounds_remain_separate():
+    rows = frame(
+        measurement(),
+        measurement(annotation_id = "ann-2", compound_id = "PUBCHEM:2",
+                    preferred_name = "Beta", chemical_group = "other"),
+    )
+    records = comparison_records(rows, RULES)
+    assert records.select(
+        "compound_id", "preferred_name", "chemical_group", "support_ids",
+    ).to_dicts() == [
+        {"compound_id": "PUBCHEM:1", "preferred_name": "Alpha",
+         "chemical_group": "herbicide", "support_ids": ["ann-1"]},
+        {"compound_id": "PUBCHEM:2", "preferred_name": "Beta",
+         "chemical_group": "other", "support_ids": ["ann-2"]},
+    ]
+    assert comparison_records(rows.reverse(), RULES).to_dicts() == records.to_dicts()
+
+
 def test_different_contexts_remain_separate_records():
     rules = {"mammal": {"endpoint": "LD50", "organism_group": "mammal"}}
     rows = frame(
