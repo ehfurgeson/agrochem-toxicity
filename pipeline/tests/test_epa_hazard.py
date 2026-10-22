@@ -105,6 +105,17 @@ def test_the_experimental_marking_follows_the_source_wording():
     assert rows[0]["experimental_record"] == "experimental"
 
 
+@pytest.mark.parametrize("mark", ["not experimental", "undetermined", None])
+def test_only_experimental_hazards_enter_comparisons(mark):
+    hazards = hazard_table(parse_toxval([
+        record(), record(experimentalRecord = mark, toxvalNumeric = 9000.0),
+    ], "PUBCHEM:1", "now"))
+    assert hazards.height == 2
+    comparison = as_comparison_input(hazards)
+    assert comparison["value_standardized"].to_list() == [5000.0]
+    assert as_comparison_input(hazards.tail(1)).is_empty()
+
+
 def test_a_missing_value_stays_null():
     rows = parse_toxval([record(toxvalNumeric = None)], "PUBCHEM:1", "now")
     assert rows[0]["value_numeric"] is None

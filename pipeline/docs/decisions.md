@@ -667,9 +667,11 @@ vocabulary, including the plural forms the source uses, and an unmapped
 category stays null while the original text is kept.
 
 A record states whether it is experimental, not experimental, or
-undetermined. Only the first is a measured observation, and the three states
-are counted separately, so an undetermined record is never presented as a
-measurement.
+undetermined. Only an explicit `experimental` mark admits a record to comparison
+inputs. Nonexperimental, undetermined, and unmarked records stay in the hazard
+evidence table, where their source classification remains inspectable, but
+cannot contribute to experimental comparisons. This classification follows the
+source and does not independently establish study quality.
 
 Only an approved DTXSID is retrieved, so a compound awaiting identity review
 never receives another substance's hazard evidence. Cached responses are

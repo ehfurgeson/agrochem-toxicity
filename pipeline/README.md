@@ -700,7 +700,10 @@ record is experimental or predicted. That classification comes from the record
 itself.
 
 `agrotox.epa_hazard.as_comparison_input(hazards)` maps the records onto the
-pipeline's comparison contract. Only LD50, LC50, and EC50 are mapped, and only
+pipeline's comparison contract. Only records explicitly marked `experimental`
+are eligible; nonexperimental, undetermined, and unmarked records remain in the
+hazard evidence table but are excluded from comparisons.
+Only LD50, LC50, and EC50 are mapped, and only
 when the unit converts cleanly through the existing unit rules. A record with
 an incompatible unit or an unsupported endpoint stays outside the comparison,
 where it remains inspectable in the hazard table. The source marks a record as

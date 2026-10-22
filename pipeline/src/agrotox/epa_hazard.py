@@ -156,13 +156,15 @@ def hazard_coverage(hazards: pl.DataFrame) -> pl.DataFrame:
 def as_comparison_input(hazards: pl.DataFrame) -> pl.DataFrame:
     """Map the hazard records onto the pipeline's comparison input contract.
 
-    Only the endpoints the existing unit and matching rules support are mapped,
+    Only explicitly experimental records with supported endpoints are mapped,
     and only when the unit converts cleanly. An unsupported endpoint or an
     incompatible unit stays outside the comparison, where it remains
     inspectable in the hazard table.
     """
     rows: list[dict[str, Any]] = []
     for record in hazards.iter_rows(named = True):
+        if record["experimental_record"] != EXPERIMENTAL:
+            continue
         endpoint = record["toxval_type"]
         if endpoint not in SUPPORTED_ENDPOINTS:
             continue
