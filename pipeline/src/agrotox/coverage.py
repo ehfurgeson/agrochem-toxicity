@@ -10,7 +10,7 @@ import polars as pl
 import yaml
 
 from agrotox.endpoints import ENDPOINT_UNITS
-from agrotox.tables import MEASUREMENT_SCHEMA
+from agrotox.tables import MEASUREMENT_SCHEMA, STUDY_CONTEXT_SCHEMA
 
 Definitions = dict[str, dict[str, str | float | int]]
 _CONTEXT = {
@@ -19,6 +19,7 @@ _CONTEXT = {
     "preferred_route": "exposure_route",
     "preferred_duration_hours": "duration_hours",
     "standard_unit": "unit_standardized",
+    **{field: field for field in STUDY_CONTEXT_SCHEMA},
 }
 _DISPLAY = {"endpoint_family", "label", "context_note"}
 _NUMERIC = (
@@ -136,7 +137,7 @@ def matches(record: Mapping, definition: Mapping) -> bool:
     Use matching_expr for table filtering to avoid constructing a frame per row.
     """
     predicate = matching_expr(definition)
-    row = {key: record.get(key) for key in _COLUMNS}
+    row = {key: record.get(key) for key in (*_COLUMNS, *STUDY_CONTEXT_SCHEMA)}
     for key, value in row.items():
         if value is None:
             continue
@@ -166,6 +167,9 @@ def coverage_tables(
     definition insertion order. Inputs are never modified.
     """
     rules = validate_definitions(definitions)
+    context_columns = {
+        column for rule in rules.values() for field, column in _CONTEXT.items() if field in rule
+    }
     identity_schema = {
         "compound_id": pl.String, "input_queries": pl.List(pl.String),
         "chemical_group": pl.String,
@@ -179,7 +183,8 @@ def coverage_tables(
     for label, frame, schema in [
         ("compounds", compounds, identity_schema),
         ("measurements", measurements, {
-            field: MEASUREMENT_SCHEMA[field] for field in ("compound_id", *_COLUMNS)
+            field: MEASUREMENT_SCHEMA[field]
+            for field in ("compound_id", *_COLUMNS, *sorted(context_columns))
         }),
     ]:
         if any(frame.schema.get(field) != dtype for field, dtype in schema.items()):

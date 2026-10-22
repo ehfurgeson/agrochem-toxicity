@@ -350,6 +350,24 @@ threshold can still require review. The example does not fetch missing queries
 or save products. The [checkpoint record](docs/live_retrieval_check.md#offline-ingestion-tables)
 lists the separately verified Parquet outputs from the saved real cache.
 
+## Study and benchmark context
+
+Normalized measurements, EPA comparison inputs, and consolidated comparison
+records retain nullable string fields for `study_type`, `duration_class`,
+`effect`, `evidence_basis`, `benchmark_response`, `benchmark_response_type`,
+`model_name`, `model_id`, `confidence_level`, and `study_id`. Definition fields
+with these names require exact matching values; missing values fail configured
+equalities. Numeric response and confidence text retains the source's spelling
+and scale rather than assuming percentages or fractions.
+
+Consolidation keeps differing study or benchmark context in separate records.
+PubChem extraction currently leaves these fields null. Tables saved under an
+older schema must be regenerated before reading with the expanded measurement
+or comparison-record schema; acute coverage still accepts the original minimal
+comparison input when no extra context is configured.
+
+Run the focused checks with `uv run pytest tests/test_comparisons.py -q`.
+
 ## Shared endpoint policy
 
 `agrotox.endpoints.ENDPOINT_UNITS` is a read-only mapping of normalized

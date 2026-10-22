@@ -118,6 +118,16 @@ class Measurement(Annotation):
     """One normalized or reviewable row for one source annotation."""
 
     endpoint: str | None
+    study_type: str | None
+    duration_class: str | None
+    effect: str | None
+    evidence_basis: str | None
+    benchmark_response: str | None
+    benchmark_response_type: str | None
+    model_name: str | None
+    model_id: str | None
+    confidence_level: str | None
+    study_id: str | None
     species: str | None
     organism_group: str | None
     exposure_route: str | None

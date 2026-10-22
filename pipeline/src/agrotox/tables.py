@@ -54,8 +54,15 @@ ANNOTATION_SCHEMA = {
     "retrieved_at": pl.String,
 }
 
+STUDY_CONTEXT_SCHEMA = dict.fromkeys((
+    "study_type", "duration_class", "effect", "evidence_basis",
+    "benchmark_response", "benchmark_response_type", "model_name", "model_id",
+    "confidence_level", "study_id",
+), pl.String)
+
 NORMALIZED_ANNOTATION_SCHEMA = {
     **ANNOTATION_SCHEMA,
+    **STUDY_CONTEXT_SCHEMA,
     "endpoint": pl.String,
     "species": pl.String,
     "organism_group": pl.String,
@@ -99,6 +106,7 @@ COMPARISON_RECORD_SCHEMA = {
     "preferred_name": pl.String,
     "chemical_group": pl.String,
     "endpoint": pl.String,
+    **STUDY_CONTEXT_SCHEMA,
     "species": pl.String,
     "exposure_route": pl.String,
     "duration_hours": pl.Float64,
@@ -291,6 +299,7 @@ EPA_HAZARD_COVERAGE_SCHEMA = {
 COMPARISON_INPUT_SCHEMA = {
     "compound_id": pl.String,
     "endpoint": pl.String,
+    **STUDY_CONTEXT_SCHEMA,
     "species": pl.String,
     "organism_group": pl.String,
     "exposure_route": pl.String,

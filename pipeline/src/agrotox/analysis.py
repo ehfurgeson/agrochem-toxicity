@@ -11,6 +11,7 @@ from .tables import (
     COMPOUND_SUMMARY_SCHEMA,
     GROUP_SUMMARY_SCHEMA,
     REVIEW_QUEUE_SCHEMA,
+    STUDY_CONTEXT_SCHEMA,
     frame_from_rows,
 )
 
@@ -21,6 +22,7 @@ from .tables import (
 _CONSOLIDATION_FIELDS = (
     "endpoint", "species", "exposure_route", "duration_hours", "unit_standardized",
     "qualifier", "value_standardized", "value_lower_standardized", "value_upper_standardized",
+    *STUDY_CONTEXT_SCHEMA,
 )
 _REQUIRED_COLUMNS = {
     "annotation_id", "compound_id", "preferred_name", "chemical_group", "sources",

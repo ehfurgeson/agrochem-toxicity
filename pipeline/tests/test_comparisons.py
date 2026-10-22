@@ -372,3 +372,24 @@ def test_conflicting_compound_identities_are_rejected():
             compound_summaries(comparison_records(frame(measurement()), RULES)),
             compounds, RULES,
         )
+
+
+@pytest.mark.parametrize("field", [
+    "study_type", "duration_class", "effect", "evidence_basis",
+    "benchmark_response", "benchmark_response_type", "model_name", "model_id",
+    "confidence_level", "study_id",
+])
+def test_study_context_is_preserved_and_constrains_comparisons(field):
+    rows = frame(
+        measurement(**{field: "context-a"}),
+        measurement(annotation_id = "ann-2", **{field: "context-b"}),
+        measurement(annotation_id = "ann-3"),
+    )
+    broad = comparison_records(rows, RULES)
+    assert broad.height == 3
+    assert set(broad[field].to_list()) == {"context-a", "context-b", None}
+    selected = comparison_records(rows, {
+        "contextual": {**RULES["rat_oral"], field: "context-a"},
+    })
+    assert selected.height == 1
+    assert selected["support_ids"].to_list() == [["ann-1"]]

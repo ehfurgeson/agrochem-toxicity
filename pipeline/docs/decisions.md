@@ -756,3 +756,19 @@ is ever recorded as zero.
 
 The predictions are read from the cached predicted-property response, so
 re-running this stage costs no request.
+
+
+## Explicit study and benchmark context
+
+Study type, duration class, effect, evidence basis, benchmark response and its
+interpretation, model name/identifier, confidence level, and study identifier
+are nullable context fields in normalized measurements and comparisons. They
+are string-valued source metadata, with no assumed response scale, default
+confidence level, or inferred study/model link. Each can constrain a definition
+by exact equality; missing required context fails eligibility.
+
+These fields participate in consolidation so equal numeric results with
+different effects or benchmark/model context do not collapse. Existing acute
+rows without this information retain null context. Adding the fields changes
+persisted measurement and comparison schemas; regenerate those products from
+raw caches instead of casting older tables into the new schema.

@@ -15,6 +15,7 @@ from .tables import (
     COMPOUND_SCHEMA,
     MEASUREMENT_SCHEMA,
     NORMALIZED_ANNOTATION_SCHEMA,
+    STUDY_CONTEXT_SCHEMA,
     frame_from_rows,
 )
 from .units import normalize_unit
@@ -123,6 +124,7 @@ def normalize_annotation(annotation: Annotation) -> Measurement:
     ) is not None
     result = {
         **deepcopy(annotation), **context,
+        **dict.fromkeys(STUDY_CONTEXT_SCHEMA),
         **dict.fromkeys([
             "value_numeric", "value_lower", "value_upper", "qualifier", "unit_raw",
             "unit_standardized", "value_standardized", "value_lower_standardized",
