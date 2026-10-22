@@ -839,3 +839,12 @@ visible through the EPA audit and are not interpreted as evidence of no hazard.
 Chronic availability policies retain the pipeline's prohibition on potency
 medians without comparable study context; model-derived BMD/BMDL observations
 are not interchangeable with TEST predictions.
+
+## Experiment endpoint availability flags
+
+Experiment traits preserve source-specific endpoint flags and a union over the
+two sources. An unavailable source is null rather than zero; a union can still
+be positive when the other source supplies evidence. A negative union requires
+both sources to be assessed. All selected identities remain in the trait table.
+These flags measure extraction availability, including PubChem's acute-only
+parser limitation, and do not supply chronic potency estimates.

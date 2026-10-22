@@ -36,3 +36,26 @@ def export_epa(analysis, data: Path, definitions_path: Path):
     for name, frame in analysis.tables.items():
         save_table(data / "epa_analysis" / f"{name}.parquet", frame, sources,
                    code_version = __version__)
+
+
+def add_endpoint_traits(rows, definitions, pubchem, epa):
+    """Attach source flags and their union, preserving unassessed states as null.
+
+    A union is positive when either source has evidence, zero when both were
+    assessed without a match, and otherwise unknown. No potency is inferred.
+    """
+    pubchem_by_id = {row["compound_id"]: row for row in pubchem["coverage"].to_dicts()}
+    epa_by_id = {row["compound_id"]: row for row in epa["coverage"].to_dicts()} if epa else {}
+    epa_assessed = {row["compound_id"]: row["epa_identity_status"] == "approved"
+                    for row in epa["audit"].to_dicts()} if epa else {}
+    for row in rows:
+        compound_id = row["compound_id"]
+        pubchem_assessed = (row["resolution_status"] == "resolved"
+                            and row["toxicity_status"] in {"found", "missing"})
+        for name in definitions:
+            pc = pubchem_by_id[compound_id][name] if pubchem_assessed else None
+            ep = epa_by_id[compound_id][name] if epa_assessed.get(compound_id) else None
+            row[f"has_pubchem_{name}"] = pc
+            row[f"has_epa_{name}"] = ep
+            row[f"has_{name}"] = 1 if pc == 1 or ep == 1 else 0 if pc == ep == 0 else None
+    return rows

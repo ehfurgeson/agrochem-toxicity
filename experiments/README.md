@@ -140,3 +140,21 @@ never become pooled potency medians. Missing approved caches raise an error.
 
 Run `pipeline/.venv/bin/python -m pytest pipeline/tests/test_experiment_endpoints.py -q`
 from the repository root for offline synthetic integration checks.
+
+## Source-specific endpoint traits
+
+`04_traits.py` rebuilds EPA endpoint analysis from raw caches before assembling
+traits. `has_pubchem_<policy>` and `has_epa_<policy>` describe each source;
+`has_<policy>` is their union. A source flag is null when its identity or
+retrieval is unavailable, zero for assessed evidence with no eligible match,
+and one for a match. The union is one if either source matches, zero only if
+both sources were assessed without a match, and otherwise null. These flags
+measure extracted evidence availability, not toxicity or safety. PubChem chronic
+zeros reflect its acute-only parser. Unresolved selections remain in the table.
+The source-specific flags replace the old PubChem-only meaning of `has_<policy>`.
+EPA comparison counts also come from current normalized evidence, not old files.
+
+No pooled chronic potency columns are added to the trait table. Study-level
+normalized values remain in `data/epa_analysis/measurements.parquet`, with
+context and review reasons. Optional EPA property and ToxCast traits retain
+their existing separate source tables; TEST predictions are not merged.

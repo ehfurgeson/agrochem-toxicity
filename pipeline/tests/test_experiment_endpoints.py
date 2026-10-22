@@ -73,3 +73,57 @@ def test_coverage_rebuilds_raw_evidence_with_equal_denominators(experiment_cache
     measurements = pl.read_parquet(root / "epa_analysis" / "measurements.parquet")
     assert measurements.height == 8
     assert (root / "epa_analysis" / "coverage.metadata.json").exists()
+
+
+def test_traits_include_source_specific_chronic_availability(experiment_cache, monkeypatch):
+    root, definitions = experiment_cache
+    (root / "compound_classes.csv").write_text("query,compound_class\nalpha,synthetic\n")
+    module = script("04_traits.py", monkeypatch, DATA_ROOT = root,
+                    SELECTION = root / "compounds.csv", CLASSES = root / "compound_classes.csv",
+                    DEFINITIONS = definitions, TRAITS = root / "traits.parquet",
+                    COMPOUNDS = root / "compound_traits.parquet",
+                    COMPOUNDS_CSV = root / "compound_traits.csv",
+                    computed_properties = lambda cid: {"MolecularWeight": 100.0, "XLogP": 1.0})
+    module["main"]()
+    traits = pl.read_parquet(root / "compound_traits.parquet")
+    assert traits.height == 4  # unresolved selections retain their denominator
+    alpha = traits.filter(pl.col("compound_id") == "PUBCHEM:101").row(0, named = True)
+    beta = traits.filter(pl.col("compound_id") == "PUBCHEM:102").row(0, named = True)
+    gamma = traits.filter(pl.col("compound_id") == "PUBCHEM:103").row(0, named = True)
+    for endpoint in ["NOAEL", "LOAEL", "BMD", "BMDL"]:
+        assert alpha[f"has_epa_{endpoint}"] == 1
+        assert alpha[f"has_pubchem_{endpoint}"] == 0
+        assert alpha[f"has_{endpoint}"] == 1
+        assert beta[f"has_epa_{endpoint}"] == 0  # retrieved empty response
+        assert gamma[f"has_epa_{endpoint}"] is None  # identity not approved
+        assert gamma[f"has_{endpoint}"] is None  # neither positive nor fully assessed
+    assert alpha["epa_comparison_records"] == 7
+    assert beta["epa_comparison_records"] == 0
+    assert gamma["epa_comparison_records"] is None
+    assert "NOAEL_median" not in traits.columns
+
+
+def test_source_flags_preserve_missing_epa_and_positive_pubchem(experiment_cache, monkeypatch):
+    root, definitions = experiment_cache
+    (root / "epa_identity_crosswalk.parquet").unlink()
+    monkeypatch.syspath_prepend(str(EXPERIMENTS))
+    from endpoint_analysis import add_endpoint_traits, build_sources
+
+    rules, pubchem, epa = build_sources(root, definitions)
+    assert epa is None
+    rows = pubchem["compounds"].to_dicts()
+    augmented = add_endpoint_traits(rows, rules, pubchem, epa)
+    for row in augmented:
+        assert row["has_epa_NOAEL"] is None
+        assert row["has_NOAEL"] is None
+        assert row["has_LD50"] == (1 if row["has_pubchem_LD50"] == 1 else None)
+
+
+def test_missing_approved_hazard_cache_is_not_zero_coverage(experiment_cache, monkeypatch):
+    root, definitions = experiment_cache
+    epa_hazard_path(root, "DTXSID1").unlink()
+    monkeypatch.syspath_prepend(str(EXPERIMENTS))
+    from endpoint_analysis import build_sources
+
+    with pytest.raises(FileNotFoundError):
+        build_sources(root, definitions)
