@@ -145,3 +145,15 @@ pipeline/.venv/bin/python -m pytest pipeline/tests -q
 Tests use synthetic data and injected descriptor values. They verify raw-cache
 rebuilding, all-seven-endpoint availability, null/zero distinctions, sparse
 summaries, and valid classifier preprocessing without live API calls.
+
+## Presentation views
+
+The presentation helpers order the seven primary endpoints before chemical
+traits. Endpoint charts show evidence found, no extracted match, and unassessed
+states as shares of the full selected group. Actual toxicity observations retain
+their units and study context; the presentation does not pool chronic doses.
+Molecular distributions use empirical CDFs normalized within each group, with
+finite-value sample sizes in tooltips. Classifier charts show held-out accuracy
+beside the majority-class baseline rather than treating raw accuracy as skill.
+Prepared product hashes are checked before presenting; changed results require
+a rebuild. Source code for these views is in `presentation.py`.

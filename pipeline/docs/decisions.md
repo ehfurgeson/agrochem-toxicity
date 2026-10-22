@@ -888,3 +888,12 @@ Missing descriptors stay missing without network access. It uses the retained
 pipeline workflow and records raw/cache inputs, analysis code, and outputs in a
 manifest. The marimo environment has its own lockfile and a local pipeline
 reference; neither source caches nor generated presentation data are committed.
+
+## Professor presentation comparisons
+
+The seven primary endpoint charts compare evidence availability with explicit
+unassessed states, not heterogeneous toxicity-dose distributions. Chemical-trait
+CDFs normalize within group and exclude missing/nonfinite values. Classifier
+performance is shown beside its majority-class baseline. Presentation loading
+checks prepared product hashes before showing results, so mutated data do not
+silently appear under an earlier checkpoint.
