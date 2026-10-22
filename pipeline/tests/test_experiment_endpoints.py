@@ -1,4 +1,4 @@
-"""Experiment consumers of the current seven-endpoint cached workflow."""
+"""Analysis consumers of the current seven-endpoint cached workflow."""
 
 import runpy
 from pathlib import Path
@@ -10,7 +10,7 @@ import yaml
 from agrotox.storage import epa_hazard_path, write_json
 from agrotox.tables import EPA_IDENTITY_CROSSWALK_SCHEMA, frame_from_rows
 
-EXPERIMENTS = Path(__file__).resolve().parents[2] / "experiments"
+ANALYSIS = Path(__file__).resolve().parents[2] / "analysis"
 
 
 @pytest.fixture
@@ -48,8 +48,8 @@ def experiment_cache(snapshot_cache):
 
 
 def script(name, monkeypatch, **settings):
-    monkeypatch.syspath_prepend(str(EXPERIMENTS))
-    namespace = runpy.run_path(str(EXPERIMENTS / name))
+    monkeypatch.syspath_prepend(str(ANALYSIS))
+    namespace = runpy.run_path(str(ANALYSIS / name))
     namespace["main"].__globals__.update(settings)
     return namespace
 
@@ -57,7 +57,7 @@ def script(name, monkeypatch, **settings):
 def test_coverage_rebuilds_raw_evidence_with_equal_denominators(experiment_cache, monkeypatch):
     root, definitions = experiment_cache
     output = root / "coverage.csv"
-    module = script("08_epa_coverage.py", monkeypatch, DATA = root,
+    module = script("endpoint_coverage.py", monkeypatch, DATA = root,
                     DEFINITIONS = definitions, OUTPUT = output)
     module["main"]()
     coverage = pl.read_csv(output)
@@ -78,7 +78,7 @@ def test_coverage_rebuilds_raw_evidence_with_equal_denominators(experiment_cache
 def test_traits_include_source_specific_chronic_availability(experiment_cache, monkeypatch):
     root, definitions = experiment_cache
     (root / "compound_classes.csv").write_text("query,compound_class\nalpha,synthetic\n")
-    module = script("04_traits.py", monkeypatch, DATA_ROOT = root,
+    module = script("build_traits.py", monkeypatch, DATA_ROOT = root,
                     SELECTION = root / "compounds.csv", CLASSES = root / "compound_classes.csv",
                     DEFINITIONS = definitions, TRAITS = root / "traits.parquet",
                     COMPOUNDS = root / "compound_traits.parquet",
@@ -106,7 +106,7 @@ def test_traits_include_source_specific_chronic_availability(experiment_cache, m
 def test_source_flags_preserve_missing_epa_and_positive_pubchem(experiment_cache, monkeypatch):
     root, definitions = experiment_cache
     (root / "epa_identity_crosswalk.parquet").unlink()
-    monkeypatch.syspath_prepend(str(EXPERIMENTS))
+    monkeypatch.syspath_prepend(str(ANALYSIS))
     from endpoint_analysis import add_endpoint_traits, build_sources
 
     rules, pubchem, epa = build_sources(root, definitions)
@@ -122,7 +122,7 @@ def test_source_flags_preserve_missing_epa_and_positive_pubchem(experiment_cache
 def test_missing_approved_hazard_cache_is_not_zero_coverage(experiment_cache, monkeypatch):
     root, definitions = experiment_cache
     epa_hazard_path(root, "DTXSID1").unlink()
-    monkeypatch.syspath_prepend(str(EXPERIMENTS))
+    monkeypatch.syspath_prepend(str(ANALYSIS))
     from endpoint_analysis import build_sources
 
     with pytest.raises(FileNotFoundError):

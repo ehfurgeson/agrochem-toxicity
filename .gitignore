@@ -8,3 +8,8 @@ results/
 complete/
 .vscode
 .env
+# Local presentation inputs, computed products, and rendered exports
+analysis/data/
+analysis/outputs/
+analysis/.uv-cache/
+__pycache__/

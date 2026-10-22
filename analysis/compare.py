@@ -1,6 +1,6 @@
 """Compare the two groups trait by trait, with the uncertainty stated.
 
-    uv run --project pipeline python experiments/06_compare.py
+    uv run --project pipeline python analysis/compare.py
 """
 
 import csv

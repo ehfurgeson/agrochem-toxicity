@@ -872,3 +872,11 @@ classifier target. Only assessed labels enter that target's sample; descriptor
 imputation never invents a label. Sparse and absent targets remain explicit
 result rows with unavailable accuracy. Endpoint doses and predictions are not
 used as classifier features or converted into safety categories.
+
+## Tracked analysis and local experiments
+
+The professor-facing analysis lives under `analysis/`. `experiments/` stays
+ignored and retains local working files even when its formerly tracked sources
+are removed from the index. Analysis tests import the tracked analysis sources;
+raw inputs, computed tables, environment caches, and presentation exports remain
+local. This separation does not change endpoint eligibility or evidence classes.

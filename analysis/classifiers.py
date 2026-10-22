@@ -5,7 +5,7 @@ z-scored traits and evaluated by stratified five-fold cross-validation with a
 fixed seed. The baseline is the majority class. The results describe this
 sample only; they are not a safety score and not a claim about the chemistry.
 
-    uv run --project pipeline python experiments/07_classifiers.py
+    uv run --project pipeline python analysis/classifiers.py
 """
 
 import csv

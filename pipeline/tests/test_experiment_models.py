@@ -5,12 +5,12 @@ from pathlib import Path
 
 import pytest
 
-EXPERIMENTS = Path(__file__).resolve().parents[2] / "experiments"
+ANALYSIS = Path(__file__).resolve().parents[2] / "analysis"
 
 
 def statistics(monkeypatch):
-    monkeypatch.syspath_prepend(str(EXPERIMENTS))
-    return runpy.run_path(str(EXPERIMENTS / "stats.py"))
+    monkeypatch.syspath_prepend(str(ANALYSIS))
+    return runpy.run_path(str(ANALYSIS / "stats.py"))
 
 
 def test_scaling_can_transform_new_compounds_in_training_coordinates(monkeypatch):
@@ -41,8 +41,8 @@ def test_separable_target_has_reproducible_held_out_accuracy(monkeypatch):
 def test_classifiers_include_chronic_targets_without_imputing_labels(tmp_path, monkeypatch):
     import polars as pl
 
-    monkeypatch.syspath_prepend(str(EXPERIMENTS))
-    module = runpy.run_path(str(EXPERIMENTS / "07_classifiers.py"))
+    monkeypatch.syspath_prepend(str(ANALYSIS))
+    module = runpy.run_path(str(ANALYSIS / "classifiers.py"))
     columns = {name: [1.0, 2.0, 3.0] for name in module["FEATURES"]}
     columns.update({
         "chemical_group": ["herbicide", "natural_product", "natural_product"],

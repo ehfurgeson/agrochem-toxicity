@@ -5,7 +5,7 @@ analysis stages, adds the computed PubChem descriptors, and writes one
 long-form trait table plus one wide compound table. The EPA columns are filled
 only when the optional EPA step has been run.
 
-    uv run --project pipeline python experiments/04_traits.py
+    uv run --project pipeline python analysis/build_traits.py
 """
 
 import csv

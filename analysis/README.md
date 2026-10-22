@@ -10,11 +10,11 @@ logs, and local preparation material remain ignored.
 Run from the repository root with the existing pipeline environment:
 
 ```bash
-pipeline/.venv/bin/python experiments/08_epa_coverage.py
-pipeline/.venv/bin/python experiments/04_traits.py
-pipeline/.venv/bin/python experiments/05_distributions.py
-pipeline/.venv/bin/python experiments/06_compare.py
-pipeline/.venv/bin/python experiments/07_classifiers.py
+pipeline/.venv/bin/python analysis/endpoint_coverage.py
+pipeline/.venv/bin/python analysis/build_traits.py
+pipeline/.venv/bin/python analysis/distributions.py
+pipeline/.venv/bin/python analysis/compare.py
+pipeline/.venv/bin/python analysis/classifiers.py
 ```
 
 Equivalently, prefix each script with `uv run --project pipeline python`.
@@ -138,7 +138,7 @@ the models predict evidence availability, not endpoint doses or safety.
 
 Older `epa_hazard_comparison.*` and raw-ingestion products may still exist;
 current endpoint consumers rebuild from raw caches instead of using them.
-`PROJECT_STATUS_FOR_PROFESSOR.md` records a dated cached-run checkpoint.
+`FINDINGS.md` records a dated cached-run checkpoint.
 Generated outputs stay local and must be refreshed after pipeline changes.
 
 From the repository root:

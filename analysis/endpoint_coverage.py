@@ -1,6 +1,6 @@
 """Compare all seven endpoints using current raw evidence and equal denominators.
 
-    uv run --project pipeline python experiments/08_epa_coverage.py
+    uv run --project pipeline python analysis/endpoint_coverage.py
 """
 
 import csv

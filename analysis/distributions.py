@@ -1,6 +1,6 @@
 """Describe the trait distributions of each group.
 
-    uv run --project pipeline python experiments/05_distributions.py
+    uv run --project pipeline python analysis/distributions.py
 """
 
 import csv
