@@ -350,6 +350,21 @@ threshold can still require review. The example does not fetch missing queries
 or save products. The [checkpoint record](docs/live_retrieval_check.md#offline-ingestion-tables)
 lists the separately verified Parquet outputs from the saved real cache.
 
+## Shared endpoint policy
+
+`agrotox.endpoints.ENDPOINT_UNITS` is a read-only mapping of normalized
+comparison endpoints to their standard units: LD50 uses `mg/kg`, while LC50
+and EC50 use `mg/L`. Definition validation, measurement matching, annotation
+context, EPA hazard eligibility, and unit conversion consult this policy.
+
+An entry describes endpoint/unit support, not study comparability. Source label
+recognition, explicit context requirements, and conversion rules still apply;
+adding an entry alone does not implement a new endpoint end to end. Unsupported
+definitions raise `ValueError`; unsupported unit conversions return
+`(None, None)`.
+
+Run the focused checks with `uv run pytest tests/test_units.py tests/test_definitions.py tests/test_matching.py tests/test_normalize.py tests/test_epa_hazard.py -q`.
+
 ## Units and durations
 
 `agrotox.units.normalize_unit(unit, endpoint, medium = None)` returns a standard

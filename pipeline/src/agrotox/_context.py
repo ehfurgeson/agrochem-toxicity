@@ -3,6 +3,7 @@
 import re
 from typing import Any
 
+from .endpoints import ENDPOINT_UNITS
 from .units import duration_hours
 
 SPECIES = {
@@ -84,7 +85,7 @@ def extract_context(text: str, duration_text: str) -> dict[str, Any]:
     """Read explicit context only; retain ambiguity instead of choosing a candidate."""
     notes = []
     endpoints = {re.sub(r"\s+", "", match.group().upper()) for match in ENDPOINTS.finditer(text)}
-    supported = endpoints & {"LD50", "LC50", "EC50"}
+    supported = endpoints & ENDPOINT_UNITS.keys()
     endpoint = next(iter(supported)) if len(endpoints) == len(supported) == 1 else None
     if endpoint is None:
         notes.append("multiple endpoints" if supported else "no supported endpoint")

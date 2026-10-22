@@ -9,10 +9,10 @@ from sys import float_info
 import polars as pl
 import yaml
 
+from agrotox.endpoints import ENDPOINT_UNITS
 from agrotox.tables import MEASUREMENT_SCHEMA
 
 Definitions = dict[str, dict[str, str | float | int]]
-_UNITS = {"LD50": "mg/kg", "LC50": "mg/L", "EC50": "mg/L"}
 _CONTEXT = {
     "organism_group": "organism_group",
     "species": "species",
@@ -66,7 +66,7 @@ def validate_definitions(definitions: object) -> Definitions:
         if unknown:
             raise ValueError(f"Unknown fields in {name!r}: {unknown!r}")
         endpoint = definition.get("endpoint")
-        if not isinstance(endpoint, str) or endpoint not in _UNITS:
+        if not isinstance(endpoint, str) or endpoint not in ENDPOINT_UNITS:
             raise ValueError(f"Definition {name!r} requires LD50, LC50, or EC50 endpoint")
         for field, value in definition.items():
             if field == "preferred_duration_hours":
@@ -75,8 +75,8 @@ def validate_definitions(definitions: object) -> Definitions:
                     raise ValueError(f"{name}.{field} must be positive finite hours")
             elif not isinstance(value, str) or not value.strip():
                 raise ValueError(f"{name}.{field} must be a nonempty string")
-        if "standard_unit" in definition and definition["standard_unit"] != _UNITS[endpoint]:
-            raise ValueError(f"{name}.standard_unit must be {_UNITS[endpoint]}")
+        if "standard_unit" in definition and definition["standard_unit"] != ENDPOINT_UNITS[endpoint]:
+            raise ValueError(f"{name}.standard_unit must be {ENDPOINT_UNITS[endpoint]}")
     return deepcopy({name: dict(rule) for name, rule in definitions.items()})
 
 
@@ -120,7 +120,7 @@ def matching_expr(definition: Mapping) -> pl.Expr:
         (pl.col("parse_status") == "complete")
         & ~pl.col("formulation_flag")
         & (pl.col("endpoint") == rule["endpoint"])
-        & (pl.col("unit_standardized") == _UNITS[rule["endpoint"]])
+        & (pl.col("unit_standardized") == ENDPOINT_UNITS[rule["endpoint"]])
         & (scalar_result | range_result)
     )
     for field, column in _CONTEXT.items():

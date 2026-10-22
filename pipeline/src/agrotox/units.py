@@ -3,6 +3,8 @@
 import math
 import re
 
+from .endpoints import ENDPOINT_UNITS
+
 
 def normalize_unit(
     unit: str | None, endpoint: str | None, medium: str | None = None
@@ -16,12 +18,13 @@ def normalize_unit(
     if unit is None or endpoint is None:
         return None, None
     kind = re.sub(r"\s+", "", endpoint.upper())
+    standard = ENDPOINT_UNITS.get(kind)
     cleaned = unit.casefold()
-    if kind == "LD50":
+    if standard == "mg/kg":
         cleaned = re.sub(r"\s+(?:bw|body\s*weight)\s*$", "", cleaned)
-        denominator, standard = "kg", "mg/kg"
-    elif kind in {"LC50", "EC50"}:
-        denominator, standard = "l", "mg/L"
+        denominator = "kg"
+    elif standard == "mg/L":
+        denominator = "l"
     else:
         return None, None
     cleaned = re.sub(r"\s+", "", cleaned.replace("µ", "u").replace("μ", "u"))
@@ -29,7 +32,7 @@ def normalize_unit(
         if cleaned in {f"{mass}/{denominator}", f"{mass}{denominator}-1"}:
             return standard, factor
     if (
-        cleaned == "ppm" and kind in {"LC50", "EC50"}
+        cleaned == "ppm" and standard == "mg/L"
         and medium is not None and medium.strip().casefold() in {"water", "aqueous"}
     ):
         return "mg/L", 1.0

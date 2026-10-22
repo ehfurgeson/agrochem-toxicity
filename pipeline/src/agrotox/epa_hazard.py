@@ -8,6 +8,7 @@ from typing import Any
 
 import polars as pl
 
+from .endpoints import ENDPOINT_UNITS
 from .storage import epa_hazard_path, write_json
 from .tables import (
     COMPARISON_INPUT_SCHEMA,
@@ -37,8 +38,8 @@ ORGANISM_GROUPS = {
 # The source marks a record as experimental, as not experimental, or as
 # undetermined. Only the first is a measured observation.
 EXPERIMENTAL = "experimental"
-# The endpoints the existing unit and comparison rules understand.
-SUPPORTED_ENDPOINTS = {"LD50", "LC50", "EC50"}
+# Retain the adapter's existing endpoint set, derived from the shared policy.
+SUPPORTED_ENDPOINTS = set(ENDPOINT_UNITS)
 
 
 def _duration_hours(value: float | None, unit: str | None) -> float | None:

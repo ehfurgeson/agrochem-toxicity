@@ -707,6 +707,20 @@ The cache holds the response and its retrieval time, never the API key. The
 experimental and the predicted responses are cached separately, so a rerun
 makes no request for a response that was already retrieved.
 
+## Shared normalized endpoint policy
+
+Normalized endpoint membership and standard units have one read-only policy in
+`agrotox.endpoints.ENDPOINT_UNITS`. The policy covers LD50, LC50, and EC50;
+source evidence tables may preserve other endpoint labels without admitting
+them to normalized comparisons.
+
+The shared mapping prevents separate endpoint lists in context extraction,
+coverage, units, and EPA hazard mapping from drifting apart. It does not infer
+source aliases, supply missing study context, or make observations comparable
+merely because they share an endpoint and unit. Numeric parsing and accepted
+unit spellings remain separate rules. This organization preserves existing
+eligibility, conversion, validation, and summary behavior.
+
 ## EPA TEST predictions
 
 Predicted values are not measurements. They are kept in their own table, every
