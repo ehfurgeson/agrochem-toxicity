@@ -880,3 +880,11 @@ ignored and retains local working files even when its formerly tracked sources
 are removed from the index. Analysis tests import the tracked analysis sources;
 raw inputs, computed tables, environment caches, and presentation exports remain
 local. This separation does not change endpoint eligibility or evidence classes.
+
+## Read-only presentation rebuilds
+
+The analysis rebuild takes a source-cache root and a separate output directory.
+Missing descriptors stay missing without network access. It uses the retained
+pipeline workflow and records raw/cache inputs, analysis code, and outputs in a
+manifest. The marimo environment has its own lockfile and a local pipeline
+reference; neither source caches nor generated presentation data are committed.

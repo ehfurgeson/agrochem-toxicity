@@ -25,7 +25,7 @@ def build_sources(data: Path, definitions_path: Path):
     return definitions, pubchem, epa
 
 
-def export_epa(analysis, data: Path, definitions_path: Path):
+def export_epa(analysis, data: Path, definitions_path: Path, *, output_data: Path | None = None):
     """Save normalized EPA evidence, reviews, and context-aware summaries."""
     import agrotox
 
@@ -33,8 +33,9 @@ def export_epa(analysis, data: Path, definitions_path: Path):
     sources = [*(Path(path) for path in analysis.dependencies),
                data / "compounds.csv", definitions_path, Path(__file__),
                *sorted(package.rglob("*.py"))]
+    destination = output_data if output_data is not None else data
     for name, frame in analysis.tables.items():
-        save_table(data / "epa_analysis" / f"{name}.parquet", frame, sources,
+        save_table(destination / "epa_analysis" / f"{name}.parquet", frame, sources,
                    code_version = __version__)
 
 

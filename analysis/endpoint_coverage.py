@@ -18,7 +18,7 @@ def main() -> None:
     definitions, pubchem, epa = build_sources(DATA, DEFINITIONS)
     if epa is None:
         raise SystemExit("Run 03_fetch_epa.py first: no EPA identity crosswalk.")
-    export_epa(epa, DATA, DEFINITIONS)
+    export_epa(epa, DATA, DEFINITIONS, output_data = OUTPUT.parent)
     rows = []
     for source, analysis in [("pubchem", pubchem), ("epa_hazard", epa)]:
         for row in analysis["coverage_by_group"].iter_rows(named = True):

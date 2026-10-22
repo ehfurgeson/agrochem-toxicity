@@ -5,38 +5,32 @@ and toxicity-evidence availability in a purposive compound selection. Reviewed
 analysis scripts and their tests are committed; raw caches, generated tables,
 logs, and local preparation material remain ignored.
 
-## Cached analysis
+## Environment and cached rebuild
 
-Run from the repository root with the existing pipeline environment:
+Run from the repository root:
 
 ```bash
-pipeline/.venv/bin/python analysis/endpoint_coverage.py
-pipeline/.venv/bin/python analysis/build_traits.py
-pipeline/.venv/bin/python analysis/distributions.py
-pipeline/.venv/bin/python analysis/compare.py
-pipeline/.venv/bin/python analysis/classifiers.py
+uv sync --project analysis --locked
+uv run --project analysis python analysis/rebuild.py --source experiments/data
 ```
 
-Equivalently, prefix each script with `uv run --project pipeline python`.
-Step 8 requires an EPA crosswalk and the raw hazard cache of every selected
-approved identity. Step 4 supports a PubChem-only run when no EPA crosswalk
-exists; steps 5–7 then report the unavailable EPA flags explicitly. A missing
-approved hazard cache is an error, never a zero-data observation.
+The locked analysis environment installs the pipeline from `../pipeline` plus
+marimo and Altair. `--source` can be any existing selection and raw-cache root;
+there is no dependency on experiment Python files. Products are written into
+ignored `analysis/data/` by default, outside the source directory. Source files
+are read only. The rebuild never fetches missing descriptors or API records;
+absent cached descriptors stay missing, and missing approved EPA caches raise.
 
-Required local inputs are `data/compounds.csv`, `data/compound_classes.csv`,
-validated PubChem bundles, and (when available) `data/epa_identity_crosswalk.parquet`
-and `data/raw/comptox/hazard/`. Step 4 reuses cached computed descriptors under
-`data/raw/pubchem_computed/`; it fetches missing descriptors from PubChem.
-Steps 5–8 make no network requests. Optional ToxCast and EPA property coverage
-products are read separately by step 4.
+Required source inputs are `compounds.csv`, `compound_classes.csv`, validated
+PubChem caches, and optionally `epa_identity_crosswalk.parquet` with raw EPA
+hazard caches. Cached computed descriptors, ToxCast coverage, and property
+coverage enrich the traits when present. The existing local preparation scripts
+and curated provenance in `notes/` stay outside the tracked presentation code.
 
-The existing local preparation scripts `01_curate_compounds.py`,
-`02_fetch_pubchem.py`, and `03_fetch_epa.py` supply those inputs. They remain
-outside this integration's tracked analysis code. Step 3 needs
-`COMPTOX_API_KEY` in the environment or repository `.env`; an API key is not
-needed for cached analysis. Source provenance and name/CID decisions currently
-live in the local `notes/CURATED_COMPOUNDS.md` and should accompany a future
-promotion of the curated selection. Do not commit `.env`, caches, or logs.
+The rebuild runs trait assembly, source coverage, distributions, comparisons,
+and models, then writes `data/manifest.json` with input/code/output hashes and
+an explicit EPA-availability state. PubChem-only rebuilds are supported in a
+clean output directory. No API key is needed for cached analysis.
 
 ## Endpoints and evidence classes
 
@@ -94,7 +88,7 @@ and EPA hazard/property counts. Missing optional traits remain missing.
 
 ## Distributions and comparisons
 
-Steps 5–6 retain numeric traits and every endpoint flag, including all-null and
+The distribution and comparison scripts retain numeric traits and every endpoint flag, including all-null and
 all-zero flags. Output kinds separate `molecular_property`,
 `endpoint_availability`, `study_coverage`, and `assay_activity`.
 

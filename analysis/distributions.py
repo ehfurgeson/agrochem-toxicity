@@ -7,6 +7,7 @@ import csv
 from pathlib import Path
 
 import polars as pl
+
 from endpoint_analysis import display_number, numeric_traits, trait_kind
 from stats import summarize
 

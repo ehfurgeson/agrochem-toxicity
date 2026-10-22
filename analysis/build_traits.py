@@ -10,13 +10,11 @@ only when the optional EPA step has been run.
 
 import csv
 import json
-import time
-import urllib.error
-import urllib.request
 from pathlib import Path
 
 import polars as pl
 from agrotox.epa_hazard import hazard_coverage
+
 from endpoint_analysis import add_endpoint_traits, build_sources, export_epa
 
 HERE = Path(__file__).resolve().parent
@@ -29,13 +27,6 @@ TRAITS = DATA_ROOT / "traits.parquet"
 COMPOUNDS = DATA_ROOT / "compound_traits.parquet"
 COMPOUNDS_CSV = DATA_ROOT / "compound_traits.csv"
 
-COMPUTED = ",".join([  # noqa: FLY002 -- keep the descriptor list readable
-    "MolecularFormula", "MolecularWeight", "XLogP", "TPSA", "HBondDonorCount",
-    "HBondAcceptorCount", "RotatableBondCount", "HeavyAtomCount", "Complexity",
-    "Charge", "ExactMass", "MonoisotopicMass", "DefinedAtomStereoCount",
-    "CovalentUnitCount", "IsotopeAtomCount", "SMILES", "ConnectivitySMILES",
-    "InChI", "InChIKey", "IUPACName", "Title",
-])
 NUMERIC_COMPUTED = {
     "MolecularWeight": "molecular_weight",
     "XLogP": "xlogp",
@@ -78,21 +69,12 @@ def as_number(value):
 
 
 def computed_properties(cid):
-    """Return the computed PubChem descriptors for one CID, cached on disk."""
+    """Read cached descriptors only; absent descriptors remain missing."""
     path = EXTRA / f"{cid}.json"
-    if path.exists():
-        return json.loads(path.read_text(encoding = "utf-8"))
-    url = (
-        f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/{cid}"
-        f"/property/{COMPUTED}/JSON"
-    )
-    with urllib.request.urlopen(url, timeout = 60) as response:
-        payload = json.loads(response.read())
-    properties = payload["PropertyTable"]["Properties"][0]
-    path.parent.mkdir(parents = True, exist_ok = True)
-    path.write_text(json.dumps(properties, indent = 1), encoding = "utf-8")
-    time.sleep(0.2)
-    return properties
+    if not path.exists():
+        print(f"no cached computed descriptors for CID {cid}")
+        return {}
+    return json.loads(path.read_text(encoding = "utf-8"))
 
 
 def add_epa_traits(rows, epa):
@@ -172,7 +154,7 @@ def main() -> None:
     }
     definitions, analysis, epa = build_sources(DATA_ROOT, DEFINITIONS)
     if epa is not None:
-        export_epa(epa, DATA_ROOT, DEFINITIONS)
+        export_epa(epa, DATA_ROOT, DEFINITIONS, output_data = COMPOUNDS.parent)
     compounds = analysis["compounds"]
     measurements = analysis["measurements"]
     annotations = analysis["annotations"]
@@ -180,11 +162,7 @@ def main() -> None:
     rows = []
     for compound in compounds.iter_rows(named = True):
         cid = compound["pubchem_cid"]
-        try:
-            properties = computed_properties(cid) if cid is not None else {}
-        except (urllib.error.URLError, KeyError, IndexError) as error:
-            print(f"computed properties unavailable for CID {cid}: {error}")
-            properties = {}
+        properties = computed_properties(cid) if cid is not None else {}
         record = {
             "compound_id": compound["compound_id"],
             "pubchem_cid": cid,
@@ -239,7 +217,7 @@ def main() -> None:
                 "value": value,
                 "is_numeric": isinstance(value, (int, float)) and not isinstance(value, bool),
             })
-    pl.DataFrame(long_rows).write_parquet(DATA_ROOT / "traits_long.parquet")
+    pl.DataFrame(long_rows).write_parquet(COMPOUNDS.parent / "traits_long.parquet")
     print(f"compounds with traits: {frame.height}")
     print(f"long-form trait rows: {len(long_rows)}")
     print("traits per compound:")
