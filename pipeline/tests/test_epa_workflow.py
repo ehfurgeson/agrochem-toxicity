@@ -17,6 +17,8 @@ RULES = {
     **{name: {"endpoint": name, "standard_unit": "mg/kg-day"}
        for name in ["NOAEL", "LOAEL", "BMD", "BMDL"]},
     "LD50": {"endpoint": "LD50"},
+    "LC50": {"endpoint": "LC50"},
+    "EC50": {"endpoint": "EC50"},
 }
 
 
@@ -31,14 +33,15 @@ def hazard_cache(snapshot_cache):
     crosswalk.write_parquet(snapshot_cache / "epa_identity_crosswalk.parquet")
     records = [{
         "dtxsid": "DTXSID1", "toxvalType": label, "toxvalNumeric": 100.0,
-        "toxvalUnits": "mg/kg" if label == "LD50" else "mg/kg-day",
+        "toxvalUnits": "mg/L" if label in {"LC50", "EC50"} else
+        "mg/kg" if label == "LD50" else "mg/kg-day",
         "qualifier": "=", "experimentalRecord": "experimental",
         "source": "Synthetic", "longRef": "Synthetic study", "speciesCommon": "Rat",
         "speciesSupercategory": "Mammals", "exposureRoute": "oral",
         "studyType": "chronic", "studyDurationClass": "chronic",
         "studyDurationValue": 90.0, "studyDurationUnits": "day",
         "toxicologicalEffect": "body weight",
-    } for label in ["LD50", "NOAEL", "LOAEL", "BMD", "BMDL (10)"]]
+    } for label in ["LD50", "NOAEL", "LOAEL", "BMD", "BMDL (10)", "LC50", "EC50"]]
     records.append({**records[1], "toxvalUnits": "ppm"})
     for dtxsid, response in [("DTXSID1", records), ("DTXSID2", [])]:
         write_json(epa_hazard_path(snapshot_cache, dtxsid), {
@@ -52,14 +55,14 @@ def test_offline_hazard_tables_preserve_context_and_selected_denominators(hazard
     analysis = build_epa_hazard_offline(hazard_cache, curated_queries, RULES)
     assert set(analysis.tables) == {*TABLE_NAMES, "hazards"}
     assert analysis["compounds"].height == 4
-    assert analysis["measurements"].height == 6
-    assert analysis["comparison_records"].height == 5
+    assert analysis["measurements"].height == 8
+    assert analysis["comparison_records"].height == 7
     assert analysis["review_queue"].height == 1
-    assert analysis["coverage"].select(*RULES).sum().row(0) == (1, 1, 1, 1, 1)
+    assert analysis["coverage"].select(*RULES).sum().row(0) == (1, 1, 1, 1, 1, 1, 1)
     groups = analysis["group_summary"]
-    assert groups.filter(pl.col("chemical_group") == "herbicide")["total_compounds"].to_list() == [1] * 5
-    assert groups.filter(pl.col("chemical_group") == "natural_product")["total_compounds"].to_list() == [3] * 5
-    chronic = analysis["compound_summary"].filter(pl.col("comparison") != "LD50")
+    assert groups.filter(pl.col("chemical_group") == "herbicide")["total_compounds"].to_list() == [1] * 7
+    assert groups.filter(pl.col("chemical_group") == "natural_product")["total_compounds"].to_list() == [3] * 7
+    chronic = analysis["compound_summary"].filter(pl.col("comparison").is_in(["NOAEL", "LOAEL", "BMD", "BMDL"]))
     assert chronic["exact_median"].null_count() == 4
     acute = analysis["compound_summary"].filter(pl.col("comparison") == "LD50")
     assert acute["exact_median"].to_list() == [100.0]
@@ -110,7 +113,7 @@ def test_unapproved_and_unselected_cache_is_not_read(hazard_cache, curated_queri
         path.parent.mkdir(parents = True, exist_ok = True)
         path.write_text("corrupt and unselected")
     analysis = build_epa_hazard_offline(hazard_cache, curated_queries, RULES)
-    assert analysis["hazards"].height == 6
+    assert analysis["hazards"].height == 8
 
 
 def test_empty_selection_keeps_typed_tables(hazard_cache):
@@ -128,8 +131,16 @@ def test_example_writes_offline_products_and_dependency_sidecars(hazard_cache, t
     monkeypatch.setattr("sys.argv", [str(example), "--data", str(hazard_cache),
                                    "--input", str(selection), "--output", str(output)])
     runpy.run_path(str(example), run_name = "__main__")
-    assert pl.read_parquet(output / "measurements.parquet").height == 6
+    assert pl.read_parquet(output / "measurements.parquet").height == 8
     metadata = json.loads((output / "measurements.metadata.json").read_text())
-    assert metadata["row_count"] == 6
+    assert metadata["row_count"] == 8
     assert str(selection) in metadata["input_hashes"]
     assert str(epa_hazard_path(hazard_cache, "DTXSID1")) in metadata["input_hashes"]
+
+
+def test_stale_processed_hazard_products_are_not_consumed(hazard_cache, curated_queries):
+    for name in ["epa_hazard.parquet", "epa_hazard_comparison.parquet"]:
+        (hazard_cache / name).write_text("stale processed output")
+    analysis = build_epa_hazard_offline(hazard_cache, curated_queries, RULES)
+    assert analysis["comparison_records"].height == 7
+    assert not any(Path(path).name == "epa_hazard_comparison.parquet" for path in analysis.dependencies)

@@ -370,10 +370,12 @@ Run the focused checks with `uv run pytest tests/test_comparisons.py -q`.
 
 ## Shared endpoint policy
 
-`agrotox.endpoints.ENDPOINT_UNITS` is a read-only mapping of normalized
-comparison endpoints to their standard units: LD50 uses `mg/kg`, while LC50
-and EC50 use `mg/L`. Definition validation, measurement matching, annotation
-context, EPA hazard eligibility, and unit conversion consult this policy.
+`agrotox.endpoints.ENDPOINT_UNITS` maps acute endpoints to their standard
+units: LD50 uses `mg/kg`, while LC50 and EC50 use `mg/L`.
+`POINT_OF_DEPARTURE_UNITS` maps NOAEL, LOAEL, BMD, and BMDL to their allowed
+`mg/kg` and `mg/kg-day` units. Both mappings are read-only. Definition matching,
+EPA hazard eligibility, and unit conversion share these policies; PubChem
+annotation extraction consults the acute policy only.
 
 An entry describes endpoint/unit support, not study comparability. Source label
 recognition, explicit context requirements, and conversion rules still apply;
@@ -838,6 +840,10 @@ is written as Parquet with a dependency-hash metadata sidecar, including input
 selection, policies, and implementation files. These products are separate from
 existing experimental results; regenerate older comparison products before
 using them with the expanded schema.
+
+The [cached evidence checkpoint](docs/point_of_departure_check.md) records
+verified coverage, source limitations, and the distinction between rebuilt
+outputs and stale experiment comparison tables.
 
 Run the focused checks with `uv run pytest tests/test_epa_workflow.py -q`.
 
