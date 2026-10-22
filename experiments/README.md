@@ -1,194 +1,153 @@
-# Experiments: herbicide and natural-product trait exploration
+# Seven-endpoint herbicide and natural-product exploration
 
-This directory holds exploratory work and the data it produces. **Raw data and generated outputs
-remain gitignored; reviewed integration scripts are tracked explicitly.** The scripts are small and each one does a single job, so
-a result can be re-derived one step at a time.
+These experiments use the public `agrotox` pipeline to explore molecular traits
+and toxicity-evidence availability in a purposive compound selection. Reviewed
+analysis scripts and their tests are committed; raw caches, generated tables,
+logs, and local preparation material remain ignored.
 
-The pipeline itself lives in `pipeline/` and is unchanged by these scripts
-except where they call its public functions. The scripts use the pipeline's
-own retrieval, identity, normalization, coverage, comparison, and audit stages,
-so the numbers here are the numbers the pipeline produces.
+## Cached analysis
 
-## Run order
+Run from the repository root with the existing pipeline environment:
 
 ```bash
-cd /Users/ehfurgeson/Documents/GitHub/agrochem-toxicity
-export UV_CACHE_DIR=pipeline/.uv-cache
-
-uv run --project pipeline python experiments/01_curate_compounds.py   # the selection
-uv run --project pipeline python experiments/02_fetch_pubchem.py       # PubChem evidence
-uv run --project pipeline python experiments/03_fetch_epa.py           # EPA, needs a key
-uv run --project pipeline python experiments/04_traits.py              # the trait table
-uv run --project pipeline python experiments/05_distributions.py        # per group
-uv run --project pipeline python experiments/06_compare.py             # group comparison
-uv run --project pipeline python experiments/07_classifiers.py         # simple models
-uv run --project pipeline python experiments/08_epa_coverage.py         # source comparison
+pipeline/.venv/bin/python experiments/08_epa_coverage.py
+pipeline/.venv/bin/python experiments/04_traits.py
+pipeline/.venv/bin/python experiments/05_distributions.py
+pipeline/.venv/bin/python experiments/06_compare.py
+pipeline/.venv/bin/python experiments/07_classifiers.py
 ```
 
-Step 3 needs an EPA CompTox API key. It reads `COMPTOX_API_KEY` from the
-environment, or from the repository's `.env` file when that variable is not
-set. The key is only ever sent as a request header: it is never printed, never
-written to a file, and never included in an error message. The step is
-optional; every later step works without it and says which parts of the
-analysis are missing.
+Equivalently, prefix each script with `uv run --project pipeline python`.
+Step 8 requires an EPA crosswalk and the raw hazard cache of every selected
+approved identity. Step 4 supports a PubChem-only run when no EPA crosswalk
+exists; steps 5–7 then report the unavailable EPA flags explicitly. A missing
+approved hazard cache is an error, never a zero-data observation.
 
-Step 8 compares the endpoint coverage that PubChem and EPA hazard each
-provide, using the pipeline's own matching rules for both.
+Required local inputs are `data/compounds.csv`, `data/compound_classes.csv`,
+validated PubChem bundles, and (when available) `data/epa_identity_crosswalk.parquet`
+and `data/raw/comptox/hazard/`. Step 4 reuses cached computed descriptors under
+`data/raw/pubchem_computed/`; it fetches missing descriptors from PubChem.
+Steps 5–8 make no network requests. Optional ToxCast and EPA property coverage
+products are read separately by step 4.
 
-## What is in the selection
+The existing local preparation scripts `01_curate_compounds.py`,
+`02_fetch_pubchem.py`, and `03_fetch_epa.py` supply those inputs. They remain
+outside this integration's tracked analysis code. Step 3 needs
+`COMPTOX_API_KEY` in the environment or repository `.env`; an API key is not
+needed for cached analysis. Source provenance and name/CID decisions currently
+live in the local `notes/CURATED_COMPOUNDS.md` and should accompany a future
+promotion of the curated selection. Do not commit `.env`, caches, or logs.
 
-`01_curate_compounds.py` builds the selection from the repository itself:
+## Endpoints and evidence classes
 
-- **Herbicides** come from the "Representative Herbicide(s)" column of
-  `herbicide_target_tables/Herbicide target table - HRACdb.csv`, one row per
-  compound, with its HRAC group.
-- **Natural products** come from the allelochemicals the Allelopathy book names
-  explicitly plus the four compounds the professor asked for. Each carries its
-  chemical class, and the full provenance table with the source line for every
-  name is in `notes/CURATED_COMPOUNDS.md`. Plant extracts, mixtures, and
-  chemical classes are not included.
+The experiments load `pipeline/examples/endpoints.yaml`, covering all seven
+types through eight named policies:
 
-Twelve names were changed to a form PubChem resolves, four of them to an
-explicit CID because the name is ambiguous. Eleven named allelochemicals have
-no PubChem record at all and are left out of the selection; they are listed in
-`notes/EXPERIMENT_FINDINGS.md`.
+| Policy | Endpoint | Context |
+|---|---|---|
+| `mammal_oral_ld50` | LD50 | Mammal, oral, mg/kg |
+| `fish_lc50` | LC50 | Broad fish availability, mg/L |
+| `trout_lc50_96h` | LC50 | Rainbow trout, 96 hours, mg/L |
+| `daphnia_ec50_48h` | EC50 | Daphnia magna, 48 hours, mg/L |
+| `mammal_oral_noael_daily` | NOAEL | Mammal, oral, mg/kg-day |
+| `mammal_oral_loael_daily` | LOAEL | Mammal, oral, mg/kg-day |
+| `mammal_oral_bmd_daily` | BMD | Mammal, oral, mg/kg-day |
+| `mammal_oral_bmdl_daily` | BMDL | Mammal, oral, mg/kg-day |
 
-The selection is written to `data/compounds.csv` in the pipeline's curated
-input format, and the compound class is kept beside it in
-`data/compound_classes.csv`.
+EPA measurements are rebuilt from selected raw caches through
+`agrotox.epa_workflow.build_epa_hazard_offline`; legacy processed experiment
+hazard tables are never analysis inputs. Source eligibility requires an explicit
+experimental mark. BMD/BMDL remain **model-derived points of departure from that
+evidence**, distinct from stored TEST predictions. Normalized study-level values
+retain units, qualifiers, study context, provenance, and review reasons.
 
-## What the scripts produce
-
-| File | Contents |
-| --- | --- |
-| `data/compounds.csv` | the curated selection |
-| `data/compound_classes.csv` | the chemical class of each compound |
-| `data/raw/pubchem/` | the validated PubChem snapshots the pipeline reads |
-| `data/raw/pubchem_computed/` | the cached computed PubChem descriptors |
-| `data/traits.parquet` | the wide trait table, one row per compound |
-| `data/traits_long.parquet` | the same traits in long form, one row per value |
-| `data/distributions.csv` | the per-group distribution of every numeric trait |
-| `data/comparison.csv` | the group comparison with intervals and p-values |
-| `data/classifiers.csv` | the classifier results and their weights |
-| `data/epa_identity_candidates.parquet` | every EPA candidate with its structure and match strength |
-| `data/epa_identity_crosswalk.csv` | approved, needs-review, and unresolved identities |
-| `data/toxcast_assays.parquet` | the ToxCast assay evidence |
-| `data/toxcast_coverage.csv` | assay counts per compound |
-| `data/epa_hazard.parquet` | the EPA hazard observations |
-| `data/epa_hazard_comparison.parquet` | the hazard records that map to the comparison rules |
-| `data/epa_properties.parquet` | the long-form EPA properties |
-| `data/epa_test_predictions.parquet` | the stored TEST predictions |
-| `data/epa_endpoint_coverage.csv` | endpoint coverage from PubChem and from EPA hazard |
-
-## Reading the results
-
-Three things are easy to confuse, and the scripts keep them apart.
-
-1. **A difference in the chemistry** is a difference in a molecular property:
-   size, lipophilicity, polarity, complexity.
-2. **A difference in study coverage** is a difference in how much was studied:
-   annotation counts, distinct species, distinct endpoints. A herbicide having
-   more PubChem annotations says something about the literature, not about the
-   chemical.
-3. **A difference in extracted measurements** is a difference in what the
-   pipeline could turn into a comparable value. It depends on both the
-   chemistry and the evidence available.
-
-A missing value is never treated as zero, and a compound with no data is never
-treated as a compound with no effect.
-
-## Caveats
-
-- The selection is purposive, not a sample of either group. It is the set of
-  compounds the repository documents, so every number here describes this set.
-- The EPA evidence covers the 136 compounds whose identity is approved. The 24
-  that need a review decision and the 16 that are unresolved have no EPA
-  evidence here, and a missing EPA trait is never a zero.
-- The natural products are named in one book about allelopathy and are mostly
-  small phenolic acids, terpenes, and coumarins. They are not a representative
-  sample of plant-derived bioactive compounds.
-- PubChem property values are computed by PubChem. They are descriptors, not
-  measurements of this project's chemicals in this project's contexts.
-- A classifier here describes this sample. It is not a safety score, it is not
-  evidence that a compound is safe, and it does not generalize to compounds
-  outside the selection.
-- The permutation p-values are unadjusted and many traits were examined. A
-  single small p-value is not a finding on its own.
-- Name-to-PubChem resolution is a review task. Twelve names were changed to
-  explicit CIDs or unambiguous names, and eleven compounds named in the source
-  could not be retrieved at all. The InChIKey of every retrieved compound is in
-  the trait table so the identity can be checked.
-
-## Seven-endpoint cached coverage
-
-`08_epa_coverage.py` rebuilds EPA evidence from selected raw caches through
-`agrotox.epa_workflow.build_epa_hazard_offline`. It never reads the older
-`epa_hazard_comparison.parquet` product. Both sources retain the full selected
-compound universe, including compounds without approved EPA identities.
-
-The shared pipeline definitions cover LD50, LC50, EC50, NOAEL, LOAEL, BMD, and
-BMDL (eight policies because fish LC50 has broad and trout-specific contexts).
+Chronic example policies count availability only: no heterogeneous chronic doses
+are pooled into potency medians. Their summary medians remain null unless a
+custom potency policy supplies the context required by the pipeline.
 PubChem prose extraction remains acute-only. Its chronic zeros describe parser
-coverage, not an absence of chronic evidence. EPA observations require an
-explicit experimental source mark; BMD/BMDL remain model-derived points of
-departure from that evidence, distinct from TEST predictions.
+coverage, not absence of chronic evidence. PubChem annotations are not all
+independently verified as experimental. TEST predictions remain in their own
+table and do not enter these distributions or classifiers.
 
-The eleven tables under `data/epa_analysis/` retain normalized values, study
-context, provenance, review reasons, coverage, and summaries with dependency
-sidecars. Chronic example policies are availability-only: heterogeneous studies
-never become pooled potency medians. Missing approved caches raise an error.
+## Trait flags and denominators
 
-Run `pipeline/.venv/bin/python -m pytest pipeline/tests/test_experiment_endpoints.py -q`
-from the repository root for offline synthetic integration checks.
+Both sources' coverage reports retain the full selected compound universe,
+including unresolved identities and those awaiting EPA review. Audits explain
+why a compound has no extracted match; coverage zero never implies no hazard.
 
-## Source-specific endpoint traits
+The trait table preserves every selected compound and provides:
 
-`04_traits.py` rebuilds EPA endpoint analysis from raw caches before assembling
-traits. `has_pubchem_<policy>` and `has_epa_<policy>` describe each source;
-`has_<policy>` is their union. A source flag is null when its identity or
-retrieval is unavailable, zero for assessed evidence with no eligible match,
-and one for a match. The union is one if either source matches, zero only if
-both sources were assessed without a match, and otherwise null. These flags
-measure extracted evidence availability, not toxicity or safety. PubChem chronic
-zeros reflect its acute-only parser. Unresolved selections remain in the table.
-The source-specific flags replace the old PubChem-only meaning of `has_<policy>`.
-EPA comparison counts also come from current normalized evidence, not old files.
+- `has_pubchem_<policy>`: evidence extracted from the PubChem cache.
+- `has_epa_<policy>`: eligible evidence extracted from the EPA hazard cache.
+- `has_<policy>`: the union of those source flags, replacing the earlier
+  PubChem-only meaning of this prefix.
 
-No pooled chronic potency columns are added to the trait table. Study-level
-normalized values remain in `data/epa_analysis/measurements.parquet`, with
-context and review reasons. Optional EPA property and ToxCast traits retain
-their existing separate source tables; TEST predictions are not merged.
+A source flag is one for a match, zero for an assessed source with no match,
+and null when the identity/retrieval is unavailable. A union is one if either
+source matches, zero only if both sources were assessed without a match, and
+otherwise null. Empty retrieved EPA responses are assessed; unapproved identities
+are not. Source-specific flags and audits must accompany interpretation.
 
-## Endpoint distributions and comparisons
+Other traits retain computed PubChem descriptors (mass, XLogP, TPSA, hydrogen-bond
+counts, complexity, etc.), PubChem extraction counts, ToxCast assay activity,
+and EPA hazard/property counts. Missing optional traits remain missing.
 
-Steps 5 and 6 include every source-specific and combined endpoint flag, even
-when all values are null or zero. Output kinds distinguish endpoint availability,
-molecular properties, study coverage, and assay activity. Availability distributions
-are binary evidence indicators, not distributions of doses or concentrations.
-A missing group produces null estimates and `NA` in console output rather than a
-zero or an exception. Per-group sample counts exclude missing/nonfinite values.
-Unadjusted permutation p-values remain exploratory; the actual trait count is
-reported dynamically. Sparse BMD/BMDL targets do not establish group differences.
+## Distributions and comparisons
 
-Run `pipeline/.venv/bin/python -m pytest pipeline/tests/test_experiment_distributions.py -q`.
+Steps 5–6 retain numeric traits and every endpoint flag, including all-null and
+all-zero flags. Output kinds separate `molecular_property`,
+`endpoint_availability`, `study_coverage`, and `assay_activity`.
 
-## Classifier preprocessing
+Availability distributions describe binary evidence indicators, not toxicity
+doses or concentrations. Each group has explicit present/missing counts. Missing
+groups yield null estimates and console `NA`, not zero or exceptions. Group
+comparisons report median differences, percentile bootstrap intervals,
+unadjusted permutation p-values, and the probability that a value from the
+herbicide group exceeds one from the natural-product group (AUC).
 
-Cross-validation learns median imputation and scaling on training folds only,
-then applies those parameters to held-out compounds. A target requires at least
-five examples of each class for five-fold validation; otherwise accuracy is null.
-Old classifier accuracy products must be regenerated after this correction.
+The selection is purposive, not representative. Multiple unadjusted tests and
+sparse endpoints cannot establish general population differences, causation,
+or safety. ToxCast fractions also depend on which assays tested each compound;
+a shared-assay analysis is needed to investigate that confounding.
 
-Run `pipeline/.venv/bin/python -m pytest pipeline/tests/test_experiment_models.py -q`.
+## Classifiers
 
-## Seven-endpoint availability models
+Descriptors predict group membership, PubChem study coverage, or each
+source-specific/combined endpoint availability flag. Endpoint flags are labels,
+never predictor features. Missing labels are excluded rather than imputed to
+zero. Training-fold median imputation and scaling are applied to held-out
+compounds using the training parameters.
 
-`07_classifiers.py` builds a target for every `has_<policy>`,
-`has_pubchem_<policy>`, and `has_epa_<policy>` flag present in the trait table.
-Missing target labels are excluded, never imputed to zero. Descriptors remain
-the predictors; endpoint flags never enter the feature vector. Group membership
-and the two original PubChem study-coverage models remain separate targets.
-Outputs include assessed sample counts, positives, baseline, accuracy, and an
-explicit status. Targets with insufficient class support retain a result row
-with null accuracy and no fitted weights. These are availability models, not
-models predicting endpoint doses or safety; TEST predictions remain separate.
+Five-fold validation requires at least five examples of each class. Other
+targets retain a row with `insufficient_class_support`, null accuracy, and no
+fitted weights. This includes absent BMD and sparse BMDL in the current caches.
+Reported coefficients are full-sample descriptive fits for evaluated targets;
+the models predict evidence availability, not endpoint doses or safety.
+
+## Outputs and checks
+
+| Output under `data/` | Contents |
+|---|---|
+| `epa_analysis/*.parquet` | Eleven current EPA evidence, coverage, audit, review, and summary tables, each with a dependency sidecar |
+| `epa_endpoint_coverage.csv` | Source-specific counts with equal full-selection denominators |
+| `compound_traits.parquet`, `.csv` | Wide traits with source-specific and combined endpoint flags |
+| `traits.parquet`, `traits_long.parquet` | Existing compatibility exports; the long-form value column is text |
+| `distributions.csv` | Per-group numeric summaries and availability distributions |
+| `comparison.csv` | Group differences with sample counts, intervals, p-values, and AUC |
+| `classifiers.csv` | Target counts, class balance, status, accuracy, and fitted weights |
+
+Older `epa_hazard_comparison.*` and raw-ingestion products may still exist;
+current endpoint consumers rebuild from raw caches instead of using them.
+`PROJECT_STATUS_FOR_PROFESSOR.md` records a dated cached-run checkpoint.
+Generated outputs stay local and must be refreshed after pipeline changes.
+
+From the repository root:
+
+```bash
+pipeline/.venv/bin/python -m pytest pipeline/tests/test_experiment_endpoints.py pipeline/tests/test_experiment_distributions.py pipeline/tests/test_experiment_models.py -q
+pipeline/.venv/bin/python -m pytest pipeline/tests -q
+```
+
+Tests use synthetic data and injected descriptor values. They verify raw-cache
+rebuilding, all-seven-endpoint availability, null/zero distinctions, sparse
+summaries, and valid classifier preprocessing without live API calls.

@@ -1,0 +1,77 @@
+# Seven-endpoint experiment checkpoint
+
+Cached analysis refreshed on **2026-10-22**, using the pipeline at `c182291`
+plus the experiment integration. This replaces the earlier acute-only experiment
+snapshot; old endpoint coverage and classifier accuracy figures are superseded.
+
+## What the analysis now includes
+
+The 176 resolved compounds comprise 60 herbicides and 116 natural products.
+The trait table has 78 columns, including 24 endpoint availability flags: eight
+comparison policies for each of PubChem, EPA, and their union. LC50 has both a
+broad fish policy and a trout-specific policy, so these cover seven endpoint
+types. The underlying selection file contains 178 input rows before query
+canonicalization. The current EPA crosswalk approves 136 compound identities,
+leaves 24 for review, and has 16 unresolved.
+
+| Policy | PubChem herbicides / natural products | EPA herbicides / natural products |
+|---|---:|---:|
+| Mammal oral LD50 | 39 / 30 | 36 / 14 |
+| Fish LC50 | 4 / 4 | 0 / 0 |
+| Trout 96-hour LC50 | 4 / 0 | 0 / 0 |
+| Daphnia 48-hour EC50 | 0 / 0 | 0 / 0 |
+| Mammal oral daily-dose NOAEL | 0 / 0 | 34 / 16 |
+| Mammal oral daily-dose LOAEL | 0 / 0 | 32 / 8 |
+| Mammal oral daily-dose BMD | 0 / 0 | 0 / 0 |
+| Mammal oral daily-dose BMDL | 0 / 0 | 2 / 0 |
+
+Coverage reports use the full selection as the denominator for both sources:
+60 herbicides and 116 natural products. EPA trait flags distinguish the 136
+approved/assessed identities from unavailable identities with nulls. PubChem
+chronic zeros reflect acute-only prose extraction, not proof that its records
+contain no chronic studies.
+
+## Evidence and potency limits
+
+Current EPA normalization retains 5,814 source observations: 1,438 complete,
+522 partial, and 3,854 failed under the supported endpoint/unit rules. Rejected
+records and their reasons remain available for review. Experimental admission
+follows the source's explicit mark. BMD/BMDL are model-derived points of departure
+from that evidence; stored TEST predictions remain separate and unused by these
+endpoint distributions/classifiers. PubChem annotations are not independently
+verified as uniformly experimental.
+
+All 92 chronic compound-summary rows have null potency medians because the
+example policies count availability across heterogeneous study contexts. No
+seven-endpoint potency ranking or safety score is claimed. Study-level doses,
+units, qualifiers, and context remain in `data/epa_analysis/measurements.parquet`.
+
+## Distributions and models
+
+The refreshed products contain 118 distribution rows (59 traits × two groups),
+59 group-comparison rows, and 27 classifier target rows. Trait categories separate
+14 molecular properties, 24 endpoint availability flags, 20 study-coverage counts,
+and one assay-activity fraction. Missing values remain missing.
+
+Twelve classifier targets have enough examples in each class for five-fold
+validation. Fifteen have `insufficient_class_support`, null accuracy, and no
+fitted weights. BMD has no positive examples; BMDL has only two. Classifiers
+predict group membership or evidence availability using molecular descriptors,
+not toxicity doses. Held-out compounds use training-fold imputation and scaling.
+High accuracy on an imbalanced target must be read beside its majority baseline.
+
+These are exploratory descriptions of a purposive selection. Multiple unadjusted
+comparisons, differing assay panels, and unresolved identities limit inference;
+the results do not establish safety, causation, or population-wide differences.
+
+## Reproduction and validation
+
+Follow the cached commands in [README.md](README.md). EPA evidence, audits,
+reviews, and summaries under `data/epa_analysis/` have dependency sidecars.
+Other regenerated CSV/Parquet products remain local and ignored. The old
+`epa_hazard_comparison.*` products are superseded and are not consumed.
+
+The full pipeline suite passes **1,000 tests**, including 11 focused experiment
+integration checks. Ruff passes for the pipeline and retained analysis scripts.
+Synthetic tests exercise all seven endpoints, sparse targets, source availability,
+and training-only preprocessing without live API calls.
