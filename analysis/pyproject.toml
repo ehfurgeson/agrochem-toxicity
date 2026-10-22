@@ -22,3 +22,7 @@ agrotox = { path = "../pipeline", editable = true }
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+
+[tool.ruff.lint.per-file-ignores]
+# Marimo cells use display expressions and explicit returns in their source format.
+"professor_notebook.py" = ["B018", "PLR1711"]

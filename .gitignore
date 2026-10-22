@@ -13,3 +13,4 @@ analysis/data/
 analysis/outputs/
 analysis/.uv-cache/
 __pycache__/
+analysis/__marimo__/

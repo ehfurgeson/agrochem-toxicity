@@ -1,9 +1,37 @@
-# Seven-endpoint herbicide and natural-product exploration
+# Professor presentation: herbicides and natural compounds
 
-These experiments use the public `agrotox` pipeline to explore molecular traits
+This analysis uses the public `agrotox` pipeline to explore molecular traits
 and toxicity-evidence availability in a purposive compound selection. Reviewed
 analysis scripts and their tests are committed; raw caches, generated tables,
 logs, and local preparation material remain ignored.
+
+## Open the marimo notebook
+
+The prepared local data is ready for the presentation:
+
+```bash
+uv run --project analysis marimo run analysis/professor_notebook.py
+```
+
+For editing, replace `run` with `edit`. The notebook starts with all seven
+primary endpoint availability distributions, followed by molecular weight,
+XLogP, polarity, complexity, evidence coverage, and classifier accuracy versus
+baseline. Source, extra-trait, and observation selectors support exploration.
+Actual toxicity observations are shown with study context; chronic doses are
+not pooled without comparable context.
+
+To capture a shareable snapshot of the current view:
+
+```bash
+uv run --project analysis marimo export html analysis/professor_notebook.py -o analysis/outputs/professor_presentation.html
+```
+
+The local HTML export is already generated. It captures the default view;
+Python-backed controls require the live app. See the
+[marimo export guide](https://docs.marimo.io/guides/exporting/static_html/).
+The HTML includes the displayed data, so share the intended prepared selection.
+Exports, session state, input data, and source experiments remain ignored.
+Use `AGROTOX_ANALYSIS_DATA` to select another prepared product directory.
 
 ## Environment and cached rebuild
 

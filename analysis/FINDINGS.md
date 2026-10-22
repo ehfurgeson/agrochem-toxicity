@@ -1,4 +1,4 @@
-# Seven-endpoint experiment checkpoint
+# Seven-endpoint analysis checkpoint
 
 Cached analysis refreshed on **2026-10-22**, using the pipeline at `c182291`
 plus the experiment integration. This replaces the earlier acute-only experiment
@@ -75,3 +75,19 @@ The full pipeline suite passes **1,000 tests**, including 11 focused experiment
 integration checks. Ruff passes for the pipeline and retained analysis scripts.
 Synthetic tests exercise all seven endpoints, sparse targets, source availability,
 and training-only preprocessing without live API calls.
+
+## Professor notebook
+
+`professor_notebook.py` presents the seven endpoint availability distributions
+first, then molecular distributions, study coverage, and classifier baselines.
+The cached selection contains 176 compounds (60 herbicides, 116 natural compounds).
+Median molecular weight is 275.7 versus 174.7 g/mol, and median XLogP is 2.7
+versus 1.7. These are descriptors of the selection, not safety conclusions.
+Group-classification accuracy is 76.7% versus a 65.9% majority baseline;
+NOAEL availability is only slightly above its baseline, while LOAEL is below.
+The point of the classifier comparison is whether structure adds useful
+information beyond class balance, not whether raw accuracy looks high.
+
+The analysis environment, live marimo notebook, and static HTML export have
+been executed. Rendered endpoint, molecular-trait, and classifier charts were
+visually checked; the live source selector was checked in the browser.
