@@ -59,3 +59,25 @@ def add_endpoint_traits(rows, definitions, pubchem, epa):
             row[f"has_epa_{name}"] = ep
             row[f"has_{name}"] = 1 if pc == 1 or ep == 1 else 0 if pc == ep == 0 else None
     return rows
+
+
+def numeric_traits(frame):
+    """Include numeric traits and all-null endpoint flags, excluding identifiers."""
+    return [name for name, dtype in frame.schema.items()
+            if name not in {"pubchem_cid", "hrac_group"}
+            and (dtype.is_numeric() or name.startswith("has_"))]
+
+
+def trait_kind(name):
+    """Separate chemistry, evidence availability, and assay activity."""
+    if name.startswith("has_"):
+        return "endpoint_availability"
+    if name == "toxcast_inactive_fraction":
+        return "assay_activity"
+    if name.startswith(("epa_", "toxcast_", "distinct_")) or name.endswith("_count"):
+        return "study_coverage"
+    return "molecular_property"
+
+
+def display_number(value):
+    return "NA" if value is None else f"{value:.4g}"

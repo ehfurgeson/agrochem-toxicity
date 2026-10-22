@@ -158,3 +158,16 @@ No pooled chronic potency columns are added to the trait table. Study-level
 normalized values remain in `data/epa_analysis/measurements.parquet`, with
 context and review reasons. Optional EPA property and ToxCast traits retain
 their existing separate source tables; TEST predictions are not merged.
+
+## Endpoint distributions and comparisons
+
+Steps 5 and 6 include every source-specific and combined endpoint flag, even
+when all values are null or zero. Output kinds distinguish endpoint availability,
+molecular properties, study coverage, and assay activity. Availability distributions
+are binary evidence indicators, not distributions of doses or concentrations.
+A missing group produces null estimates and `NA` in console output rather than a
+zero or an exception. Per-group sample counts exclude missing/nonfinite values.
+Unadjusted permutation p-values remain exploratory; the actual trait count is
+reported dynamically. Sparse BMD/BMDL targets do not establish group differences.
+
+Run `pipeline/.venv/bin/python -m pytest pipeline/tests/test_experiment_distributions.py -q`.

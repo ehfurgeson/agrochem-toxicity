@@ -848,3 +848,11 @@ be positive when the other source supplies evidence. A negative union requires
 both sources to be assessed. All selected identities remain in the trait table.
 These flags measure extraction availability, including PubChem's acute-only
 parser limitation, and do not supply chronic potency estimates.
+
+## Experiment availability distributions
+
+Every configured endpoint flag remains in distribution and comparison products,
+including all-null and all-zero flags. Its category is endpoint availability,
+not molecular property or potency. Missing groups yield null estimates and
+explicit sample counts. No endpoint dose distributions are pooled across the
+heterogeneous chronic contexts in the example availability definitions.
