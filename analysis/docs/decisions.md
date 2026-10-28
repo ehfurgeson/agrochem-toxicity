@@ -66,3 +66,21 @@ Identical canonical structures count once; no broader tautomer, salt-parent or
 stereoisomer equivalence is inferred. Every reported metric comes from held-out
 rows; the separate full-data fit never contributes evaluation predictions.
 Candidate scores need external validation and calibration before deployment.
+
+## Offline screening products
+
+Structural analysis consumes cached traits or direct structure lists without
+requiring toxicity or retrieving anything. It writes a fresh output directory
+and hashes inputs, source code, dependency lock, versions and products. The
+source formula and InChIKey are audit checks, not extra identifiers masquerading
+as descriptors. Conflicting identities remain visible and cannot train models.
+A compound without valid SMILES remains a review row; formula-only validation
+still needs a structure to define its scaffold.
+
+Candidate scoring is restricted to reviewed activity fits after held-out
+validation succeeds. We make no automatic performance acceptance claim and do
+not persist pickled estimators. Every rerun fits from explicit hashed inputs.
+Uncalibrated scores and nearest-neighbor/scaffold context are exploratory; low
+similarity, new scaffolds and biased training selections require follow-up.
+The default directory stays under ignored analysis outputs. Full database
+snapshots and generated products must not be committed.

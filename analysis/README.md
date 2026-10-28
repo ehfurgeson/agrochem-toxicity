@@ -273,3 +273,52 @@ no model-selection search, external validation or reliable performance claim
 is implied. Scaffold partitions are stricter than the old random splits, but
 are not proof of prospective generalization.
 Run `uv run --project analysis pytest analysis/tests/test_structure_models.py -q`.
+
+## Offline structural screening workflow
+
+Run independently of the toxicity presentation, using a fresh output directory:
+
+```bash
+uv run --project analysis python analysis/screen.py \
+  --compounds analysis/data/compound_traits.parquet \
+  --output analysis/outputs/structure-review
+```
+
+Inputs may be CSV or Parquet and require unique nonempty `compound_id` values.
+SMILES is read from `canonical_smiles`, `smiles`, or `connectivity_smiles` in
+that priority order. `chemical_group` supplies only the selection diagnostic.
+Optional `molecular_formula` and `inchikey` are checked against derived chemistry;
+conflicts get `identity_mismatch` and are excluded from modeling but retained in
+exports. Formula model predictors use the formula derived from SMILES, ensuring
+consistent features across cached and new compounds. Missing cached descriptors
+are not needed; all chemical predictors are computed locally.
+
+Add `--labels reviewed_labels.csv` to evaluate reviewed activity and origin.
+Use the generated `label_review_template.csv` as the schema, preserving existing
+reviewed records separately (the template is intentionally all unknown).
+Add `--candidates natural_candidates.csv` for new compounds with their own IDs
+and SMILES. Candidate scores use only reviewed activity models, never selection
+models. Scoring requires successful scaffold validation but is still exploratory;
+no automated “performs well” threshold or deployment approval is implied.
+Identical labeled structures get `already_labeled_structure`. Scores include
+maximum training Morgan Tanimoto similarity and whether the scaffold was seen;
+these are context indicators, not validated applicability cutoffs. Invalid or
+unsupported candidates and unavailable activity models produce explicit status
+rows with null probabilities. Candidate IDs must be disjoint from training IDs.
+
+Products under `--output`:
+
+| File | Contract |
+|---|---|
+| `structural_features.parquet`, `.csv` | Every input compound, status, identity checks, structural features and labels; fingerprint list in Parquet only |
+| `structure_models.csv` | Twelve target/representation reports, including unsupported targets |
+| `out_of_fold.csv` | Held-out predictions, labels, scaffold, fold and fold-specific baseline |
+| `label_review_template.csv` | Unknown-label review worksheet keyed by compound ID |
+| `candidate_features.parquet` | Every candidate and computed features, when candidates are supplied |
+| `candidate_scores.csv` | Candidate/representation activity scores or explicit blocked states |
+| `manifest.json` | Input/code/lock/product hashes, package versions, settings and reports |
+
+The command never fetches data. It rejects nonempty output directories and
+output ancestors of input paths with `ValueError`, preventing stale products or
+source overwrites. Inputs and the existing presentation outputs remain intact.
+Run `uv run --project analysis pytest analysis/tests/test_screen.py -q`.
