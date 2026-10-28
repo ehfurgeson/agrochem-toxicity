@@ -1,0 +1,121 @@
+# Compound expansion evidence
+
+Sources checked 2026-10-27. This is an acquisition assessment, not a claim that
+unreviewed database membership supplies activity ground truth. The present
+176-compound selection has no separate reviewed activity/origin label file.
+
+## Herbicide identities
+
+[HRAC's 2026 classification](https://hracglobal.com/tools/2026-hrac-global-herbicide-moa-classification)
+provides an active-ingredient master list in XLSX, with and without molecular
+structures, plus the classification poster and revision report. This is the
+most direct source for extending the current 60-herbicide selection and
+preserving mode of action. The master list is broader than a few representatives
+per HRAC group; it is not a balanced bioactivity training set.
+
+Acquire a dated copy, preserve active-ingredient name, HRAC group and source row,
+then resolve exact structures through the existing identity pipeline. Review
+salts, esters, stereochemistry, mixtures and parent identities before deduplicating.
+HRAC inclusion supports recognized herbicide use, but does not supply a comparable
+assay dose, species and inactive control for the current reviewed-activity schema.
+Do not label these as synthetically originating merely because they are marketed.
+
+[WSSA's herbicide resources](https://wssa.net/weed/herbicides/) provide names,
+structures and classification links for cross-checking identity. They are a
+complementary authority, not an independent replicate of an HRAC label.
+
+## Natural compound candidates
+
+| Source | Acquisition route and retained evidence | Appropriate role | Limits |
+|---|---|---|---|
+| [COCONUT downloads](https://coconut.naturalproducts.net/download) | Versioned CSV/SDF exports; archive release, checksum, COCONUT ID, structure, original source and occurrence references where available | Broad structure library for later screening and diversity sampling | A natural-product collection is not a labeled herbicide assay; inspect provenance before asserting natural occurrence |
+| [LOTUS](https://lotus.naturalproducts.net/) and its [primary paper](https://elifesciences.org/articles/70780) | Structure–organism–reference records via the portal/Wikidata; freeze query results and retain DOI, taxon, structure identifiers and references | Natural-occurrence evidence and traceable literature leads | Occurrence is not activity or inactivity; overlapping sources must be deduplicated |
+| [KNApSAcK Core](https://www.knapsackfamily.com/knapsack_core/top.php) | Search by metabolite, organism, formula, C_ID, CAS, InChIKey or SMILES; retain C_ID, species and underlying reference | Targeted occurrence checking and literature discovery | Public query access does not establish unrestricted bulk reuse; verify snapshot terms and provenance before automated bulk acquisition |
+
+The COCONUT download page currently offers the **October 2026** release,
+including CSV and SDF, and states CC0 licensing. Its database “active/inactive”
+dump terminology must not be interpreted as a herbicidal assay outcome. The
+[COCONUT 2.0 primary publication](https://pmc.ncbi.nlm.nih.gov/articles/PMC11701633/)
+describes the curated collection and archived data.
+
+LOTUS defines natural products by documented structure–organism relationships;
+its paper documents CC0 dissemination and frozen snapshots in the
+[LOTUS Zenodo community](https://zenodo.org/communities/the-lotus-initiative).
+Archive an exact export instead of depending on a changing live query.
+
+KNApSAcK Core reports 63,735 metabolites and 159,606 metabolite–species pairs,
+last updated July 3, 2026. The [legacy download page](https://www.knapsackfamily.com/KNApSAcK/)
+lists a 2008 package; do not mistake that for a current Core snapshot.
+No current bulk export or reuse permission was established in this review.
+
+These three sources should initially be an **unlabeled screening pool**, not
+negative controls. Natural occurrence can be recorded independently once its
+references are checked. Natural herbicides remain natural and active at once.
+
+## Plant bioactivity and tested negatives
+
+The primary study [A large-scale crop protection bioassay data set](https://www.nature.com/articles/sdata201532)
+describes crop-protection literature deposited in ChEMBL, including organism-level
+herbicidal measurements. Its suggested starting point is to search assay
+descriptions for “herbicidal” and inspect the returned assays. The
+[ChEMBL search guide](https://www.ebi.ac.uk/training/online/courses/chembl-quick-tour/accessing-chembl-data/searching-using-the-web-interface/)
+and [web-service documentation](https://www.ebi.ac.uk/chembl/api/data/docs)
+provide retrieval routes. Prefer this activity source for comparable tested
+actives/inactives over inferring labels from NP database absence.
+
+[PubChem BioAssay AID 389133](https://pubchem.ncbi.nlm.nih.gov/bioassay/389133)
+is a concrete plant-growth assay lead (Amaranthus growth inhibition at 100 µM).
+It is a curation lead, not an imported label or proof that all its records are
+suitable negatives. Trace its original paper, units, qualifiers, species,
+controls, duration and measured outcomes. ChEMBL and PubChem can mirror the same
+publication: deduplicate at publication/assay/compound level before splitting.
+
+An acceptable negative must be tested under a defined plant assay policy with
+adequate exposure and controls. “Not registered”, “not found”, mammalian
+nontoxicity, target binding alone, and unknown activity do not qualify.
+Choose a biologically coherent endpoint and threshold before curation; record
+species, dose/concentration, duration, route, units and outcome alongside the
+primary citation. A string policy identifier does not establish comparability.
+Conflicting assays need review rather than averaging away species dependence.
+
+## Readiness for expansion
+
+The structural command already accepts CSV/Parquet lists with `compound_id`
+and SMILES, without toxicity or PubChem resolution. Keep source-specific
+metadata in a separate provenance table keyed by compound ID, and preserve
+original formulas/InChIKeys for identity checks. `--candidates` writes explicit
+blocked states while reviewed activity models lack support.
+
+Before broad screening, obtain reviewed positive and negative plant-activity
+examples, including natural actives and tested natural inactives, across enough
+scaffolds for validation. Reserve independent compounds/publications as an
+external check. Evaluate label policy, balanced accuracy, precision–recall,
+calibration and similarity domain before choosing a model; the current formula
+selection result is not that acceptance check. Only then freeze a natural-product
+release and score it in batches, preserving IDs, model/input hashes and review
+flags. Scaling to an entire collection will need a batch interface: the current
+command loads the supplied candidate list in memory and uses direct pairwise
+training similarity, so it is intended for reviewed subsets initially.
+
+No full external collection was downloaded or appended to training here. This
+follows the requested order—establish reliable activity classification before
+large-scale natural-product screening—and avoids manufacturing negative labels.
+
+## Screening heuristic references
+
+[Lipinski and colleagues](https://pubmed.ncbi.nlm.nih.gov/11259830/) concern oral
+solubility/permeability; transplanting their ranges to agrochemicals is a
+hypothesis to assess, not an activity test.
+[Tice (2001)](https://doi.org/10.1002/1526-4998(200101)57:1%3C3::AID-PS269%3E3.0.CO;2-6)
+examines agrochemical screening properties. The implemented numerical proxy
+follows the explicitly reported [2022 primary screening study](https://www.mdpi.com/2073-4395/12/7/1635),
+using RDKit definitions. The original Tice full text was not retrievable in this
+review, so original-calculator equivalence is not asserted.
+[Avram et al. (2014)](https://link.springer.com/article/10.1186/s13321-014-0042-6)
+provides an additional primary comparison of pesticide-likeness methods.
+
+[Ertl and Schuffenhauer (2009)](https://link.springer.com/article/10.1186/1758-2946-1-8)
+describe the fragment/complexity synthetic-accessibility heuristic. The actual
+implementation is [RDKit's bundled SA scorer](https://github.com/rdkit/rdkit/blob/master/Contrib/SA_Score/sascorer.py)
+with its packaged fragment scores. Neither SA nor any rule violations become
+activity labels. Exact locked versions are stored with local model products.

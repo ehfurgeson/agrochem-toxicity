@@ -331,3 +331,12 @@ than the reduced numerical feature vector. This distinguishes Ge from Sn even
 though both contribute to the same `other_atom_count` predictor. Equivalent
 repeated tokens compare equally. The audit string never enters model features.
 Run `uv run --project analysis pytest analysis/tests/test_screen.py -q`.
+
+## Compound expansion sources
+
+[Compound expansion evidence](docs/compound_sources.md) records checked
+acquisition routes for HRAC/WSSA herbicides, COCONUT, LOTUS and KNApSAcK natural
+products, plus ChEMBL/PubChem plant-bioactivity leads for real positive/negative
+labels. Database occurrence and herbicidal activity stay separate. Broad
+natural-product ingestion remains deferred until reviewed activity labels and
+independent validation support meaningful screening.

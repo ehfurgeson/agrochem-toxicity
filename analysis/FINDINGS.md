@@ -91,3 +91,65 @@ information beyond class balance, not whether raw accuracy looks high.
 The analysis environment, live marimo notebook, and static HTML export have
 been executed. Rendered endpoint, molecular-trait, and classifier charts were
 visually checked; the live source selector was checked in the browser.
+
+## Structural classification checkpoint — 2026-10-27
+
+The new `screen.py` command was run against the unchanged cached
+`analysis/data/compound_traits.parquet` (176 compounds, 60 selected herbicides
+and 116 selected natural products). Local, ignored products are in
+`analysis/outputs/structure-2026-10-27-verified/`; `manifest.json` records exact source,
+code, environment and output hashes. The existing notebook results above still
+refer to its older descriptor model and random compound folds.
+
+RDKit accepts 174 single-component structures. Glufosinate-ammonium and MSMA
+are retained as multicomponent review rows. Paraquat, diquat and difenzoquat
+have charged formulas outside the conservative formula parser, leaving 171
+formula-model rows (55 selected herbicides and 116 natural products). Descriptor
+and Morgan models use 174 rows (58 and 116). No supplied neutral formula or
+InChIKey conflicts were found. All features are structural; no toxicity values
+or evidence-availability features are required.
+
+Five-fold scaffold-held-out results for **selection membership only**:
+
+| Representation | n | Accuracy | Balanced accuracy | ROC-AUC | Fold-majority accuracy | Maximum training-fold PCA components |
+|---|---:|---:|---:|---:|---:|---:|
+| Formula composition | 171 | 93.6% | 91.9% | 0.952 | 67.8% | 9 |
+| RDKit descriptors, rules and SA | 174 | 69.5% | 72.8% | 0.789 | 66.7% | 7 |
+| Morgan fingerprint | 174 | 86.8% | 80.2% | 0.963 | 66.7% | 106 |
+| Formula + descriptors + Morgan | 174 | 90.2% | 85.3% | 0.975 | 66.7% | 105 |
+
+All fold-majority balanced accuracies are 50%. PCA retains 95% training variance;
+its fingerprint representations still retain many components relative to this
+small selection. It is a practical comparison, not proof that the dimensionality
+problem is solved. Regularization, external validation and additional labeled
+chemistry remain necessary. Representations have different eligible rows, so
+these results are not a controlled model-ranking benchmark.
+
+Formula is informative about **this curated selection**. Among valid formula
+rows, median distinct element count is 5 for selected herbicides and 3 for
+natural products. Chlorine is present in 26/55 versus 1/116; nitrogen in 49/55
+versus 18/116. These contrasts suggest curation/composition bias as one plausible
+source of discrimination; they do not show that elements cause herbicidal
+activity or establish natural origin. Isomers can share every formula feature.
+
+The crucial missing input is a reviewed label set: there are **zero separately
+reviewed activity or natural-origin training labels** in this run. All eight
+activity/origin representation reports therefore have `insufficient_class_support`
+and null performance. The system cannot yet establish a validated classifier
+for herbicidal natural compounds versus tested inactive natural compounds.
+Selection categories must not be substituted for those labels.
+
+Implemented: formula composition, structural descriptors, Lipinski/Tice-inspired
+proxy violations, Ertl synthetic accessibility, Morgan features, fold-local PCA,
+scaffold validation, independent reviewed-label validation, candidate scoring
+with support guards, similarity context and reproducible offline exports.
+Synthetic tests cover the reviewed-activity scoring path; real candidate activity
+prediction is deferred until labels support it. No broad natural-product library
+was imported or falsely treated as inactive.
+See [compound expansion evidence](docs/compound_sources.md) for checked sources
+and the specific acquisition/curation gaps.
+
+Verification at this checkpoint: 68 structural-analysis tests and 1,006 existing
+pipeline tests pass; Ruff passes for both source trees. Focused tests were run
+red before implementation, including the uncommon-element identity regression.
+The source/lock environment was checked with locked offline synchronization.
