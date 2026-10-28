@@ -34,3 +34,15 @@ acyclic analogues crossing folds. Salts/mixtures remain review rows; curated
 parent normalization is future work. No tautomer normalization is claimed.
 Charged structures may yield unsupported flat formulas while retaining usable
 structural descriptors. Formula and structure statuses remain independent.
+
+## Independent origin and activity
+
+Natural occurrence and herbicidal action overlap. A natural herbicide is both
+natural and active; a mutually exclusive herbicide/natural label discards this
+fact. Existing selection membership remains a diagnostic of curation, not
+proof of herbicidal activity. Reviewed positives and explicit tested negatives
+must follow one activity policy. Unknown activity is excluded from supervised
+training; missing evidence never supplies a negative. Citations and context
+are mandatory but need human scientific review before training: schema
+validation alone cannot establish comparable assays or a meaningful threshold.
+Conflicting identities/labels must be reconciled explicitly, never last-write-wins.

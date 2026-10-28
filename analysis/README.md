@@ -225,3 +225,23 @@ The proxy ranges follow the primary [2022 screening study](https://www.mdpi.com/
 see [Tice's original paper](https://doi.org/10.1002/1526-4998(200101)57:1%3C3::AID-PS269%3E3.0.CO;2-6).
 They are descriptors, not activity labels, safety tests or hard filters.
 Run `uv run --project analysis pytest analysis/tests/test_structure.py -q`.
+
+## Reviewed compound labels
+
+`labels.attach_labels(compounds, labels)` validates independent natural-origin
+and herbicidal-activity records keyed by unique `compound_id`. Optional CSV
+fields are `natural_origin` (`natural`, `synthetic`, `unknown`),
+`origin_reference`, `herbicidal_activity` (`active`, `inactive`, `unknown`),
+`activity_reference`, `activity_context`, and `activity_policy`.
+Known origin needs a citation. Known activity needs a citation, assay context
+(species, dose, duration and endpoint) and a shared reviewed policy identifier.
+A negative means experimentally inactive under that policy, not universally
+nonherbicidal. Missing/unknown labels remain null. Natural means documented
+natural occurrence, independent of manufacturing route.
+
+Unknown fields, orphan/duplicate IDs, invalid values, conflicting labels for
+identical structures and mixed activity policies raise `ValueError`. References
+are required text; the validator does not verify their scientific conclusions.
+Selection membership is a separate diagnostic target; no selection category
+supplies activity or origin ground truth automatically.
+Run `uv run --project analysis pytest analysis/tests/test_labels.py -q`.
