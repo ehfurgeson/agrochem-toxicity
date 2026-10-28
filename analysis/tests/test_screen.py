@@ -123,3 +123,55 @@ def test_formula_identity_checks_all_elements_even_outside_predictor_list():
                     "molecular_formula": "C4H12Sn"}])[0]
     assert row["formula_comparison"] == "mismatch"
     assert row["structure_status"] == "identity_mismatch"
+
+
+def test_reviewed_screening_exports_predictions_from_rdkit_chemistry_end_to_end(tmp_path):
+    # Real SMILES exercise chemistry/serialization; all outcomes and citations
+    # below are synthetic workflow fixtures, not evidence of biological activity.
+    rings = ["c1ccccc1", "c1ccncc1", "c1cncnc1", "c1ccoc1", "c1ccsc1", "c1cc[nH]c1",
+             "C1CCCCC1", "C1CCCC1", "C1CCC1", "C1CC1", "C1CCCCCC1", "C1CCOCC1",
+             "C1CCNCC1", "C1CCSCC1", "c1ccc2ccccc2c1"]
+    source = tmp_path / "compounds.csv"
+    labels = tmp_path / "labels.csv"
+    candidates = tmp_path / "candidates.csv"
+    with source.open("w", newline = "") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["compound_id", "smiles"])
+        for index, ring in enumerate(rings):
+            for prefix in ("C", "O"):
+                writer.writerow([f"synthetic-{index}-{prefix}", prefix + ring])
+    with labels.open("w", newline = "") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["compound_id", "herbicidal_activity", "activity_reference",
+                         "activity_context", "activity_policy"])
+        for index in range(len(rings)):
+            for prefix, outcome in (("C", "inactive"), ("O", "active")):
+                writer.writerow([f"synthetic-{index}-{prefix}", outcome, "synthetic:test-only",
+                                 "Artificial label for workflow validation", "synthetic-policy"])
+    candidates.write_text("compound_id,smiles\nnew,OC1CCCCCCC1\nalias,Cc1ccccc1\nbad,invalid\n")
+    before = {path: path.read_bytes() for path in (source, labels, candidates)}
+    output = tmp_path / "screen"
+    manifest = run(source, output, labels = labels, candidates = candidates)
+    activity = [row for row in manifest["reports"] if row["target"] == "activity_target"]
+    assert len(activity) == 4
+    assert {row["status"] for row in activity} == {"evaluated"}
+    assert {row["n"] for row in activity} == {30}
+    assert {row["scaffolds"] for row in activity} == {15}
+    assert all(path.read_bytes() == content for path, content in before.items())
+    oof = pl.read_csv(output / "out_of_fold.csv")
+    assert oof.height == 120
+    for representation in ("formula", "descriptors", "morgan", "combined"):
+        predictions = oof.filter(pl.col("representation") == representation)
+        assert predictions["compound_id"].n_unique() == 30
+        assert predictions.group_by("scaffold").agg(pl.col("fold").n_unique())["fold"].max() == 1
+    scores = pl.read_csv(output / "candidate_scores.csv")
+    new = scores.filter(pl.col("compound_id") == "new")
+    assert new.height == 4
+    assert set(new["status"]) == {"scored_exploratory"}
+    assert new["probability"].is_between(0, 1).all()
+    assert new["nearest_training_tanimoto"].is_between(0, 1).all()
+    assert not new["scaffold_seen"].any()
+    assert set(scores.filter(pl.col("compound_id") == "alias")["status"]) == {
+        "already_labeled_structure"}
+    assert set(scores.filter(pl.col("compound_id") == "bad")["status"]) == {"invalid_smiles"}
+    assert scores.filter(pl.col("compound_id") != "new")["probability"].null_count() == 8
