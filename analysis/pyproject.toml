@@ -10,6 +10,7 @@ dependencies = [
     "vl-convert-python>=1.8,<2",
     "rdkit>=2025.3,<2027",
     "scikit-learn>=1.6,<2",
+    "numpy>=2,<3",
 ]
 
 [dependency-groups]

@@ -245,3 +245,31 @@ are required text; the validator does not verify their scientific conclusions.
 Selection membership is a separate diagnostic target; no selection category
 supplies activity or origin ground truth automatically.
 Run `uv run --project analysis pytest analysis/tests/test_labels.py -q`.
+
+## Scaffold-held-out structural models
+
+`structure_models.evaluate(rows, target, representation)` compares `formula`,
+`descriptors`, `morgan`, and `combined` chemistry representations. Formula-only
+models test whether elemental composition helps discriminate the selected
+groups; they still need valid structures for scaffold assignment.
+The estimator uses training-fold median imputation, training-constant removal,
+standardization, PCA retaining 95% training variance, and L2 logistic regression
+(C=1, balanced class weights). All settings are fixed in advance. No toxicity,
+availability flag, ID, source or group label enters the predictor matrix.
+
+Deterministic five-fold stratified group validation keeps each Murcko scaffold
+in one fold. Identical canonical structures count once per target; conflicting
+targets raise `ValueError`. Missing labels and unusable structures are excluded
+with counts. Each class needs five compounds and five scaffold groups, and each
+actual train/test partition must contain both classes. Otherwise results retain
+an explicit support status, null metrics and no fitted model. Constant training
+features yield `no_training_variation`; invalid configurations raise `ValueError`.
+
+Results include out-of-fold predictions, confusion counts, balanced accuracy,
+ROC-AUC, average precision, precision/recall, accuracy and a majority baseline
+fitted independently in each fold. A separate full-sample estimator is available
+only after evaluation succeeds. Its scores are exploratory and uncalibrated;
+no model-selection search, external validation or reliable performance claim
+is implied. Scaffold partitions are stricter than the old random splits, but
+are not proof of prospective generalization.
+Run `uv run --project analysis pytest analysis/tests/test_structure_models.py -q`.

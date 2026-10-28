@@ -46,3 +46,23 @@ training; missing evidence never supplies a negative. Citations and context
 are mandatory but need human scientific review before training: schema
 validation alone cannot establish comparable assays or a meaningful threshold.
 Conflicting identities/labels must be reconciled explicitly, never last-write-wins.
+
+## Dimensionality reduction and validation
+
+PCA retains 95% variance using only training rows. Formula, descriptor and Morgan
+ablations expose whether elemental composition or connectivity supplies useful
+signal; the combined model is not automatically preferred. PCA may discard
+low-variance activity signal and is not supervised feature selection. Fixed
+L2 regularization and balanced class weights limit model flexibility without
+searching this small selection for favorable hyperparameters. Standardizing
+Morgan bits gives rare substructures more weight; compare ablations rather
+than interpreting PCA directions as causal chemistry.
+
+Scaffolds, including the single acyclic group, never cross evaluation folds.
+We do not fall back to random splitting when scaffold support fails. The split
+algorithm may fail the per-fold class-support guard even when another partition
+exists; this conservative state is reported rather than cherry-picking seeds.
+Identical canonical structures count once; no broader tautomer, salt-parent or
+stereoisomer equivalence is inferred. Every reported metric comes from held-out
+rows; the separate full-data fit never contributes evaluation predictions.
+Candidate scores need external validation and calibration before deployment.
