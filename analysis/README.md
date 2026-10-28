@@ -185,3 +185,12 @@ finite-value sample sizes in tooltips. Classifier charts show held-out accuracy
 beside the majority-class baseline rather than treating raw accuracy as skill.
 Prepared product hashes are checked before presenting; changed results require
 a rebuild. Source code for these views is in `presentation.py`.
+
+## Structural analysis environment
+
+The locked analysis environment includes RDKit (SMILES chemistry, Morgan
+fingerprints and the bundled Ertl SA scorer) and scikit-learn (fold-local
+preprocessing, PCA and regularized classification). These dependencies belong
+to analysis; cached toxicity retrieval keeps its existing environment.
+Run `uv sync --project analysis --locked` from the root, then
+`uv run --project analysis pytest analysis/tests/test_structure_environment.py -q`.
