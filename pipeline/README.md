@@ -904,3 +904,36 @@ experimental coverage. A compound with no stored prediction has none, and that
 absence is never recorded as a value of zero.
 
 Run the focused checks with `uv run pytest tests/test_epa_test.py -q`.
+
+## Bounded ChEMBL assay snapshots
+
+`agrotox.chembl.fetch_assay(root, assay_id, http = None, page_size = 1000,
+max_activities = 10000, sleep = None)` freezes one explicit ChEMBL assay into
+`root/raw/chembl/<assay_id>.json`. The bundle preserves the API database version,
+retrieval time, requested URLs/parameters, assay description, source publication,
+and every raw activity page, including structures, source values, qualifiers,
+validity comments and unrecognized fields. It does not assign activity labels.
+
+Identifiers must be positive `CHEMBL` IDs. Page size is 1–1000; the positive
+activity bound rejects oversized assays before downloading further pages.
+Pagination uses a fixed endpoint, explicit offsets and activity-ID ordering;
+server-provided next links are preserved but never followed. Invalid shapes,
+duplicate activity IDs, mismatched assay/document identities, changing counts,
+and incomplete pages raise `ValueError` without publishing a snapshot. Network
+and HTTP errors propagate. Requests have connection/read timeouts and a minimum
+250 ms pause between calls; there is no automatic retry.
+
+Publication uses the atomic JSON writer only after every page passes validation.
+An existing snapshot raises `FileExistsError`; choose a new root to refresh it.
+Serialize writers to a root. Count/identity checks cannot guarantee an upstream
+API transaction or detect equal-count edits during retrieval. Missing structures
+and ambiguous measurements remain source records for explicit review.
+
+From the repository root:
+
+```bash
+uv run --project pipeline python pipeline/examples/fetch_chembl_assay.py CHEMBL3079324 --data analysis/outputs/chembl-example --max-activities 500
+```
+
+Run the focused checks from `pipeline/` with
+`uv run pytest tests/test_chembl.py -q`.

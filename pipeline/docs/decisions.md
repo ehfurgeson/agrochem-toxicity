@@ -897,3 +897,26 @@ CDFs normalize within group and exclude missing/nonfinite values. Classifier
 performance is shown beside its majority-class baseline. Presentation loading
 checks prepared product hashes before showing results, so mutated data do not
 silently appear under an earlier checkpoint.
+
+## Measured plant-assay acquisition
+
+ChEMBL assay snapshots preserve measured records and publication context before
+any policy converts evidence to labels. Database membership, missing activity,
+assay names and structure similarity do not supply active/inactive ground truth.
+Source values, relations, units, text outcomes and validity comments remain
+unchanged. No species, application dose, timing or endpoint pooling is implicit.
+Raw structures can later enter the structural analysis after identity review.
+
+Each call targets one explicit assay under a caller-specified activity bound.
+The complete bundle is published atomically only after stable page counts,
+unique activity IDs and matching assay/document references are verified. Local
+snapshots are immutable through this entry point; no silent refresh or partial
+snapshot is treated as complete. Existing outputs require a new root to refresh.
+Concurrent writers must be serialized. Source version and requests are recorded,
+but separate API requests cannot establish a transactional source snapshot.
+
+Requests stay on the fixed EMBL-EBI API origin, use explicit ordered offsets,
+pace calls and have finite timeouts. Remote next links cannot redirect traversal.
+Transport failures propagate without retries or publication; the user can rerun
+against the same root after a failure. Collections and generated evidence stay
+ignored; unit tests use synthetic payloads rather than live network responses.
