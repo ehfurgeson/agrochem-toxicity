@@ -42,3 +42,11 @@ def test_unsupported_or_missing_formula_never_yields_partial_counts(formula, sta
 def test_same_formula_has_same_features_regardless_of_isomer():
     assert formula_features("C2H6O") == formula_features("C2H6O")
     assert formula_features("C2H6O")["formula_O_fraction"] == pytest.approx(1 / 9)
+
+
+def test_complete_composition_is_distinct_from_reduced_predictors():
+    germanium, tin = formula_features("C4H12Ge"), formula_features("C4H12Sn")
+    assert all(germanium[k] == tin[k] for k in FORMULA_FEATURES)
+    assert germanium["formula_composition"] != tin["formula_composition"]
+    assert formula_features("CH3COOH")["formula_composition"] == formula_features("C2H4O2")[
+        "formula_composition"]

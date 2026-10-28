@@ -13,7 +13,7 @@ FORMULA_FEATURES = ["element_count", "atom_count", "other_atom_count"] + [
 
 def formula_features(formula):
     """Return null features unless the entire neutral formula is supported."""
-    empty = dict.fromkeys(FORMULA_FEATURES)
+    empty = dict.fromkeys([*FORMULA_FEATURES, "formula_composition"])
     if formula is None or isinstance(formula, str) and not formula.strip():
         return {"formula_status": "missing", **empty}
     if not isinstance(formula, str) or not re.fullmatch(
@@ -29,6 +29,7 @@ def formula_features(formula):
     total = sum(counts.values())
     result = {
         "formula_status": "valid", "element_count": len(counts), "atom_count": total,
+        "formula_composition": ";".join(f"{e}:{n}" for e, n in sorted(counts.items())),
         "other_atom_count": sum(n for element, n in counts.items() if element not in ELEMENTS),
     }
     for element in ELEMENTS:

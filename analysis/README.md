@@ -322,3 +322,12 @@ The command never fetches data. It rejects nonempty output directories and
 output ancestors of input paths with `ValueError`, preventing stale products or
 source overwrites. Inputs and the existing presentation outputs remain intact.
 Run `uv run --project analysis pytest analysis/tests/test_screen.py -q`.
+
+## Complete formula identity checks
+
+`formula_composition` preserves every parsed element in a canonical audit string.
+Formula identity comparison uses that string, including uncommon elements, rather
+than the reduced numerical feature vector. This distinguishes Ge from Sn even
+though both contribute to the same `other_atom_count` predictor. Equivalent
+repeated tokens compare equally. The audit string never enters model features.
+Run `uv run --project analysis pytest analysis/tests/test_screen.py -q`.

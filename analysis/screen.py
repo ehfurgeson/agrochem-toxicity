@@ -8,7 +8,7 @@ from pathlib import Path
 
 import polars as pl
 
-from formula import FORMULA_FEATURES, formula_features
+from formula import formula_features
 from labels import LABEL_FIELDS, attach_labels, selection_target
 from structure import structure_features
 from structure_models import REPRESENTATIONS, SEED, eligible, evaluate, feature_matrix
@@ -30,8 +30,8 @@ def prepare(records):
         cached = formula_features(record.get("molecular_formula"))
         comparison = "unavailable"
         if cached["formula_status"] == chemistry["formula_status"] == "valid":
-            comparison = "match" if all(cached[k] == chemistry[k] for k in FORMULA_FEATURES
-                                         ) else "mismatch"
+            comparison = ("match" if cached["formula_composition"] == chemistry["formula_composition"]
+                          else "mismatch")
         key = record.get("inchikey")
         key_conflict = bool(key and chemistry["structure_inchikey"]
                             and key != chemistry["structure_inchikey"])

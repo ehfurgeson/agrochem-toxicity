@@ -116,3 +116,10 @@ def test_candidate_ids_must_be_unique_and_separate_from_training(tmp_path):
     candidates.write_text("compound_id,smiles\na,COC\n")
     with pytest.raises(ValueError, match = "overlap"):
         run(source, tmp_path / "products", candidates = candidates)
+
+
+def test_formula_identity_checks_all_elements_even_outside_predictor_list():
+    row = prepare([{"compound_id": "a", "smiles": "C[Ge](C)(C)C",
+                    "molecular_formula": "C4H12Sn"}])[0]
+    assert row["formula_comparison"] == "mismatch"
+    assert row["structure_status"] == "identity_mismatch"

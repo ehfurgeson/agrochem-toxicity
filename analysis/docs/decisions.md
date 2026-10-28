@@ -84,3 +84,10 @@ Uncalibrated scores and nearest-neighbor/scaffold context are exploratory; low
 similarity, new scaffolds and biased training selections require follow-up.
 The default directory stays under ignored analysis outputs. Full database
 snapshots and generated products must not be committed.
+
+## Complete composition identity
+
+Predictor vectors intentionally aggregate uncommon elements; their equality
+cannot establish formula identity. Identity checks use complete canonical
+composition, distinct from model features. This preserves all 118 supported
+elements in auditing without inflating the fixed common-element predictor list.
