@@ -205,3 +205,23 @@ groups and hydrate notation have `unsupported` status and all-null features.
 Unsupported inputs are retained for review. Formula describes composition;
 isomers can share every formula feature.
 Run `uv run --project analysis pytest analysis/tests/test_formula.py -q`.
+
+## Structural screening descriptors
+
+`structure.structure_features(smiles)` derives formula composition, RDKit
+molecular weight, Crippen logP, TPSA, donors/acceptors, rotatable bonds, rings,
+fraction sp3, a radius-2 2048-bit chiral Morgan fingerprint, canonical SMILES,
+InChIKey, Murcko scaffold and bundled Ertl synthetic accessibility (1 easy–10
+hard). Identity strings are audit keys, never numeric predictors.
+Single-component carbon structures are supported; missing/invalid SMILES,
+mixtures, radicals and unsupported chemistry retain status and null features.
+No largest-fragment selection or salt neutralization is implicit.
+
+`screening_rules` counts Lipinski violations (MW >500, logP >5, HBD >5,
+HBA >10) and **Tice-inspired proxy** violations (MW outside 150–500, logP
+>3.5, HBD >3, HBA outside 2–12, rotatable bonds >12). Boundaries are inclusive.
+These use RDKit definitions, not the original paper's descriptor calculators.
+The proxy ranges follow the primary [2022 screening study](https://www.mdpi.com/2073-4395/12/7/1635);
+see [Tice's original paper](https://doi.org/10.1002/1526-4998(200101)57:1%3C3::AID-PS269%3E3.0.CO;2-6).
+They are descriptors, not activity labels, safety tests or hard filters.
+Run `uv run --project analysis pytest analysis/tests/test_structure.py -q`.
