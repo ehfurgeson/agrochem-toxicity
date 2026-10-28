@@ -5,6 +5,20 @@ and toxicity-evidence availability in a purposive compound selection. Reviewed
 analysis scripts and their tests are committed; raw caches, generated tables,
 logs, and local preparation material remain ignored.
 
+## Structural evaluation ordering
+
+`structure_models.evaluate` sorts eligible unique canonical structures before
+splitting or fitting. Reordering the same compound records preserves the model
+report, scaffold assignments, probabilities and exported out-of-fold row order
+in the same locked environment. When several compound IDs share a structure,
+the lexicographically smallest ID represents it; conflicting known target
+labels still raise `ValueError`. Alias records must contain consistent chemistry.
+This does not make different dependency versions numerically identical or
+normalize tautomers, salt parents or stereoisomers.
+
+Run the focused checks with
+`uv run --project analysis pytest analysis/tests/test_structure_models.py -q`.
+
 ## Open the marimo notebook
 
 The prepared local data is ready for the presentation:

@@ -86,9 +86,12 @@ def evaluate(rows, target, representation, folds = 5):
             if unique[identity][target] != label:
                 raise ValueError(f"Conflicting target for structure {identity}")
             duplicates += 1
+            if row["compound_id"] < unique[identity]["compound_id"]:
+                unique[identity] = row
         else:
             unique[identity] = row
-    training = list(unique.values())
+    # Stabilize split inputs, numerical fits and audit rows across table reorderings.
+    training = [unique[identity] for identity in sorted(unique)]
     y = np.array([row[target] for row in training], dtype = int)
     groups = np.array([row["scaffold"] for row in training])
     positives = int(y.sum())

@@ -91,3 +91,19 @@ Predictor vectors intentionally aggregate uncommon elements; their equality
 cannot establish formula identity. Identity checks use complete canonical
 composition, distinct from model features. This preserves all 118 supported
 elements in auditing without inflating the fixed common-element predictor list.
+
+## Canonical evaluation ordering
+
+Structural evaluation orders unique canonical identities lexicographically
+before scaffold splitting and every fitted transform. The smallest compound ID
+represents same-structure aliases, so input traversal does not choose the audit
+identity. Conflicting labels remain errors. This makes equivalent reordered
+inputs produce the same evaluation evidence within the locked environment,
+including floating-point predictions and exported row order. A fixed random seed
+alone does not establish this ordering contract.
+
+This assumes alias chemistry was prepared consistently; it does not reconcile
+manually supplied conflicting descriptors or infer broader chemical equivalence.
+Input hashes still describe the exact files, so reordered CSVs retain distinct
+manifest hashes. Existing generated results require an explicit rerun to adopt
+canonical ordering; they are never rewritten automatically.

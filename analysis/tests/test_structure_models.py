@@ -136,3 +136,28 @@ def test_invalid_model_configuration_is_rejected():
     rows[0]["activity_target"] = "active"
     with pytest.raises(ValueError, match = "binary"):
         evaluate(rows, "activity_target", "formula")
+
+
+@pytest.mark.parametrize("representation", ["formula", "descriptors", "morgan", "combined"])
+@pytest.mark.parametrize("with_alias", [False, True])
+def test_row_order_cannot_change_scaffold_folds_or_model_evidence(representation, with_alias):
+    rows = examples()
+    # Unequal chemistry prevents identical predictions from masking changed folds.
+    for index, row in enumerate(rows):
+        row["mw"] = float(index + 1)
+    if with_alias:
+        rows.append({**rows[0], "compound_id": "-alias"})
+    reference = evaluate(rows, "activity_target", representation)
+    shuffled = list(np.random.default_rng(42).permutation(rows))
+    reordered = evaluate(shuffled, "activity_target", representation)
+    assert reference["report"]["status"] == "evaluated"
+    assert reordered["report"] == reference["report"]
+    assert reordered["oof"] == reference["oof"]
+    assert [row["canonical_structure"] for row in reordered["training"]] == [
+        row["canonical_structure"] for row in reference["training"]
+    ]
+    if with_alias:
+        assert reference["report"]["duplicates"] == 1
+        assert next(row for row in reference["oof"]
+                    if row["scaffold"] == "scaffold0" and row["label"] == 0
+                    )["compound_id"] == "-alias"
