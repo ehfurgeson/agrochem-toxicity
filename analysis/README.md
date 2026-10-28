@@ -194,3 +194,14 @@ preprocessing, PCA and regularized classification). These dependencies belong
 to analysis; cached toxicity retrieval keeps its existing environment.
 Run `uv sync --project analysis --locked` from the root, then
 `uv run --project analysis pytest analysis/tests/test_structure_environment.py -q`.
+
+## Formula composition
+
+`formula.formula_features` returns distinct element count, total atom count,
+counts and fractions for C/H/N/O/P/S/F/Cl/Br/I/B/Si, and other-atom count.
+Only complete flat neutral formulas are accepted, including repeated tokens.
+Missing formulas have `missing` status; invalid symbols, charges, isotopes,
+groups and hydrate notation have `unsupported` status and all-null features.
+Unsupported inputs are retained for review. Formula describes composition;
+isomers can share every formula feature.
+Run `uv run --project analysis pytest analysis/tests/test_formula.py -q`.
