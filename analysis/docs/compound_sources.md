@@ -119,3 +119,20 @@ describe the fragment/complexity synthetic-accessibility heuristic. The actual
 implementation is [RDKit's bundled SA scorer](https://github.com/rdkit/rdkit/blob/master/Contrib/SA_Score/sascorer.py)
 with its packaged fragment scores. Neither SA nor any rule violations become
 activity labels. Exact locked versions are stored with local model products.
+
+## Measured assay acquisition checkpoint — 2026-10-28
+
+The [structural validation checkpoint](structural_validation_check.md) now
+documents a bounded pipeline acquisition from ChEMBL_37: 14 assays from separate
+publications, 157 activity records and 154 unique structures (28 scaffolds).
+The local raw bundles preserve source values, inequality qualifiers, structures,
+publication records, request parameters and database version. Review exports
+retain source hashes; no activity or origin labels were attached automatically.
+
+The acquisition adds 149 structures outside the existing selection, but more
+records did not establish sufficient independent negative-bearing scaffolds.
+A source-reported response-band pilot has insufficient support for five/three
+folds and poor two-fold performance. Cross-assay dose, species, timing, units,
+publication duplication and response thresholds still require explicit review.
+The pipeline entry point is `agrotox.chembl.fetch_assay`; raw and generated
+artifacts remain ignored under `analysis/outputs/chembl-2026-10-28/`.

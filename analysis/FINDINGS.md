@@ -153,3 +153,33 @@ Verification at this checkpoint: 68 structural-analysis tests and 1,006 existing
 pipeline tests pass; Ruff passes for both source trees. Focused tests were run
 red before implementation, including the uncommon-element identity regression.
 The source/lock environment was checked with locked offline synchronization.
+
+## Structural stress and assay acquisition — 2026-10-28
+
+The [validation checkpoint](docs/structural_validation_check.md) records 96 new
+diagnostic reports: a shared 171-compound cohort, three-/five-/ten-fold scaffold
+validation, largest-scaffold removal, and 20 shuffled-label controls for each
+representation. Five-fold selection balanced accuracy is 91.9% formula, 72.4%
+descriptors, 76.4% Morgan and 85.5% combined. Shuffled-label means are 49.2–50.2%.
+Removing the 49-compound benzene scaffold reduces combined accuracy to 77.0%.
+These results describe selection membership; they do not validate activity.
+
+The pipeline also retrieved **157 activity records from 14 ChEMBL assays and
+publications**, yielding 154 unique structures across 28 scaffolds, including
+149 structures outside the existing selection. Source values, qualifiers,
+publication context and structures remain in ignored raw snapshots and review
+exports. All structures parse successfully; three records lack numeric outcomes,
+45 have inequality qualifiers, and assay doses/timings are heterogeneous.
+
+A single-assay pilot predicting its reported >80% versus <50% growth-inhibition
+bands lacks scaffold support for five or three folds. A separate exploratory
+two-fold run reaches only 37.1–50.0% balanced accuracy across models. This exposes
+the data/model limitation rather than supplying an accepted activity classifier.
+The production candidate run retains all 616 candidate/representation rows with
+blocked activity-model status and null probabilities. Reviewed activity and
+natural-origin labels remain absent; no general active/inactive labels were
+manufactured from these raw assays.
+
+Verification: 87 analysis tests, 1,043 pipeline tests, both Ruff checks, live
+four-page retrieval equivalence and product manifest hashes pass. The full
+checkpoint lists source assays, local products, commands, results and follow-up.
