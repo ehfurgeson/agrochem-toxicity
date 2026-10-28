@@ -107,3 +107,26 @@ manually supplied conflicting descriptors or infer broader chemical equivalence.
 Input hashes still describe the exact files, so reordered CSVs retain distinct
 manifest hashes. Existing generated results require an explicit rerun to adopt
 canonical ordering; they are never rewritten automatically.
+
+## Structural stress comparisons
+
+Model representation comparisons use a shared formula-eligible cohort so that
+chemistry exclusions cannot silently change the denominator between models.
+Canonical identity deduplication and target conflict validation occur before
+label shuffling. All four representations receive the same permuted target
+vector for each recorded seed; transformations and fitted models are refitted
+inside every evaluation fold. Unknown labels remain excluded.
+
+The diagnostic matrix is fixed: five-fold common cohort, three-/ten-fold
+sensitivity, removal of the largest scaffold group, then a specified number of
+shuffled-label controls. It does not search seeds or choose the most favorable
+partition, representation or score. Empty and unsupported cohorts retain explicit
+status rows. The largest scaffold is selected by count with a lexicographic tie
+break; that group's omission diagnoses composition sensitivity, not external
+performance on the excluded chemistry. Controls are descriptive and no empirical
+p-value is computed from a small or incomplete permutation set.
+
+These checks cannot repair selection bias or supply missing reviewed activity
+labels. Different fold counts change both training size and validation grouping;
+variation between them is a sensitivity result, not a confidence interval.
+Generated diagnostics remain local and include input, code and environment hashes.

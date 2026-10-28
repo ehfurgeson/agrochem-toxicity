@@ -354,3 +354,33 @@ products, plus ChEMBL/PubChem plant-bioactivity leads for real positive/negative
 labels. Database occurrence and herbicidal activity stay separate. Broad
 natural-product ingestion remains deferred until reviewed activity labels and
 independent validation support meaningful screening.
+
+## Structural stress diagnostics
+
+`stress.stress(rows, target = "selection_target", permutations = 20)` compares
+all four representations on the same formula-eligible, labeled, deduplicated
+cohort. It retains five-fold reports, three-/ten-fold sensitivity reports,
+reports after omitting the largest scaffold group, and fixed-seed shuffled-label
+controls. The largest group uses a lexicographic tie break. Permutations preserve
+class counts, use identical shuffled labels across representations and refit the
+complete preprocessing/model pipeline. Each diagnostic retains support failures
+and null metrics; failed controls are never silently discarded.
+
+These are exploratory checks, not a hyperparameter search, independent external
+validation or a significance test. Selection targets describe curation, not
+herbicidal activity. Omitting a scaffold changes the evaluated population; it
+does not measure performance on that omitted group. Shuffled-label variability
+is descriptive, and twenty permutations are a small control set.
+
+Use an existing `screen.py` feature export to run the offline command:
+
+```bash
+uv run --project analysis python analysis/stress.py --features analysis/outputs/structure/structural_features.parquet --output analysis/outputs/structure-stress --permutations 20
+```
+
+The fresh output directory contains `stress_models.csv` and `manifest.json`
+with exact input/code/lock/output hashes, package versions and control seeds.
+Unknown targets and permutation counts outside integer 0–1000 raise `ValueError`;
+nonempty output directories and outputs containing the input are rejected.
+Run the focused checks with
+`uv run --project analysis pytest analysis/tests/test_stress.py -q`.
