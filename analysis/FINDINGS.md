@@ -183,3 +183,29 @@ manufactured from these raw assays.
 Verification: 87 analysis tests, 1,043 pipeline tests, both Ruff checks, live
 four-page retrieval equivalence and product manifest hashes pass. The full
 checkpoint lists source assays, local products, commands, results and follow-up.
+
+## Feature combinations and nested regularization — 2026-10-29
+
+The [feature-combination checkpoint](docs/feature_combination_check.md) compares
+nine predeclared profiles on the same 171 complete compounds and original five
+scaffold folds, without imputation. Formula + descriptors reaches 92.82% balanced
+accuracy at C=1 versus 91.91% for formula alone; this is a small net gain of one
+selected-herbicide detection. Adding fingerprints at C=1 lowers balanced accuracy,
+and preserving formula outside PCA alone does not recover the difference.
+
+Nested selection over C=0.01, 0.1, 1, 10, 100, using three inner scaffold folds,
+raises original combined performance from 85.45% to 91.48%. Formula-only reaches
+92.77%, while combined with formula outside PCA reaches 92.39%. All fingerprint
+profiles select C=100 (weaker regularization) in every outer fold. Combined
+ROC-AUC was already 0.9773 at C=1 and becomes 0.9793; its fixed-cutoff confusion
+counts change from 16 missed herbicides/zero false positives to seven misses/
+five false positives. Regularization and operating-point behavior explain a
+substantial part of the earlier gap; a simple PCA-information-loss explanation
+is not sufficient. The grid-boundary selection is not proof of an optimal C.
+
+All 18 comparisons preserve the same cohort/folds and contain complete held-out
+predictions; all 675 inner candidate scores and selected C values are saved.
+Verification: 26 focused tests, 143 analysis tests, 1,043 pipeline tests, both Ruff
+checks and all product hashes pass. These remain selection-membership experiments;
+no production default or scientific label was changed, and external/activity
+validation remains outstanding.
