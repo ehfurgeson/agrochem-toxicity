@@ -163,3 +163,25 @@ and explicit response thresholds, retaining tested low-response compounds and
 ambiguous outcomes separately. Additional independent negative-bearing scaffolds
 are especially needed. Natural-origin evidence is still independent and absent.
 The new raw data is a curation starting point, not a validated activity model.
+
+## Frozen review rebuild — 2026-10-29
+
+The tracked `review_assays.py` command replaces the scratch-script dependency
+for review/candidate preparation. It rebuilt all 14 frozen snapshots into
+`analysis/outputs/chembl-review-2026-10-29-final/`, preserving all 157 activity
+IDs and every field in the earlier review export. The 154 source molecule IDs
+and their structures match the earlier candidate list exactly. Source hashes
+are unchanged; every new manifest input/code/lock/product hash was verified.
+The expanded review view includes complete raw activity JSON and generates a
+full unknown-label worksheet without inferring activity or natural origin.
+
+```bash
+analysis/.venv/bin/python analysis/review_assays.py --snapshots analysis/outputs/chembl-2026-10-28 --output analysis/outputs/chembl-review-2026-10-29-final
+analysis/.venv/bin/python analysis/screen.py --compounds analysis/outputs/chembl-review-2026-10-29-final/candidates.csv --labels analysis/outputs/chembl-review-2026-10-29-final/label_review_template.csv --output analysis/outputs/chembl-review-screen-2026-10-29-final
+```
+
+The worksheet roundtrip retains all 154 compounds, null activity/origin targets
+and explicit unsupported-model reports. No model was trained on unreviewed
+outcomes. Verification: 30 focused review-export tests, 117 analysis tests,
+1,043 pipeline tests and both Ruff checks pass. Cached rebuild and worksheet
+consumption use no network access and do not change the original review products.

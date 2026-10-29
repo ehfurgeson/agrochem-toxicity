@@ -130,3 +130,31 @@ These checks cannot repair selection bias or supply missing reviewed activity
 labels. Different fold counts change both training size and validation grouping;
 variation between them is a sensitivity result, not a confidence interval.
 Generated diagnostics remain local and include input, code and environment hashes.
+
+## Frozen evidence review exports
+
+Assay review material is rebuilt from validated raw snapshots rather than
+untracked preparation scripts or previously generated tables. Source identity,
+UTC retrieval time, one database version, complete page counts and globally
+unique activity IDs are required before publication of any export. Consumed
+bytes are hashed before parsing. Every activity retains its complete raw JSON
+record alongside selected readable columns, so unknown fields and missing versus
+numeric values remain recoverable. The raw snapshot path/hash also references
+the complete assay and publication records.
+
+A source molecule ID supplies one candidate. Missing structures can be enriched
+from a consistent available record for the same ID; conflicting nonempty SMILES
+are rejected rather than chosen by traversal order. No chemical normalization
+or cross-ID structure merging is inferred. Multiple assay observations remain
+separate rows. Missing/invalid structure strings stay in the review pool for the
+existing structural preparation stage to assess.
+
+Review evidence and supervised labels remain distinct. A generated worksheet
+starts with unknown activity/origin, blank citations and no activity policy.
+No source value, inequality, comment, citation or assay name is automatically
+converted into a known training label. CSV blanks have no scientific meaning;
+the raw record retains the original null/type information. Schema and snapshot
+validation cannot establish comparable biology or confirm publication methods.
+Single-version checking does not imply that separately retrieved API responses
+form a transactional snapshot. Filesystem failures may leave partial exports;
+only a completed, hash-verified manifest identifies a finished review directory.

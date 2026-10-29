@@ -384,3 +384,48 @@ Unknown targets and permutation counts outside integer 0–1000 raise `ValueErro
 nonempty output directories and outputs containing the input are rejected.
 Run the focused checks with
 `uv run --project analysis pytest analysis/tests/test_stress.py -q`.
+
+## Frozen assay review exports
+
+`review_assays.run(snapshots, output)` rebuilds review material from the frozen
+`raw/chembl/*.json` bundles written by `agrotox.chembl.fetch_assay`. It operates
+entirely offline and validates all inputs before writing products. No scratch
+script or generated intermediate table is required.
+
+```bash
+uv run --project analysis python analysis/review_assays.py --snapshots analysis/outputs/chembl-2026-10-28 --output analysis/outputs/chembl-review-2026-10-29-final
+```
+
+Use a fresh output directory on subsequent runs. Snapshot and output roots must
+be separate, with neither containing the other. Existing nonempty outputs,
+missing snapshot files, invalid source/assay/document identities, non-UTC retrieval
+times, inconsistent page offsets/counts, duplicate activity IDs, mixed database
+versions and conflicting source SMILES raise `ValueError` before any products
+are written. Malformed JSON and nonfinite numbers are rejected. File access
+errors propagate; concurrent source/output writers are not supported.
+
+| Product | Contents |
+|---|---|
+| `activity_review.csv` | Every activity, source value/qualifier, assay/publication context, database version, retrieval time, raw snapshot path/hash and complete `raw_activity_json` |
+| `candidates.csv` | One row per source molecule ID, with its supplied canonical SMILES |
+| `label_review_template.csv` | Full label schema with activity and natural origin set to unknown and reference/context/policy fields blank |
+| `manifest.json` | Exact consumed input, code, dependency-lock and product hashes, database version and row/missing-structure counts |
+
+Review rows sort by activity ID; candidates sort by molecule ID. Repeated
+measurements are retained. For a given molecule ID, a missing SMILES can be
+filled from a consistent nonempty source record; conflicting nonempty strings
+require explicit reconciliation. Separate molecule IDs are not merged on the
+basis of identical structures. Missing or invalid SMILES remain review
+candidates; chemistry validation occurs in `screen.py`. Empty assays retain
+header-only exports and explicit zero counts.
+
+CSV blanks represent missing selected fields; `raw_activity_json` preserves the
+original record's nulls, types and unknown fields. The saved raw bundle and hash
+retain the complete source assay/document metadata. No endpoint/unit conversion,
+qualifier interpretation or active/inactive label assignment is performed.
+The candidate list can be passed to `screen.py --candidates`; the worksheet is
+usable with `--labels` only for the matching compound IDs and remains all unknown
+until reviewed. These exports do not establish biological comparability.
+
+Run the focused checks with
+`uv run --project analysis pytest analysis/tests/test_review_assays.py -q`.
