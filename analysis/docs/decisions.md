@@ -183,3 +183,27 @@ weighting as well as information retention; a score change alone does not
 establish that PCA discarded causal biological signal. No best-profile search,
 production replacement, full-data scoring model or activity-validation claim
 is performed by this diagnostic command.
+
+## Inner scaffold selection of regularization
+
+Regularization experiments reserve the same five outer scaffold folds for
+assessment and use three inner scaffold folds within each outer training set.
+All preprocessing is fitted inside the inner training partition before testing
+C. Reusing its transformed arrays across C is valid because the feature
+transformation has no dependence on C. Each inner fold contributes equally to
+mean balanced accuracy; a fixed 1e-12 tie tolerance favors stronger regularization.
+The fixed grid spans C=0.01 to C=100 and is not extended after viewing outer scores.
+
+Every outer fold receives its own C, refitted using only outer training data.
+There is no global C chosen from outer results, random-split fallback, seed
+search, imputation or replacement of the production model. All inner candidate
+scores remain available for audit. Unsupported inner class/scaffold partitions
+invalidate that nested comparison, and failed projected training variation also
+prevents partial outer prediction output.
+
+Nested selection protects assessment from C tuning; it does not turn comparisons
+of nine profiles on one purposive selection into independent model confirmation.
+A grid-boundary selection does not establish an optimal C beyond that grid.
+Differences from fixed-C results can also reflect selection variability in small
+inner samples. Activity prediction still requires its own reviewed labels and
+independent biological validation.

@@ -476,3 +476,35 @@ Nonempty outputs and output ancestors of the input are rejected. These are
 exploratory selection comparisons, not evidence of herbicidal activity.
 Run the focused checks with
 `uv run --project analysis pytest analysis/tests/test_ablations.py -q`.
+
+## Nested structural regularization experiments
+
+`ablations.ablate(rows, target = "selection_target", tune = True)` selects
+logistic-regression C independently within each outer training partition using
+three inner scaffold folds. The predeclared grid is 0.01, 0.1, 1, 10 and 100;
+smaller C means stronger L2 regularization. Selection maximizes mean inner-fold
+balanced accuracy; ties within 1e-12 choose the smaller C. The selected estimator
+is then refitted on all outer training compounds before predicting outer held-out
+compounds. No outer test score is used to choose C.
+
+```bash
+uv run --project analysis python analysis/ablations.py --features analysis/outputs/structure-2026-10-28-stress-baseline/structural_features.parquet --output analysis/outputs/ablations-nested-2026-10-29 --tune
+```
+
+All nine profiles still share the same outer folds and complete cohort. Each
+inner transformation fits exclusively on its own training partition; transformed
+arrays may be reused across C values within that split because preprocessing
+is independent of C. `inner_scores.csv` preserves every C/inner-fold score,
+with profile, outer fold and sample sizes. It has only a header for fixed-C runs.
+`folds.csv` records the chosen C and its mean inner score; the manifest records
+nested mode, inner-fold count and the entire grid. The `tune` API flag must be a
+boolean. Unsupported inner splits retain `insufficient_inner_scaffold_support`;
+a projected block lacking variation in any required training split retains
+`no_training_variation`. Neither case emits partial held-out predictions.
+
+These experiments tune C only; PCA variance, class weights, threshold and profiles
+remain fixed. Choosing a profile after inspecting outer scores remains exploratory
+and requires independent confirmation. No full-sample estimator is fitted or
+installed into the production screening workflow.
+Run the focused checks with
+`uv run --project analysis pytest analysis/tests/test_ablations.py -q`.

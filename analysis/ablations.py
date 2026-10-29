@@ -41,6 +41,7 @@ PROFILES = {
     "combined_morgan_pca": (FORMULA + DESCRIPTOR, MORGAN),
     "formula_morgan_pca": (FORMULA, MORGAN),
 }
+C_GRID = (.01, .1, 1.0, 10.0, 100.0)
 
 
 def _cohort(rows, target):
@@ -93,8 +94,32 @@ def _estimator(profile, c = 1.0):
     ])
 
 
-def ablate(rows, target = "selection_target"):
-    """Compare fixed-C representations without changing production models."""
+def _choose_c(profile, x, y, splits, outer_fold):
+    scores = {c: [] for c in C_GRID}
+    history = []
+    for fold, (train, test) in enumerate(splits):
+        # Preprocessing is independent of C and reusable only within this split.
+        transform = _estimator(profile).named_steps["features"]
+        train_x = transform.fit_transform(x[train], y[train])
+        test_x = transform.transform(x[test])
+        for c in C_GRID:
+            classifier = _estimator(profile, c).named_steps["classifier"]
+            classifier.fit(train_x, y[train])
+            score = float(balanced_accuracy_score(y[test], classifier.predict(test_x)))
+            scores[c].append(score)
+            history.append({"profile": profile, "fold": outer_fold, "inner_fold": fold,
+                            "c": c, "balanced_accuracy": score,
+                            "train_n": len(train), "test_n": len(test)})
+    means = {c: float(np.mean(values)) for c, values in scores.items()}
+    best = max(means.values())
+    chosen = min(c for c, value in means.items() if abs(value - best) <= 1e-12)
+    return chosen, means[chosen], history
+
+
+def ablate(rows, target = "selection_target", tune = False):
+    """Compare fixed or nested-selected C without changing production models."""
+    if type(tune) is not bool:
+        raise ValueError("tune must be a boolean")
     cohort = _cohort(rows, target)
     x = feature_matrix(cohort, "combined") if cohort else np.empty((0, len(MORGAN) + 38))
     if not np.isfinite(x).all():
@@ -102,29 +127,46 @@ def ablate(rows, target = "selection_target"):
     y = np.array([r[target] for r in cohort], dtype = int)
     groups = np.array([r["scaffold"] for r in cohort])
     status, splits = _splits(x, y, groups, 5)
-    result = {"reports": [], "folds": [], "oof": [], "cohort": [
+    inner = []
+    if tune:
+        for train, _ in splits:
+            inner_status, partitions = _splits(x[train], y[train], groups[train], 3)
+            if inner_status != "evaluated":
+                status, splits = "insufficient_inner_scaffold_support", []
+                break
+            inner.append(partitions)
+    result = {"reports": [], "folds": [], "oof": [], "search": [], "cohort": [
         {"compound_id": r["compound_id"], "canonical_structure": r["canonical_structure"],
          "scaffold": r["scaffold"], "label": r[target]} for r in cohort]}
     for profile, (preserved, projected) in PROFILES.items():
-        report = {"profile": profile, "target": target, "n": len(cohort),
+        report = {"profile": profile, "target": target, "nested": tune, "n": len(cohort),
                   "positives": int(y.sum()), "negatives": int(len(y) - y.sum()), "status": status,
                   **dict.fromkeys(["accuracy", "balanced_accuracy", "roc_auc", "average_precision",
                                    "baseline_accuracy", "tn", "fp", "fn", "tp"])}
         result["reports"].append(report)
         if not splits:
             continue
-        if any(not np.any(np.ptp(x[train][:, projected], axis = 0) > 0) for train, _ in splits):
+        partitions = [train for train, _ in splits]
+        if tune:
+            partitions += [train[a] for (train, _), subsplits in zip(splits, inner, strict = True)
+                           for a, _ in subsplits]
+        if any(not np.any(np.ptp(x[train][:, projected], axis = 0) > 0) for train in partitions):
             report["status"] = "no_training_variation"
             continue
         oof, fold_rows = [], []
         for fold, (train, test) in enumerate(splits):
-            estimator = _estimator(profile)
+            c, inner_score = 1.0, None
+            if tune:
+                c, inner_score, search = _choose_c(profile, x[train], y[train], inner[fold], fold)
+                result["search"] += search
+            estimator = _estimator(profile, c)
             estimator.fit(x[train], y[train])
             probability = estimator.predict_proba(x[test])[:, 1]
             baseline = int(y[train].sum() > len(train) / 2)
             components = estimator.named_steps["features"].named_transformers_["projected"].named_steps["pca"]
             fold_rows.append({"profile": profile, "fold": fold, "train_n": len(train),
-                              "test_n": len(test), "selected_c": 1.0,
+                              "test_n": len(test), "selected_c": c,
+                              "inner_best_balanced_accuracy": inner_score,
                               "preserved_features": len(preserved),
                               "pca_components": int(components.n_components_),
                               "model_features": int(estimator.named_steps["classifier"].n_features_in_),
@@ -152,22 +194,25 @@ def ablate(rows, target = "selection_target"):
     return result
 
 
-def run(features, output, target = "selection_target"):
+def run(features, output, target = "selection_target", tune = False):
     features, output = Path(features).resolve(), Path(output).resolve()
     if features.is_relative_to(output):
         raise ValueError("Output must be outside input paths")
     if output.exists() and any(output.iterdir()):
         raise ValueError("Use an empty output directory")
-    result = ablate(pl.read_parquet(features).to_dicts(), target)
+    result = ablate(pl.read_parquet(features).to_dicts(), target, tune)
     output.mkdir(parents = True, exist_ok = True)
     for name, key, empty_columns in [
         ("ablation_models.csv", "reports", []),
         ("folds.csv", "folds", ["profile", "fold", "train_n", "test_n", "selected_c",
+                                "inner_best_balanced_accuracy",
                                 "preserved_features", "pca_components", "model_features",
                                 "training_balanced_accuracy", "test_balanced_accuracy"]),
         ("out_of_fold.csv", "oof", ["profile", "compound_id", "scaffold", "fold", "label",
                                    "probability", "baseline_prediction"]),
         ("cohort.csv", "cohort", ["compound_id", "canonical_structure", "scaffold", "label"]),
+        ("inner_scores.csv", "search", ["profile", "fold", "inner_fold", "c",
+                                        "balanced_accuracy", "train_n", "test_n"]),
     ]:
         write_csv(output / name, result[key], list(result[key][0]) if result[key] else empty_columns)
     manifest = {
@@ -175,7 +220,9 @@ def run(features, output, target = "selection_target"):
         "lock_hashes": hashes([HERE / "uv.lock", HERE / "pyproject.toml"]),
         "output_hashes": hashes(list(output.iterdir())),
         "versions": {name: version(name) for name in ("rdkit", "scikit-learn", "numpy", "polars")},
-        "target": target, "seed": SEED, "outer_folds": 5, "c": 1.0, "imputed_cells": 0,
+        "target": target, "seed": SEED, "outer_folds": 5, "imputed_cells": 0,
+        "nested": tune, "inner_folds": 3 if tune else None,
+        "c": None if tune else 1.0, "c_grid": list(C_GRID) if tune else [],
         "profiles": {name: {"preserved": list(a), "projected": list(b)}
                      for name, (a, b) in PROFILES.items()},
         "scope": "Exploratory selection ablations; no activity validation or production replacement.",
@@ -190,8 +237,9 @@ def main():
     parser.add_argument("--features", type = Path, required = True)
     parser.add_argument("--output", type = Path, required = True)
     parser.add_argument("--target", default = "selection_target")
+    parser.add_argument("--tune", action = "store_true", help = "Select C within inner scaffold folds")
     args = parser.parse_args()
-    manifest = run(args.features, args.output, args.target)
+    manifest = run(args.features, args.output, args.target, args.tune)
     for report in manifest["reports"]:
         print(report["profile"], report["status"], report["balanced_accuracy"], flush = True)
 

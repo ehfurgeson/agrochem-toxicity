@@ -82,7 +82,8 @@ def test_preprocessing_sees_only_outer_training_rows(monkeypatch):
 @pytest.mark.parametrize("change,status", [("unknown", "insufficient_class_support"),
                                           ("scaffold", "insufficient_scaffold_support"),
                                           ("constant", "no_training_variation")])
-def test_support_failures_are_retained_without_partial_predictions(change, status):
+@pytest.mark.parametrize("tune", [False, True])
+def test_support_failures_are_retained_without_partial_predictions(change, status, tune):
     rows = records()
     for row in rows:
         if change == "unknown": row["selection_target"] = None
@@ -91,7 +92,7 @@ def test_support_failures_are_retained_without_partial_predictions(change, statu
             for key, value in list(row.items()):
                 if isinstance(value, float): row[key] = 1.0
             row["fingerprint"] = [0] * 2048
-    result = ablations.ablate(rows)
+    result = ablations.ablate(rows, tune = tune)
     assert len(result["reports"]) == 9
     assert {r["status"] for r in result["reports"]} == {status}
     assert all(r["balanced_accuracy"] is None for r in result["reports"])
@@ -178,3 +179,89 @@ def test_failed_model_exports_have_headers_and_no_partial_oof_rows(tmp_path):
     for section in ("input_hashes", "code_hashes", "lock_hashes", "output_hashes"):
         for path, digest in manifest[section].items():
             assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == digest
+
+
+def test_nested_search_records_every_score_and_selects_only_by_inner_validation():
+    from collections import defaultdict
+
+    result = ablations.ablate(records(), tune = True)
+    assert {r["status"] for r in result["reports"]} == {"evaluated"}
+    assert len(result["search"]) == 9 * 5 * 3 * 5
+    scores = defaultdict(lambda: defaultdict(list))
+    for row in result["search"]:
+        scores[(row["profile"], row["fold"])][row["c"]].append(row["balanced_accuracy"])
+        assert row["train_n"] + row["test_n"] == 24
+    for fold in result["folds"]:
+        choices = scores[(fold["profile"], fold["fold"])]
+        means = {c: np.mean(values) for c, values in choices.items()}
+        assert len(means) == 5
+        best = min(c for c, score in means.items() if np.isclose(score, max(means.values()),
+                                                               rtol = 0, atol = 1e-12))
+        assert fold["selected_c"] == best == .01  # synthetic perfect separation ties
+        assert fold["inner_best_balanced_accuracy"] == pytest.approx(means[best])
+
+
+def test_nested_preprocessing_never_fits_on_outer_holdout_compounds(monkeypatch):
+    from sklearn.compose import ColumnTransformer
+
+    original = ColumnTransformer.fit_transform
+    observed = []
+
+    def traced(self, x, *args, **kwargs):
+        observed.append(set(x[:, len(FORMULA_FEATURES)]))
+        return original(self, x, *args, **kwargs)
+
+    monkeypatch.setattr(ColumnTransformer, "fit_transform", traced)
+    rows = records()
+    for index, row in enumerate(rows): row["mw"] = float(index + 1)
+    result = ablations.ablate(rows, tune = True)
+    assignment = {r["compound_id"]: r["fold"] for r in result["oof"]}
+    assert len(observed) == 9 * 5 * 4  # three inner fits plus one outer fit
+    for start in range(0, len(observed), 20):
+        for fold in range(5):
+            outer = {r["mw"] for r in rows if assignment[r["compound_id"]] != fold}
+            inner = observed[start + fold * 4:start + fold * 4 + 3]
+            assert all(group < outer for group in inner)
+            assert set.union(*inner) == outer
+            assert observed[start + fold * 4 + 3] == outer
+
+
+def test_nested_exports_include_search_history_and_same_outer_fold_assignments(tmp_path):
+    source = tmp_path / "features.parquet"
+    pl.DataFrame(records()).write_parquet(source)
+    output = tmp_path / "nested"
+    manifest = ablations.run(source, output, tune = True)
+    assert manifest["nested"] is True and manifest["inner_folds"] == 3
+    assert manifest["c_grid"] == [.01, .1, 1.0, 10.0, 100.0]
+    assert pl.read_csv(output / "inner_scores.csv").height == 675
+    reference = ablations.ablate(records())
+    actual = pl.read_csv(output / "out_of_fold.csv",
+                         schema_overrides = {"compound_id": pl.String}).to_dicts()
+    fields = ("profile", "compound_id", "scaffold", "label", "fold")
+    assert [tuple(r[k] for k in fields) for r in actual] == [
+        tuple(r[k] for k in fields) for r in reference["oof"]]
+
+
+@pytest.mark.parametrize("flag", [1, "yes", None])
+def test_nested_option_requires_boolean(flag):
+    with pytest.raises(ValueError, match = "tune"):
+        ablations.ablate(records(), tune = flag)
+
+
+def test_unsupported_inner_partitions_produce_status_without_fallback_or_predictions(monkeypatch):
+    from sklearn.model_selection import StratifiedGroupKFold
+
+    original = StratifiedGroupKFold.split
+
+    def split(self, x, y, groups):
+        if self.n_splits == 5:
+            yield from original(self, x, y, groups)
+        else:
+            # Simulate an inner splitter that cannot place both classes in a fold.
+            yield np.flatnonzero(y == 0), np.flatnonzero(y == 1)
+
+    monkeypatch.setattr(StratifiedGroupKFold, "split", split)
+    result = ablations.ablate(records(), tune = True)
+    assert {r["status"] for r in result["reports"]} == {"insufficient_inner_scaffold_support"}
+    assert all(r["balanced_accuracy"] is None for r in result["reports"])
+    assert not result["oof"] and not result["folds"] and not result["search"]
