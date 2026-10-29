@@ -429,3 +429,15 @@ until reviewed. These exports do not establish biological comparability.
 
 Run the focused checks with
 `uv run --project analysis pytest analysis/tests/test_review_assays.py -q`.
+
+## Researcher label handoff
+
+The [compound label research guide](docs/label_review_guide.md) explains the
+154-compound ChEMBL worksheet, independent origin/activity labels, required
+citations and assay context, policy decisions, conflicting outcomes and schema
+validation. It maps each label row to frozen measurements and structures and
+provides a compound-by-compound research workflow. The local handoff pack under
+`analysis/outputs/chembl-researcher-handoff-2026-10-29/` contains evidence packets,
+a navigation index, an unchanged working label copy, an observation-level log
+and an unapproved policy draft. It supplies research context without assigning
+scientific labels or changing the frozen template.
