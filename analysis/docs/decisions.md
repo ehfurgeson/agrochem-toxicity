@@ -158,3 +158,28 @@ validation cannot establish comparable biology or confirm publication methods.
 Single-version checking does not imply that separately retrieved API responses
 form a transactional snapshot. Filesystem failures may leave partial exports;
 only a completed, hash-verified manifest identifies a finished review directory.
+
+## Feature-block comparison controls
+
+Structural ablations fix the eligible cohort and outer scaffold partitions
+before comparing feature combinations. Formula eligibility supplies the common
+chemistry boundary; every remaining predictor must be finite. No imputation,
+random-split fallback or representation-specific row filtering is allowed.
+Canonical identity deduplication does not infer broader chemical equivalence.
+All four original baselines use their existing scaled PCA/logistic-regression
+settings. New profiles change only included blocks and which blocks receive PCA.
+
+Preserving formula outside PCA is tested both with the remaining descriptors/
+fingerprints projected jointly and with PCA applied only to fingerprints. A
+formula/fingerprint-only block profile separates that question from descriptors.
+Each branch fits exclusively on outer training compounds; held-out transforms
+use those fitted parameters. Preserved raw features are standardized, including
+constants that become zero; projected blocks require training variation. No
+profile silently drops a failed fold or chooses another seed.
+
+Dimensions, training scores and held-out scores are recorded to expose the
+tradeoff in retaining raw features. These profile changes can alter feature
+weighting as well as information retention; a score change alone does not
+establish that PCA discarded causal biological signal. No best-profile search,
+production replacement, full-data scoring model or activity-validation claim
+is performed by this diagnostic command.

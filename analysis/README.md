@@ -441,3 +441,38 @@ provides a compound-by-compound research workflow. The local handoff pack under
 a navigation index, an unchanged working label copy, an observation-level log
 and an unapproved policy draft. It supplies research context without assigning
 scientific labels or changing the frozen template.
+
+## Structural feature-block ablations
+
+`ablations.ablate(rows, target = "selection_target")` compares nine predeclared
+feature/preprocessing profiles on one formula-eligible, deduplicated cohort with
+complete finite chemistry. The four original PCA baselines are accompanied by
+formula + descriptors, formula + Morgan, combined with formula outside PCA,
+combined with formula/descriptors outside fingerprint-only PCA, and formula +
+Morgan with formula outside fingerprint PCA. Preserved features are standardized
+individually; each projected block removes training constants, standardizes and
+retains 95% training variance using PCA. Logistic regression remains L2,
+class-balanced, C=1. No imputation or production-model replacement occurs.
+
+All profiles share the same five scaffold folds, seed and compound order.
+Missing targets, unsupported formulas and unusable structures are excluded from
+the common cohort. Duplicate identities count once; conflicting targets and
+invalid/duplicate IDs raise `ValueError`. Missing predictor values raise
+`ValueError` rather than being filled. Class/scaffold support failures retain
+null metric rows; a projected block lacking training variation retains
+`no_training_variation`, without partial predictions. Raw preserved features
+can include training constants, which scale to zero. There is no full-data fit.
+
+```bash
+uv run --project analysis python analysis/ablations.py --features analysis/outputs/structure-2026-10-28-stress-baseline/structural_features.parquet --output analysis/outputs/ablations-fixed-2026-10-29
+```
+
+Use a fresh output directory. `ablation_models.csv` contains pooled held-out
+metrics; `folds.csv` records fold sample sizes, dimensions and training/test
+balanced accuracy; `out_of_fold.csv` preserves per-compound predictions and
+assignments; `cohort.csv` identifies the exact compounds. `manifest.json` hashes
+inputs, code, locks and products and records profile columns, versions and seed.
+Nonempty outputs and output ancestors of the input are rejected. These are
+exploratory selection comparisons, not evidence of herbicidal activity.
+Run the focused checks with
+`uv run --project analysis pytest analysis/tests/test_ablations.py -q`.
