@@ -49,7 +49,10 @@ UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis marimo run notes/noteb
 Its local `professor_followup.html` sibling is a static reading copy. See the
 [diagnostic contract](docs/diagnostics-review.md#professor-follow-up-halogens-and-raw-fingerprints)
 and [candidate review contract](docs/compound_sources.md#dietary-comparator-review-pilot--2026-11-04)
-for reproduction commands and required human decisions.
+for reproduction commands and required human decisions. The
+[preliminary automated triage](docs/dietary-triage.md) prioritizes the 40-candidate
+worksheet using saved PubChem/CFR evidence, explicit rules and unadjudicated text
+leads; it does not assign safety or plant-inactivity labels.
 
 ## Detailed guide links
 

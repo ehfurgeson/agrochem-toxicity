@@ -234,3 +234,16 @@ consumption cannot be promoted automatically to general nontoxicity or tested
 plant inactivity. Caprylic/capric acids provide a concrete food-use/herbicide
 counterexample. Preserve holds and overlap flags, and require versioned human
 review before using these candidates as biologically labelled controls.
+
+## Automated review remains a triage layer
+
+`dietary-triage-v1` can prioritize candidate review from saved food-use documents,
+explicit GHS codes, bounded human-toxicity/interaction text matches and dated
+curated agency-source leads. A provisional shortlist is permitted as a lower
+review-burden category; it must not become a safety or activity training label.
+GHS handling hazards, dietary exposure, susceptible populations and plant response
+remain separate axes. Missing sections remain gaps, contributor classification
+conflicts remain visible, and text matches have no inferred polarity or causality.
+Preserve original holds, overlaps, human decisions and all source snapshots.
+Warning triggers, ADIs and supplement cautions retain distinct numeric contexts;
+none supplies a universal consumable-dose or plant-negative threshold.

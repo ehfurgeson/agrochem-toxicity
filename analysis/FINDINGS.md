@@ -267,3 +267,43 @@ compound/scaffold folds before display. Its static HTML export remains local.
 The candidate acquisition/review checkpoint is documented separately in the
 [source guide](docs/compound_sources.md#dietary-comparator-review-pilot--2026-11-04).
 The pipeline suite was not rerun for these analysis-only additions.
+
+## Preliminary automated dietary review — 2026-11-04
+
+The [triage workflow](docs/dietary-triage.md) analyzes the unchanged 40-candidate
+review template using **95 saved requests**: 40 PubChem hazard sections, 40 toxicity
+sections and 15 distinct food-use documents. All toxicity sections were retrieved;
+xylitol's hazard section returned HTTP 404. Food-use checks use the official **2025
+CFR edition** or FDA GRAS notices, confirming 38 named leads and two mixture-scoped
+references (fructose/HFCS and maltose/malt syrup). They do not establish current
+regulatory compliance or high-dose safety.
+
+The frozen `dietary-triage-2026-11-04-final/` bundle assigns **12 provisional dietary
+shortlist, 26 priority review, 2 excluded as presumed plant-negatives**. The excluded
+cases are caprylic/capric acids, based on registered herbicide use. The standalone
+`evidence_gap` category is zero because higher-priority flags take precedence;
+**five rows still have gaps**: xylitol's absent hazard section; no extracted
+toxicity text for xylitol, lactose and L-malic acid; lactose's missing GHS statement
+field; and the two mixture-scoped food references.
+
+The provisional list is glycerol, glycine, L-alanine, L-asparagine, L-aspartic acid,
+L-glutamic acid, L-isoleucine, L-leucine, L-serine, L-threonine, L-tyrosine and
+L-valine. These have named conditional food-use leads and no trigger under this
+bounded policy. They are **not** verified benign at high doses or accepted controls.
+The toxicity text pass promotes tryptophan, methionine, lysine and glutamine out of
+the earlier GHS/agency-lead-only 16-candidate pilot shortlist. These are review
+leads, not established harmful effects: source passages can include null findings,
+co-exposures, other species or historical contamination.
+
+The output preserves exact source passages/contributor context and distinguishes
+handling, systemic GHS, population/dose and plant-comparator concerns. All safety
+and plant-activity labels remain unknown. Neither supervised triage validation
+against human decisions nor a comprehensive clinical/plant literature review has
+been performed. No candidate was added to model training or existing labels changed.
+
+Verification: **165 analysis tests** and analysis Ruff checks pass. Focused
+regressions cover missing evidence, conflicting/suffixed GHS codes, exact human
+versus non-human section matching, null-finding text hits, prior holds/overlaps,
+source identity, preservation of human decision fields and frozen-source bytes.
+All final triage input/policy/code/lock/product hashes agree. The pipeline suite
+was not rerun for these analysis-only additions.

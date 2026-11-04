@@ -195,3 +195,9 @@ and decide each row. Keep the frozen template unchanged. If the target is plant
 inactivity, obtain tested-negative plant assays rather than converting dietary
 use to activity=0. Broaden scaffold/family diversity after reviewing this pilot;
 adding many closely related nutrients does not create independent validation.
+
+The [preliminary automated review](dietary-triage.md) now acquires PubChem hazard/
+toxicity records and dated official food-use documents, then prioritizes the
+worksheet using inspectable rules, textual leads and explicit evidence gaps.
+Its provisional dietary shortlist is a review aid, not accepted safety or plant
+activity truth; original candidate and human-review files remain unchanged.
