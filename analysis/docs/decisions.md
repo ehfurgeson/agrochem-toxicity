@@ -1,5 +1,20 @@
 # Structural analysis policies
 
+Topic index (policy rationale; workflow commands live in the component guides):
+
+- [Analysis dependencies](#analysis-dependencies)
+- [Formula completeness](#formula-completeness)
+- [Structural heuristics](#structural-heuristics)
+- [Independent origin and activity](#independent-origin-and-activity)
+- [Dimensionality reduction and validation](#dimensionality-reduction-and-validation)
+- [Offline screening products](#offline-screening-products)
+- [Complete composition identity](#complete-composition-identity)
+- [Canonical evaluation ordering](#canonical-evaluation-ordering)
+- [Structural stress comparisons](#structural-stress-comparisons)
+- [Frozen evidence review exports](#frozen-evidence-review-exports)
+- [Feature-block comparison controls](#feature-block-comparison-controls)
+- [Inner scaffold selection of regularization](#inner-scaffold-selection-of-regularization)
+
 ## Analysis dependencies
 
 Chemistry and machine learning dependencies live in the analysis environment.

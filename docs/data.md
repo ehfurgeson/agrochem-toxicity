@@ -1,0 +1,112 @@
+# Data, provenance and reproduction
+
+A clone supplies code, environments, policies, synthetic tests and reference
+exports. It does **not** supply the research input bundle. `notes/`,
+`experiments/`, `analysis/data/`, `analysis/outputs/` and pipeline live-check
+artifacts are intentionally ignored. Keep each environment's lockfile.
+
+## Categories and preservation
+
+| Category | Locations / examples | Handling |
+| --- | --- | --- |
+| Original references | Root Allelopathy text; herbicide CSV exports | Preserve bytes, paths and cited line numbers; [catalog](references.md) |
+| Curated inputs and decisions | `experiments/data/compounds.csv`, `compound_classes.csv`, EPA identity crosswalk, independently reviewed labels | Research inputs, not disposable products; retain decision history |
+| Raw snapshots | `experiments/data/raw/`, computed-descriptor cache; `analysis/outputs/chembl-2026-10-28/raw/` | Preserve with acquisition metadata, database version and hashes |
+| Derived products | `analysis/data/`, structural/stress/ablation exports | Reproduce against exact inputs, code and locks; [bundle inventory](results.md) |
+| Human review | Handoff worksheets, policy drafts, evidence logs and annotated packets | Preserve reviewed copies separately from unknown-label templates; check annotations before regeneration |
+| Tool state | `.venv`, uv/pytest/Ruff/Python/marimo caches | Separate from scientific caches; no cache deletion is part of this pass |
+
+CSV/Parquet pairs and `traits.parquet` compatibility exports may have different
+consumers. Do not delete them as apparent duplicates. Raw ChEMBL evidence is stored
+under outputs, so the directory name is not a regeneration guarantee.
+
+## Inputs by workflow
+
+All paths below are relative to the repository root unless identified as relative
+to an input bundle. All commands run from the repository root.
+
+| Workflow | Required inputs | Network / credentials |
+| --- | --- | --- |
+| Offline tests | Tracked code and synthetic fixtures | None after environment installation |
+| Cached rebuild | Bundle root: `compounds.csv`, `compound_classes.csv`, validated `raw/pubchem/` bundles and query aliases | None |
+| EPA-enriched rebuild | Above plus `epa_identity_crosswalk.parquet` and selected approved identities' `raw/comptox/hazard/` caches | None; a missing approved cache raises |
+| Optional trait enrichment | Cached `raw/pubchem_computed/`, ToxCast/property coverage products | None; absent cached descriptors remain missing |
+| Presentation | Rebuild products in `analysis/data/` or `AGROTOX_ANALYSIS_DATA` | None |
+| Structural screen | Unique `compound_id`, SMILES CSV/Parquet; optional independently reviewed labels/candidates | None; RDKit computes chemical features locally |
+| Assay review export | Frozen `raw/chembl/*.json` snapshot bundle | None |
+| Live acquisition | Curated queries; EPA identity decisions; selected ChEMBL assay IDs | PubChem/ChEMBL network; CompTox network plus `COMPTOX_API_KEY` |
+
+The maintained [cached guide](../analysis/docs/cached-analysis.md) defines trait
+flags, null semantics and output contracts. Coverage zero is not absence of hazard;
+missing source assessment is not zero. TEST predictions, model-derived BMD/BMDL,
+measured observations, evidence availability and reviewed activity remain distinct.
+
+## Obtain a collaborator bundle
+
+No shared download location or verified backup/versioning arrangement is currently
+documented. Obtain an authorized copy from the research maintainer: selected
+inputs and class labels, identity decisions, raw snapshots with metadata,
+optional descriptor/coverage caches, reviewed labels and the relevant manifests.
+Check manifest input hashes against the transferred files before interpretation.
+A fresh clone alone cannot reproduce the reported real-data results. An API key
+cannot reconstruct manual curation decisions or guarantee historical API responses.
+Do not include `.env` or credential values in bundles or reports.
+
+## Local bootstrap: what exists and what remains manual
+
+This is a map of the original local process, not a one-command reproducibility
+claim. The local scripts below are ignored and not shipped in a clone.
+
+1. Consult the [source catalog](references.md). Local
+   `notes/CURATED_COMPOUNDS.md` records source lines, ambiguities and candidate
+   names as of 2026-10-21. `experiments/01_curate_compounds.py` reads the HRAC
+   export and a hard-coded natural-product list, writing selection and class CSVs.
+   It can overwrite the current selection: preserve reviewed inputs first.
+2. Reconcile names/CIDs and curated classes. The source candidate list, current
+   selection and resolved analysis cohort have different denominators. Some
+   searchable names/CIDs were manually rewritten. Rerunning the original curation
+   script alone does not guarantee today's reviewed selection.
+3. Local `02_fetch_pubchem.py` uses pipeline retrieval to save query aliases,
+   identity properties and toxicity snapshots, with retrieval/failure metadata.
+   This is live acquisition. Prefer the maintained
+   `pipeline/examples/fetch_snapshots.py` for new API usage; read its `--help`.
+4. Local `03_fetch_epa.py` resolves EPA candidates and writes the crosswalk,
+   ToxCast, hazard, property and TEST products. It uses `COMPTOX_API_KEY` from
+   the environment or local `.env`. Review ambiguous identity candidates rather
+   than treating an unapproved match as resolved evidence. Preserve the reviewed
+   crosswalk with its source bundle.
+5. Local `04_traits.py` acquires missing computed PubChem descriptors under
+   `raw/pubchem_computed/` as well as assembling traits. It overlaps with old
+   analysis and is not the supported offline rebuild. Transfer cached descriptors
+   with the source bundle; there is no separate tracked acquisition CLI for this
+   complete historical preparation sequence.
+6. Run the maintained offline rebuild into a separate fresh product directory:
+
+   ```bash
+   uv run --project analysis python analysis/rebuild.py --source experiments/data --output analysis/rebuild-review
+   AGROTOX_ANALYSIS_DATA=analysis/rebuild-review uv run --project analysis marimo run analysis/professor_notebook.py
+   ```
+
+   The output must be outside the input source tree. PubChem-only rebuilds use
+   a clean output directory. Preserve the resulting manifest alongside products.
+7. Acquire ChEMBL assays separately with the maintained
+   `pipeline/examples/fetch_chembl_assay.py`, then use the
+   [frozen review workflow](../analysis/docs/diagnostics-review.md) and
+   [human label guide](../analysis/docs/label_review_guide.md). Acquisition is not
+   label adjudication. Save working labels separately from frozen templates.
+
+Preparation utilities need individual review before promotion to tracked code;
+no blanket unignore or scientific re-curation is part of this cleanup.
+
+## Paths, manifests and future runs
+
+Historical manifests retain absolute paths. When transferring bundles, map those
+paths to the supplied data root and compare hashes; do not rewrite the evidence
+to imply that it was created elsewhere. Documentation/code hashes may differ
+from a frozen run after maintenance. Verify product/input integrity separately
+from whether today's code matches the original recorded version.
+
+For future frozen runs use `analysis/outputs/<workflow>-<YYYY-MM-DD>-<run-id>/`
+and a short bundle README recording the question, exact command, input root,
+manifest, status and any explicitly superseding run. Keep existing folders stable.
+A root-relative manifest format requires a separate compatibility change.

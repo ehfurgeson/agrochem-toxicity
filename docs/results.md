@@ -1,0 +1,59 @@
+# Frozen result and export inventory
+
+Inventory inspected **2026-11-02**. Paths below `analysis/outputs/` are local,
+ignored and absent from a clone. Dates in folder names are run identifiers;
+only manifest timestamps establish actual generation times. Exact inputs/settings,
+code/lock versions and output hashes live in the listed manifests. These entries
+record provenance and workflow ownership, not a new scientific acceptance review.
+
+For label review the maintained guide explicitly designates
+`chembl-review-2026-10-29-final/` and `chembl-researcher-handoff-2026-10-29/`.
+The feature-combination checkpoint and local delivery report point to the two
+`ablations-*-2026-10-29-final/` bundles. This identifies the intended references;
+no earlier bundle is declared obsolete. No activity model is accepted by this index.
+
+## Structural, acquisition and review bundles
+
+Run IDs below are paths relative to `analysis/outputs/`. Reproduction commands and
+required flags are in the [screening guide](../analysis/docs/structural-screening.md)
+and [diagnostic/review guide](../analysis/docs/diagnostics-review.md); use a fresh
+output directory. The local handoff/audit generators are not present in a clone.
+Historical discovery, manual curation and exact API responses cannot be inferred
+from a generic acquisition command. Inspect each manifest before claiming equivalence.
+
+| Run ID / path | Date in ID | Question / reproduction tool | Input bundle / product | Manifest | Status / supersession | Report / context |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ablations-fixed-2026-10-29/` | 2026-10-29 | Compare feature profiles / regularization; `analysis/ablations.py` | `analysis/outputs/structure-2026-10-28-stress-baseline/structural_features.parquet` | `manifest.json` | Exploratory earlier export; superseding run unconfirmed | [feature combinations](../analysis/docs/feature_combination_check.md) |
+| `ablations-fixed-2026-10-29-final/` | 2026-10-29 | Compare feature profiles / regularization; `analysis/ablations.py` | `analysis/outputs/structure-2026-10-28-stress-baseline/structural_features.parquet` | `manifest.json` | Exploratory; final variants cited by feature checkpoint; superseding run unconfirmed | [feature combinations](../analysis/docs/feature_combination_check.md) |
+| `ablations-nested-2026-10-29/` | 2026-10-29 | Compare feature profiles / regularization; `analysis/ablations.py` | `analysis/outputs/structure-2026-10-28-stress-baseline/structural_features.parquet` | `manifest.json` | Exploratory earlier export; superseding run unconfirmed | [feature combinations](../analysis/docs/feature_combination_check.md) |
+| `ablations-nested-2026-10-29-final/` | 2026-10-29 | Compare feature profiles / regularization; `analysis/ablations.py` | `analysis/outputs/structure-2026-10-28-stress-baseline/structural_features.parquet` | `manifest.json` | Exploratory; final variants cited by feature checkpoint; superseding run unconfirmed | [feature combinations](../analysis/docs/feature_combination_check.md) |
+| `chembl-2026-10-28/` | 2026-10-28 | Bounded plant-assay acquisition; `pipeline/examples/fetch_chembl_assay.py` (per assay); historical discovery bundle needs its recorded selection | `analysis/outputs/chembl-2026-10-28/discovery.json`<br>`analysis/outputs/chembl-2026-10-28/raw/` | `manifest.json` | Frozen raw evidence; not reviewed labels; superseding run unconfirmed | [structural validation](../analysis/docs/structural_validation_check.md) |
+| `chembl-pagination-check-2026-10-28/` | 2026-10-28 | Acquisition pagination check; Acquisition diagnostic; no exact command established | Not established in a root manifest; raw pagination diagnostic | None at bundle root | Diagnostic; preserve raw snapshots; superseding run unconfirmed | [structural validation](../analysis/docs/structural_validation_check.md) |
+| `chembl-researcher-handoff-2026-10-29/` | 2026-10-29 | Human label adjudication working pack; Local `notes/build_label_research_handoff.py` | `analysis/outputs/chembl-review-2026-10-29-final/label_review_template.csv`<br>`analysis/outputs/chembl-review-2026-10-29-final/candidates.csv`<br>`analysis/outputs/chembl-review-2026-10-29-final/activity_review.csv`<br>`analysis/outputs/chembl-review-2026-10-29-final/manifest.json`<br>`analysis/outputs/chembl-2026-10-28/raw/` | `handoff_manifest.json` | Guide-designated working pack; policy unapproved, labels require review; superseding run unconfirmed | [label review guide](../analysis/docs/label_review_guide.md) |
+| `chembl-review-2026-10-29/` | 2026-10-29 | Export frozen measurements and label worksheet; `analysis/review_assays.py` | `analysis/outputs/chembl-2026-10-28/raw/` | `manifest.json` | Earlier review export; supersession not established; superseding run unconfirmed | [label review guide](../analysis/docs/label_review_guide.md) |
+| `chembl-review-2026-10-29-final/` | 2026-10-29 | Export frozen measurements and label worksheet; `analysis/review_assays.py` | `analysis/outputs/chembl-2026-10-28/raw/` | `manifest.json` | Guide-designated frozen template; superseding run unconfirmed | [label review guide](../analysis/docs/label_review_guide.md) |
+| `chembl-review-2026-10-29-verified/` | 2026-10-29 | Export frozen measurements and label worksheet; `analysis/review_assays.py` | `analysis/outputs/chembl-2026-10-28/raw/` | `manifest.json` | Earlier review export; supersession not established; superseding run unconfirmed | [label review guide](../analysis/docs/label_review_guide.md) |
+| `chembl-review-screen-2026-10-29/` | 2026-10-29 | Check unknown-label candidate screening; `analysis/screen.py` | `analysis/outputs/chembl-review-2026-10-29-verified/candidates.csv`<br>`analysis/outputs/chembl-review-2026-10-29-verified/label_review_template.csv` | `manifest.json` | Diagnostic; unknown-label worksheet is not training truth; superseding run unconfirmed | [label review guide](../analysis/docs/label_review_guide.md) |
+| `chembl-review-screen-2026-10-29-final/` | 2026-10-29 | Check unknown-label candidate screening; `analysis/screen.py` | `analysis/outputs/chembl-review-2026-10-29-final/candidates.csv`<br>`analysis/outputs/chembl-review-2026-10-29-final/label_review_template.csv` | `manifest.json` | Diagnostic; unknown-label worksheet is not training truth; superseding run unconfirmed | [label review guide](../analysis/docs/label_review_guide.md) |
+| `chembl-screen-2026-10-28/` | 2026-10-28 | Exploratory assay candidate screening; `analysis/screen.py` | `analysis/data/compound_traits.parquet`<br>`analysis/outputs/chembl-2026-10-28/candidates.csv` | `manifest.json` | Exploratory; no accepted activity model; superseding run unconfirmed | [structural validation](../analysis/docs/structural_validation_check.md) |
+| `chembl-screen-2026-10-28-initial/` | 2026-10-28 | Exploratory assay candidate screening; `analysis/screen.py` | `analysis/data/compound_traits.parquet`<br>`analysis/outputs/chembl-2026-10-28/candidates.csv` | `manifest.json` | Exploratory; no accepted activity model; superseding run unconfirmed | [structural validation](../analysis/docs/structural_validation_check.md) |
+| `imputation-audit-2026-10-29/` | 2026-10-29 | Audit missing-feature handling; Local `notes/audit_model_imputation.py` | Inspect `audit.json` and bundle README; no root manifest | None at bundle root | Diagnostic; not a production replacement; superseding run unconfirmed | [findings](../analysis/FINDINGS.md) |
+| `stress-2026-10-28/` | 2026-10-28 | Scaffold sensitivity and shuffled labels; `analysis/stress.py` | `analysis/outputs/structure-2026-10-28-stress-baseline/structural_features.parquet` | `manifest.json` | Exploratory diagnostic; superseding run unconfirmed | [structural validation](../analysis/docs/structural_validation_check.md) |
+| `structure-2026-10-27/` | 2026-10-27 | Structural selection discrimination; `analysis/screen.py` | `analysis/data/compound_traits.parquet` | `manifest.json` | Baseline / diagnostic; no accepted activity model; superseding run unconfirmed | [findings](../analysis/FINDINGS.md) |
+| `structure-2026-10-27-verified/` | 2026-10-27 | Structural selection discrimination; `analysis/screen.py` | `analysis/data/compound_traits.parquet` | `manifest.json` | Baseline / diagnostic; no accepted activity model; superseding run unconfirmed | [findings](../analysis/FINDINGS.md) |
+| `structure-2026-10-28-stress-baseline/` | 2026-10-28 | Structural selection discrimination; `analysis/screen.py` | `analysis/data/compound_traits.parquet` | `manifest.json` | Baseline / diagnostic; no accepted activity model; superseding run unconfirmed | [structural validation](../analysis/docs/structural_validation_check.md) |
+
+## Cached presentation and pipeline checkpoints
+
+| Path from root | Date / workflow | Inputs / provenance | Status / reproduction route |
+| --- | --- | --- | --- |
+| `analysis/data/` | Manifest generated 2026-10-22; evidence presentation | `experiments/data/`; `manifest.json` hashes inputs/code/products | Prepared local products; `analysis/rebuild.py`, then notebook; no superseding bundle established |
+| `analysis/outputs/professor_presentation.html` | Presentation export; generation date not established here | Prepared data and notebook; no sibling manifest | Shareable static view; export command in cached guide, dynamic controls require live notebook |
+| `analysis/outputs/boxplots.png`, `classifiers.png`, `descriptors.png`, `endpoints.png` | Loose presentation figures; date not established here | No sibling manifest establishing exact inputs | Illustrative exports; do not attribute them to a frozen run without verification |
+| `pipeline/.live-smoke/2026-10-15/` | PubChem retrieval/normalization checkpoint | Raw snapshots, `observations.json`, ingestion/normalization observation records, product sidecars | Dated evidence check; [retrieval report](../pipeline/docs/live_retrieval_check.md); not a fixture |
+| `pipeline/.live-smoke/candidates-2026-10-15/` | Candidate retrieval inspection | Saved observations and inspection/walkthrough text | Dated evidence check; same retrieval report; no supersession confirmed |
+| `pipeline/.live-smoke/chronic-endpoints/` | Point-of-departure check; folder date unspecified | Typed Parquet products and `.metadata.json` dependency hashes | [Point-of-departure report](../pipeline/docs/point_of_departure_check.md); see offline EPA example for a fresh output, not an overwrite |
+
+See [data conventions](data.md) for obtaining inputs and future run naming.
+Keep old manifests and CSV/Parquet exports intact. Hash agreement establishes
+file integrity; it does not establish scientific validity or automatic supersession.

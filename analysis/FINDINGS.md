@@ -1,5 +1,14 @@
 # Seven-endpoint analysis checkpoint
 
+Navigation updated 2026-11-02; the dated checkpoint results below are preserved.
+For the latest structural feature/regularization comparison, start at
+[2026-10-29](#feature-combinations-and-nested-regularization--2026-10-29).
+For toxicity evidence availability and presentation, start at
+[the seven-endpoint checkpoint](#what-the-analysis-now-includes).
+For activity/origin adjudication, use the [label review guide](docs/label_review_guide.md);
+selection-model results do not establish activity. The [result inventory](../docs/results.md)
+identifies local bundles and their status. Test counts below describe their original runs.
+
 Cached analysis refreshed on **2026-10-22**, using the pipeline at `c182291`
 plus the experiment integration. This replaces the earlier acute-only experiment
 snapshot; old endpoint coverage and classifier accuracy figures are superseded.
