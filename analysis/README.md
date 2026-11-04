@@ -37,6 +37,20 @@ Choose a guide: [cached rebuild and presentation](docs/cached-analysis.md),
 [researcher label guide](docs/label_review_guide.md).
 See the [result inventory](../docs/results.md) for frozen local runs.
 
+The [4 November professor follow-up notebook](../notes/notebooks/professor_followup.py)
+explains the halogen diagnostics, matched raw Morgan logistic/forest comparisons,
+and dietary-comparator review pilot. It reads the two local frozen follow-up
+bundles and does not fit models or assign biological labels:
+
+```bash
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis marimo run notes/notebooks/professor_followup.py
+```
+
+Its local `professor_followup.html` sibling is a static reading copy. See the
+[diagnostic contract](docs/diagnostics-review.md#professor-follow-up-halogens-and-raw-fingerprints)
+and [candidate review contract](docs/compound_sources.md#dietary-comparator-review-pilot--2026-11-04)
+for reproduction commands and required human decisions.
+
 ## Detailed guide links
 
 Former section anchors are retained below for existing bookmarks.

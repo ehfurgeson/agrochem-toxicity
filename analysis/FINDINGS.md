@@ -257,3 +257,13 @@ uses 500 trees/minimum leaf 2. See the [diagnostic contract](docs/diagnostics-re
 No accepted activity classifier, three-group biological result or safety claim
 follows from these selection scores. Those require reviewed assay and comparison
 labels plus independent validation.
+
+Follow-up verification: **153 analysis tests** and analysis/notebook Ruff checks
+pass. The selectively tracked
+[marimo notebook](../notes/notebooks/professor_followup.py) passes `marimo check`
+and executes/exports successfully in the locked environment. It verifies saved
+product hashes, recomputes all eight held-out metric pairs and checks shared
+compound/scaffold folds before display. Its static HTML export remains local.
+The candidate acquisition/review checkpoint is documented separately in the
+[source guide](docs/compound_sources.md#dietary-comparator-review-pilot--2026-11-04).
+The pipeline suite was not rerun for these analysis-only additions.

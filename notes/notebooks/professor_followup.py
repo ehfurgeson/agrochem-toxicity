@@ -1,0 +1,449 @@
+"""Professor follow-up: halogen attribution, fingerprint classifiers and comparator review."""
+# Serialized marimo cells use display expressions and explicit returns.
+# ruff: noqa: B018, PLR1711
+
+import marimo
+
+__generated_with = "0.25.2"
+app = marimo.App(
+    width="full",
+    app_title="Professor follow-up · 4 November 2026",
+)
+
+
+@app.cell
+def _():
+    import hashlib
+    import json
+    from pathlib import Path
+
+    import altair as alt
+    import marimo as mo
+    import polars as pl
+    from sklearn.metrics import balanced_accuracy_score, roc_auc_score
+
+    root = Path(mo.notebook_location()).parents[1]
+    diagnostic_dir = root / "analysis/outputs/professor-followup-2026-11-04-final"
+    dietary_dir = root / "analysis/outputs/dietary-review-2026-11-04-final"
+    return (
+        alt,
+        balanced_accuracy_score,
+        diagnostic_dir,
+        dietary_dir,
+        hashlib,
+        json,
+        mo,
+        pl,
+        roc_auc_score,
+        root,
+    )
+
+
+@app.cell
+def _(diagnostic_dir, dietary_dir, hashlib, json, mo, pl):
+    mo.stop(
+        any(not (p / "manifest.json").exists() for p in (diagnostic_dir, dietary_dir)),
+        mo.md("""The local bundles are missing. Follow `analysis/docs/diagnostics-review.md`
+        and `analysis/docs/compound_sources.md` to obtain or build the inputs.
+        This notebook never retrieves identities, fits models or writes research data."""),
+    )
+    audit_rows = []
+    for _directory in (diagnostic_dir, dietary_dir):
+        _manifest = json.loads((_directory / "manifest.json").read_text())
+        for _path, _expected in _manifest["output_hashes"].items():
+            _file = _directory / _path.split("/")[-1]
+            _ok = _file.exists() and hashlib.sha256(_file.read_bytes()).hexdigest() == _expected
+            if not _ok:
+                raise ValueError(f"Frozen output hash mismatch: {_file}")
+            audit_rows.append({"bundle": _directory.name, "product": _file.name, "hash": "verified"})
+    reports = pl.read_csv(diagnostic_dir / "reports.csv")
+    oof = pl.read_csv(diagnostic_dir / "oof.csv")
+    cohort = pl.read_csv(diagnostic_dir / "cohort.csv")
+    coefficients = pl.read_csv(diagnostic_dir / "coefficients.csv")
+    permutations = pl.read_csv(diagnostic_dir / "permutations.csv")
+    dietary_review = pl.read_csv(dietary_dir / "review.csv")
+    overlaps = pl.read_csv(dietary_dir / "overlaps.csv")
+    return (
+        audit_rows,
+        coefficients,
+        cohort,
+        dietary_review,
+        oof,
+        overlaps,
+        permutations,
+        reports,
+    )
+
+
+@app.cell
+def _(balanced_accuracy_score, cohort, mo, oof, reports, roc_auc_score):
+    # Recompute metrics and audit fold/scaffold integrity independently of model code.
+    _folds_by_id = {}
+    _folds_by_scaffold = {}
+    for _row in oof.to_dicts():
+        if _folds_by_id.setdefault(_row["compound_id"], _row["fold"]) != _row["fold"]:
+            raise ValueError("Profiles do not share folds")
+        if _folds_by_scaffold.setdefault(_row["scaffold"], _row["fold"]) != _row["fold"]:
+            raise ValueError("Scaffold leakage")
+    for _report in reports.to_dicts():
+        _rows = oof.filter(oof["profile"] == _report["profile"])
+        if _rows.height != cohort.height or _rows["compound_id"].n_unique() != cohort.height:
+            raise ValueError("Incomplete held-out cohort")
+        if set(_rows["compound_id"]) != set(cohort["compound_id"]):
+            raise ValueError("Mismatched held-out cohort")
+        _y, _p = _rows["label"].to_numpy(), _rows["probability"].to_numpy()
+        if abs(roc_auc_score(_y, _p) - _report["roc_auc"]) > 1e-12:
+            raise ValueError("AUROC mismatch")
+        if abs(balanced_accuracy_score(_y, _p >= .5) - _report["balanced_accuracy"]) > 1e-12:
+            raise ValueError("Balanced accuracy mismatch")
+    mo.md("""# Following up on your professor's feedback
+    **4 November 2026 · current branch · exploratory research**
+
+    The original formula result is reproduced: **0.9516 AUROC / 91.91% balanced
+    accuracy** on 171 compounds. Halogens explain a substantial part of the
+    separation, with nitrogen and other composition features contributing too.
+    New raw Morgan logistic and random forest comparisons have now been run.
+    A 40-compound dietary comparison pilot is ready for identity and safety review.
+
+    **What remains unresolved:** these models classify the selected herbicide and
+    natural-product source groups. They have not learned actual plant activity or
+    established that any compound is safe. A third, reviewed benign comparison
+    group is still needed before testing the proposed biological ordering.
+
+    This notebook reads frozen exports. Every displayed product passed its saved
+    SHA-256 check; all eight model metrics were recomputed, and compound/fold and
+    scaffold/fold assignments checked. It does not rerun experiments or edit labels.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    ## 1. Define exactly what the existing result measures
+
+    The evaluation cohort is **55 selected herbicides and 116 selected natural
+    products**, after the established identity/formula eligibility and deduplication
+    policy. The prepared selection was larger (176); this diagnostic uses the same
+    complete 171-compound cohort as the older ablations. Source membership=1 means
+    selected herbicide; source membership=0 means selected natural product.
+
+    Five fixed **scaffold-held-out** folds keep compounds with the same RDKit
+    scaffold together. The same compounds/folds are used for every profile.
+    Training-only preprocessing avoids exposing the held-out compounds to fitting.
+    No seed/threshold/hyperparameter search was performed; the cutoff remains 0.5.
+    All acyclic chemistry shares the ACYCLIC group under the existing policy.
+
+    AUROC measures ranking; balanced accuracy averages sensitivity and specificity
+    at the chosen cutoff. They answer different questions. High selection accuracy
+    can reflect how the lists were assembled, rather than herbicidal efficacy.
+    """)
+    return
+
+
+@app.cell
+def _(cohort, mo):
+    halogen_counts = cohort.group_by("label", "halogen_present").len().sort("label", "halogen_present")
+    mo.vstack([
+        mo.md("""## 2. Test the halogen hypothesis
+        **37/55 selected herbicides have halogens, versus 1/116 natural products.**
+        Presence alone reaches 83.21% balanced accuracy, so it is a strong clue.
+        It does not recover all the original performance.
+
+        Two ablations distinguish direct columns from indirect composition clues:
+        (a) drop F/Cl/Br/I counts and fractions;
+        (b) additionally recalculate element count, atom count and all remaining
+        fractions without halogens. The stricter ablation still reaches
+        **0.9130 AUROC / 82.15% balanced accuracy**. This supports additional signal.
+        It does not establish causal elemental effects, or chemically simulate
+        replacing halogens in real molecules.
+        """),
+        mo.ui.table(halogen_counts, selection = None),
+    ])
+    return
+
+
+@app.cell
+def _(alt, mo, reports):
+    comparison_chart = alt.Chart(alt.Data(values = reports.unpivot(
+        on = ["roc_auc", "balanced_accuracy"], index = "profile", variable_name = "metric",
+        value_name = "score").to_dicts())).mark_bar().encode(
+            y = alt.Y("profile:N", title = None),
+            x = alt.X("score:Q", scale = alt.Scale(domain = [0, 1]), title = "Held-out score"),
+            color = "metric:N", row = "metric:N", tooltip = ["profile:N", "score:Q"],
+        ).properties(width = 720, height = 230)
+    mo.vstack([
+        mo.md("""## 3. Compare formula and fingerprint classifiers
+        Morgan fingerprints describe local atom environments up to radius 2 in
+        **2048 binary bits**, with chirality included. They use the existing RDKit
+        generator; the first linked paper proposes **MAP4**, a different fingerprint.
+        MAP4 was not added or benchmarked here.
+
+        Raw Morgan logistic uses class-balanced L2 logistic regression, C=1, without
+        scaling or PCA. The forest uses 500 trees, minimum leaf size 2, square-root
+        feature sampling and class-balanced weights. These are fixed exploratory
+        baselines. Both reach **88.66% balanced accuracy**; their AUROCs are
+        **0.9467** and **0.9487**. Neither improves on the original formula result at
+        cutoff 0.5. This does not show fingerprints are generally inferior: cohort,
+        settings, sample size and operating point all matter.
+        """),
+        comparison_chart,
+        mo.ui.table(reports, selection = None),
+    ])
+    return
+
+
+@app.cell
+def _(coefficients, permutations, pl):
+    coefficient_summary = coefficients.group_by("feature").agg(
+        pl.col("coefficient").mean().alias("mean_coefficient"),
+        pl.col("coefficient").min().alias("min_coefficient"),
+        pl.col("coefficient").max().alias("max_coefficient"),
+        pl.col("coefficient").abs().mean().alias("mean_absolute_coefficient"),
+    ).sort("mean_absolute_coefficient", descending = True)
+    permutation_summary = permutations.group_by("feature").agg(
+        pl.col("auc_drop").mean().alias("mean_auc_drop"),
+        pl.col("auc_drop").std().alias("descriptive_sd"),
+    ).sort("mean_auc_drop", descending = True)
+    return coefficient_summary, permutation_summary
+
+
+@app.cell
+def _(alt, coefficient_summary, mo, permutation_summary):
+    mo.vstack([
+        mo.md("""## 4. Identify which formula features contribute
+        The raw standardized formula comparator has nearly the same AUROC as the
+        original PCA model. Its strongest mean absolute coefficients are **N count,
+        Cl count, element count, C count and O count**. Positive means association
+        with selected herbicides; negative means association with natural products.
+        Coefficients are per training-fold standard deviation, under L2 regularization.
+
+        Held-out permutation checks shuffle each feature ten times per test fold.
+        A joint halogen shuffle keeps relationships inside that block together.
+        Mean AUC drops are approximately **0.0543 (joint halogens), 0.0493 (N count),
+        0.0304 (Cl count)**. Negative drops can occur through noise.
+
+        **These explain the raw formula comparator, not the original PCA model.**
+        Counts/fractions are correlated: coefficients can be redistributed and
+        individual permutation effects masked. Shuffling can create impossible
+        formulas. Fold ranges and permutation SD are descriptive, not confidence
+        intervals, p-values or causal attribution. Do not sum the drops as variance
+        explained or interpret larger coefficients as biological mechanisms.
+        """),
+        alt.Chart(alt.Data(values = coefficient_summary.head(12).to_dicts())).mark_bar().encode(
+            y = alt.Y("feature:N", sort = "-x", title = None),
+            x = alt.X("mean_coefficient:Q", title = "Mean standardized coefficient (5 folds)"),
+            tooltip = ["feature:N", "mean_coefficient:Q", "min_coefficient:Q", "max_coefficient:Q"],
+        ).properties(width = 720, height = 280),
+        mo.ui.table(coefficient_summary, selection = None),
+        mo.ui.table(permutation_summary, selection = None),
+    ])
+    return
+
+
+@app.cell
+def _(mo, reports):
+    profile_selector = mo.ui.dropdown(
+        options = reports["profile"].to_list(), value = "morgan_forest", label = "Inspect held-out model",
+    )
+    profile_selector
+    return (profile_selector,)
+
+
+@app.cell
+def _(cohort, mo, oof, pl, profile_selector):
+    inspected_predictions = oof.filter(pl.col("profile") == profile_selector.value).join(
+        cohort.select("compound_id", "query", "halogen_present"), on = "compound_id",
+    ).with_columns((pl.col("probability") >= .5).cast(pl.Int64).alias("prediction"))
+    mistakes = inspected_predictions.filter(pl.col("prediction") != pl.col("label"))
+    mo.vstack([
+        mo.md(f"""## 5. Inspect the held-out errors
+        **{profile_selector.value}: {mistakes.height} incorrect classifications at 0.5.**
+        Fingerprint logistic and forest each have 43 TP, 12 FN, 115 TN and 1 FP.
+        Scores are selection probabilities under this experiment; they are not
+        calibrated probabilities of toxicity. The errors below are useful review
+        leads, not automatically wrong biological labels.
+        """),
+        mo.ui.table(mistakes, selection = None),
+    ])
+    return
+
+
+@app.cell
+def _(dietary_review, mo, overlaps):
+    mo.vstack([
+        mo.md("""## 6. Build the third comparison group carefully
+        The candidate list contains **40 names**: 20 amino acids, six sugars, five
+        polyols, seven fatty acids and two organic acids. PubChem supplied the CID,
+        isomeric SMILES and InChIKey; RDKit independently regenerated every InChIKey.
+        All 40 agree, parse successfully and have fingerprints/descriptors.
+        This verifies identity consistency, not correct stereoisomer choice or safety.
+
+        **37 are pending human review; 3 are on hold; 0 have accepted high-dose or
+        plant-negative labels.** Caprylic/capric acids occur in registered herbicide
+        products even though they have edible-source food-use provisions. Lauric
+        acid is held conservatively for biological-activity review. Xylitol has a
+        dog-toxicity warning. Fructose/maltose source provisions concern mixtures;
+        an isolated compound's exposure must be checked separately.
+
+        The source overlap audit finds **L-proline already in the natural-product
+        selection**. It cannot be assigned opposite roles or split across folds.
+        **29/40 candidates share ACYCLIC**, so this pilot has substantial chemical
+        family bias. More names alone will not create independent chemistry.
+        Dose, population, route/duration and natural-occurrence references remain
+        blank for human review. No candidate was inserted into model training.
+        """),
+        mo.ui.table(dietary_review.select(
+            "name", "pubchem_cid", "family", "review_status", "review_caveat",
+            "food_source_url", "caution_source_url", "existing_matches",
+        ), selection = None),
+        mo.ui.table(overlaps, selection = None),
+    ])
+    return
+
+
+@app.cell
+def _(
+    alt,
+    cohort,
+    diagnostic_dir,
+    dietary_dir,
+    dietary_review,
+    hashlib,
+    json,
+    mo,
+    pl,
+    root,
+):
+    _manifest = json.loads((diagnostic_dir / "manifest.json").read_text())
+    _source = root / "analysis/outputs/structure-2026-10-28-stress-baseline/structural_features.parquet"
+    _expected = next(iter(_manifest["input_hashes"].values()))
+    if hashlib.sha256(_source.read_bytes()).hexdigest() != _expected:
+        raise ValueError("Structural input hash mismatch")
+    _original = pl.read_parquet(
+        root / "analysis/outputs/structure-2026-10-28-stress-baseline/structural_features.parquet",
+    ).join(cohort.select("compound_id"), on = "compound_id").with_columns(
+        pl.when(pl.col("selection_target") == 1).then(pl.lit("Selected herbicides"))
+        .otherwise(pl.lit("Allelopathy-source natural selection")).alias("source_group"),
+    )
+    _dietary = pl.read_parquet(dietary_dir / "features.parquet").join(
+        dietary_review.select("compound_id", "review_status", "existing_matches"), on = "compound_id",
+    ).filter(pl.col("existing_matches").is_null() | (pl.col("existing_matches") == "")).with_columns(
+        pl.when(pl.col("review_status") == "hold").then(pl.lit("Dietary candidates · HOLD"))
+        .otherwise(pl.lit("Dietary candidates · unreviewed")).alias("source_group"),
+    )
+    _columns = ["compound_id", "query", "mw", "logp", "source_group"]
+    chemical_space = pl.concat([_original.select(_columns), _dietary.select(_columns)])
+    mo.vstack([
+        mo.md("""## 7. What would “allelopaths in the middle” mean?
+        The professor's proposal is a testable hypothesis, not an ordering built
+        into these labels. An allelopath may be a potent herbicide; a human food
+        compound may injure plants. The natural selection also contains response
+        markers, so it is not a fully reviewed set of allelopaths.
+
+        This descriptive molecular-weight/logP view displays the source selections
+        and new review candidates. The shared proline identity is omitted from the
+        dietary points. **It is not an activity axis or a statistical test of a
+        midpoint.** Pan/zoom and hover to inspect family/size differences that a
+        future model could exploit. A validated middle-group claim requires
+        independent reviewed labels and a declared score/endpoint/contrast.
+        """),
+        alt.Chart(alt.Data(values = chemical_space.to_dicts())).mark_circle(size = 65, opacity = .75).encode(
+            x = alt.X("mw:Q", title = "Molecular weight (g/mol)"),
+            y = alt.Y("logp:Q", title = "RDKit calculated logP"),
+            color = alt.Color("source_group:N", title = "Source/review role"),
+            tooltip = ["query:N", "compound_id:N", "mw:Q", "logp:Q", "source_group:N"],
+        ).properties(width = 820, height = 410).interactive(),
+    ])
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    ## 8. What you must do before calling this an activity/safety model
+
+    1. **Agree the target with your professor.** A source-group classifier, a
+       human dietary-safety classifier and a plant-inhibition classifier are three
+       different questions. For plant activity, predeclare species, endpoint,
+       concentration, duration, controls and active/inactive thresholds. Record
+       natural occurrence and non-target hazard separately.
+    2. **Review the dietary worksheet** in a new versioned copy of
+       `analysis/outputs/dietary-review-2026-11-04-final/review.csv`. Check the exact
+       structure, occurrence in plant/animal sources, primary safety evidence,
+       dose/unit, population, route/duration and exceptions. Sign every accepted
+       decision with references. Reject caprylic/capric acids as assumed inactive;
+       resolve all holds and the proline overlap. The four-column TSV alone has
+       no safety labels. Do not overwrite the frozen template.
+    3. **Review actual plant assays.** Existing frozen ChEMBL material has 157
+       measurements from 14 assays/publications but no accepted activity labels.
+       Start with `analysis/docs/label_review_guide.md`; review the original paper
+       and assay methods. Low response in one assay is not universal inactivity.
+       Keep unknown/conflicting outcomes explicit.
+    4. **Then compare the three groups.** Obtain diverse reviewed herbicides,
+       allelopaths and suitable comparators, reserve independent chemistry and
+       publications, deduplicate overlaps, and evaluate formula and fingerprint
+       logistic/forest models using matching holdouts. A three-class classifier
+       has no inherent ordinal “middle”; alternatively train a declared binary
+       contrast and assess an independent allelopath score distribution.
+    5. **Validate before screening.** Report AUROC, balanced accuracy, confusion,
+       precision–recall, calibration and similarity/domain limits. Keep an
+       independent test set out of profile/threshold choices. Confirm efficacy
+       and non-target hazard separately before proposing safer bioherbicides.
+
+    **What you can tell your professor now:** “The halogen hypothesis is supported
+    (37/55 versus 1/116), but non-halogen composition also separates the selection.
+    I reproduced the formula result and tested raw Morgan logistic and forest
+    models on the same scaffold folds. A 40-compound dietary candidate pilot has
+    verified identifiers and explicit review flags. Actual activity prediction
+    and the three-group ordering still depend on reviewed biological labels.”
+    """)
+    return
+
+
+@app.cell
+def _(audit_rows, mo):
+    mo.vstack([
+        mo.md("""## Reproduce and inspect the evidence
+
+        From the repository root:
+
+        ```bash
+        UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis marimo run notes/notebooks/professor_followup.py
+        ```
+
+        Use `edit` instead of `run` to change the notebook. A static export is at
+        `notes/notebooks/professor_followup.html`; selectors need the live notebook.
+        Implementation/reproduction commands and input/output contracts are in
+        `analysis/docs/diagnostics-review.md` (professor follow-up) and
+        `analysis/docs/compound_sources.md` (dietary pilot). Dated scientific results
+        are in `analysis/FINDINGS.md`. Research outputs/raw snapshots remain local
+        and ignored; the requested notebook is selectively committed under notes.
+        Output hashes verify integrity, not scientific validity. Historical
+        manifests are preserved and current code may evolve separately.
+
+        **Professor's reading list and primary source checks (4 November 2026):**
+
+        - [MAP4 paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7291580/): proposes a
+          different fingerprint combining circular environments with atom-pair
+          distances. It is an alternative to benchmark later, not a prerequisite
+          for the RDKit Morgan baseline.
+        - [Fingerprint review / PubMed](https://pubmed.ncbi.nlm.nih.gov/36113834/)
+          ([publisher](https://www.sciencedirect.com/science/article/pii/S135964462200349X)):
+          overview of fingerprint concepts/applications. Publisher access was
+          restricted; no claim of a full-text implementation from that paper.
+        - [RDKit fingerprint generator tutorial](https://greglandrum.github.io/rdkit-blog/posts/2023-01-18-fingerprint-generator-tutorial.html):
+          generator configuration and bit-environment explanations.
+        - [Amino-acid food-use conditions](https://www.ecfr.gov/current/title-21/section-172.320),
+          [edible-source fatty-acid conditions](https://www.ecfr.gov/current/title-21/section-172.860),
+          [EPA herbicide-active table](https://downloads.regulations.gov/EPA-HQ-OPP-2021-0336-0002/content.pdf),
+          [FDA xylitol warning](https://www.fda.gov/animal-veterinary/animal-health-literacy/paws-xylitol-toxic-dogs).
+          Food-use provisions do not establish plant inactivity.
+        """),
+        mo.ui.table(audit_rows, selection = None),
+    ])
+    return
+
+
+if __name__ == "__main__":
+    app.run()
