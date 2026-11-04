@@ -110,3 +110,14 @@ For future frozen runs use `analysis/outputs/<workflow>-<YYYY-MM-DD>-<run-id>/`
 and a short bundle README recording the question, exact command, input root,
 manifest, status and any explicitly superseding run. Keep existing folders stable.
 A root-relative manifest format requires a separate compatibility change.
+
+## Dietary comparison pilot
+
+The public `analysis/resources/dietary_candidate_seeds.tsv` is a reproducible
+candidate-generation resource, not reviewed research truth. Timestamped PubChem
+responses live locally in `analysis/outputs/dietary-pubchem-2026-11-04/`; the frozen
+review products live in `analysis/outputs/dietary-review-2026-11-04-final/`.
+Transfer both directories and their manifest for the exact 40-identity checkpoint.
+A fresh clone can perform a new explicit acquisition but cannot recreate an old
+PubChem response from its query alone. See the
+[source and review contract](../analysis/docs/compound_sources.md#dietary-comparator-review-pilot--2026-11-04).

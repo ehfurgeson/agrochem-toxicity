@@ -222,3 +222,15 @@ A grid-boundary selection does not establish an optimal C beyond that grid.
 Differences from fixed-C results can also reflect selection variability in small
 inner samples. Activity prediction still requires its own reviewed labels and
 independent biological validation.
+
+## Dietary reference candidates do not supply plant-negative truth
+
+The 2026-11-04 dietary-source pilot retains source food-use references and
+machine-checked PubChem identities separately from researcher-reviewed exposure
+and activity decisions. Candidate generation may use common food/nutrient names;
+CID/SMILES/InChIKey values must come from saved authoritative identity responses.
+All model targets remain null. Food use, lack of a warning, GRAS status and human
+consumption cannot be promoted automatically to general nontoxicity or tested
+plant inactivity. Caprylic/capric acids provide a concrete food-use/herbicide
+counterexample. Preserve holds and overlap flags, and require versioned human
+review before using these candidates as biologically labelled controls.

@@ -136,3 +136,62 @@ folds and poor two-fold performance. Cross-assay dose, species, timing, units,
 publication duplication and response thresholds still require explicit review.
 The pipeline entry point is `agrotox.chembl.fetch_assay`; raw and generated
 artifacts remain ignored under `analysis/outputs/chembl-2026-10-28/`.
+
+## Dietary comparator review pilot — 2026-11-04
+
+`analysis/resources/dietary_candidate_seeds.tsv` supplies **40 public candidate
+names** with food-use references and explicit caveats: 20 amino acids, six sugars,
+five polyols, seven fatty acids and two organic acids. This is a deliberately small
+review pilot, not 200 verified safe compounds. The amino-acid source is
+[21 CFR 172.320](https://www.ecfr.gov/current/title-21/section-172.320), which sets
+conditions for nutrient addition. Other rows cite specific food-use provisions or
+FDA GRAS notices. The fructose/maltose references concern mixtures (HFCS/malt
+syrup); those rows explicitly require exact-compound dose review. GRAS notices
+apply to proposed uses, not unlimited exposure. High-dose safety, natural-occurrence
+references and plant activity remain unreviewed for every row.
+
+The source check identified a substantive counterexample to generic benign labels:
+[the EPA registration-review table](https://downloads.regulations.gov/EPA-HQ-OPP-2021-0336-0002/content.pdf)
+lists caprylic/capric acids in herbicide products despite their edible-source fatty
+acid food-use provision. They are retained on **hold** as rejected presumed plant
+negatives. Lauric acid is conservatively held for biological-activity review, not
+claimed to be a registered herbicide. Xylitol has a separate
+[FDA dog-toxicity warning](https://www.fda.gov/animal-veterinary/animal-health-literacy/paws-xylitol-toxic-dogs).
+These examples show why the comparison needs separate human dietary exposure,
+non-target hazard and plant-response axes. The seed caveats are a source review
+by the analysis workflow, **not completed human adjudication**.
+
+Acquire identities explicitly, then rebuild offline (fresh output paths):
+
+```bash
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis python analysis/dietary_candidates.py --fetch --snapshots analysis/outputs/dietary-pubchem-new
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis python analysis/dietary_candidates.py --snapshots analysis/outputs/dietary-pubchem-new --features analysis/outputs/structure-2026-10-28-stress-baseline/structural_features.parquet --output analysis/outputs/dietary-review-new
+```
+
+The online step retains timestamped query URLs and full PubChem property responses
+in numbered JSON snapshots. Retries cover transient HTTP errors; partial acquisition
+remains preserved if a later request fails. A failed or interrupted acquisition is
+not a complete bundle. Offline build requires one unique snapshot per seed name,
+a single CID/property record, valid single-component RDKit chemistry, exact
+PubChem/RDKit InChIKey agreement and no duplicate candidate InChIKeys. Identity
+agreement verifies internal structural consistency; a person must still check name,
+stereoisomer, anomer and source-record meaning. New name resolution can change.
+
+Products are `candidates.tsv` (exactly name, PubChem CID, SMILES, InChIKey),
+`review.csv` (citations, caveats, identity status, blank dose/population/reviewer/
+decision fields), `features.parquet` (2048-bit Morgan vectors, descriptors, formulas,
+scaffolds; **all model targets null**), `overlaps.csv` (exact canonical or first-block
+InChIKey matches to existing chemistry) and a hash manifest. Holds remain in the
+four-column candidate export for transparent review; it is not a training-label
+file. Exact matching does not cover every salt, tautomer or stereochemical issue.
+The 4 November local pilot verified all 40 structures, found 29 in the shared
+ACYCLIC scaffold group and identified L-proline already in the natural-product
+selection. Do not place shared identities into different training/test roles.
+
+Before accepting any comparator, save a versioned copy of `review.csv`; specify
+species/population, dose with units, exposure route/duration and primary safety
+reference, document natural occurrence separately, and have the researcher sign
+and decide each row. Keep the frozen template unchanged. If the target is plant
+inactivity, obtain tested-negative plant assays rather than converting dietary
+use to activity=0. Broaden scaffold/family diversity after reviewing this pilot;
+adding many closely related nutrients does not create independent validation.
