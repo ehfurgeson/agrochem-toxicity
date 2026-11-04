@@ -130,3 +130,10 @@ UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis pytest analysis/tests/
 
 The [follow-up notebook](../../notes/notebooks/professor_followup.py) displays the
 frozen triage results, coverage gaps, source-linked leads and required decisions.
+Its category filter narrows the review queue; the candidate selector displays
+curated agency leads and the exact automatically matched passages separately.
+The notebook verifies product hashes, cohort/category counts and the absence of
+automatically accepted biological labels before showing the review. A missing
+triage bundle stops only this optional section; the earlier model analysis can
+still be read. The static HTML preserves the default view; Python-backed filters
+require the live notebook.

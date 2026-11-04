@@ -103,7 +103,8 @@ def _(balanced_accuracy_score, cohort, mo, oof, reports, roc_auc_score):
     accuracy** on 171 compounds. Halogens explain a substantial part of the
     separation, with nitrogen and other composition features contributing too.
     New raw Morgan logistic and random forest comparisons have now been run.
-    A 40-compound dietary comparison pilot is ready for identity and safety review.
+    A 40-compound dietary comparison pilot now has preliminary automated review
+    with explicit reasons and source passages; human decisions remain pending.
 
     **What remains unresolved:** these models classify the selected herbicide and
     natural-product source groups. They have not learned actual plant activity or
@@ -298,6 +299,146 @@ def _(dietary_review, mo, overlaps):
             "food_source_url", "caution_source_url", "existing_matches",
         ), selection = None),
         mo.ui.table(overlaps, selection = None),
+    ])
+    return
+
+
+@app.cell
+def _(hashlib, json, mo, pl, root):
+    triage_dir = root / "analysis/outputs/dietary-triage-2026-11-04-final"
+    mo.stop(
+        not (triage_dir / "manifest.json").exists(),
+        mo.md("Automated review bundle is missing; see `analysis/docs/dietary-triage.md`."),
+    )
+    triage_manifest = json.loads((triage_dir / "manifest.json").read_text())
+    for _path, _hash in triage_manifest["output_hashes"].items():
+        _product = triage_dir / _path.split("/")[-1]
+        if hashlib.sha256(_product.read_bytes()).hexdigest() != _hash:
+            raise ValueError(f"Triage product hash mismatch: {_product.name}")
+    triage_rows = pl.read_csv(triage_dir / "triage.csv")
+    triage_leads = pl.read_csv(triage_dir / "curated_leads.csv")
+    triage_text_hits = pl.read_csv(triage_dir / "text_flags.csv", infer_schema_length = None)
+    if triage_rows.height != triage_manifest["n"]:
+        raise ValueError("Triage cohort count mismatch")
+    if triage_rows.filter(
+        (pl.col("plant_activity") != "unknown") | (pl.col("high_dose_safety") != "unknown")
+    ).height:
+        raise ValueError("Automated review must not create accepted biological labels")
+    for _category, _n in triage_manifest["counts"].items():
+        if triage_rows.filter(pl.col("triage") == _category).height != _n:
+            raise ValueError("Triage category count mismatch")
+    return triage_leads, triage_manifest, triage_rows, triage_text_hits
+
+
+@app.cell
+def _(mo, triage_manifest, triage_rows):
+    _shortlist = triage_rows.filter(
+        triage_rows["triage"] == "provisional_dietary_shortlist",
+    )["name"].to_list()
+    mo.vstack([
+        mo.md(f"""## 6a. New: automated preliminary review
+
+        **12 provisional dietary candidates · 26 priority review · 2 exclusions
+        from a presumed plant-inactive group.** This is a review queue, not a new
+        biological label file. All high-dose and plant-activity labels remain unknown.
+
+        **Provisional list:** {', '.join(_shortlist)}.
+
+        The process saved 95 requests: 40 PubChem hazard sections, 40 toxicity
+        sections and 15 food-use documents. Ninety-four returned HTTP 200;
+        xylitol's hazard section returned 404. Food checks used **2025 annual CFR
+        XML** or FDA GRAS pages. Thirty-eight names have conditional food-use leads;
+        fructose/HFCS and maltose/malt syrup remain mixture-scoped. Verify current
+        conditions, exact compound form and exposure before accepting a comparator.
+
+        The rules separate GHS handling warnings from systemic codes, known
+        population/dose cautions, prior holds, identity overlaps and family-specific
+        exposure questions. They also scan selected human-toxicity/interaction
+        passages. This promotes **tryptophan, methionine, lysine and glutamine** out
+        of the simpler 16-candidate pilot shortlist. Eleven candidates have text
+        review hits in the final run.
+
+        **A text hit is not a harmful-effect finding.** Matches can describe null
+        results, contamination, co-exposures, historical evidence or other species.
+        GHS reports can vary across suppliers and conditions. Absence of a trigger
+        does not clear the compound; the provisional group merely has fewer
+        flags under this bounded policy. This is not an exhaustive literature
+        review or a validated automated safety classifier.
+
+        **Missingness stays visible:** five rows have gaps, even though the standalone
+        evidence-gap category has zero entries (priority flags take precedence).
+        These include unavailable/missing xylitol, lactose and L-malic-acid sections
+        or extracted text, plus the two mixture-scoped food references.
+        """),
+        mo.ui.table([
+            {"category": k, "count": v} for k, v in triage_manifest["counts"].items()
+        ], selection = None),
+    ])
+    return
+
+
+@app.cell
+def _(mo, triage_rows):
+    triage_filter = mo.ui.dropdown(
+        options = ["All", *sorted(triage_rows["triage"].unique().to_list())],
+        value = "All", label = "Candidate review group",
+    )
+    triage_candidate = mo.ui.dropdown(
+        options = sorted(triage_rows["name"].to_list()), value = "L-Tryptophan",
+        label = "Inspect evidence for one candidate",
+    )
+    mo.hstack([triage_filter, triage_candidate])
+    return triage_candidate, triage_filter
+
+
+@app.cell
+def _(mo, pl, triage_filter, triage_rows):
+    _queue = triage_rows if triage_filter.value == "All" else triage_rows.filter(
+        pl.col("triage") == triage_filter.value,
+    )
+    mo.vstack([
+        mo.md("""### Preliminary review queue
+        `priority_review` includes logistics/identity and exposure questions as
+        well as hazard leads. It does not mean every flagged compound is dangerous.
+        Review the reason, gaps and original source context before making a decision.
+        """),
+        mo.ui.table(_queue.select(
+            "name", "triage", "flags", "preliminary_reason", "evidence_gaps",
+            "ghs_systemic_codes", "ghs_handling_codes", "ghs_aquatic_codes",
+            "food_support", "next_review_action",
+        ), selection = None),
+    ])
+    return
+
+
+@app.cell
+def _(mo, pl, triage_candidate, triage_leads, triage_rows, triage_text_hits):
+    _chosen = triage_rows.filter(pl.col("name") == triage_candidate.value)
+    _leads = triage_leads.filter(pl.col("name") == triage_candidate.value)
+    _hits = triage_text_hits.filter(pl.col("name") == triage_candidate.value)
+    mo.vstack([
+        mo.md(f"""### Evidence drill-down: {triage_candidate.value}
+        The first table is the automated summary. Agency-source leads below are
+        separately curated rules with checked dates; text matches are automatically
+        found passages with no inferred polarity. Inspect the linked primary source.
+
+        Quantities have **different meanings**: sorbitol/mannitol values are labeling
+        triggers, erythritol's is an ADI, and arginine's is a supplement warning
+        context. None is a proposed dose or a plant-inactivity threshold.
+        """),
+        mo.ui.table(_chosen, selection = None),
+        mo.ui.table(_leads, selection = None),
+        mo.ui.table(_hits.select(
+            "signal", "interpretation", "section", "text", "source_name", "source_url",
+            "snapshot_url", "retrieved_at",
+        ), selection = None),
+        mo.md("""Full records and all extracted source text are retained under
+        `analysis/outputs/dietary-triage-sources-2026-11-04/` and
+        `analysis/outputs/dietary-triage-2026-11-04-final/`.
+        Reproduce with the commands in `analysis/docs/dietary-triage.md`.
+        Review a new versioned decision copy; do not alter the frozen outputs or
+        automatically feed this queue into model training.
+        """),
     ])
     return
 
