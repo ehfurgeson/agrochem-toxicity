@@ -218,3 +218,42 @@ Verification: 26 focused tests, 143 analysis tests, 1,043 pipeline tests, both R
 checks and all product hashes pass. These remain selection-membership experiments;
 no production default or scientific label was changed, and external/activity
 validation remains outstanding.
+
+## Halogen attribution and raw fingerprint classifiers — 2026-11-04
+
+`professor_followup.py` compares eight fixed profiles on the existing **171 unique
+compounds (55 selected herbicides, 116 selected natural products)** with identical
+five scaffold folds, seed 20261027, no tuning, and a 0.5 decision cutoff. Local
+bundle: `analysis/outputs/professor-followup-2026-11-04-final/`, with exact hashes,
+held-out predictions, coefficients and permutation exports. These results describe
+the selected source groups; natural products have not been relabeled non-toxic.
+
+| Profile | ROC-AUC | Balanced accuracy |
+| --- | ---: | ---: |
+| Original formula PCA logistic | 0.9516 | 91.91% |
+| Raw standardized formula logistic | 0.9513 | 92.77% |
+| Halogen counts/fractions only | 0.8170 | 82.30% |
+| Halogen presence only | 0.8167 | 83.21% |
+| Formula, direct halogen columns dropped | 0.9462 | 85.78% |
+| Composition recalculated without halogens | 0.9130 | 82.15% |
+| Raw Morgan logistic | 0.9467 | 88.66% |
+| Raw Morgan random forest | 0.9487 | 88.66% |
+
+Halogens occur in **37/55** selected herbicides versus **1/116** natural products.
+This supports the professor's proposed source of separation, but does not explain
+all of it: the stricter halogen-removed representation still separates the groups.
+The raw formula comparator's largest mean absolute standardized coefficients are
+N count (positive 1.293), Cl count (positive 0.938), element count (positive 0.883),
+C count (positive 0.617) and O count (negative −0.548). Mean test-fold permutation
+AUC drops (ten shuffles/fold) are 0.0543 for joint halogen columns, 0.0493 for N
+count and 0.0304 for Cl count. Correlated features prevent causal or unique
+importance attribution; coefficient/permutation values explain the raw formula
+comparator, not the original PCA model. No independent evaluation set was used.
+
+The two raw fingerprint models each produce 43 TP, 12 FN, 115 TN and 1 FP at 0.5,
+although their probabilities differ. Morgan fingerprints encode radius-2 atom
+neighborhoods (2048 bits, chirality included); raw logistic uses C=1 and the forest
+uses 500 trees/minimum leaf 2. See the [diagnostic contract](docs/diagnostics-review.md#professor-follow-up-halogens-and-raw-fingerprints).
+No accepted activity classifier, three-group biological result or safety claim
+follows from these selection scores. Those require reviewed assay and comparison
+labels plus independent validation.

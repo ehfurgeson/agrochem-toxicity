@@ -148,3 +148,45 @@ and requires independent confirmation. No full-sample estimator is fitted or
 installed into the production screening workflow.
 Run the focused checks with
 `uv run --project analysis pytest analysis/tests/test_ablations.py -q`.
+
+## Professor follow-up: halogens and raw fingerprints
+
+```bash
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis python analysis/professor_followup.py --features analysis/outputs/structure-2026-10-28-stress-baseline/structural_features.parquet --output analysis/outputs/professor-followup-new
+```
+
+`professor_followup.diagnose` uses the existing formula-eligible canonical-structure
+cohort and deterministic five scaffold folds. Eight fixed profiles share exactly
+the same compounds/folds: the original formula PCA/logistic pipeline, standardized
+raw formula logistic, halogen counts/fractions only, halogen presence only, formula
+with direct halogen columns dropped, composition recalculated without halogens,
+unscaled raw Morgan logistic and raw Morgan random forest. Logistic C=1,
+class-balanced, cutoff 0.5; forest has 500 trees, minimum leaf size 2, square-root
+feature sampling, class-balanced weights, fixed seed and one worker. These are
+exploratory fixed comparisons, with no tuning or production replacement.
+
+The stricter composition ablation removes F/Cl/Br/I and recalculates atom count,
+element count and remaining fractions using complete `formula_composition`.
+Dropping only direct columns retains halogen information in totals and denominators.
+Neither ablation makes the remaining chemistry statistically independent of
+halogenation, nor simulates chemically valid dehalogenated molecules. All profiles
+require finite predictors; fingerprints must be valid binary vectors. Unknown labels,
+identity conflicts and insufficient class/scaffold support follow existing ablation
+contracts. Raw models can fit constant features; PCA retains an explicit
+`no_training_variation` state. No partial predictions are exported on support failure.
+
+The raw formula logistic model also exports five training-fold standardized
+coefficient vectors and test-fold permutation ROC-AUC drops for each feature plus
+a joint halogen block (10 fixed-seed shuffles per fold by default, configurable
+0–100). Each joint shuffle preserves within-block relationships. Coefficient signs
+refer to target 1. Means across folds/repeats are descriptive: correlated formula
+counts/fractions redistribute coefficients and mask permutation importance, and
+permutations can create impossible compositions. These are predictive associations,
+not causal effects, significance tests or explanations of actual plant toxicity.
+The coefficients explain the raw formula comparator, not the older PCA model.
+
+Fresh outputs contain `reports.csv`, `oof.csv`, `cohort.csv`, `coefficients.csv`,
+`permutations.csv` and a hash/version/parameter manifest. The cohort identifies
+halogen presence and the evaluated target; OOF rows retain scaffold assignments.
+The command is offline and never changes source features/labels. Run
+`pytest analysis/tests/test_professor_followup.py -q` in the analysis environment.
