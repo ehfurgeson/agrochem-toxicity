@@ -111,9 +111,10 @@ def _(mo, model_metrics_verified, reports):
 
 
 @app.cell
-def _(deeper_audit, mo, triage_manifest):
+def _(deeper_audit, mo, release_audit, triage_manifest):
     _c = triage_manifest["counts"]
     _a = deeper_audit["conditional_counts_NOT_APPROVED"]
+    _latest = release_audit["effective_conditional_counts_NOT_APPROVED"]
     mo.md(f"""
     ## 3. Benign comparison candidates and manual review
 
@@ -134,10 +135,35 @@ def _(deeper_audit, mo, triage_manifest):
     ## 4. Evidence for actual plant activity and the three-group comparison
 
     The deeper source review covers **154 compounds, 157 observations and 14
-    publications**. It identifies **{_a['active']} conditional active and
-    {_a['inactive']} conditional low-response cases**, under three separate proposed
-    assay policies. Original source structures/table cells and scientific policy
-    approval remain outstanding; all working labels remain unknown.
+    publications**. The earlier package proposed {_a['active']} active and
+    {_a['inactive']} low-response cases across three separate assay policies.
+    **The new 5 November release flags a structure conflict for Li compound 7b
+    (CHEMBL2253255): the reported source allyl group differs from the frozen
+    cyclopropyl group.** Its activity must be held until the original drawing/SI
+    and mapping are checked. Current scenarios therefore contain **{_latest['active']}
+    conditional active, {_latest['inactive']} low response, {_latest['unknown']} gray,
+    {_latest['not_assessed']} unassessed and {_latest['identity_hold']} identity hold**;
+    none is approved for training.
+
+    **What the new release adds:** independent retrieval reproduced **15 full
+    database identity matches** (four fungal ophiobolins, 11 pesticide records)
+    and one connectivity-only comparison with unresolved geometry. Of 24 Li
+    compounds, 21 have reported substituent consistency, one has the 7b conflict,
+    7w remains unresolved and the comparator needs a geometry check. All 24
+    reported response bands agree with the old records; that does not prove the
+    response belongs to the frozen structure. No original Li figures/SI were
+    independently visually verified in this audit.
+
+    The 11 additional natural-product names yielded **five PubChem identity
+    candidates with new fingerprints and six unresolved name searches**. Source
+    drawing matches and activity/occurrence labels remain unverified. The accessible
+    2021 leaf study adds bounded weak/no-lesion leads, with punctured/intact leaves
+    and dose recorded separately; these are not general plant-inactivity labels.
+
+    **No new activity model was fitted.** Accepted labels remain zero. Even after
+    excluding the identity hold, the proposed Li negatives span only two scaffolds
+    and fail the current three-/five-fold checks. Existing selection-model results
+    are unchanged: the held compound was not in that model cohort.
 
     **The herbicide–allelopath–benign comparison has not yet been completed.**
     Natural occurrence, allelopathic effects, dietary tolerance and plant inhibition
@@ -158,8 +184,9 @@ def _(mo):
        low response, allelopathy and a benign dietary comparison, including the
        relevant species, dose, duration and endpoint. General toxicity needs its
        own measured endpoint and labels.
-    2. **Verify the evidence and accept labels.** Match each plant result to its
-       exact source structure and table cell. Check the dietary candidates against
+    2. **Verify the evidence and accept labels.** Resolve Li 7b first, then 7w and
+       the comparator geometry; visually validate the other 21 Li assignments.
+       Match each plant result to its exact source structure and table cell. Check the dietary candidates against
        exact occurrence and exposure evidence. Keep unresolved cases unknown.
     3. **Broaden independent chemistry.** Li 2006's proposed low-response cases
        span only two scaffolds; He's known subset spans two scaffolds altogether.
@@ -192,6 +219,11 @@ def _(mo):
     The full instructions are in `analysis/docs/verification-checklist.md`.
     Original source files remain unchanged; no human decisions have been filled in.
 
+    **New priority:** resolve Li **7b / CHEMBL2253255** first. The latest release
+    reports an allyl-versus-cyclopropyl discrepancy; keep activity unknown until
+    original PDF/SI and chemistry review resolve it. Then check 7w and KIH-6127
+    geometry. See `analysis/docs/verification-release.md` and the section 6c tables.
+
     **For the Li/He plant-assay compounds:**
 
     1. Start with `assays/li2006_source_mapping.csv` (24 rows), then review
@@ -207,8 +239,10 @@ def _(mo):
        reviewer/date, the accepted policy and approval reference. Unresolved evidence
        remains unknown; a low response applies only to the declared assay conditions.
     6. Transfer only accepted decisions into separately versioned seven-column
-       label files, one policy per file. Run the working pack's `validate_labels.py`
-       without fitting a model. Broaden scaffold support before activity modeling.
+       label files, one policy per file. Run `analysis/validate_activity_proposal.py`
+       with the frozen latest audit (exact command in the release assessment).
+       It checks the new hold as well as schema; passing does not verify scientific
+       approval. Broaden scaffold support before activity modeling.
 
     **For the 40 dietary candidates:**
 
@@ -660,6 +694,10 @@ def _(deeper_audit, deeper_files, deeper_overlaps, deeper_studies, deeper_suppor
         all 157 log rows. Both the index and compound packets are byte-identical
         to the earlier handoff. All working activity/origin labels remain unknown.
 
+        **Historical package:** the newer section 6c supersedes one of these
+        conditional actives with an unresolved identity hold; these counts preserve
+        what the older package said.
+
         **What is useful:** 47 conditional active and 31 conditional low-response
         scenarios, 8 gray-zone rows and 68 not assessed. The low-response cases
         (10 Li 2006, 21 He 2011) are leads for an actual plant-activity dataset,
@@ -700,6 +738,111 @@ def _(deeper_audit, deeper_files, deeper_overlaps, deeper_studies, deeper_suppor
         mo.ui.table(deeper_overlaps, selection = None),
         mo.ui.table(deeper_files, selection = None),
         mo.ui.table(deeper_studies, selection = None),
+    ])
+    return
+
+
+@app.cell
+def _(hashlib, json, mo, pl, root):
+    release_dir = root / "analysis/outputs/verification-release-audit-2026-11-05-final"
+    mo.stop(
+        not (release_dir / "manifest.json").exists(),
+        mo.md("Verification-release audit is absent; see `analysis/docs/verification-release.md`."),
+    )
+    _manifest = json.loads((release_dir / "manifest.json").read_text())
+    for _path, _expected in _manifest["output_hashes"].items():
+        _product = release_dir / _path.split("/")[-1]
+        if hashlib.sha256(_product.read_bytes()).hexdigest() != _expected:
+            raise ValueError(f"Verification-release output hash mismatch: {_product.name}")
+    release_audit = json.loads((release_dir / "audit.json").read_text())
+    release_references = pl.read_csv(release_dir / "reference_checks.csv")
+    release_priority = pl.read_csv(release_dir / "review_priority.csv")
+    release_readiness = pl.read_csv(release_dir / "model_readiness.csv")
+    release_leads = pl.read_csv(release_dir / "new_lead_identities.csv")
+    release_case = json.loads((release_dir / "identity_case.json").read_text())
+    release_svg = (release_dir / "identity_case.svg").read_text()
+    return (
+        release_audit, release_case, release_leads, release_priority,
+        release_readiness, release_references, release_svg,
+    )
+
+
+@app.cell
+def _(
+    mo, release_audit, release_case, release_leads, release_priority,
+    release_readiness, release_references, release_svg,
+):
+    mo.vstack([
+        mo.md(f"""## 6c. New verification release · 5 November 2026
+
+        **Highest priority: Li 7b / CHEMBL2253255 has an unresolved source-identity
+        conflict.** The release reports N-allyl in the source; the frozen SMILES
+        encode N-cyclopropyl. Keep activity unknown. Obtain original PDF/SI, expand
+        the R-group table, check the exact result row and seek a chemistry review.
+        This audit did not independently visually adjudicate the original figure.
+
+        The illustrated alternative below was constructed only to explain the
+        problem. Both structures have formula **{release_case['formula']}**, but
+        different full InChIKeys and **{release_case['different_morgan_bits']} different
+        Morgan bits** (Tanimoto {release_case['morgan_tanimoto']:.3f}). This shows a
+        limitation of formula representation; it does not validate the alternative
+        structure or prove fingerprints predict activity.
+        """),
+        mo.Html(release_svg),
+        mo.md(f"""**Integrity and progress:** all 16 release files were inventoried,
+        all 15 listed hashes agreed and all {release_audit['n']} unique RDKit keys
+        reproduced. Original source fields for all {release_audit['observations']}
+        observations were unchanged. Independent public-reference retrievals confirm
+        15 full-key matches and one connectivity-only comparison. Full keys establish
+        database representation agreement, not paper-isolate or activity mapping.
+        Manufacturing provenance is not proof that natural occurrence is impossible.
+
+        Li's 24-row crosswalk has 21 substituent-consistency leads, the 7b hold,
+        unresolved 7w and comparator geometry. Matching all 24 response bands alone
+        cannot resolve these structure questions. The release does not include the
+        original source PDFs/SI; three claimed context files remain only in the
+        earlier package. All working activity/origin labels remain unknown.
+
+        The old conditional file still has 47 active scenarios. This audit's
+        `effective_conditional_screen.csv` takes precedence: **46 active, 31 low
+        response, 8 gray, 68 unassessed and one identity hold**, all unapproved.
+        `identity_holds.csv` and the hold-aware proposal checker guard against
+        inadvertently importing the historical active assignment. The generic
+        importer and old worksheet validator do not automatically enforce this hold.
+
+        **Training decision:** no classifier fitted. The readiness table below
+        checks hypothetical support only. Excluding the held structure or restricting
+        to the 21 consistency leads still leaves just two negative-bearing scaffolds.
+        The 15 provenance proposals also lack the required class/scaffold support.
+        """),
+        mo.ui.table(release_readiness, selection = None),
+        mo.md("""### External identities and source-review priorities
+        Read the comparison/status columns before interpreting a match. Resolve
+        7b first, then the remaining Li uncertainties and He source mappings.
+        """),
+        mo.ui.table(release_references, selection = None),
+        mo.ui.table(release_priority, selection = None),
+        mo.md("""### Additional natural-product leads
+        Five of the 11 names resolved to single PubChem identity candidates with
+        internally consistent SMILES/keys; their fingerprints are in the separate
+        `new_lead_features.parquet`. Six 404 name searches remain unresolved, not
+        discarded. Every target remains null. Match original paper/SI structures
+        before accepting identities; assess occurrence and plant response separately.
+
+        The [2021 primary leaf study](https://www.jstage.jst.go.jp/article/mycosci/62/1/62_MYC515/_html/-char/en)
+        reports lesion diameters on punctured/intact detached green-foxtail leaves.
+        Ophiobolin I has weak punctured-leaf response at the highest concentration
+        and no intact-leaf lesions in Table 1; two other congeners have no lesions
+        under the tested conditions. Record dose, leaf treatment and duration before
+        considering bounded low-response labels. Keep mixture synergy and anticancer
+        endpoints separate from individual herbicidal activity.
+
+        Full file-by-file assessment, sources, reproduction command and hold-aware
+        label-check command: `analysis/docs/verification-release.md`. These findings
+        supplement the dietary review; they establish neither benign high-dose
+        controls nor the proposed herbicide–allelopath–benign ordering.
+        """),
+        mo.ui.table(release_leads, selection = None),
     ])
     return
 

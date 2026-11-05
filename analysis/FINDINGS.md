@@ -371,3 +371,10 @@ working copy without writing to it. Regression tests reject source/identity/band
 inconsistency, preserve missing reference/lead evidence and reject a schema-valid
 known activity assignment to a held ID. No pipeline code or dependencies changed;
 the unrelated pipeline dependency edits were preserved.
+
+The professor follow-up notebook now incorporates these findings in its opening
+presentation, exact verification steps and detailed section 6c, including the
+hypothetical structure illustration and interactive reference/priority/lead tables.
+It verifies every final-audit product hash before display. `marimo check`, notebook
+Ruff checks and executed HTML export pass; the existing matched-model metrics are
+rechecked from their frozen out-of-fold predictions, not refitted.
