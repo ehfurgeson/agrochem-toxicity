@@ -87,3 +87,13 @@ research prioritization (12 provisional, 26 review, 2 presumed-negative exclusio
 not accepted safety/plant labels or a validated classifier. See the
 [workflow contract](../analysis/docs/dietary-triage.md) and
 [findings](../analysis/FINDINGS.md#preliminary-automated-dietary-review--2026-11-04).
+
+## Deeper review connection audit — 2026-11-05
+
+`analysis/outputs/deeper-review-connection-2026-11-05/` is a read-only evidence/
+lineage/support audit of the local 16-file `notes/compound_review_deeper_2026-10-29/`
+package. It retains file/study inventories, identity overlaps, hypothetical split
+support, broken-link inventory, audit counts, standalone audit code and hashes.
+This is not a new assay acquisition or approved labeling/model run. See the
+[integration assessment](../analysis/docs/deeper-assay-review.md) for the connection
+to dietary triage and the remaining source, label and diversity requirements.

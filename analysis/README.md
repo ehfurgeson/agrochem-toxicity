@@ -34,7 +34,9 @@ fetch data or require API keys. See [input requirements](../docs/data.md).
 Choose a guide: [cached rebuild and presentation](docs/cached-analysis.md),
 [structural screening and labels](docs/structural-screening.md),
 [diagnostics and assay review](docs/diagnostics-review.md), or the
-[researcher label guide](docs/label_review_guide.md).
+[researcher label guide](docs/label_review_guide.md). The
+[deeper assay-review assessment](docs/deeper-assay-review.md) connects the local
+study-level review package to dietary triage and the remaining activity-label needs.
 See the [result inventory](../docs/results.md) for frozen local runs.
 
 The [4 November professor follow-up notebook](../notes/notebooks/professor_followup.py)

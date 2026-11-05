@@ -444,6 +444,86 @@ def _(mo, pl, triage_candidate, triage_leads, triage_rows, triage_text_hits):
 
 
 @app.cell
+def _(hashlib, json, mo, pl, root):
+    deeper_audit_dir = root / "analysis/outputs/deeper-review-connection-2026-11-05"
+    mo.stop(
+        not (deeper_audit_dir / "manifest.json").exists(),
+        mo.md("Deeper source-review integration audit is absent; see `analysis/docs/deeper-assay-review.md`."),
+    )
+    _manifest = json.loads((deeper_audit_dir / "manifest.json").read_text())
+    for _path, _expected in _manifest["output_hashes"].items():
+        _product = deeper_audit_dir / _path.split("/")[-1]
+        if hashlib.sha256(_product.read_bytes()).hexdigest() != _expected:
+            raise ValueError(f"Deeper audit hash mismatch: {_product.name}")
+    deeper_audit = json.loads((deeper_audit_dir / "audit.json").read_text())
+    deeper_files = pl.read_csv(deeper_audit_dir / "file_inventory.csv")
+    deeper_support = pl.read_csv(deeper_audit_dir / "hypothetical_support_NOT_APPROVED.csv")
+    deeper_overlaps = pl.read_csv(deeper_audit_dir / "identity_overlaps.csv")
+    deeper_studies = pl.read_csv(deeper_audit_dir / "study_inventory.csv")
+    return deeper_audit, deeper_files, deeper_overlaps, deeper_studies, deeper_support
+
+
+@app.cell
+def _(deeper_audit, deeper_files, deeper_overlaps, deeper_studies, deeper_support, mo):
+    mo.vstack([
+        mo.md(f"""## 6b. Connecting the deeper compound review · 5 November 2026
+
+        `notes/compound_review_deeper_2026-10-29/` is useful source-review work on
+        the **same 154 ChEMBL compounds, 157 observations and 14 publications**
+        already in the frozen assay bundle. It does not add another independent
+        dataset or replace the dietary comparator review.
+
+        The audit checked all **{deeper_audit['source_files']} files**, verified all
+        15 listed release hashes and all 154 packet structures/observation IDs,
+        and confirmed that the original 16 source columns were preserved across
+        all 157 log rows. Both the index and compound packets are byte-identical
+        to the earlier handoff. All working activity/origin labels remain unknown.
+
+        **What is useful:** 47 conditional active and 31 conditional low-response
+        scenarios, 8 gray-zone rows and 68 not assessed. The low-response cases
+        (10 Li 2006, 21 He 2011) are leads for an actual plant-activity dataset,
+        whereas the new dietary list addresses a different exposure question.
+        Four separate ophiobolin occurrence proposals are natural-active review
+        leads; they do not establish safe compounds or an ordinal middle group.
+
+        **What blocks training:** exact source structure/table matching and
+        policy/quality approval are still missing. Li and He have different doses,
+        thresholds and assay contexts. Under the current scaffold policy, Li's
+        proposed negatives span only two scaffolds; He's 50 proposed known
+        outcomes span only two total scaffolds. Both fail three-/five-fold support.
+        No classifier was fitted during this audit.
+
+        **Important importer limit:** the provisional seven-column CSVs parse
+        successfully. `NOT_FOR_TRAINING` filenames and proposed policy names are
+        not a scientific-approval gate in the importer. Do not give those CSVs to
+        `screen.py --labels` as accepted labels or pool the separate policies.
+
+        There are **five exact original-selection overlaps** and **no exact or
+        additional connectivity-key overlaps with the 40 dietary candidates**.
+        The measured plant and dietary evidence complement each other; neither
+        supplies the other task's missing negative labels.
+
+        **Next:** obtain original Li/He PDF/SI, map the 82 in-study compounds to
+        exact frozen structures and table columns, agree source-specific quality/
+        label rules, then add independent negative-bearing chemical families.
+        The source package also flags ordinal/binned responses, g/kg unit issues,
+        detached-leaf mm endpoints, missing outcomes and repeated-study conflicts.
+        Some copied links/access summaries are stale; use the maintained label
+        guide and observation-level log. Preserve the original directory unchanged.
+
+        Full file-by-file assessment, source checks and reproduction commands:
+        `analysis/docs/deeper-assay-review.md`. The tables below are an integrity
+        and hypothetical support audit, not newly approved biological evidence.
+        """),
+        mo.ui.table(deeper_support, selection = None),
+        mo.ui.table(deeper_overlaps, selection = None),
+        mo.ui.table(deeper_files, selection = None),
+        mo.ui.table(deeper_studies, selection = None),
+    ])
+    return
+
+
+@app.cell
 def _(
     alt,
     cohort,

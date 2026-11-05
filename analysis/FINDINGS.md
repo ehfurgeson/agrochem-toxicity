@@ -307,3 +307,32 @@ versus non-human section matching, null-finding text hits, prior holds/overlaps,
 source identity, preservation of human decision fields and frozen-source bytes.
 All final triage input/policy/code/lock/product hashes agree. The pipeline suite
 was not rerun for these analysis-only additions.
+
+## Deeper assay-review package integration audit — 2026-11-05
+
+The [integration assessment](docs/deeper-assay-review.md) audits all 16 files in
+local `notes/compound_review_deeper_2026-10-29/`. All 15 listed release hashes match;
+the first 16 source columns for all 157 observations match the original handoff,
+and source snapshot hashes agree. All 154 packets retain their indexed structures
+and observation IDs. Working activity/origin labels remain entirely unknown.
+
+Its proposed 47 active / 31 low-response scenarios across three incompatible
+policies are useful review leads. They are not an approved training set. The Li
+2006 hypothetical known subset has only two low-response-bearing scaffolds; He's
+50 hypothetical known outcomes occupy only two total scaffolds. Both fail current
+three-/five-fold scaffold support. No classifier was fitted, no labels changed,
+and the provisional files' successful schema parsing was not treated as approval.
+The set has five exact structure overlaps with the original selection and none
+with the 40 dietary candidates. These are complementary evidence workstreams,
+not interchangeable negative labels or newly independent compound acquisitions.
+
+The local audit bundle is `analysis/outputs/deeper-review-connection-2026-11-05/`,
+including executed audit code, inventories, crosswalk/support tables and hashes.
+The assessment records copied-link/access-summary inconsistencies and identifies
+original source-table/structure mapping plus broader negative scaffold diversity
+as the next dependencies. Original source files and unrelated dependency edits
+were preserved; prior model performance and the full test suites were not rerun.
+
+The updated follow-up notebook passes `marimo check` and Ruff and executes/exports
+successfully. Its new section 6b verifies the audit products and displays the file/
+study inventories, identity overlaps and hypothetical support checks.

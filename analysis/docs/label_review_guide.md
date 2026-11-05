@@ -422,3 +422,14 @@ additional experiments or literature searches are needed next.
 The exact dataset files and working pack are local artifacts outside Git. Preserve
 source copies and their manifests when handing the project to another researcher;
 only the guide and other maintained documentation are part of the repository.
+
+## Later study-level review package
+
+The local `notes/compound_review_deeper_2026-10-29/` adds study-level annotations
+and explicitly provisional Li 2006/He 2011/Okamoto 1991 scenarios for the same frozen
+154 compounds. It supplies useful conditional negative leads, not accepted labels
+or new independent measurements. See the
+[5 November integration assessment](deeper-assay-review.md) for all 16 files,
+source-lineage checks, comparison with the dietary triage, exact identity overlaps,
+source/format limitations and hypothetical scaffold-support failures. Keep its
+frozen contents unchanged; use a new versioned working copy for human decisions.
