@@ -1,5 +1,9 @@
 # Connecting the deeper compound review to candidate triage
 
+Latest follow-up: the [5 November verification release](verification-release.md)
+adds external identity checks and a critical Li 7b hold. The 47 conditional
+actives below describe the preserved historical package, not its effective current status.
+
 Reviewed **2026-11-05**. Source package:
 [`notes/compound_review_deeper_2026-10-29/`](../../notes/compound_review_deeper_2026-10-29/).
 This assessment preserves that directory unchanged. It reviews the package and

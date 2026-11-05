@@ -7,6 +7,9 @@ explains ownership. These analyses support toxicity-profile comparisons and
 safer bioherbicide discovery; structural selection classification does not establish
 herbicidal activity or protein binding.
 
+Latest source review: [5 November verification release](docs/verification-release.md)
+(identity hold, external structure checks, new leads and model readiness).
+
 ## Quickstart
 
 Requires Python 3.12+ and `uv`. All commands here run from the repository root:

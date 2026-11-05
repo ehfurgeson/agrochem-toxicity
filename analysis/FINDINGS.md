@@ -336,3 +336,38 @@ were preserved; prior model performance and the full test suites were not rerun.
 The updated follow-up notebook passes `marimo check` and Ruff and executes/exports
 successfully. Its new section 6b verifies the audit products and displays the file/
 study inventories, identity overlaps and hypothetical support checks.
+
+## Verification release: identity hold and new leads — 2026-11-05
+
+The [release assessment](docs/verification-release.md) reviews all 16 new files,
+verifies all 15 listed hashes and reproduces 154 unique full InChIKeys. All 157
+observations retain their original 16 source fields. Independently saved reference
+retrievals reproduce 15 full external identity matches and one connectivity-only
+comparison; they do not prove source result-to-structure mapping or accepted origin.
+
+Li 7b / CHEMBL2253255 has a reported allyl-versus-frozen-cyclopropyl discrepancy.
+The fresh overlay gives its unresolved identity hold precedence over historical
+conditional activity: **46 active / 31 low response / 8 gray / 68 unassessed /
+1 hold**, all unapproved. A hypothetical isomer illustration retains the same
+formula while changing identity and 21 Morgan bits; no correction or activity
+transfer is asserted. The compound is absent from the original selection cohort.
+
+Of 11 new compound-name leads, five PubChem identity candidates have independently
+consistent SMILES/keys and new fingerprints; six remain unresolved after name
+queries. All targets remain null. Primary 2021 detached-leaf evidence provides
+bounded no-lesion/weak-response review leads, not universal inactivity. No new
+classifier was fitted: accepted activity/origin labels remain zero, and the
+hypothetical subsets fail current scaffold support even after excluding the hold.
+
+The fresh final audit and 28-request source bundle are cataloged in
+[results](../docs/results.md#verification-release-audit--2026-11-05). Original
+release files and editable human review files remain unchanged. A separate
+proposal validator now rejects known activity labels on held IDs; its passing
+result is not scientific approval. See the assessment for commands and next steps.
+
+Verification: **178 analysis tests pass**, including 13 focused release/hold tests;
+analysis Ruff checks pass. The checker accepts the unchanged 154-row unknown-label
+working copy without writing to it. Regression tests reject source/identity/band
+inconsistency, preserve missing reference/lead evidence and reject a schema-valid
+known activity assignment to a held ID. No pipeline code or dependencies changed;
+the unrelated pipeline dependency edits were preserved.

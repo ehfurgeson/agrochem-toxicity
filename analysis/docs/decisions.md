@@ -2,6 +2,7 @@
 
 Topic index (policy rationale; workflow commands live in the component guides):
 
+- [Source-identity holds](#source-identity-holds)
 - [Analysis dependencies](#analysis-dependencies)
 - [Formula completeness](#formula-completeness)
 - [Structural heuristics](#structural-heuristics)
@@ -247,3 +248,18 @@ conflicts remain visible, and text matches have no inferred polarity or causalit
 Preserve original holds, overlaps, human decisions and all source snapshots.
 Warning triggers, ADIs and supplement cautions retain distinct numeric contexts;
 none supplies a universal consumable-dose or plant-negative threshold.
+
+## Source-identity holds
+
+A source-to-structure conflict takes precedence over an older conditional activity
+scenario. Preserve the original observation and historical scenario, export an
+explicit hold overlay, and keep the current accepted activity unknown. Matching
+formula or matching biological band is insufficient to resolve molecular identity.
+The 5 November 2026 Li 7b discrepancy motivates this guard; it is not an approved
+structural correction. An illustrative alternative must never inherit the response.
+
+A proposal checker enforces frozen audit holds before activity assignment; passing
+its schema/cohort checks does not approve policy or evidence. Resolution requires
+source drawings/SI, a recorded human decision and a new versioned correction/audit.
+The generic label importer is not a sign-off service and does not automatically
+consult local holds. See the [release contract](verification-release.md).

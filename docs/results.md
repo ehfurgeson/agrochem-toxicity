@@ -97,3 +97,16 @@ support, broken-link inventory, audit counts, standalone audit code and hashes.
 This is not a new assay acquisition or approved labeling/model run. See the
 [integration assessment](../analysis/docs/deeper-assay-review.md) for the connection
 to dietary triage and the remaining source, label and diversity requirements.
+
+## Verification release audit — 2026-11-05
+
+`analysis/outputs/verification-release-audit-2026-11-05-final/` is an offline audit
+of the 16-file `notes/compound_verification_release_2026-11-05/` input. It retains
+external reference checks, effective conditional scenarios, priority queue,
+identity holds, model-readiness guards, an explicitly hypothetical isomer drawing,
+11 new lead identities, five usable new fingerprints and complete hashes/versions.
+It approves no labels and fits no models. The corresponding
+`analysis/outputs/verification-release-sources-2026-11-05/` preserves 28 public
+request snapshots (including six unresolved name-query 404s), URLs/timestamps,
+response bodies, acquisition script and hashes. The earlier prototype output
+without `-final` is superseded. See the [assessment and reproduction commands](../analysis/docs/verification-release.md).

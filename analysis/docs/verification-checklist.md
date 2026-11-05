@@ -8,6 +8,22 @@ require running a model. Separate **plant response**, **dietary exposure/safety*
 **natural occurrence** and **study-group membership**. A compound can satisfy more
 than one role; none automatically determines the others.
 
+## New release: resolve this hold first
+
+The [5 November release assessment](verification-release.md) supersedes the older
+conditional activity of **Li 7b / CHEMBL2253255** with an unresolved identity hold:
+the reported source allyl substituent differs from the frozen cyclopropyl group.
+Obtain the original structure/R-group table and SI, record the exact source page,
+and ask a chemistry reviewer to adjudicate before assigning either activity label.
+Do not overwrite frozen structures or silently transfer the response. Next check
+Li 7w and the KIH-6127 geometry difference, then visually confirm the other 21 Li
+assignments. External database matches and agreeing activity bands are insufficient.
+
+Use `analysis/validate_activity_proposal.py` with the latest frozen hold audit
+(command in the release assessment) in addition to human sign-off. The old pack's
+schema validator does not enforce this newly discovered hold. Existing editable
+worksheets have been preserved; record new source decisions in dated working copies.
+
 ## Start with the prepared working copies
 
 The editable local pack is
