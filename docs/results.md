@@ -110,3 +110,12 @@ It approves no labels and fits no models. The corresponding
 request snapshots (including six unresolved name-query 404s), URLs/timestamps,
 response bodies, acquisition script and hashes. The earlier prototype output
 without `-final` is superseded. See the [assessment and reproduction commands](../analysis/docs/verification-release.md).
+
+## 200-compound dietary comparator audit — 2026-11-05
+
+`analysis/outputs/food-comparator-200-audit-2026-11-05/` preserves an executed
+offline identity/overlap audit of the user-reported verified-benign 200-row TSV,
+with row-level checks, 200 fingerprints, formula eligibility, audit code and
+input/code/output hashes. No biological labels were assigned or models fitted.
+The source TSV, older working reviews and model results were preserved.
+See the [scope and reproduction instructions](../analysis/docs/compound_sources.md#expanded-user-verified-dietary-list--2026-11-05).

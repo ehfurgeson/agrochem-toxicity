@@ -201,3 +201,41 @@ toxicity records and dated official food-use documents, then prioritizes the
 worksheet using inspectable rules, textual leads and explicit evidence gaps.
 Its provisional dietary shortlist is a review aid, not accepted safety or plant
 activity truth; original candidate and human-review files remain unchanged.
+
+## Expanded user-verified dietary list — 2026-11-05
+
+The local `notes/plant_animal_food_compounds_200.tsv` contains 200 distinct names,
+PubChem CIDs and supplied InChIKeys. The user reports these compounds verified
+benign. Its four columns contain identity data, not the supporting exposure,
+reviewer or source records. Preserve the assertion and its scope separately from
+what the structural audit establishes; do not infer plant inactivity from it.
+
+A fresh offline audit at
+`analysis/outputs/food-comparator-200-audit-2026-11-05/` reproduces all 200 supplied
+SMILES-to-InChIKey pairs. All 200 have 2048-bit Morgan fingerprints; 192 have
+supported formula features. Eight charged records are unsupported by the current
+formula workflow. PubChem CID-to-structure correspondence was not independently
+re-fetched, and this is not an independent benignity assessment.
+
+All 40 earlier pilot identities are included: 160 additional full-key identities.
+There are 43 scaffold groups, with 98/200 compounds sharing ACYCLIC. Sixteen exact
+full-key matches occur with the original selection (17 including connectivity-only
+matches); none occur with the 154 assay candidates. Match counts refer to distinct
+new-list rows, not pairwise overlap records. The 45 connectivity matches to the
+40-compound pilot include stereochemical alternatives and are not 45 exact matches.
+
+Products: `audit.json`, `identity_checks.csv`, `overlaps.csv`, `features.parquet`
+and the executed `audit.py`, with input/code/output hashes and RDKit/Polars versions
+in `manifest.json`. Biological target columns remain null; no classifier was fitted.
+The source TSV, prior review worksheets and frozen model bundles were unchanged.
+To reproduce locally, copy the retained `audit.py` into a fresh empty directory
+under `analysis/outputs/` and run it with `analysis/.venv/bin/python`. It requires
+the original TSV and three earlier feature bundles recorded in its manifest.
+Do not rerun into the frozen audit directory.
+
+The [findings notebook](../../notes/notebooks/findings.py) verifies these output
+hashes and the current TSV hash, then presents a concise opening update and a
+section 6.1 with scaffold counts and interactive identity/overlap tables. Older
+40-compound pilot sections remain historical. Next retain cited dose/population/
+duration/reviewer decisions, check CIDs, reconcile overlap and define whether the
+next model predicts dietary-comparator membership or measured plant response.

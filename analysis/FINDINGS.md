@@ -378,3 +378,28 @@ hypothetical structure illustration and interactive reference/priority/lead tabl
 It verifies every final-audit product hash before display. `marimo check`, notebook
 Ruff checks and executed HTML export pass; the existing matched-model metrics are
 rechecked from their frozen out-of-fold predictions, not refitted.
+
+## Expanded dietary comparator identity audit — 2026-11-05
+
+The user supplied 200 compounds reported verified benign in
+`notes/plant_animal_food_compounds_200.tsv`. The [structural audit](docs/compound_sources.md#expanded-user-verified-dietary-list--2026-11-05)
+checks all 200 distinct names/CIDs/keys and reproduces every supplied SMILES/key
+pair. All 200 have Morgan fingerprints; 192 have supported formula features.
+The four-column file does not include benignity citations/exposure/reviewer records;
+PubChem CID correspondence and biological safety were not independently reverified.
+No plant-inactive labels or model targets were inferred.
+
+All 40 pilot identities are included, giving 160 additional exact identities.
+There are 43 scaffold groups, including 98 ACYCLIC compounds. The original selection
+has 16 exact overlaps (17 including connectivity-only matches); the 154 assay
+candidates have none. Existing models and source files are unchanged. The fresh
+`food-comparator-200-audit-2026-11-05/` bundle retains code, row-level identity and
+overlap results, features, versions and hashes. The notebook opening and new
+section 6.1 explain progress toward a dietary-comparator contrast while keeping
+plant activity a separate target. Historical pilot review statuses are preserved.
+
+Verification for this notebook update: all cell definitions are unique, the opening
+executes in source order, `marimo check` and Ruff pass, and fresh executed HTML
+export succeeds. All new audit input/code/output hashes match; the 200 feature
+rows have unique full keys, nonmissing fingerprints and null model targets.
+The full analysis test suite was not rerun for this notebook/documentation update.

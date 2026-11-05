@@ -158,6 +158,28 @@ def _(hashlib, json, mo, pl, root):
 
 
 @app.cell
+def _(hashlib, json, mo, pl, root):
+    food200_dir = root / "analysis/outputs/food-comparator-200-audit-2026-11-05"
+    mo.stop(
+        not (food200_dir / "manifest.json").exists(),
+        mo.md("The 200-compound audit is missing; see `analysis/docs/compound_sources.md`."),
+    )
+    _manifest = json.loads((food200_dir / "manifest.json").read_text())
+    for _path, _expected in _manifest["output_hashes"].items():
+        _product = food200_dir / _path.split("/")[-1]
+        if hashlib.sha256(_product.read_bytes()).hexdigest() != _expected:
+            raise ValueError(f"Food-comparator audit hash mismatch: {_product.name}")
+    _source = root / "notes/plant_animal_food_compounds_200.tsv"
+    _source_hashes = {v for k, v in _manifest["input_hashes"].items() if k.endswith(_source.name)}
+    if hashlib.sha256(_source.read_bytes()).hexdigest() not in _source_hashes:
+        raise ValueError("The 200-compound TSV changed; rebuild its audit in a fresh directory")
+    food200_audit = json.loads((food200_dir / "audit.json").read_text())
+    food200_identities = pl.read_csv(food200_dir / "identity_checks.csv")
+    food200_overlaps = pl.read_csv(food200_dir / "overlaps.csv")
+    return food200_audit, food200_identities, food200_overlaps
+
+
+@app.cell
 def _(mo):
     mo.md("""
     # Findings · 5 November 2026
@@ -245,26 +267,27 @@ def _(alt, mo, model_metrics_verified, reports):
 
 
 @app.cell
-def _(mo, release_audit, triage_manifest):
-    _counts = triage_manifest["counts"]
+def _(food200_audit, mo, release_audit):
+    _food = food200_audit
     _matches = release_audit["retrieved_reference_counts"]
     _leads = release_audit["new_lead_identity_status"]
     mo.md(f"""
     ## 3. Biological verification is the next step
 
-    - **Dietary controls:** 40 candidates → {_counts['provisional_dietary_shortlist']}
-      provisional shortlist, {_counts['priority_review']} needing priority review,
-      {_counts['exclude_presumed_plant_negative']} excluded as presumed plant negatives.
-      None is verified benign at high doses or plant-inactive.
+    - **Dietary comparison expanded:** {_food['n']} user-verified benign compounds,
+      including all 40 pilot identities (**160 additional**). All 200 SMILES/key
+      pairs agree; fingerprints are available for all 200 and formula features for
+      {_food['formula_eligible']}. This advances the dietary comparator group;
+      **plant inactivity is not established** by dietary benignity.
     - **Assay review:** 154 compounds; {_matches['EXACT_FULL_STEREO_INCHIKEY']} full
       external identity matches and one connectivity-only match. **Li 7b /
       CHEMBL2253255 is on hold:** reported allyl and frozen cyclopropyl structures differ.
     - **New leads:** {_leads['name_lookup_candidate_requires_source_match']} additional
       fingerprinted identity candidates; {_leads['name_not_resolved']} names unresolved.
-      **No accepted biological labels or new activity model.**
+      **No activity model has been fitted from these additions.**
 
-    **Next:** resolve 7b from original paper/SI; agree assay/group definitions and
-    verify labels; add more independent negative-bearing chemical families.
+    **Next:** retain the benignity citations/dose limits, reconcile the 16 original
+    selection overlaps, resolve 7b and agree the biological endpoint/group definitions.
     The herbicide–allelopath–benign comparison remains open.
 
     ---
@@ -309,7 +332,13 @@ def _(mo):
        It checks the new hold as well as schema; passing does not verify scientific
        approval. Broaden scaffold support before activity modeling.
 
-    **For the 40 dietary candidates:**
+    **For the new 200-compound list:** retain the verification already performed
+    as linked citations, dose/population/duration limits and reviewer decisions.
+    Check CID correspondence and reconcile overlaps before a new model. Section 6.1
+    shows the structural audit. The earlier 40-row worksheets below remain useful
+    reference material; their frozen statuses do not describe the newer verification.
+
+    **For the historical 40-compound pilot records:**
 
     1. Use `dietary/triage_reference.csv` to prioritize review; start with the 12
        provisional cases. Edit `dietary/review.csv`, not the frozen original.
@@ -498,8 +527,9 @@ def _(cohort, mo, oof, pl, profile_selector):
 @app.cell
 def _(dietary_review, mo, overlaps):
     mo.vstack([
-        mo.md("""## 6. Build the third comparison group carefully
-        The candidate list contains **40 names**: 20 amino acids, six sugars, five
+        mo.md("""## 6. Original 40-compound dietary pilot (historical)
+        These are the frozen pilot results, before the subsequent 200-compound
+        user verification summarized in section 6.1. The candidate list contains **40 names**: 20 amino acids, six sugars, five
         polyols, seven fatty acids and two organic acids. PubChem supplied the CID,
         isomeric SMILES and InChIKey; RDKit independently regenerated every InChIKey.
         All 40 agree, parse successfully and have fingerprints/descriptors.
@@ -529,12 +559,74 @@ def _(dietary_review, mo, overlaps):
 
 
 @app.cell
+def _(alt, food200_audit, food200_identities, food200_overlaps, mo):
+    _food = food200_audit
+    _overlap = _food["overlaps"]
+    _rows = [
+        {"structure_group": "Acyclic", "compounds": _food["acyclic"]},
+        {"structure_group": "Contains rings", "compounds": _food["n"] - _food["acyclic"]},
+    ]
+    _base = alt.Chart(alt.Data(values = _rows)).encode(
+        x = alt.X("compounds:Q", title = "Compounds", scale = alt.Scale(domain = [0, 200])),
+        y = alt.Y("structure_group:N", title = None), tooltip = ["structure_group:N", "compounds:Q"],
+    )
+    _chart = (_base.mark_bar(color = "#238672", size = 24) +
+              _base.mark_text(align = "left", dx = 6).encode(text = "compounds:Q")
+              ).properties(width = 540, height = 90)
+    mo.vstack([
+        mo.md(f"""## 6.1. Expanded dietary comparison · 5 November 2026
+
+        The new `notes/plant_animal_food_compounds_200.tsv` contains **{_food['n']}
+        unique names, CIDs and supplied keys**. The user reports these compounds
+        were verified benign. This audit checks the supplied chemical records;
+        the four-column TSV does not include the supporting exposure/reviewer records.
+
+        **Identity and features:** all {_food['parseable_structures']} SMILES parse;
+        all computed InChIKeys match; all have Morgan fingerprints. The current
+        formula workflow supports {_food['formula_eligible']}; eight charged records
+        are unsupported. CID-to-structure correspondence has not been independently
+        re-fetched. Name/key consistency and benignity evidence are separate checks.
+
+        **What is new:** all 40 earlier pilot identities are present, so there are
+        **160 additional full-key identities**, not 200 additional controls. The
+        older pilot's automated-review statuses above/below describe its frozen
+        evidence, not a reassessment of the user's subsequent verification.
+
+        **Chemical diversity:** {_food['scaffold_groups']} scaffold groups;
+        {_food['acyclic']}/{_food['n']} compounds share ACYCLIC. Counts of compounds
+        do not equal counts of independent chemical families.
+        """),
+        mo.ui.altair_chart(_chart, chart_selection = False, legend_selection = False),
+        mo.md(f"""**Overlap:** {_overlap['original_selection']['full_key_candidates']}
+        exact original-selection matches; {_overlap['original_selection']['connectivity_candidates_including_full']}
+        when including connectivity-only matches. Keep shared identities/families
+        together across splits. No full or connectivity matches occur with the
+        154 assay candidates.
+
+        **What this enables:** a larger herbicide-versus-dietary-comparator
+        experiment, with the benignity claim's population, dose and duration
+        documented. It does not establish plant-inactive controls or a numerical
+        herbicide–allelopath–benign ordering. Preserve the original four columns;
+        retain verification sources, dose limits, reviewer/date and decision in a
+        linked record. Reconcile overlaps and check CIDs before model evaluation.
+        No biological targets were assigned and no new classifier was fitted by
+        this structural audit. All saved target columns remain null.
+        """),
+        mo.accordion({
+            "Inspect all 200 identity checks": mo.ui.table(food200_identities, selection = None, page_size = 8),
+            "Inspect overlaps with previous datasets": mo.ui.table(food200_overlaps, selection = None, page_size = 8),
+        }),
+    ])
+    return
+
+
+@app.cell
 def _(mo, triage_manifest, triage_rows):
     _shortlist = triage_rows.filter(
         triage_rows["triage"] == "provisional_dietary_shortlist",
     )["name"].to_list()
     mo.vstack([
-        mo.md(f"""## 6a. New: automated preliminary review
+        mo.md(f"""## 6a. Automated review of the original 40-compound pilot (historical)
 
         **12 provisional dietary candidates · 26 priority review · 2 exclusions
         from a presumed plant-inactive group.** This is a review queue, not a new
@@ -865,7 +957,9 @@ def _(
 
         This descriptive molecular-weight/logP view displays the source selections
         and new review candidates. The shared proline identity is omitted from the
-        dietary points. **It is not an activity axis or a statistical test of a
+        dietary points. This historical projection uses the original 40-compound
+        pilot, not the expanded 200-compound list in section 6.1.
+        **It is not an activity axis or a statistical test of a
         midpoint.** Pan/zoom and hover to inspect family/size differences that a
         future model could exploit. A validated middle-group claim requires
         independent reviewed labels and a declared score/endpoint/contrast.
@@ -890,13 +984,13 @@ def _(mo):
        different questions. For plant activity, predeclare species, endpoint,
        concentration, duration, controls and active/inactive thresholds. Record
        natural occurrence and non-target hazard separately.
-    2. **Review the dietary worksheet** in a new versioned copy of
-       `analysis/outputs/dietary-review-2026-11-04-final/review.csv`. Check the exact
-       structure, occurrence in plant/animal sources, primary safety evidence,
-       dose/unit, population, route/duration and exceptions. Sign every accepted
-       decision with references. Reject caprylic/capric acids as assumed inactive;
-       resolve all holds and the proline overlap. The four-column TSV alone has
-       no safety labels. Do not overwrite the frozen template.
+    2. **Retain the verification behind the 200 dietary compounds.** Link the
+       supplied TSV to primary references, dose/unit, population, route/duration,
+       reviewer/date and exceptions. Confirm CID correspondence and reconcile the
+       16 exact original-selection overlaps plus the additional connectivity match.
+       The older 40-row worksheet retains useful flags; its frozen statuses are
+       historical. Keep dietary benignity separate from tested plant inactivity.
+       Preserve original inputs and save decisions in a versioned linked record.
     3. **Review actual plant assays.** Existing frozen ChEMBL material has 157
        measurements from 14 assays/publications but no accepted activity labels.
        Start with `analysis/docs/label_review_guide.md`; review the original paper
@@ -916,8 +1010,9 @@ def _(mo):
     **What you can tell your professor now:** “The halogen hypothesis is supported
     (37/55 versus 1/116), but non-halogen composition also separates the selection.
     I reproduced the formula result and tested raw Morgan logistic and forest
-    models on the same scaffold folds. A 40-compound dietary candidate pilot has
-    verified identifiers and explicit review flags. Actual activity prediction
+    models on the same scaffold folds. The dietary comparison now has 200 compounds
+    reported verified benign; all supplied SMILES/key pairs agree, with 160 identities
+    beyond the pilot. Dietary benignity does not establish plant inactivity. Actual activity prediction
     and the three-group ordering still depend on reviewed biological labels.”
     """)
     return

@@ -56,6 +56,9 @@ matched formula/fingerprint performance, and biological-verification priorities.
 Graphs show the group counts and verified frozen AUROC/balanced accuracy on a
 shared 0–1 scale. Verification instructions and detailed methods/audits follow;
 the [full checklist](docs/verification-checklist.md) covers human source review.
+The [200-compound update](docs/compound_sources.md#expanded-user-verified-dietary-list--2026-11-05)
+adds user-reported benign dietary comparators, audited identities/overlaps and
+section 6.1; the old 40-compound triage remains a historical pilot.
 Data-loading and metric-validation cells precede the graphs, so the opening also
 runs in source order. After updating an already-open session, restart its kernel
 and run all cells to clear stale execution state. In an editor that still reports
