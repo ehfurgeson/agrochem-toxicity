@@ -42,24 +42,24 @@ Choose a guide: [cached rebuild and presentation](docs/cached-analysis.md),
 study-level review package to dietary triage and the remaining activity-label needs.
 See the [result inventory](../docs/results.md) for frozen local runs.
 
-The [professor follow-up notebook](../notes/notebooks/professor_followup.py)
+The [professor follow-up notebook](../notes/notebooks/findings.py)
 explains the halogen diagnostics, matched raw Morgan logistic/forest comparisons,
 and dietary-comparator review pilot. It reads the local frozen model, dietary review/triage and deeper-review audit
 bundles; it does not fit models or assign biological labels:
 
 ```bash
-UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis marimo run notes/notebooks/professor_followup.py
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis marimo run notes/notebooks/findings.py
 ```
 
-The first visible section presents research findings against the professor's
-requests, with completed source-selection results and unfinished biological
-validation clearly separated. It is followed by concise verification instructions;
-the [full checklist](docs/verification-checklist.md) documents the editable local
-working pack and exact source/identity/exposure/sign-off steps. Detailed audit
-sections remain below the presentation. The model table reads verified frozen
-metrics; no model is refitted when the notebook opens.
+The opening is a concise three-part results walkthrough: halogen prevalence,
+matched formula/fingerprint performance, and biological-verification priorities.
+Graphs show the group counts and verified frozen AUROC/balanced accuracy on a
+shared 0–1 scale. Verification instructions and detailed methods/audits follow;
+the [full checklist](docs/verification-checklist.md) covers human source review.
+No model is refitted when the notebook opens. The notebook is now saved under
+`findings.py`; its former filename was `professor_followup.py`.
 
-Its local `professor_followup.html` sibling is a static reading copy. See the
+Its local `findings.html` sibling is a static reading copy. See the
 [diagnostic contract](docs/diagnostics-review.md#professor-follow-up-halogens-and-raw-fingerprints)
 and [candidate review contract](docs/compound_sources.md#dietary-comparator-review-pilot--2026-11-04)
 for reproduction commands and required human decisions. The

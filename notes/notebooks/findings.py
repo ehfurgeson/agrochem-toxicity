@@ -42,168 +42,115 @@ def _():
 @app.cell
 def _(mo):
     mo.md("""
-    ---
-    # Research findings in response to the professor's requests
-    **Presentation overview · 5 November 2026**
+    # Findings · 5 November 2026
+    **Formula and fingerprint models distinguish the selected groups well.**
+    Predicting actual plant activity still requires verified biological labels.
 
-    **Research question:** Can molecular formulas and chemical fingerprints help
-    distinguish herbicides, allelopathic compounds and benign comparison compounds?
-
-    **Current finding:** Formula and fingerprint models distinguish the selected
-    herbicide and natural-product groups well. Prediction of actual plant activity
-    or toxicity, and the proposed three-group ordering, remain unvalidated.
+    All model comparisons below use **171 compounds (55 herbicides, 116 natural
+    products)** and the same five test folds, keeping shared core structures together.
     """)
     return
 
 
 @app.cell
-def _(mo, model_metrics_verified, reports):
+def _(alt, cohort, mo):
+    _rows = []
+    for _label, _name in [(1, "Selected herbicides"), (0, "Selected natural products")]:
+        _subset = cohort.filter(cohort["label"] == _label)
+        _present = int(_subset["halogen_present"].sum())
+        _rows.append({"group": _name, "present": _present, "total": _subset.height,
+                      "fraction": _present / _subset.height,
+                      "count_label": f"{_present}/{_subset.height}"})
+    _base = alt.Chart(alt.Data(values = _rows)).encode(
+        x = alt.X("fraction:Q", title = "Compounds containing F, Cl, Br or I",
+                  scale = alt.Scale(domain = [0, 1]), axis = alt.Axis(format = "%")),
+        y = alt.Y("group:N", title = None, sort = [r["group"] for r in _rows]),
+        tooltip = ["group:N", "present:Q", "total:Q", alt.Tooltip("fraction:Q", format = ".1%")],
+    )
+    _chart = (_base.mark_bar(color = "#3575a5", size = 24) +
+              _base.mark_text(align = "left", dx = 6, fontSize = 13).encode(text = "count_label:N")
+              ).properties(width = 600, height = 90)
+    mo.vstack([
+        mo.md("""## 1. Halogens explain part of the separation
+        Halogens are much more common in the selected herbicides.
+        Other prominent formula associations involve nitrogen, element count,
+        carbon and oxygen; these are associations within this collection.
+        """),
+        mo.ui.altair_chart(_chart, chart_selection = False, legend_selection = False),
+    ])
+    return
+
+
+@app.cell
+def _(alt, mo, model_metrics_verified, reports):
     assert model_metrics_verified
-    _r = {r["profile"]: r for r in reports.to_dicts()}
-    _formula = _r["formula_pca"]
-    _without = _r["composition_without_halogens"]
-    _logistic = _r["morgan_logistic"]
-    _forest = _r["morgan_forest"]
-    mo.md(f"""
-    ## 1. Which features explain the strong formula result?
+    _profiles = {
+        "formula_pca": "Formula · original",
+        "halogens_only": "Halogen features only",
+        "composition_without_halogens": "Formula · recomputed without halogens",
+        "morgan_logistic": "Morgan fingerprints · logistic",
+        "morgan_forest": "Morgan fingerprints · random forest",
+    }
+    _rows = [{**r, "model": _profiles[r["profile"]]} for r in reports.to_dicts()
+             if r["profile"] in _profiles]
 
-    The original result was reproduced on **171 compounds: 55 selected herbicides
-    and 116 selected natural products**. All compared models used the same five
-    test folds, keeping compounds with the same core structure (scaffold) together.
-    Balanced accuracy uses a 0.5 classification cutoff; AUROC measures ranking across cutoffs.
+    def _score_chart(metric, title, number_format):
+        _base = alt.Chart(alt.Data(values = _rows)).encode(
+            y = alt.Y("model:N", title = None, sort = list(_profiles.values())),
+            x = alt.X(f"{metric}:Q", title = title, scale = alt.Scale(domain = [0, 1])),
+            tooltip = ["model:N", alt.Tooltip("roc_auc:Q", format = ".4f"),
+                       alt.Tooltip("balanced_accuracy:Q", format = ".2%")],
+        )
+        return (_base.mark_bar(color = "#3575a5", size = 22) +
+                _base.mark_text(align = "right", dx = -6, color = "white", fontSize = 12).encode(
+                    text = alt.Text(f"{metric}:Q", format = number_format))
+                ).properties(width = 310, height = 180)
 
-    **Halogens contribute substantial signal:** F/Cl/Br/I occur in **37/55** selected
-    herbicides and **1/116** natural products. Recalculating formula features without
-    these elements reduced AUROC from **{_formula['roc_auc']:.4f} to {_without['roc_auc']:.4f}**
-    and balanced accuracy from **{100*_formula['balanced_accuracy']:.2f}% to {100*_without['balanced_accuracy']:.2f}%**.
-    The remaining separation shows that halogens are not the only useful information.
-
-    The formula model uses 27 composition features. PCA compresses correlated
-    variables before fitting. A separate logistic model without that compression
-    had nearly the same AUROC. Its strongest standardized coefficients involved
-    **nitrogen count, chlorine count, number of distinct elements, carbon count
-    and oxygen count**. Nitrogen/chlorine counts were associated with selected
-    herbicides; oxygen count was associated with natural products. These are
-    statistical associations in this collection, not demonstrated causes of activity.
-
-    ## 2. Chemical fingerprints and logistic/random forest classifiers
-
-    RDKit generated **2048-bit Morgan fingerprints** from usable SMILES, encoding
-    local atom neighborhoods. Fingerprints exist for **174/176 original compounds**
-    (two multicomponent entries were excluded), all **154 assay candidates** and all
-    **40 dietary candidates**. The model comparison below uses the same **171
-    formula-eligible compounds** for fairness; three additional charged structures
-    have fingerprints but unsupported formula features.
-
-    | Model on the matched source-selection cohort | AUROC | Balanced accuracy |
-    | --- | ---: | ---: |
-    | Formula logistic regression, original PCA pipeline | {_formula['roc_auc']:.4f} | {100*_formula['balanced_accuracy']:.2f}% |
-    | Morgan fingerprint logistic regression | {_logistic['roc_auc']:.4f} | {100*_logistic['balanced_accuracy']:.2f}% |
-    | Morgan fingerprint random forest | {_forest['roc_auc']:.4f} | {100*_forest['balanced_accuracy']:.2f}% |
-
-    The fingerprint models performed well but did not improve balanced accuracy
-    over the formula baseline under these fixed settings. **They separate selected
-    herbicides from selected natural products; they have not yet been tested as
-    herbicide-versus-verified-benign classifiers.** The first recommended paper
-    proposes MAP4, a different fingerprint that has not been benchmarked here.
-    """)
+    _chart = alt.hconcat(
+        _score_chart("roc_auc", "AUROC · ranking", ".3f"),
+        _score_chart("balanced_accuracy", "Balanced accuracy · cutoff 0.5", ".1%"),
+    ).resolve_scale(y = "shared")
+    mo.vstack([
+        mo.md("""## 2. Fingerprints work; removing halogens weakens the formula model
+        Recomputing composition without halogens lowers AUROC **0.952 → 0.913**.
+        RDKit Morgan logistic/forest models reach **0.947–0.949 AUROC**; neither
+        improves balanced accuracy over the original formula model here.
+        """),
+        mo.ui.altair_chart(_chart, chart_selection = False, legend_selection = False),
+        mo.md("""AUROC measures ranking; balanced accuracy averages performance on
+        the two groups. These scores predict **selection membership**, not verified
+        herbicidal activity, benignity or natural origin. Settings are exploratory;
+        no independent biological validation is available.
+        """),
+    ])
     return
 
 
 @app.cell
-def _(deeper_audit, mo, release_audit, triage_manifest):
-    _c = triage_manifest["counts"]
-    _a = deeper_audit["conditional_counts_NOT_APPROVED"]
-    _latest = release_audit["effective_conditional_counts_NOT_APPROVED"]
+def _(mo, release_audit, triage_manifest):
+    _counts = triage_manifest["counts"]
+    _matches = release_audit["retrieved_reference_counts"]
+    _leads = release_audit["new_lead_identity_status"]
     mo.md(f"""
-    ## 3. Benign comparison candidates and manual review
+    ## 3. Biological verification is the next step
 
-    A **40-compound pilot** was prepared, rather than a 200-compound verified list.
-    The requested four-column TSV contains names, PubChem IDs, SMILES and InChIKeys.
-    All 40 structures passed PubChem/RDKit identity consistency checks. That checks
-    the structure records, not their biological safety.
+    - **Dietary controls:** 40 candidates → {_counts['provisional_dietary_shortlist']}
+      provisional shortlist, {_counts['priority_review']} needing priority review,
+      {_counts['exclude_presumed_plant_negative']} excluded as presumed plant negatives.
+      None is verified benign at high doses or plant-inactive.
+    - **Assay review:** 154 compounds; {_matches['EXACT_FULL_STEREO_INCHIKEY']} full
+      external identity matches and one connectivity-only match. **Li 7b /
+      CHEMBL2253255 is on hold:** reported allyl and frozen cyclopropyl structures differ.
+    - **New leads:** {_leads['name_lookup_candidate_requires_source_match']} additional
+      fingerprinted identity candidates; {_leads['name_not_resolved']} names unresolved.
+      **No accepted biological labels or new activity model.**
 
-    Preliminary review used **95 saved source requests**, food-use evidence,
-    chemical-hazard records and selected toxicity/interaction passages. It yielded
-    **{_c['provisional_dietary_shortlist']} provisional dietary candidates,
-    {_c['priority_review']} priority-review cases and
-    {_c['exclude_presumed_plant_negative']} exclusions from a presumed plant-inactive group**.
-    These are review priorities: **none has an accepted high-dose-safety or
-    plant-inactivity label**. Exact occurrence, exposure, population and source
-    restrictions still require human verification.
-
-    ## 4. Evidence for actual plant activity and the three-group comparison
-
-    The deeper source review covers **154 compounds, 157 observations and 14
-    publications**. The earlier package proposed {_a['active']} active and
-    {_a['inactive']} low-response cases across three separate assay policies.
-    **The new 5 November release flags a structure conflict for Li compound 7b
-    (CHEMBL2253255): the reported source allyl group differs from the frozen
-    cyclopropyl group.** Its activity must be held until the original drawing/SI
-    and mapping are checked. Current scenarios therefore contain **{_latest['active']}
-    conditional active, {_latest['inactive']} low response, {_latest['unknown']} gray,
-    {_latest['not_assessed']} unassessed and {_latest['identity_hold']} identity hold**;
-    none is approved for training.
-
-    **What the new release adds:** independent retrieval reproduced **15 full
-    database identity matches** (four fungal ophiobolins, 11 pesticide records)
-    and one connectivity-only comparison with unresolved geometry. Of 24 Li
-    compounds, 21 have reported substituent consistency, one has the 7b conflict,
-    7w remains unresolved and the comparator needs a geometry check. All 24
-    reported response bands agree with the old records; that does not prove the
-    response belongs to the frozen structure. No original Li figures/SI were
-    independently visually verified in this audit.
-
-    The 11 additional natural-product names yielded **five PubChem identity
-    candidates with new fingerprints and six unresolved name searches**. Source
-    drawing matches and activity/occurrence labels remain unverified. The accessible
-    2021 leaf study adds bounded weak/no-lesion leads, with punctured/intact leaves
-    and dose recorded separately; these are not general plant-inactivity labels.
-
-    **No new activity model was fitted.** Accepted labels remain zero. Even after
-    excluding the identity hold, the proposed Li negatives span only two scaffolds
-    and fail the current three-/five-fold checks. Existing selection-model results
-    are unchanged: the held compound was not in that model cohort.
-
-    **The herbicide–allelopath–benign comparison has not yet been completed.**
-    Natural occurrence, allelopathic effects, dietary tolerance and plant inhibition
-    are different attributes and can overlap. There is no evidence yet that the
-    allelopaths occupy a numerical middle position. The four ophiobolin occurrence
-    leads are useful candidates for a natural-active review, not established benign
-    controls or a verified ecological allelopathy group.
-    """)
-    return
-
-
-@app.cell
-def _(mo):
-    mo.md("""
-    ## 5. Work still required
-
-    1. **Define the study claims and groups.** Agree what counts as plant activity,
-       low response, allelopathy and a benign dietary comparison, including the
-       relevant species, dose, duration and endpoint. General toxicity needs its
-       own measured endpoint and labels.
-    2. **Verify the evidence and accept labels.** Resolve Li 7b first, then 7w and
-       the comparator geometry; visually validate the other 21 Li assignments.
-       Match each plant result to its exact source structure and table cell. Check the dietary candidates against
-       exact occurrence and exposure evidence. Keep unresolved cases unknown.
-    3. **Broaden independent chemistry.** Li 2006's proposed low-response cases
-       span only two scaffolds; He's known subset spans two scaffolds altogether.
-       Both fail the present three-/five-fold scaffold checks, even if the proposed
-       labels are eventually verified. More independent negative-bearing families
-       and publications are needed.
-    4. **Evaluate the requested biological comparison.** Once labels and study
-       roles are accepted, compare formula and fingerprint logistic/forest models
-       on matched holdouts. Reserve independent compounds/publications, assess
-       calibration and chemical-domain limits, and test the allelopath ordering
-       without building that order into the labels.
-
-    **Methods reading:** [MAP4 paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7291580/),
-    [fingerprint review](https://www.sciencedirect.com/science/article/pii/S135964462200349X),
-    [RDKit fingerprint tutorial](https://greglandrum.github.io/rdkit-blog/posts/2023-01-18-fingerprint-generator-tutorial.html).
+    **Next:** resolve 7b from original paper/SI; agree assay/group definitions and
+    verify labels; add more independent negative-bearing chemical families.
+    The herbicide–allelopath–benign comparison remains open.
 
     ---
+    **Presentation ends here.** Verification instructions and supporting results follow.
     """)
     return
 
@@ -675,11 +622,24 @@ def _(hashlib, json, mo, pl, root):
     deeper_support = pl.read_csv(deeper_audit_dir / "hypothetical_support_NOT_APPROVED.csv")
     deeper_overlaps = pl.read_csv(deeper_audit_dir / "identity_overlaps.csv")
     deeper_studies = pl.read_csv(deeper_audit_dir / "study_inventory.csv")
-    return deeper_audit, deeper_files, deeper_overlaps, deeper_studies, deeper_support
+    return (
+        deeper_audit,
+        deeper_files,
+        deeper_overlaps,
+        deeper_studies,
+        deeper_support,
+    )
 
 
 @app.cell
-def _(deeper_audit, deeper_files, deeper_overlaps, deeper_studies, deeper_support, mo):
+def _(
+    deeper_audit,
+    deeper_files,
+    deeper_overlaps,
+    deeper_studies,
+    deeper_support,
+    mo,
+):
     mo.vstack([
         mo.md(f"""## 6b. Connecting the deeper compound review · 5 November 2026
 
@@ -762,15 +722,26 @@ def _(hashlib, json, mo, pl, root):
     release_case = json.loads((release_dir / "identity_case.json").read_text())
     release_svg = (release_dir / "identity_case.svg").read_text()
     return (
-        release_audit, release_case, release_leads, release_priority,
-        release_readiness, release_references, release_svg,
+        release_audit,
+        release_case,
+        release_leads,
+        release_priority,
+        release_readiness,
+        release_references,
+        release_svg,
     )
 
 
 @app.cell
 def _(
-    mo, release_audit, release_case, release_leads, release_priority,
-    release_readiness, release_references, release_svg,
+    mo,
+    release_audit,
+    release_case,
+    release_leads,
+    release_priority,
+    release_readiness,
+    release_references,
+    release_svg,
 ):
     mo.vstack([
         mo.md(f"""## 6c. New verification release · 5 November 2026

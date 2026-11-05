@@ -128,7 +128,7 @@ Focused offline checks:
 UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis pytest analysis/tests/test_triage_dietary.py -q
 ```
 
-The [follow-up notebook](../../notes/notebooks/professor_followup.py) displays the
+The [follow-up notebook](../../notes/notebooks/findings.py) displays the
 frozen triage results, coverage gaps, source-linked leads and required decisions.
 Its category filter narrows the review queue; the candidate selector displays
 curated agency leads and the exact automatically matched passages separately.
