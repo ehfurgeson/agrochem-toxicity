@@ -137,3 +137,8 @@ automatically accepted biological labels before showing the review. A missing
 triage bundle stops only this optional section; the earlier model analysis can
 still be read. The static HTML preserves the default view; Python-backed filters
 require the live notebook.
+
+The [human verification checklist](verification-checklist.md#b-verify-the-dietary-comparison-candidates)
+specifies how to review the underlying sources and record exact identity,
+occurrence, dose/population/time and restricted decisions. The local editable pack
+is separate from the frozen triage and does not become a training input automatically.

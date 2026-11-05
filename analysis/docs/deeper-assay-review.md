@@ -163,3 +163,8 @@ Copied packet links should be read via the maintained
 [label guide](label_review_guide.md) and actual snapshots at
 `analysis/outputs/chembl-2026-10-28/raw/chembl/<assay_id>.json`. Do not edit the
 frozen packet just to repair links; that would invalidate its release hash.
+
+For the exact next actions, use the [human verification checklist](verification-checklist.md).
+An editable local working pack now separates 24 Li and 58 He source-matching rows,
+reference drawings, unknown working labels and the 40 dietary review rows. It is
+preparation for human decisions, not an approved label/result bundle.

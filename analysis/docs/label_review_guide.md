@@ -433,3 +433,8 @@ or new independent measurements. See the
 source-lineage checks, comparison with the dietary triage, exact identity overlaps,
 source/format limitations and hypothetical scaffold-support failures. Keep its
 frozen contents unchanged; use a new versioned working copy for human decisions.
+
+Use the [current step-by-step checklist](verification-checklist.md) with the prepared
+`analysis/outputs/manual-verification-2026-11-05/` working copies for the Li/He
+source checks and the separate dietary review. The mapping sheets preserve human
+sign-off outside this guide's seven-column label schema.
