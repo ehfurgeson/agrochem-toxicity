@@ -46,7 +46,9 @@ The notebook does not treat these editable files as accepted evidence.
 2. **Match one molecule to its original source compound number.** Open its row
    in `*_source_mapping.csv`, the matching SVG sheet and the paper/SI structure.
    Check atom connections, substituent positions, charge, chemical form and any
-   stereochemistry. A shared name/formula or similar drawing is insufficient.
+   stereochemistry. If the paper uses a common core plus an R-group table, expand
+   that row's substituents; matching only the common core is insufficient. A shared
+   name/formula or similar drawing is also insufficient.
    Ask a chemistry reviewer if uncertain. Fill `source_compound_number`,
    `structure_page_or_SI` and `structure_match` (`matched`, `unresolved` or
    `conflict`). Keep unresolved/conflicting decisions unknown.
@@ -88,11 +90,22 @@ The notebook does not treat these editable files as accepted evidence.
    meaning must remain in the policy/context. Do not import `low_response` as a
    new categorical value. Keep reviewer/sign-off details in the mapping/log files,
    not extra columns in the seven-column label file.
-9. **Validate without fitting.** Use the schema-check command in
-   [label guide section 9](label_review_guide.md#9-validate-the-worksheet-without-fitting-a-model),
-   changing its working `root` to this pack's `assays/` directory. Read the printed
-   known/unknown counts and resolve any errors. Passing the schema is not
-   scientific approval. Do not use `screen.py --labels` on provisional files.
+9. **Validate without fitting.** Run the prepared validator from the repository
+   root using the command below. It checks the exact seven columns, all original
+   IDs, required support fields, one-policy rule and identity-label conflicts.
+   Read the printed counts; `None` means unknown, not inactive. Passing this check
+   is not scientific approval or proof of assay comparability. Do not use
+   `screen.py --labels` on provisional files.
+
+```bash
+analysis/.venv/bin/python analysis/outputs/manual-verification-2026-11-05/validate_labels.py
+```
+
+For a separately saved policy-specific label version, add
+`--labels path/to/your_versioned_labels.csv`. The broader
+[label guide section 9](label_review_guide.md#9-validate-the-worksheet-without-fitting-a-model)
+explains the schema-check boundary. The prepared validator reads the frozen
+structure features; it does not retrieve records, fit a model or edit a file.
 
 A completed assay row needs an exact structure/source match, exact result location,
 recorded exposure and quality information, an accepted rule, and a traceable signed

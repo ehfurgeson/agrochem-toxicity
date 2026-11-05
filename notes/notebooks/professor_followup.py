@@ -7,7 +7,7 @@ import marimo
 __generated_with = "0.25.2"
 app = marimo.App(
     width="full",
-    app_title="Professor follow-up · 4 November 2026",
+    app_title="Research findings · professor follow-up",
 )
 
 
@@ -37,6 +37,195 @@ def _():
         roc_auc_score,
         root,
     )
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    ---
+    # Research findings in response to the professor's requests
+    **Presentation overview · 5 November 2026**
+
+    **Research question:** Can molecular formulas and chemical fingerprints help
+    distinguish herbicides, allelopathic compounds and benign comparison compounds?
+
+    **Current finding:** Formula and fingerprint models distinguish the selected
+    herbicide and natural-product groups well. Prediction of actual plant activity
+    or toxicity, and the proposed three-group ordering, remain unvalidated.
+    """)
+    return
+
+
+@app.cell
+def _(mo, model_metrics_verified, reports):
+    assert model_metrics_verified
+    _r = {r["profile"]: r for r in reports.to_dicts()}
+    _formula = _r["formula_pca"]
+    _without = _r["composition_without_halogens"]
+    _logistic = _r["morgan_logistic"]
+    _forest = _r["morgan_forest"]
+    mo.md(f"""
+    ## 1. Which features explain the strong formula result?
+
+    The original result was reproduced on **171 compounds: 55 selected herbicides
+    and 116 selected natural products**. All compared models used the same five
+    test folds, keeping compounds with the same core structure (scaffold) together.
+    Balanced accuracy uses a 0.5 classification cutoff; AUROC measures ranking across cutoffs.
+
+    **Halogens contribute substantial signal:** F/Cl/Br/I occur in **37/55** selected
+    herbicides and **1/116** natural products. Recalculating formula features without
+    these elements reduced AUROC from **{_formula['roc_auc']:.4f} to {_without['roc_auc']:.4f}**
+    and balanced accuracy from **{100*_formula['balanced_accuracy']:.2f}% to {100*_without['balanced_accuracy']:.2f}%**.
+    The remaining separation shows that halogens are not the only useful information.
+
+    The formula model uses 27 composition features. PCA compresses correlated
+    variables before fitting. A separate logistic model without that compression
+    had nearly the same AUROC. Its strongest standardized coefficients involved
+    **nitrogen count, chlorine count, number of distinct elements, carbon count
+    and oxygen count**. Nitrogen/chlorine counts were associated with selected
+    herbicides; oxygen count was associated with natural products. These are
+    statistical associations in this collection, not demonstrated causes of activity.
+
+    ## 2. Chemical fingerprints and logistic/random forest classifiers
+
+    RDKit generated **2048-bit Morgan fingerprints** from usable SMILES, encoding
+    local atom neighborhoods. Fingerprints exist for **174/176 original compounds**
+    (two multicomponent entries were excluded), all **154 assay candidates** and all
+    **40 dietary candidates**. The model comparison below uses the same **171
+    formula-eligible compounds** for fairness; three additional charged structures
+    have fingerprints but unsupported formula features.
+
+    | Model on the matched source-selection cohort | AUROC | Balanced accuracy |
+    | --- | ---: | ---: |
+    | Formula logistic regression, original PCA pipeline | {_formula['roc_auc']:.4f} | {100*_formula['balanced_accuracy']:.2f}% |
+    | Morgan fingerprint logistic regression | {_logistic['roc_auc']:.4f} | {100*_logistic['balanced_accuracy']:.2f}% |
+    | Morgan fingerprint random forest | {_forest['roc_auc']:.4f} | {100*_forest['balanced_accuracy']:.2f}% |
+
+    The fingerprint models performed well but did not improve balanced accuracy
+    over the formula baseline under these fixed settings. **They separate selected
+    herbicides from selected natural products; they have not yet been tested as
+    herbicide-versus-verified-benign classifiers.** The first recommended paper
+    proposes MAP4, a different fingerprint that has not been benchmarked here.
+    """)
+    return
+
+
+@app.cell
+def _(deeper_audit, mo, triage_manifest):
+    _c = triage_manifest["counts"]
+    _a = deeper_audit["conditional_counts_NOT_APPROVED"]
+    mo.md(f"""
+    ## 3. Benign comparison candidates and manual review
+
+    A **40-compound pilot** was prepared, rather than a 200-compound verified list.
+    The requested four-column TSV contains names, PubChem IDs, SMILES and InChIKeys.
+    All 40 structures passed PubChem/RDKit identity consistency checks. That checks
+    the structure records, not their biological safety.
+
+    Preliminary review used **95 saved source requests**, food-use evidence,
+    chemical-hazard records and selected toxicity/interaction passages. It yielded
+    **{_c['provisional_dietary_shortlist']} provisional dietary candidates,
+    {_c['priority_review']} priority-review cases and
+    {_c['exclude_presumed_plant_negative']} exclusions from a presumed plant-inactive group**.
+    These are review priorities: **none has an accepted high-dose-safety or
+    plant-inactivity label**. Exact occurrence, exposure, population and source
+    restrictions still require human verification.
+
+    ## 4. Evidence for actual plant activity and the three-group comparison
+
+    The deeper source review covers **154 compounds, 157 observations and 14
+    publications**. It identifies **{_a['active']} conditional active and
+    {_a['inactive']} conditional low-response cases**, under three separate proposed
+    assay policies. Original source structures/table cells and scientific policy
+    approval remain outstanding; all working labels remain unknown.
+
+    **The herbicide–allelopath–benign comparison has not yet been completed.**
+    Natural occurrence, allelopathic effects, dietary tolerance and plant inhibition
+    are different attributes and can overlap. There is no evidence yet that the
+    allelopaths occupy a numerical middle position. The four ophiobolin occurrence
+    leads are useful candidates for a natural-active review, not established benign
+    controls or a verified ecological allelopathy group.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    ## 5. Work still required
+
+    1. **Define the study claims and groups.** Agree what counts as plant activity,
+       low response, allelopathy and a benign dietary comparison, including the
+       relevant species, dose, duration and endpoint. General toxicity needs its
+       own measured endpoint and labels.
+    2. **Verify the evidence and accept labels.** Match each plant result to its
+       exact source structure and table cell. Check the dietary candidates against
+       exact occurrence and exposure evidence. Keep unresolved cases unknown.
+    3. **Broaden independent chemistry.** Li 2006's proposed low-response cases
+       span only two scaffolds; He's known subset spans two scaffolds altogether.
+       Both fail the present three-/five-fold scaffold checks, even if the proposed
+       labels are eventually verified. More independent negative-bearing families
+       and publications are needed.
+    4. **Evaluate the requested biological comparison.** Once labels and study
+       roles are accepted, compare formula and fingerprint logistic/forest models
+       on matched holdouts. Reserve independent compounds/publications, assess
+       calibration and chemical-domain limits, and test the allelopath ordering
+       without building that order into the labels.
+
+    **Methods reading:** [MAP4 paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7291580/),
+    [fingerprint review](https://www.sciencedirect.com/science/article/pii/S135964462200349X),
+    [RDKit fingerprint tutorial](https://greglandrum.github.io/rdkit-blog/posts/2023-01-18-fingerprint-generator-tutorial.html).
+
+    ---
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    # Verification: exact next actions
+    **Working instructions, separate from the presentation findings above.**
+
+    An editable pack is ready at
+    `analysis/outputs/manual-verification-2026-11-05/`.
+    The full instructions are in `analysis/docs/verification-checklist.md`.
+    Original source files remain unchanged; no human decisions have been filled in.
+
+    **For the Li/He plant-assay compounds:**
+
+    1. Start with `assays/li2006_source_mapping.csv` (24 rows), then review
+       `he2011_source_mapping.csv` (58 rows) separately. Obtain each original PDF/SI.
+    2. Compare the paper's structure with the matching computed SVG sheet in
+       `assays/structure_drawings/`. Record the paper compound number, structure
+       page and exact match/unresolved/conflict decision. Get chemistry help if unsure.
+    3. Find that compound's exact result row and species/dose/application column.
+       Save a cited excerpt and transcribe the original symbol, grade or inequality.
+    4. Record species/stage, rate and units, application mode, duration, controls
+       and replication from the methods. Record missing details and conflicts explicitly.
+    5. Agree a source-specific decision rule with the research lead. Record human
+       reviewer/date, the accepted policy and approval reference. Unresolved evidence
+       remains unknown; a low response applies only to the declared assay conditions.
+    6. Transfer only accepted decisions into separately versioned seven-column
+       label files, one policy per file. Run the working pack's `validate_labels.py`
+       without fitting a model. Broaden scaffold support before activity modeling.
+
+    **For the 40 dietary candidates:**
+
+    1. Use `dietary/triage_reference.csv` to prioritize review; start with the 12
+       provisional cases. Edit `dietary/review.csv`, not the frozen original.
+    2. Define a specific population, oral amount/units, duration and endpoint.
+       Match the exact compound/form and document occurrence in the claimed organism.
+    3. Read the primary exposure evidence and each flag in context. Record the
+       dose, route/time, restrictions, citation, reviewer and bounded decision.
+       Food use and absence of warnings alone do not establish high-dose safety.
+    4. Obtain separate suitable plant-assay evidence before calling any dietary
+       candidate plant-inactive. The four natural-active occurrence leads likewise
+       require their own identity, activity and ecological-role checks.
+
+    ---
+    """)
+    return
 
 
 @app.cell
@@ -96,26 +285,18 @@ def _(balanced_accuracy_score, cohort, mo, oof, reports, roc_auc_score):
             raise ValueError("AUROC mismatch")
         if abs(balanced_accuracy_score(_y, _p >= .5) - _report["balanced_accuracy"]) > 1e-12:
             raise ValueError("Balanced accuracy mismatch")
-    mo.md("""# Following up on your professor's feedback
-    **4 November 2026 · current branch · exploratory research**
+    model_metrics_verified = True
+    mo.md("""# Supporting analysis and source evidence
+    The sections below document the methods, model comparisons, errors, dietary
+    triage and deeper assay-review audit behind the presentation findings.
 
-    The original formula result is reproduced: **0.9516 AUROC / 91.91% balanced
-    accuracy** on 171 compounds. Halogens explain a substantial part of the
-    separation, with nitrogen and other composition features contributing too.
-    New raw Morgan logistic and random forest comparisons have now been run.
-    A 40-compound dietary comparison pilot now has preliminary automated review
-    with explicit reasons and source passages; human decisions remain pending.
-
-    **What remains unresolved:** these models classify the selected herbicide and
-    natural-product source groups. They have not learned actual plant activity or
-    established that any compound is safe. A third, reviewed benign comparison
-    group is still needed before testing the proposed biological ordering.
-
-    This notebook reads frozen exports. Every displayed product passed its saved
-    SHA-256 check; all eight model metrics were recomputed, and compound/fold and
-    scaffold/fold assignments checked. It does not rerun experiments or edit labels.
+    Frozen model products passed their saved SHA-256 checks. All eight held-out
+    AUROC/balanced-accuracy pairs were recomputed, shared compound/fold assignments
+    checked and scaffold leakage rejected. The triage and deeper-review sections
+    verify their own saved audit products. This notebook reads evidence; it does
+    not retrieve compounds, fit models, assign labels or edit the working copies.
     """)
-    return
+    return (model_metrics_verified,)
 
 
 @app.cell
