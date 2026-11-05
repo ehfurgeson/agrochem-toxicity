@@ -58,7 +58,11 @@ shared 0–1 scale. Verification instructions and detailed methods/audits follow
 the [full checklist](docs/verification-checklist.md) covers human source review.
 Data-loading and metric-validation cells precede the graphs, so the opening also
 runs in source order. After updating an already-open session, restart its kernel
-and run all cells to clear stale execution state. No model is refitted.
+and run all cells to clear stale execution state. In an editor that still reports
+duplicate definitions after cells were moved, close and reopen the notebook from
+disk; restarting a kernel alone does not remove stale editor cells. The bundle
+loader owns `frozen_bundle_integrity` once; the final table only reads it.
+No model is refitted.
 The notebook is now saved under
 `findings.py`; its former filename was `professor_followup.py`.
 

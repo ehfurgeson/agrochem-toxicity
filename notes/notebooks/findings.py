@@ -47,7 +47,7 @@ def _(diagnostic_dir, dietary_dir, hashlib, json, mo, pl):
         and `analysis/docs/compound_sources.md` to obtain or build the inputs.
         This notebook never retrieves identities, fits models or writes research data."""),
     )
-    audit_rows = []
+    frozen_bundle_integrity = []
     for _directory in (diagnostic_dir, dietary_dir):
         _manifest = json.loads((_directory / "manifest.json").read_text())
         for _path, _expected in _manifest["output_hashes"].items():
@@ -55,7 +55,7 @@ def _(diagnostic_dir, dietary_dir, hashlib, json, mo, pl):
             _ok = _file.exists() and hashlib.sha256(_file.read_bytes()).hexdigest() == _expected
             if not _ok:
                 raise ValueError(f"Frozen output hash mismatch: {_file}")
-            audit_rows.append({"bundle": _directory.name, "product": _file.name, "hash": "verified"})
+            frozen_bundle_integrity.append({"bundle": _directory.name, "product": _file.name, "hash": "verified"})
     reports = pl.read_csv(diagnostic_dir / "reports.csv")
     oof = pl.read_csv(diagnostic_dir / "oof.csv")
     cohort = pl.read_csv(diagnostic_dir / "cohort.csv")
@@ -64,7 +64,7 @@ def _(diagnostic_dir, dietary_dir, hashlib, json, mo, pl):
     dietary_review = pl.read_csv(dietary_dir / "review.csv")
     overlaps = pl.read_csv(dietary_dir / "overlaps.csv")
     return (
-        audit_rows,
+        frozen_bundle_integrity,
         coefficients,
         cohort,
         dietary_review,
@@ -924,18 +924,18 @@ def _(mo):
 
 
 @app.cell
-def _(audit_rows, mo):
+def _(frozen_bundle_integrity, mo):
     mo.vstack([
         mo.md("""## Reproduce and inspect the evidence
 
         From the repository root:
 
         ```bash
-        UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis marimo run notes/notebooks/professor_followup.py
+        UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis marimo run notes/notebooks/findings.py
         ```
 
         Use `edit` instead of `run` to change the notebook. A static export is at
-        `notes/notebooks/professor_followup.html`; selectors need the live notebook.
+        `notes/notebooks/findings.html`; selectors need the live notebook.
         Implementation/reproduction commands and input/output contracts are in
         `analysis/docs/diagnostics-review.md` (professor follow-up) and
         `analysis/docs/compound_sources.md` (dietary pilot). Dated scientific results
@@ -962,7 +962,7 @@ def _(audit_rows, mo):
           [FDA xylitol warning](https://www.fda.gov/animal-veterinary/animal-health-literacy/paws-xylitol-toxic-dogs).
           Food-use provisions do not establish plant inactivity.
         """),
-        mo.ui.table(audit_rows, selection = None),
+        mo.ui.table(frozen_bundle_integrity, selection = None),
     ])
     return
 
