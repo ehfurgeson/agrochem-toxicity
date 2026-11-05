@@ -56,7 +56,10 @@ matched formula/fingerprint performance, and biological-verification priorities.
 Graphs show the group counts and verified frozen AUROC/balanced accuracy on a
 shared 0–1 scale. Verification instructions and detailed methods/audits follow;
 the [full checklist](docs/verification-checklist.md) covers human source review.
-No model is refitted when the notebook opens. The notebook is now saved under
+Data-loading and metric-validation cells precede the graphs, so the opening also
+runs in source order. After updating an already-open session, restart its kernel
+and run all cells to clear stale execution state. No model is refitted.
+The notebook is now saved under
 `findings.py`; its former filename was `professor_followup.py`.
 
 Its local `findings.html` sibling is a static reading copy. See the

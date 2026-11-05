@@ -40,6 +40,124 @@ def _():
 
 
 @app.cell
+def _(diagnostic_dir, dietary_dir, hashlib, json, mo, pl):
+    mo.stop(
+        any(not (p / "manifest.json").exists() for p in (diagnostic_dir, dietary_dir)),
+        mo.md("""The local bundles are missing. Follow `analysis/docs/diagnostics-review.md`
+        and `analysis/docs/compound_sources.md` to obtain or build the inputs.
+        This notebook never retrieves identities, fits models or writes research data."""),
+    )
+    audit_rows = []
+    for _directory in (diagnostic_dir, dietary_dir):
+        _manifest = json.loads((_directory / "manifest.json").read_text())
+        for _path, _expected in _manifest["output_hashes"].items():
+            _file = _directory / _path.split("/")[-1]
+            _ok = _file.exists() and hashlib.sha256(_file.read_bytes()).hexdigest() == _expected
+            if not _ok:
+                raise ValueError(f"Frozen output hash mismatch: {_file}")
+            audit_rows.append({"bundle": _directory.name, "product": _file.name, "hash": "verified"})
+    reports = pl.read_csv(diagnostic_dir / "reports.csv")
+    oof = pl.read_csv(diagnostic_dir / "oof.csv")
+    cohort = pl.read_csv(diagnostic_dir / "cohort.csv")
+    coefficients = pl.read_csv(diagnostic_dir / "coefficients.csv")
+    permutations = pl.read_csv(diagnostic_dir / "permutations.csv")
+    dietary_review = pl.read_csv(dietary_dir / "review.csv")
+    overlaps = pl.read_csv(dietary_dir / "overlaps.csv")
+    return (
+        audit_rows,
+        coefficients,
+        cohort,
+        dietary_review,
+        oof,
+        overlaps,
+        permutations,
+        reports,
+    )
+
+
+@app.cell
+def _(balanced_accuracy_score, cohort, mo, oof, reports, roc_auc_score):
+    # Recompute metrics and audit fold/scaffold integrity independently of model code.
+    _folds_by_id = {}
+    _folds_by_scaffold = {}
+    for _row in oof.to_dicts():
+        if _folds_by_id.setdefault(_row["compound_id"], _row["fold"]) != _row["fold"]:
+            raise ValueError("Profiles do not share folds")
+        if _folds_by_scaffold.setdefault(_row["scaffold"], _row["fold"]) != _row["fold"]:
+            raise ValueError("Scaffold leakage")
+    for _report in reports.to_dicts():
+        _rows = oof.filter(oof["profile"] == _report["profile"])
+        if _rows.height != cohort.height or _rows["compound_id"].n_unique() != cohort.height:
+            raise ValueError("Incomplete held-out cohort")
+        if set(_rows["compound_id"]) != set(cohort["compound_id"]):
+            raise ValueError("Mismatched held-out cohort")
+        _y, _p = _rows["label"].to_numpy(), _rows["probability"].to_numpy()
+        if abs(roc_auc_score(_y, _p) - _report["roc_auc"]) > 1e-12:
+            raise ValueError("AUROC mismatch")
+        if abs(balanced_accuracy_score(_y, _p >= .5) - _report["balanced_accuracy"]) > 1e-12:
+            raise ValueError("Balanced accuracy mismatch")
+    model_metrics_verified = True
+    return (model_metrics_verified,)
+
+
+@app.cell
+def _(hashlib, json, mo, pl, root):
+    triage_dir = root / "analysis/outputs/dietary-triage-2026-11-04-final"
+    mo.stop(
+        not (triage_dir / "manifest.json").exists(),
+        mo.md("Automated review bundle is missing; see `analysis/docs/dietary-triage.md`."),
+    )
+    triage_manifest = json.loads((triage_dir / "manifest.json").read_text())
+    for _path, _hash in triage_manifest["output_hashes"].items():
+        _product = triage_dir / _path.split("/")[-1]
+        if hashlib.sha256(_product.read_bytes()).hexdigest() != _hash:
+            raise ValueError(f"Triage product hash mismatch: {_product.name}")
+    triage_rows = pl.read_csv(triage_dir / "triage.csv")
+    triage_leads = pl.read_csv(triage_dir / "curated_leads.csv")
+    triage_text_hits = pl.read_csv(triage_dir / "text_flags.csv", infer_schema_length = None)
+    if triage_rows.height != triage_manifest["n"]:
+        raise ValueError("Triage cohort count mismatch")
+    if triage_rows.filter(
+        (pl.col("plant_activity") != "unknown") | (pl.col("high_dose_safety") != "unknown")
+    ).height:
+        raise ValueError("Automated review must not create accepted biological labels")
+    for _category, _n in triage_manifest["counts"].items():
+        if triage_rows.filter(pl.col("triage") == _category).height != _n:
+            raise ValueError("Triage category count mismatch")
+    return triage_leads, triage_manifest, triage_rows, triage_text_hits
+
+
+@app.cell
+def _(hashlib, json, mo, pl, root):
+    release_dir = root / "analysis/outputs/verification-release-audit-2026-11-05-final"
+    mo.stop(
+        not (release_dir / "manifest.json").exists(),
+        mo.md("Verification-release audit is absent; see `analysis/docs/verification-release.md`."),
+    )
+    _manifest = json.loads((release_dir / "manifest.json").read_text())
+    for _path, _expected in _manifest["output_hashes"].items():
+        _product = release_dir / _path.split("/")[-1]
+        if hashlib.sha256(_product.read_bytes()).hexdigest() != _expected:
+            raise ValueError(f"Verification-release output hash mismatch: {_product.name}")
+    release_audit = json.loads((release_dir / "audit.json").read_text())
+    release_references = pl.read_csv(release_dir / "reference_checks.csv")
+    release_priority = pl.read_csv(release_dir / "review_priority.csv")
+    release_readiness = pl.read_csv(release_dir / "model_readiness.csv")
+    release_leads = pl.read_csv(release_dir / "new_lead_identities.csv")
+    release_case = json.loads((release_dir / "identity_case.json").read_text())
+    release_svg = (release_dir / "identity_case.svg").read_text()
+    return (
+        release_audit,
+        release_case,
+        release_leads,
+        release_priority,
+        release_readiness,
+        release_references,
+        release_svg,
+    )
+
+
+@app.cell
 def _(mo):
     mo.md("""
     # Findings · 5 November 2026
@@ -210,64 +328,9 @@ def _(mo):
 
 
 @app.cell
-def _(diagnostic_dir, dietary_dir, hashlib, json, mo, pl):
-    mo.stop(
-        any(not (p / "manifest.json").exists() for p in (diagnostic_dir, dietary_dir)),
-        mo.md("""The local bundles are missing. Follow `analysis/docs/diagnostics-review.md`
-        and `analysis/docs/compound_sources.md` to obtain or build the inputs.
-        This notebook never retrieves identities, fits models or writes research data."""),
-    )
-    audit_rows = []
-    for _directory in (diagnostic_dir, dietary_dir):
-        _manifest = json.loads((_directory / "manifest.json").read_text())
-        for _path, _expected in _manifest["output_hashes"].items():
-            _file = _directory / _path.split("/")[-1]
-            _ok = _file.exists() and hashlib.sha256(_file.read_bytes()).hexdigest() == _expected
-            if not _ok:
-                raise ValueError(f"Frozen output hash mismatch: {_file}")
-            audit_rows.append({"bundle": _directory.name, "product": _file.name, "hash": "verified"})
-    reports = pl.read_csv(diagnostic_dir / "reports.csv")
-    oof = pl.read_csv(diagnostic_dir / "oof.csv")
-    cohort = pl.read_csv(diagnostic_dir / "cohort.csv")
-    coefficients = pl.read_csv(diagnostic_dir / "coefficients.csv")
-    permutations = pl.read_csv(diagnostic_dir / "permutations.csv")
-    dietary_review = pl.read_csv(dietary_dir / "review.csv")
-    overlaps = pl.read_csv(dietary_dir / "overlaps.csv")
-    return (
-        audit_rows,
-        coefficients,
-        cohort,
-        dietary_review,
-        oof,
-        overlaps,
-        permutations,
-        reports,
-    )
-
-
-@app.cell
-def _(balanced_accuracy_score, cohort, mo, oof, reports, roc_auc_score):
-    # Recompute metrics and audit fold/scaffold integrity independently of model code.
-    _folds_by_id = {}
-    _folds_by_scaffold = {}
-    for _row in oof.to_dicts():
-        if _folds_by_id.setdefault(_row["compound_id"], _row["fold"]) != _row["fold"]:
-            raise ValueError("Profiles do not share folds")
-        if _folds_by_scaffold.setdefault(_row["scaffold"], _row["fold"]) != _row["fold"]:
-            raise ValueError("Scaffold leakage")
-    for _report in reports.to_dicts():
-        _rows = oof.filter(oof["profile"] == _report["profile"])
-        if _rows.height != cohort.height or _rows["compound_id"].n_unique() != cohort.height:
-            raise ValueError("Incomplete held-out cohort")
-        if set(_rows["compound_id"]) != set(cohort["compound_id"]):
-            raise ValueError("Mismatched held-out cohort")
-        _y, _p = _rows["label"].to_numpy(), _rows["probability"].to_numpy()
-        if abs(roc_auc_score(_y, _p) - _report["roc_auc"]) > 1e-12:
-            raise ValueError("AUROC mismatch")
-        if abs(balanced_accuracy_score(_y, _p >= .5) - _report["balanced_accuracy"]) > 1e-12:
-            raise ValueError("Balanced accuracy mismatch")
-    model_metrics_verified = True
-    mo.md("""# Supporting analysis and source evidence
+def _(mo):
+    mo.md("""
+    # Supporting analysis and source evidence
     The sections below document the methods, model comparisons, errors, dietary
     triage and deeper assay-review audit behind the presentation findings.
 
@@ -277,7 +340,7 @@ def _(balanced_accuracy_score, cohort, mo, oof, reports, roc_auc_score):
     verify their own saved audit products. This notebook reads evidence; it does
     not retrieve compounds, fit models, assign labels or edit the working copies.
     """)
-    return (model_metrics_verified,)
+    return
 
 
 @app.cell
@@ -463,33 +526,6 @@ def _(dietary_review, mo, overlaps):
         mo.ui.table(overlaps, selection = None),
     ])
     return
-
-
-@app.cell
-def _(hashlib, json, mo, pl, root):
-    triage_dir = root / "analysis/outputs/dietary-triage-2026-11-04-final"
-    mo.stop(
-        not (triage_dir / "manifest.json").exists(),
-        mo.md("Automated review bundle is missing; see `analysis/docs/dietary-triage.md`."),
-    )
-    triage_manifest = json.loads((triage_dir / "manifest.json").read_text())
-    for _path, _hash in triage_manifest["output_hashes"].items():
-        _product = triage_dir / _path.split("/")[-1]
-        if hashlib.sha256(_product.read_bytes()).hexdigest() != _hash:
-            raise ValueError(f"Triage product hash mismatch: {_product.name}")
-    triage_rows = pl.read_csv(triage_dir / "triage.csv")
-    triage_leads = pl.read_csv(triage_dir / "curated_leads.csv")
-    triage_text_hits = pl.read_csv(triage_dir / "text_flags.csv", infer_schema_length = None)
-    if triage_rows.height != triage_manifest["n"]:
-        raise ValueError("Triage cohort count mismatch")
-    if triage_rows.filter(
-        (pl.col("plant_activity") != "unknown") | (pl.col("high_dose_safety") != "unknown")
-    ).height:
-        raise ValueError("Automated review must not create accepted biological labels")
-    for _category, _n in triage_manifest["counts"].items():
-        if triage_rows.filter(pl.col("triage") == _category).height != _n:
-            raise ValueError("Triage category count mismatch")
-    return triage_leads, triage_manifest, triage_rows, triage_text_hits
 
 
 @app.cell
@@ -700,36 +736,6 @@ def _(
         mo.ui.table(deeper_studies, selection = None),
     ])
     return
-
-
-@app.cell
-def _(hashlib, json, mo, pl, root):
-    release_dir = root / "analysis/outputs/verification-release-audit-2026-11-05-final"
-    mo.stop(
-        not (release_dir / "manifest.json").exists(),
-        mo.md("Verification-release audit is absent; see `analysis/docs/verification-release.md`."),
-    )
-    _manifest = json.loads((release_dir / "manifest.json").read_text())
-    for _path, _expected in _manifest["output_hashes"].items():
-        _product = release_dir / _path.split("/")[-1]
-        if hashlib.sha256(_product.read_bytes()).hexdigest() != _expected:
-            raise ValueError(f"Verification-release output hash mismatch: {_product.name}")
-    release_audit = json.loads((release_dir / "audit.json").read_text())
-    release_references = pl.read_csv(release_dir / "reference_checks.csv")
-    release_priority = pl.read_csv(release_dir / "review_priority.csv")
-    release_readiness = pl.read_csv(release_dir / "model_readiness.csv")
-    release_leads = pl.read_csv(release_dir / "new_lead_identities.csv")
-    release_case = json.loads((release_dir / "identity_case.json").read_text())
-    release_svg = (release_dir / "identity_case.svg").read_text()
-    return (
-        release_audit,
-        release_case,
-        release_leads,
-        release_priority,
-        release_readiness,
-        release_references,
-        release_svg,
-    )
 
 
 @app.cell
