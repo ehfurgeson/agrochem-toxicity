@@ -61,3 +61,47 @@ plant inactivity. The existing five-fold class/scaffold checks gate any biologic
 model; unsupported cohorts produce a readiness gap rather than a favorable fallback.
 The model diagnostics contract is in [diagnostics-review.md](diagnostics-review.md).
 Research bundles remain ignored and existing frozen results are never overwritten.
+
+## Literature-led structural pilot
+
+The curated discovery resource `analysis/resources/weekly_literature.json` records
+15 names from four primary publications, with source locators and assay-specific
+caveats. It is an AI-assisted screen, not an approved label file. The 2024 field
+study provides context-dependent low-response leads; absence of an accepted
+plant-negative group is reported explicitly. Citral mixtures are excluded from
+this single-structure pilot. Natural occurrence mentioned by an efficacy paper
+still requires independent isolation/structure review.
+
+Acquire new PubChem name resolutions/validated properties and primary-source pages
+explicitly, preserving per-request status (including publisher 403 responses):
+
+```bash
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked python analysis/weekly_literature.py \
+  fetch --snapshots analysis/outputs/weekly-literature-sources-<date>-<run>
+```
+
+Then build offline into a new directory:
+
+```bash
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked python analysis/weekly_literature.py \
+  build --snapshots analysis/outputs/weekly-literature-sources-<date>-<run> \
+  --selection analysis/outputs/structure-2026-10-28-stress-baseline/structural_features.parquet \
+  --output analysis/outputs/weekly-literature-<date>-<run>
+```
+
+Database SMILES/InChIKey agreement permits provisional descriptor calculations,
+not source-identity or origin/activity approval. Unresolved identities remain in
+`literature_evidence.csv` and are excluded from descriptors. All activity/origin
+labels remain unknown. `source_packets.json` records publication-level context;
+join using `source_id`. Preserve downloaded paper/SI files separately with URL,
+retrieval time and hashes when automated HTML access fails.
+
+Descriptor points and group medians/IQRs compare provisional literature identities
+with supported unique selected herbicide structures. Exact full-key selection
+overlaps are removed and listed in the manifest. Molecular weight is g/mol, logP
+is RDKit calculated, TPSA is square angstroms, HBD/HBA are counts, and halogen
+presence is binary (its mean is prevalence). Each descriptor supplies its own n.
+The chart shows individual compounds with independent panel scales; the summary
+CSV supplies medians and IQRs. This purposive comparison supports description,
+not population inference or an accepted three-group biological claim. No biological
+classifier is fitted by this workflow.
