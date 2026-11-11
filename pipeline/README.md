@@ -5,6 +5,8 @@ analysis. It implements PubChem retrieval and caching, identity reconciliation,
 annotation normalization, endpoint matching, coverage, comparison records and
 context-constrained summaries. EPA identity, hazard, property, ToxCast and TEST
 adapters and bounded ChEMBL assay snapshots retain their own evidence provenance.
+An offline ECOTOX bulk inventory preflight preserves source chemicals and bounded
+raw evidence before full measurement ingestion; see the EPA/ChEMBL guide.
 
 Use the Python API and the scripts in `examples/`; there is no unified installed
 CLI. Live retrieval is separate from offline processing and testing. See the

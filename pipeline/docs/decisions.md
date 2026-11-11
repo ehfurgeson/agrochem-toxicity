@@ -964,3 +964,15 @@ pace calls and have finite timeouts. Remote next links cannot redirect traversal
 Transport failures propagate without retries or publication; the user can rerun
 against the same root after a failure. Collections and generated evidence stay
 ignored; unit tests use synthetic payloads rather than live network responses.
+
+## ECOTOX inventory preflight — 2026-11-10
+
+Introduce a separate source namespace and offline bulk-ZIP inventory before the
+full ECOTOX measurement adapter. The inspected official snapshot establishes
+actual chemical/test/result/reference/species keys. Read quoted pipe-delimited
+ASCII with strict widths; preserve sentinels and qualifiers in bounded raw
+samples, and reject broken core relationships before publishing output. Native
+chemical keys remain usable without PubChem/CompTox identities. DTXSID crosswalk
+overlaps are candidates requiring source-specific approval. No normalized hazard
+rows, inferred plant labels or mammalian LD50 comparisons are emitted. See the
+[preflight contract](epa-chembl.md#ecotox-bulk-inventory-preflight).

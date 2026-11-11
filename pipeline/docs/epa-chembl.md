@@ -263,3 +263,44 @@ uv run --project pipeline python pipeline/examples/fetch_chembl_assay.py CHEMBL3
 
 Run the focused checks from `pipeline/` with
 `uv run pytest tests/test_chembl.py -q`.
+
+## ECOTOX bulk inventory preflight
+
+A bounded offline preflight is available before full measurement ingestion:
+
+```bash
+UV_CACHE_DIR=pipeline/.uv-cache uv run --project pipeline --locked python -m agrotox.ecotox_inventory \
+  --source experiments/data/raw/ecotox/<snapshot>/source.zip \
+  --crosswalk experiments/data/epa_identity_crosswalk.parquet \
+  --output analysis/outputs/ecotox-inventory-<date>-<run>
+```
+
+Download an official archive explicitly from [EPA's ECOTOX home page](https://cfpub.epa.gov/ecotox/)
+and preserve its URL, retrieval time, HTTP metadata and SHA256. No key or network
+is used by preflight. The inspected September 15, 2026 archive contains pipe-delimited
+ASCII tables with chemical/test/result keys and PDF dictionary/help dated September
+2024. The archive release date and dictionary revision are distinct.
+
+The command accepts a single-root bulk ZIP containing `validation/chemicals.txt`,
+`validation/references.txt`, `validation/species.txt`, `tests.txt` and `results.txt`.
+It reads pipe-delimited records with CSV quoting (some comment fields contain
+quoted pipes) and checks headers, row widths, core primary keys and test/result foreign keys,
+without extracting archive members. It inventories every source chemical before
+joining candidate DTXSID overlaps with an optional existing approved crosswalk.
+Those overlaps are candidates only; this workflow does not approve source identity.
+`ECOTOX:chemical:<cas_number>` is a namespaced native key; the numeric source field
+is retained as text and is not asserted to be a validated CAS registry number.
+
+New output directories contain CSV/Parquet chemical and ZIP-member inventories,
+a bounded raw sample (default 25 per LD50, LC50, EC50, and other plant endpoint),
+and a manifest with input/code/lock/product hashes, release notes, counts and
+endpoint distribution. Sampling follows archive order and is not representative.
+Sample rows preserve native result/test/reference/species context as JSON and
+source line locators; qualifiers and source sentinel text are not normalized.
+The complete immutable ZIP remains the evidence source. Empty samples are valid.
+
+This is an inventory prototype, not the complete proposed ECOTOX adapter. It
+performs no endpoint/unit normalization, toxicity binning, natural-occurrence
+assignment or biological labeling. Core validation does not validate every ancillary
+dose/media table relationship. Full source ingestion, controlled-vocabulary mapping,
+approved identity links and study-overlap adjudication remain separate increments.
