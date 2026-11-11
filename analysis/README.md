@@ -77,6 +77,9 @@ for reproduction commands and required human decisions. The
 worksheet using saved PubChem/CFR evidence, explicit rules and unadjudicated text
 leads; it does not assign safety or plant-inactivity labels.
 
+The [weekly research pilots](docs/weekly-pilots.md) add a conservative cached EPA
+rat oral LD50 comparison alongside literature review and model-readiness work.
+
 ## Detailed guide links
 
 Former section anchors are retained below for existing bookmarks.

@@ -263,3 +263,14 @@ its schema/cohort checks does not approve policy or evidence. Resolution require
 source drawings/SI, a recorded human decision and a new versioned correction/audit.
 The generic label importer is not a sign-off service and does not automatically
 consult local holds. See the [release contract](verification-release.md).
+
+## Weekly pilot acute LD50 policy — 2026-11-10
+
+Use explicitly measured acute rat oral mg/kg LD50, approved EPA identities and
+one median of retained exact observations per compound for the bounded pilot.
+Pooled linear-interpolated tertiles are exploratory cohort-relative bins, preserving
+ties and reporting collapsed cutoffs. Censored values remain separate. Broad
+mammalian availability policies remain unchanged. Group membership requires
+independent origin/activity review; source selection and dietary status cannot
+establish negative activity. See [pilot contract](weekly-pilots.md) for duplicate
+handling, provenance and interpretation limits.
