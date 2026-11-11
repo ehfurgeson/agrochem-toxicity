@@ -163,3 +163,41 @@ explicit pair, retained member, `same_observation` decision, reviewer/date and
 source reference; cross-source collapse additionally requires source identity
 approval. Contradictory retention decisions fail. Review decisions are recorded
 assertions rather than automatic verification of scientific approval.
+
+## Expansion: compound evidence and approval handoff
+
+`evidence_review.py` uses the separate versioned
+`analysis/resources/expansion_review.json`; the original pilot resource is unchanged.
+The resource records 15 origin reviews, source locators, access limitations and
+81 study/condition observations. Values transcribed from tables remain distinct
+from qualitative author categories, ordinal bands and undigitized plots.
+Solution/soil, species, dose, site, formulation, timing, controls and replication
+remain observation-level fields. The recovered 1998 methods use three dishes of
+20 seeds in solution and four cups of five germinating lettuce seeds in soil.
+Source response figures are not automatically digitized into numerical labels.
+
+Acquire sources explicitly with `python analysis/evidence_review.py fetch --output
+<new-source-directory>`. It freezes the acquisition resource and logs each URL,
+HTTP status, time, file hash and access gap. Build offline with
+`python analysis/evidence_review.py build --literature <reviewed-weekly-literature>
+--sources <source-directory> --holds <frozen-identity-holds.csv> --output <new-directory>`.
+The locked analysis environment and repository-root working directory apply.
+
+Products include compound packets, separate study observations, 32 origin/activity
+approval worksheet rows, policy proposals, per-policy class/scaffold support,
+database structure-reference drawings and an exact preserved identity-hold copy.
+Drawings represent database SMILES, not verified original paper structures.
+The seven-column `reviewed_labels.csv` remains entirely unknown and compatible
+with existing label readers. The existing 154-compound validator is unchanged.
+No source scraping, name agreement or proposal can assign scientific approval;
+approval state edits in this proposal-building resource are rejected.
+
+Proposed activity policies remain separate: 1998 lettuce 1 mM/six-day qualitative
+response, 2020 Amaranthus one-day death efficacy, 2024 UPV four-week base-treatment
+weed coverage, and 2015 pigweed injury. Per-policy support counts are hypothetical,
+not validation results. No estimator is fitted. The 2024 low-response proposals
+apply only to named formulation/site/dose conditions, not universal inactivity.
+The sarmentine methods/table dose disagreement (10 versus 20 mg/mL) forces an
+unknown activity proposal. Natural-occurrence leads distinguish primary isolation,
+GC-MS characterization, abstracts, unresolved chemical form and source-identity
+issues. Access failures and unverified spectra remain explicit review gaps.
