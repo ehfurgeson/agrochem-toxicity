@@ -304,3 +304,45 @@ performs no endpoint/unit normalization, toxicity binning, natural-occurrence
 assignment or biological labeling. Core validation does not validate every ancillary
 dose/media table relationship. Full source ingestion, controlled-vocabulary mapping,
 approved identity links and study-overlap adjudication remain separate increments.
+
+## Complete selected-cohort ECOTOX import
+
+`python -m agrotox.ecotox_selected --source <official.zip> --chemical-ids <cohort.csv>
+--crosswalk <source-decisions.csv> --policies <explicit-policies.yaml> --output <new-directory>`
+imports every selected test/result, offline. The cohort CSV contains unique
+`source_chemical_id` strings. Source decisions use `source_chemical_id`,
+`compound_id`, `status`, `match_type`, `source_identity_reference`, `reviewer` and
+`review_date`. Candidate IDs are review hints only. Canonical attachment requires
+`approved`, `exact_structure`, a source-identity reference and reviewer/date;
+unknown/conflicting/rejected rows retain native source identity only. These fields
+record an approval assertion, not independent verification of the reviewer.
+
+`native_observations` has one row per snapshot/result ID, raw test/result/species/
+chemical/reference JSON and logical CSV record locators. `measurements` has one
+row per occupied concentration slot (or an explicit missing-value placeholder),
+with immutable snapshot/result/slot IDs. Slots are not independent studies.
+Scalar inequalities and explicit min/max ranges remain distinct; unknown codes,
+units, qualifiers and missing values remain reviewable. Exact LD50/LC50/EC50
+codes are supported; log-transformed and other endpoints are not silently mapped.
+Concentration basis, chemical analysis and formulation codes are preserved.
+Observed duration is distinct from exposure duration; event-relative units such
+as hours post hatch do not become elapsed hours.
+
+Frozen dictionary codes decode the source fields. In particular, `IMM` means
+immunological; immobilization is measurement `IMBL` with effect `ITX`. The example
+`examples/ecotox_policies.yaml` requires species, effect, measurement, elapsed
+duration, medium, unit, concentration basis, formulation and analysis method.
+Measured (`M`) and unmeasured (`U`) exposures remain identifiable and must be
+reported separately. Unknown formulation/basis excludes potency admission, even
+when conversion succeeds. The examples are conservative, not claims of uniform
+study quality or direct observation of every fitted effect estimate.
+
+Coverage reports source-context eligible slots **and distinct results**, preserving
+selected zero-hit chemicals. Canonical coverage is null until identity approval;
+an assessed zero is not plant inactivity. Admission exports explain each endpoint/
+species candidate's exclusions. CSV/Parquet pairs, decoded dictionaries and a
+manifest are published through a temporary sibling directory only after all
+products are written. A new output directory is required; interrupted publication
+cannot leave a completed output bundle. Input/code/lock/product hashes are recorded.
+This extends inventory preflight without changing existing EPA/PubChem schemas,
+union coverage flags or historical bundles.

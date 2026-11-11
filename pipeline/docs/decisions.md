@@ -976,3 +976,15 @@ chemical keys remain usable without PubChem/CompTox identities. DTXSID crosswalk
 overlaps are candidates requiring source-specific approval. No normalized hazard
 rows, inferred plant labels or mammalian LD50 comparisons are emitted. See the
 [preflight contract](epa-chembl.md#ecotox-bulk-inventory-preflight).
+
+## Selected ECOTOX observations and context policies — 2026-11-11
+
+Keep native snapshot/result grain separate from concentration-slot measurements;
+equal values do not establish duplicate experiments. Source identity decisions are
+independent of the existing CompTox crosswalk, and canonical IDs require explicit
+source-specific approval. Decode the frozen source vocabulary and retain unknown
+codes/reasons. Potency policies require effect **and measurement**, including ITX/
+IMBL for Daphnia immobilization, explicit elapsed observation duration, water
+medium, concentration basis, exposure analysis and a recognized pure/active form.
+Keep exposure-analysis strata separate. Publish only complete staged products.
+See [selected import](epa-chembl.md#complete-selected-cohort-ecotox-import).
