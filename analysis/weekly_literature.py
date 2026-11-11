@@ -34,6 +34,8 @@ def fetch(resource, snapshots):
     if snapshots.exists() and any(snapshots.iterdir()):
         raise ValueError('Use an empty snapshots directory')
     snapshots.mkdir(parents = True, exist_ok = True)
+    resource_copy = snapshots / 'acquisition_resource.json'
+    resource_copy.write_bytes(Path(resource).read_bytes())
     client = PubChemClient(retries = 1)
     inventory = []
     for i, row in enumerate(data['compounds']):
@@ -58,7 +60,7 @@ def fetch(resource, snapshots):
                               'retrieved_at': datetime.now(UTC).isoformat()})
         except requests.RequestException as error:
             inventory.append({'url': source['url'], 'status': type(error).__name__})
-    manifest = {'input_hashes': hashes([Path(resource)]), 'requests': inventory,
+    manifest = {'input_hashes': hashes([resource_copy]), 'requests': inventory,
                 'output_hashes': hashes(list(snapshots.iterdir()))}
     (snapshots / 'manifest.json').write_text(json.dumps(manifest, indent = 2) + '\n')
     return manifest

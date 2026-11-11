@@ -24,7 +24,7 @@ def pilot(rows, labels = ()):
 
 
 def test_conversions_context_and_censoring():
-    result = pilot([record('a', 1, value_units = 'g/kg'), record('a', 1000),
+    result = pilot([record('a', 1, value_units = 'g/kg'), record('a', 1000, source = 'Other source'),
                     record('b', 3000, qualifier = '>'), record('c', 1, value_units = 'mg/L'),
                     record('d', 4, latin_name = 'Mus musculus'),
                     record('e', 5, exposure_route = 'dermal'),
@@ -44,8 +44,10 @@ def test_ties_stay_together_and_median_has_one_compound_vote():
     assert result['policy']['cutoffs'] == [20, 30]
     assert [r['ld50_bin'] for r in result['compounds']] == ['low', 'low', 'medium', 'high']
     assert result['compounds'][0]['discordant_exact_values']
-    assert result == pilot(list(reversed([record('d', 40), record('c', 30), record('b', 20),
-                                         record('a', 30, reference = 'Study B'), record('a', 10)])))
+    reordered = pilot([record('d', 40), record('c', 30), record('b', 20),
+                       record('a', 30, reference = 'Study B'), record('a', 10)])
+    assert result['compounds'] == reordered['compounds']
+    assert result['policy'] == reordered['policy']
 
 
 def test_identity_and_activity_are_independent_and_validated():

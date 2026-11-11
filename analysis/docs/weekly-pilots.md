@@ -105,3 +105,34 @@ The chart shows individual compounds with independent panel scales; the summary
 CSV supplies medians and IQRs. This purposive comparison supports description,
 not population inference or an accepted three-group biological claim. No biological
 classifier is fitted by this workflow.
+
+## Verified cross-track walkthrough
+
+`weekly_report.py` verifies each upstream bundle's recorded research input/output
+hashes before building a standalone HTML walkthrough, coefficient fold summaries,
+model F1 figure and literature/LD50 and ECOTOX/literature overlap tables:
+
+```bash
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked python analysis/weekly_report.py \
+  --toxicity analysis/outputs/weekly-toxicity-<date>-<run> \
+  --literature analysis/outputs/weekly-literature-<date>-<run> \
+  --models analysis/outputs/weekly-models-<date>-<run> \
+  --ecotox analysis/outputs/weekly-ecotox-<date>-<run> \
+  --evidence analysis/outputs/weekly-literature-sources-<date>-<run> \
+  --output analysis/outputs/weekly-research-<date>-<run>
+```
+
+Repeat `--evidence` for preserved PDF/source bundles and archived input-version
+bundles. The latter may satisfy a historical **input** hash only when their
+recorded output file reproduces the exact expected SHA256; such resolutions are
+listed in the new report manifest. Output tampering is always rejected. Historical
+code hashes remain separate from research-byte verification. New literature
+acquisitions freeze `acquisition_resource.json` in their own snapshots directory,
+so later source annotations cannot invalidate acquisition provenance.
+
+The 10 November checkpoint includes a separately preserved acquisition resource
+whose hash matches the earlier immutable manifest; later PDF annotations have a
+new resource hash. The final walkthrough uses the `-final` synthesis and
+`-reviewed` literature bundle; earlier pilot runs remain preserved. The report
+summarizes selection diagnostics and pending biological review, not a completed
+three-group activity model.

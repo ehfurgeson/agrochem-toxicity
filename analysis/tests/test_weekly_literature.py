@@ -65,3 +65,32 @@ def test_exports_remove_exact_selection_overlap_and_preserve_inputs(tmp_path):
         run(resource, snapshots, selection, output)
     with pytest.raises(ValueError, match = 'separate'):
         run(resource, snapshots, selection, snapshots)
+
+
+def test_acquisition_preserves_the_exact_resource_before_later_annotations(tmp_path, monkeypatch):
+    import weekly_literature as literature
+    resource, _, _ = inputs(tmp_path)
+    original = resource.read_bytes()
+
+    class Client:
+        def __init__(self, **kwargs):
+            pass
+
+        def resolve(self, name):
+            return 702
+
+        def properties(self, cid):
+            return {'PropertyTable': {'Properties': []}}
+
+    class Response:
+        status_code = 403
+        content = b'Publisher denied automated access'
+
+    monkeypatch.setattr(literature, 'PubChemClient', Client)
+    monkeypatch.setattr(literature.requests, 'get', lambda *a, **k: Response())
+    snapshots = tmp_path / 'acquired'
+    manifest = literature.fetch(resource, snapshots)
+    resource.write_text('later annotations')
+    assert (snapshots / 'acquisition_resource.json').read_bytes() == original
+    assert list(manifest['input_hashes']) == [str(snapshots / 'acquisition_resource.json')]
+    assert manifest['requests'][-1]['status'] == 403

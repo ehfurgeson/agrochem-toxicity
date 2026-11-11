@@ -260,7 +260,7 @@ labels plus independent validation.
 
 Follow-up verification: **153 analysis tests** and analysis/notebook Ruff checks
 pass. The selectively tracked
-[marimo notebook](../notes/notebooks/professor_followup.py) passes `marimo check`
+[marimo notebook](../notes/notebooks/findings.py) passes `marimo check`
 and executes/exports successfully in the locked environment. It verifies saved
 product hashes, recomputes all eight held-out metric pairs and checks shared
 compound/scaffold folds before display. Its static HTML export remains local.
@@ -403,3 +403,53 @@ executes in source order, `marimo check` and Ruff pass, and fresh executed HTML
 export succeeds. All new audit input/code/output hashes match; the 200 feature
 rows have unique full keys, nonmissing fingerprints and null model targets.
 The full analysis test suite was not rerun for this notebook/documentation update.
+
+## Weekly two-track pilots — 2026-11-10
+
+The [pilot workflows](docs/weekly-pilots.md) now provide an offline acute rat oral
+LD50 comparison, a literature-led structural review, model diagnostic additions,
+and a verified cross-track walkthrough. All groups below remain purposive; no
+activity/origin labels were approved and no biological model was fitted.
+
+- **EPA LD50:** 5,814 cached hazard rows across 88 source chemicals yielded 43
+  eligible exact and 25 censored acute rat oral records. There are 34 compounds
+  with exact medians (26 selected herbicides, eight unreviewed natural-product
+  selections), plus 15 censored-only compounds. Pooled linear tertile cutoffs are
+  **1,080 and 3,400 mg/kg**, with ties retained. Lower LD50 means greater toxicity.
+  The exploratory medians across retained acute contexts are not regulatory risk
+  categories; source selection and heterogeneous study context limit inference.
+- **Literature:** 15 name-resolved structures from four primary publications have
+  matching PubChem/RDKit full keys; the source structures and occurrence/activity
+  decisions remain provisional. Compared with 58 supported unique selected
+  herbicides, these leads have median RDKit molecular weight 150.221 g/mol,
+  calculated logP 1.793 and TPSA 37.3 Å². The 1998 phenolic source remains an
+  abstract-level screen; 2020/2024 PDF treatment tables were visually checked.
+  Formulation effects, 2020 control mortality and 2024 site-dependent responses
+  prevent automatic universal labels. Citral mixtures are excluded.
+- **Selection diagnostics:** on the same 171-compound five-fold scaffold cohort,
+  formula-raw logistic F1 is **0.9143**, formula-PCA F1 **0.8972**, and raw Morgan
+  logistic/forest F1 **0.8687** each at threshold 0.5. Raw formula coefficients
+  are exported per fold and summarized by feature in the walkthrough. The separate
+  full-cohort 500-tree forest OOB F1 is **0.9038**; 2,048 bit-level permutation
+  diagnostics use 10 seeded repeats and a minimum of 84 OOB votes per compound.
+  Repeat SD is not a significance test; OOB is not scaffold-independent validation.
+- **ECOTOX:** the official September 15, 2026 ZIP reproduces 18,551 chemicals,
+  725,635 tests, 1,250,611 results, 132,423 references and 29,651 species. Core
+  primary/foreign keys and all archive member CRCs pass. There are 13,129 source
+  chemicals with results, 104 candidate DTXSID selection overlaps, and a bounded
+  100-row raw evidence sample. The 15,952 source records marked LD50 span source
+  contexts and are not admitted rat oral measurements. Full normalization remains
+  a follow-up. See [preflight contract](../pipeline/docs/epa-chembl.md#ecotox-bulk-inventory-preflight).
+- **Cross-track review:** four literature leads overlap eligible cached EPA
+  evidence (three exact, one censored-only); nine have candidate ECOTOX overlaps.
+  These joins prioritize review without approving natural origin or plant labels.
+
+The final local reading artifact is
+`analysis/outputs/weekly-research-2026-11-10-final/walkthrough.html` with upstream
+hash verification and source citations. The original acquisition resource was
+preserved at its exact historical hash after later PDF annotations changed the
+working resource; input-version resolution is explicit in the final manifest.
+Frozen older bundles, raw snapshots, unknown-label worksheets and the Li 7b hold
+were preserved. Full adapter development, primary isolation/source-identity review,
+scientific activity-policy approval and independent negative-bearing chemistry
+remain prerequisites for the intended three-group biological comparison.

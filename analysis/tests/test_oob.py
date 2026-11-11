@@ -37,3 +37,35 @@ def test_missing_oob_votes_are_unsupported():
     forest = RandomForestClassifier(n_estimators = 1, random_state = 0).fit(x, y)
     with pytest.raises(ValueError, match = 'Every row'):
         oob_permutation(forest, x, y, ['x'])
+
+
+def test_vectorized_permutations_match_independent_tree_reference():
+    rng = np.random.default_rng(7)
+    x = rng.normal(size = (24, 3)).astype(np.float32)
+    y = (x[:, 0] + x[:, 1] > 0).astype(int)
+    original = x.copy()
+    forest = RandomForestClassifier(n_estimators = 30, random_state = 3).fit(x, y)
+    actual = oob_permutation(forest, x, y, ['a', 'b', 'c'], repeats = 2, seed = 10)
+    baseline, counts = np.zeros(len(y)), np.zeros(len(y), dtype = int)
+    changed_totals = np.zeros((3, 2, len(y)))
+    random = np.random.default_rng(10)
+    for tree, sampled in zip(forest.estimators_, forest.estimators_samples_, strict = True):
+        unsampled = np.setdiff1d(np.arange(len(y)), sampled)
+        probabilities = tree.predict_proba(x[unsampled])[:, 1]
+        baseline[unsampled] += probabilities
+        counts[unsampled] += 1
+        used = np.unique(tree.tree_.feature[tree.tree_.feature >= 0])
+        for repeat in range(2):
+            order = random.permutation(len(unsampled)) if len(used) else None
+            for feature in range(3):
+                modified = x[unsampled].copy()
+                if feature in used:
+                    modified[:, feature] = x[unsampled][order, feature]
+                changed_totals[feature, repeat, unsampled] += tree.predict_proba(modified)[:, 1]
+    score = f1_score(y, baseline / counts >= .5, zero_division = 0)
+    for feature, row in enumerate(actual):
+        drops = [score - f1_score(y, votes / counts >= .5, zero_division = 0)
+                 for votes in changed_totals[feature]]
+        assert row['mean_f1_drop'] == pytest.approx(np.mean(drops))
+        assert row['std_f1_drop'] == pytest.approx(np.std(drops))
+    assert np.array_equal(original, x)

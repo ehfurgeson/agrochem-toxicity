@@ -119,3 +119,29 @@ with row-level checks, 200 fingerprints, formula eligibility, audit code and
 input/code/output hashes. No biological labels were assigned or models fitted.
 The source TSV, older working reviews and model results were preserved.
 See the [scope and reproduction instructions](../analysis/docs/compound_sources.md#expanded-user-verified-dietary-list--2026-11-05).
+
+## Weekly pilots — 10 November 2026
+
+The [workflow contract](../analysis/docs/weekly-pilots.md) and
+[dated findings](../analysis/FINDINGS.md#weekly-two-track-pilots--2026-11-10)
+explain policies, counts and remaining scientific review. All paths below are
+local/ignored; new versions were written without replacing earlier frozen runs.
+
+| Run ID under `analysis/outputs/` | Products / status |
+| --- | --- |
+| `weekly-toxicity-2026-11-10` | EPA inventory, every-row eligibility audit, rat oral exact medians/censored bounds, pooled tertiles and figures; selection-conditioned pilot |
+| `weekly-models-2026-11-10` | Matched 171-compound scaffold reports with F1, coefficient metadata, 2,048-bit OOB importance; selection diagnostics only |
+| `weekly-literature-sources-2026-11-10` | 15 PubChem identities and four publisher page responses with access statuses and immutable acquisition manifest |
+| `weekly-literature-pdfs-2026-11-10` | Two primary PDFs, rendered Table 2 pages, text copies and source/hash manifest |
+| `weekly-literature-acquisition-input-2026-11-10` | Exact earlier acquisition resource, independently matched to its original SHA256; later annotations have a new resource version |
+| `weekly-literature-2026-11-10-reviewed` | 15 provisional structures, four cited source packets, descriptor points/medians/IQRs versus 58 selected herbicides; labels remain unknown |
+| `weekly-ecotox-2026-11-10` | Full chemical inventory, archive members and 100 raw evidence samples; core source relations verified, no measurement normalization |
+| `weekly-research-2026-11-10-final` | Standalone walkthrough, F1 figure, fold weight summary, literature/LD50 and candidate ECOTOX overlaps; seven upstream bundles verified |
+
+The official ZIP and acquisition manifest are under
+`experiments/data/raw/ecotox/2026-09-15/`. Its SHA256 is
+`6aba4def7d6e405e8f9f44173e4fe132013f3657bb4b5491f1fcc660fd1454b1`;
+the HTTP byte count and all member CRCs passed. No CompTox credentials were
+needed for bulk acquisition or offline preflight. The full ECOTOX ingestion plan
+remains broader than this inventory prototype. No accepted activity model or
+natural tested-negative cohort is established by these outputs.
