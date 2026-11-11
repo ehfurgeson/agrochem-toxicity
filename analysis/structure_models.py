@@ -9,6 +9,7 @@ from sklearn.metrics import (
     average_precision_score,
     balanced_accuracy_score,
     confusion_matrix,
+    f1_score,
     precision_score,
     recall_score,
     roc_auc_score,
@@ -101,7 +102,7 @@ def evaluate(rows, target, representation, folds = 5):
         "excluded": excluded, "duplicates": duplicates, "scaffolds": len(set(groups)),
         "folds": folds, "status": "insufficient_class_support",
         **dict.fromkeys(["accuracy", "balanced_accuracy", "roc_auc", "average_precision",
-                         "precision", "recall", "baseline_accuracy", "baseline_balanced_accuracy",
+                         "precision", "recall", "f1", "baseline_accuracy", "baseline_balanced_accuracy",
                          "tn", "fp", "fn", "tp", "max_components"]),
     }
     result = {"report": report, "oof": [], "estimator": None, "training": training}
@@ -139,6 +140,7 @@ def evaluate(rows, target, representation, folds = 5):
         average_precision = float(average_precision_score(y, probabilities)),
         precision = float(precision_score(y, prediction, zero_division = 0)),
         recall = float(recall_score(y, prediction, zero_division = 0)),
+        f1 = float(f1_score(y, prediction, zero_division = 0)),
         baseline_accuracy = float(accuracy_score(y, baseline)),
         baseline_balanced_accuracy = float(balanced_accuracy_score(y, baseline)),
         tn = int(tn), fp = int(fp), fn = int(fn), tp = int(tp), max_components = max(components),

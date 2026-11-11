@@ -190,3 +190,25 @@ Fresh outputs contain `reports.csv`, `oof.csv`, `cohort.csv`, `coefficients.csv`
 halogen presence and the evaluated target; OOF rows retain scaffold assignments.
 The command is offline and never changes source features/labels. Run
 `pytest analysis/tests/test_professor_followup.py -q` in the analysis environment.
+
+## Weekly pilot diagnostics
+
+`professor_followup.py` now adds precision, recall and F1 at threshold 0.5 to
+scaffold-held-out reports. The existing structural evaluator also exports F1.
+Formula coefficients describe the change in log odds of target=1 per training-fold
+standard deviation. Compare signs and magnitude across folds; correlated formula
+features prevent causal or independent-effect interpretations. PCA coefficients
+are not original-feature weights. Morgan bits require substructure inspection
+before receiving chemical names.
+
+New runs additionally export `oob_importance.csv` for the matched-cohort raw
+Morgan forest. `--oob-repeats 10` uses the existing 500-tree bootstrap settings,
+shuffling each bit only within each tree's unsampled rows and combining the same
+OOB vote denominators. Positive importance means an F1 decrease after permutation;
+negative decreases are retained. Mean and SD describe repeat variation, not a
+p-value or confidence interval. This exploratory full-cohort diagnostic does not
+replace scaffold-held-out validation; related chemistry may share bootstrap
+training and OOB samples. `--oob-repeats 0` disables this additional diagnostic.
+Unavailable class/scaffold support yields empty importance exports. Existing
+frozen runs remain unchanged. Selection targets still describe source curation,
+not verified biological activity.

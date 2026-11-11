@@ -98,3 +98,12 @@ def test_exports_and_input_failures(tmp_path):
         followup.diagnose(rows)
     with pytest.raises(ValueError, match = 'integer'):
         followup.diagnose(examples(), permutation_repeats = True)
+
+
+def test_f1_is_from_scaffold_held_out_predictions():
+    from sklearn.metrics import f1_score
+    result = followup.diagnose(examples(), permutation_repeats = 0)
+    for report in result['reports']:
+        predictions = [r for r in result['oof'] if r['profile'] == report['profile']]
+        assert report['f1'] == f1_score([r['label'] for r in predictions],
+                                      [r['probability'] >= .5 for r in predictions])

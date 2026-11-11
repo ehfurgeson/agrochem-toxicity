@@ -9,12 +9,20 @@ import numpy as np
 import polars as pl
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import balanced_accuracy_score, confusion_matrix, roc_auc_score
+from sklearn.metrics import (
+    balanced_accuracy_score,
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+)
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from ablations import _cohort, _splits
 from formula import ELEMENTS, FORMULA_FEATURES
+from oob import oob_permutation
 from screen import HERE, hashes, write_csv
 from structure_models import SEED, feature_matrix, make_estimator
 
@@ -86,7 +94,7 @@ def diagnose(rows, target = 'selection_target', permutation_repeats = 10):
         report = {'profile': profile, 'target': target, 'n': len(y), 'positives': int(y.sum()),
                       'negatives': int(len(y) - y.sum()), 'status': status,
                       'roc_auc': None, 'balanced_accuracy': None, 'tn': None, 'fp': None,
-                      'fn': None, 'tp': None}
+                      'fn': None, 'tp': None, 'precision': None, 'recall': None, 'f1': None}
         result['reports'].append(report)
         if not splits:
             continue
@@ -105,7 +113,9 @@ def diagnose(rows, target = 'selection_target', permutation_repeats = 10):
             if profile != 'formula_raw':
                 continue
             coefficients = model.named_steps['logisticregression'].coef_[0]
-            result['coefficients'] += [{'fold': fold, 'feature': c, 'coefficient': float(v)}
+            result['coefficients'] += [{'fold': fold, 'feature': c, 'coefficient': float(v),
+                                       'scale': 'training-fold standard deviation',
+                                       'positive_class': 'target=1'}
                                        for c, v in zip(FORMULA_FEATURES, coefficients, strict = True)]
             baseline = roc_auc_score(y[test], probabilities[test])
             blocks = {c: [i] for i, c in enumerate(FORMULA_FEATURES)}
@@ -120,24 +130,40 @@ def diagnose(rows, target = 'selection_target', permutation_repeats = 10):
                     result['permutations'].append({'fold': fold, 'feature': block,
                                                        'repeat': repeat, 'auc_drop': float(baseline - score)})
         tn, fp, fn, tp = confusion_matrix(y, probabilities >= .5, labels = [0, 1]).ravel()
-        report.update(roc_auc = float(roc_auc_score(y, probabilities)),
+        report.update(precision = float(precision_score(y, probabilities >= .5, zero_division = 0)),
+                      recall = float(recall_score(y, probabilities >= .5, zero_division = 0)),
+                      f1 = float(f1_score(y, probabilities >= .5, zero_division = 0)),
+                      roc_auc = float(roc_auc_score(y, probabilities)),
                       balanced_accuracy = float(balanced_accuracy_score(y, probabilities >= .5)),
                       tn = int(tn), fp = int(fp), fn = int(fn), tp = int(tp))
     return result
 
 
-def run(features, output, target = 'selection_target', permutation_repeats = 10):
+def run(features, output, target = 'selection_target', permutation_repeats = 10, oob_repeats = 10):
     features, output = Path(features).resolve(), Path(output).resolve()
     if features.is_relative_to(output):
         raise ValueError('Output must be outside input paths')
     if output.exists() and any(output.iterdir()):
         raise ValueError('Use an empty output directory')
     result = diagnose(pl.read_parquet(features).to_dicts(), target, permutation_repeats)
+    if type(oob_repeats) is not int or oob_repeats < 0:
+        raise ValueError('oob_repeats must be a nonnegative integer')
+    result['oob_importance'] = []
+    if oob_repeats and result['reports'][-1]['status'] == 'evaluated':
+        cohort = _cohort(pl.read_parquet(features).to_dicts(), target)
+        x = matrix(cohort, 'morgan_forest')
+        y = np.array([r[target] for r in cohort])
+        forest = estimator('morgan_forest').fit(x, y)
+        result['oob_importance'] = oob_permutation(
+            forest, x, y, [f'morgan_bit_{i}' for i in range(x.shape[1])],
+            repeats = oob_repeats, seed = SEED)
     output.mkdir(parents = True, exist_ok = True)
     schemas = {'reports': ['profile', 'target', 'n', 'positives', 'negatives', 'status', 'roc_auc',
-                           'balanced_accuracy', 'tn', 'fp', 'fn', 'tp'],
+                           'balanced_accuracy', 'tn', 'fp', 'fn', 'tp', 'precision', 'recall', 'f1'],
                'oof': ['profile', 'compound_id', 'scaffold', 'fold', 'label', 'probability'],
-               'coefficients': ['fold', 'feature', 'coefficient'],
+               'coefficients': ['fold', 'feature', 'coefficient', 'scale', 'positive_class'],
+               'oob_importance': ['feature', 'mean_f1_drop', 'std_f1_drop', 'repeats',
+                                  'baseline_oob_f1', 'n', 'min_oob_votes'],
                'permutations': ['fold', 'feature', 'repeat', 'auc_drop'],
                'cohort': ['compound_id', 'canonical_structure', 'scaffold', 'query', 'label',
                           'halogen_present']}
@@ -147,6 +173,9 @@ def run(features, output, target = 'selection_target', permutation_repeats = 10)
                     'lock_hashes': hashes([HERE / 'uv.lock', HERE / 'pyproject.toml']),
                     'output_hashes': hashes(list(output.iterdir())), 'seed': SEED, 'folds': 5,
                     'target': target, 'permutation_repeats': permutation_repeats,
+                    'oob_repeats': oob_repeats, 'threshold': .5,
+                    'oob_scope': 'Exploratory full-cohort tree-specific OOB F1 permutation; '
+                                 'repeat SD is not a significance test or scaffold validation.',
                     'versions': {n: version(n) for n in ('rdkit', 'numpy', 'scikit-learn', 'polars')},
                     'profiles': list(PROFILES), 'reports': result['reports'],
                     'forest': {'n_estimators': 500, 'min_samples_leaf': 2, 'max_features': 'sqrt'},
@@ -160,7 +189,9 @@ if __name__ == '__main__':
     parser.add_argument('--features', type = Path, required = True)
     parser.add_argument('--output', type = Path, required = True)
     parser.add_argument('--target', default = 'selection_target')
+    parser.add_argument('--oob-repeats', type = int, default = 10)
     parser.add_argument('--permutation-repeats', type = int, default = 10)
     args = parser.parse_args()
-    print(json.dumps(run(args.features, args.output, args.target, args.permutation_repeats)['reports'],
+    print(json.dumps(run(args.features, args.output, args.target, args.permutation_repeats,
+                             args.oob_repeats)['reports'],
                      indent = 2))
