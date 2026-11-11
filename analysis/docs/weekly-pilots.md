@@ -136,3 +136,30 @@ new resource hash. The final walkthrough uses the `-final` synthesis and
 `-reviewed` literature bundle; earlier pilot runs remain preserved. The report
 summarizes selection diagnostics and pending biological review, not a completed
 three-group activity model.
+
+## Expansion: study reconciliation and LD50 sensitivity
+
+`expansion_toxicity.py --baseline <weekly-toxicity> --ecotox <selected-ecotox>
+--crosswalk <source-decisions.csv> --output <new-directory>` verifies both bundle
+manifests and freezes the historical 1,080/3,400 mg/kg boundaries. It exports
+individual censored-observation compatible bins, exact-value compound medians,
+within-compound study ranges, context missingness and aquatic context admission
+by measured/unmeasured and concentration-basis strata. No censored threshold
+becomes a point estimate or a compound-median label. Scenario-specific tertiles
+are separately named; no historical boundary is overwritten.
+
+The documented-context sensitivity requires a reference, sex, strain and explicit
+positive elapsed study duration. An empty subset is a supported insufficiency
+result, not a reason to relax criteria. The historical exact, reviewed-duplicate,
+unresolved-overlap-excluded and documented-context scenarios have independent
+counts and denominators. No new canonical ECOTOX records enter rat oral estimates
+until the source identity and rat oral study context are approved/eligible.
+
+`study_overlap_review.csv` supplies DOI/exact-normalized-title plus chemical-hint
+candidate pairs with separate species, route, endpoint, duration and result checks.
+Equal values and shared papers do not prove study identity. No rows are collapsed
+by default. Optional `--decisions <csv>` can exclude a duplicate only for an
+explicit pair, retained member, `same_observation` decision, reviewer/date and
+source reference; cross-source collapse additionally requires source identity
+approval. Contradictory retention decisions fail. Review decisions are recorded
+assertions rather than automatic verification of scientific approval.
