@@ -145,3 +145,24 @@ the HTTP byte count and all member CRCs passed. No CompTox credentials were
 needed for bulk acquisition or offline preflight. The full ECOTOX ingestion plan
 remains broader than this inventory prototype. No accepted activity model or
 natural tested-negative cohort is established by these outputs.
+
+## Evidence expansion — 11 November 2026
+
+See the [dated checkpoint](../analysis/FINDINGS.md#evidence-and-comparable-toxicity-expansion--2026-11-11)
+and [workflow contract](../analysis/docs/weekly-pilots.md). Paths remain local and
+ignored; earlier bundles are preserved unchanged.
+
+| Run ID under `analysis/outputs/` | Products / limits |
+| --- | --- |
+| `expansion-cohort-2026-11-11` | Frozen 104 source IDs, nine literature priorities, candidate-only source identity worksheet and manifest |
+| `expansion-ecotox-2026-11-11-context-verified` | All selected tests/results; typed native/slot tables, dictionaries, admission reasons, source coverage and atomic completed manifest; canonical identity pending |
+| `expansion-sources-2026-11-11` | Recovered original 1998 PDF and rendered source-table/figure review intermediates |
+| `expansion-primary-2026-11-11-final` | Fifteen source retrieval records with frozen resource, preserved bytes, HTTP/access statuses and hashes |
+| `expansion-review-2026-11-11-verified` | Fifteen compound packets, 81 study/condition observations, 32 approval worksheet rows, policy readiness, unknown seven-column labels and preserved identity hold |
+| `expansion-toxicity-2026-11-11-final` | Ranked overlap queue, four sensitivity scenarios, 25 censored-observation bin sets, missingness and aquatic exposure strata; no inferred duplicate collapse |
+| `expansion-walkthrough-2026-11-11-verified` | Standalone verified HTML, three figures and links to proposal/evidence worksheets; five upstream manifests checked, no models fitted |
+
+The initial ECOTOX expansion bundle records the earlier draft context policy;
+use the explicitly `context-verified` bundle above. Source dictionary/record
+inspection corrected Daphnia immobilization to ITX/IMBL before the final checkpoint.
+None of these bundles approves biological labels or canonical ECOTOX identities.

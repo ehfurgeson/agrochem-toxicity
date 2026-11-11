@@ -91,6 +91,20 @@
       "kind": "html",
       "locator": "Chericoni et al., J Agric Food Chem 53:4762\u20134765; primary lead cited by Mu\u00f1oz reference 48",
       "finding": "Cinnamomum zeylanicum essential-oil study; exact trans-cinnamaldehyde characterization not verified. DOI/name locator must be confirmed."
+    },
+    {
+      "source_id": "munoz2020",
+      "url": "https://mdpi-res.com/d_attachment/agronomy/agronomy-10-00791/article_deploy/agronomy-10-00791-v2.pdf",
+      "kind": "pdf",
+      "locator": "DOI 10.3390/agronomy10060791; Table2 p.5; Section3.1.1 p.12",
+      "finding": "Formulated treatments on Amaranthus; 100% one-day death efficacy reported; late water-control mortality and percentage-basis/source-form caveats retained."
+    },
+    {
+      "source_id": "torres2024",
+      "url": "https://iris.unipa.it/retrieve/b7b743af-47e3-4e36-b2b2-692447d58da2/Torres-pagan-2024-Herbicidal-potential-of-the-natural.pdf",
+      "kind": "pdf",
+      "locator": "DOI 10.3390/agronomy14030537; methods pp.4\u20135; Table3 p.7",
+      "finding": "Four-block field studies; exact four-week coverage transcribed separately by treatment/site; low-response proposals are condition-specific."
     }
   ],
   "origin_leads": {
@@ -1678,6 +1692,98 @@
     "PROPOSED-D2015-PIGWEED-7DAY-v1": {
       "scope": "Pigweed seven-day injury bands. All decisions unknown until the 10 versus 20 mg/mL source dose conflict and controls/replication are resolved.",
       "approval_state": "unapproved"
+    }
+  },
+  "named_structure_reconstructions": {
+    "Pelargonic acid": {
+      "smiles": "CCCCCCCCC(=O)O",
+      "source_name": "Pelargonic acid",
+      "evidence_basis": "Manual reconstruction of named constitution/geometry; not a transcription of an original source drawing.",
+      "locator": "Mu\u00f1oz2020 introduction and Table2"
+    },
+    "Carvacrol": {
+      "smiles": "Cc1ccc(C(C)C)cc1O",
+      "source_name": "Carvacrol",
+      "evidence_basis": "Manual reconstruction of named constitution/geometry; not a transcription of an original source drawing.",
+      "locator": "Mu\u00f1oz2020 introduction and Table2"
+    },
+    "trans-Cinnamaldehyde": {
+      "smiles": "O=C/C=C/c1ccccc1",
+      "source_name": "trans-Cinnamaldehyde",
+      "evidence_basis": "Manual reconstruction of named constitution/geometry; not a transcription of an original source drawing.",
+      "locator": "Mu\u00f1oz2020 introduction and Table2"
+    },
+    "Juglone": {
+      "smiles": "O=C1C=CC(=O)c2c(O)cccc12",
+      "source_name": "Juglone",
+      "evidence_basis": "Manual reconstruction of named constitution/geometry; not a transcription of an original source drawing.",
+      "locator": "Kobayashi1998 p.342 compounds list"
+    },
+    "Coumarin": {
+      "smiles": "O=c1ccc2ccccc2o1",
+      "source_name": "Coumarin",
+      "evidence_basis": "Manual reconstruction of named constitution/geometry; not a transcription of an original source drawing.",
+      "locator": "Kobayashi1998 p.342 compounds list"
+    },
+    "trans-Cinnamic acid": {
+      "smiles": "O=C(O)/C=C/c1ccccc1",
+      "source_name": "trans-Cinnamic acid",
+      "evidence_basis": "Manual reconstruction of named constitution/geometry; not a transcription of an original source drawing.",
+      "locator": "Kobayashi1998 p.342 compounds list"
+    },
+    "2-Hydroxyphenylacetic acid": {
+      "smiles": "O=C(O)Cc1ccccc1O",
+      "source_name": "o-hydroxyphenylacetic acid",
+      "evidence_basis": "Manual reconstruction of named constitution/geometry; not a transcription of an original source drawing.",
+      "locator": "Kobayashi1998 p.342 compounds list"
+    },
+    "3-Phenylpropionic acid": {
+      "smiles": "O=C(O)CCc1ccccc1",
+      "source_name": "3-phenylpropionic acid",
+      "evidence_basis": "Manual reconstruction of named constitution/geometry; not a transcription of an original source drawing.",
+      "locator": "Kobayashi1998 p.342 compounds list"
+    },
+    "Salicylic acid": {
+      "smiles": "O=C(O)c1ccccc1O",
+      "source_name": "Salicylic acid",
+      "evidence_basis": "Manual reconstruction of named constitution/geometry; not a transcription of an original source drawing.",
+      "locator": "Kobayashi1998 p.342 compounds list"
+    },
+    "2,4-Dihydroxybenzoic acid": {
+      "smiles": "O=C(O)c1ccc(O)cc1O",
+      "source_name": "beta-resorcylic acid",
+      "evidence_basis": "Manual reconstruction of named constitution/geometry; not a transcription of an original source drawing.",
+      "locator": "Kobayashi1998 p.342 compounds list"
+    },
+    "Benzoic acid": {
+      "smiles": "O=C(O)c1ccccc1",
+      "source_name": "Benzoic acid",
+      "evidence_basis": "Manual reconstruction of named constitution/geometry; not a transcription of an original source drawing.",
+      "locator": "Kobayashi1998 p.342 compounds list"
+    },
+    "Sarmentine": {
+      "smiles": "CCCCC/C=C/C=C/C(=O)N1CCCC1",
+      "source_name": "1-(1-pyrrolidinyl)-(2E,4E)-2,4-decadien-1-one",
+      "evidence_basis": "Manual reconstruction of named constitution/geometry; not a transcription of an original source drawing.",
+      "locator": "Dayan2015 introduction structural name and Figure8"
+    },
+    "Thymol": {
+      "smiles": "CC(C)c1ccc(C)cc1O",
+      "source_name": "Thymol",
+      "evidence_basis": "Manual reconstruction of named constitution/geometry; not a transcription of an original source drawing.",
+      "locator": "Torres2024 introduction and Table2"
+    },
+    "Eugenol": {
+      "smiles": "COc1cc(CC=C)ccc1O",
+      "source_name": "Eugenol",
+      "evidence_basis": "Manual reconstruction of named constitution/geometry; not a transcription of an original source drawing.",
+      "locator": "Torres2024 introduction and Table2"
+    },
+    "p-Cymene": {
+      "smiles": "Cc1ccc(C(C)C)cc1",
+      "source_name": "p-Cymene",
+      "evidence_basis": "Manual reconstruction of named constitution/geometry; not a transcription of an original source drawing.",
+      "locator": "Torres2024 introduction and Table2"
     }
   }
 }

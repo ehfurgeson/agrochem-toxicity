@@ -201,3 +201,30 @@ The sarmentine methods/table dose disagreement (10 versus 20 mg/mL) forces an
 unknown activity proposal. Natural-occurrence leads distinguish primary isolation,
 GC-MS characterization, abstracts, unresolved chemical form and source-identity
 issues. Access failures and unverified spectra remain explicit review gaps.
+
+## Expansion walkthrough
+
+`expansion_report.py --ecotox <selected-bundle> --toxicity <sensitivity-bundle>
+--review <compound-review> --sources <primary-source-cache> --cohort <frozen-cohort>
+--output <new-directory>` verifies all five bundle manifests before synthesizing
+`walkthrough.html`. It links the approval worksheet, source observations, compound
+packets, complete ranked overlap queue and censored-bound bins. Aquatic estimates
+are explicitly source-context matches with identity approval pending, separated
+by exposure analysis. No source slots are described as independent experiments.
+
+The report rejects input metadata claiming accepted labels or fitted biological
+models: this expansion is a proposal/review handoff. Historical cutoffs and baseline
+figures remain in their original bundles. Raw sources, unsuccessful publisher
+responses and the original 1998 PDF remain preserved; byte verification is separate
+from scientific source approval. The 11 November checkpoint uses the
+`expansion-ecotox-2026-11-11-context-verified`, `expansion-toxicity-2026-11-11-final`,
+`expansion-review-2026-11-11-verified` and `expansion-walkthrough-2026-11-11-verified` bundles.
+
+The verified review adds explicit source-name structure reconstructions, source
+locators and full-key comparisons, separate from original drawing/spectral review.
+All 15 match the database identities. Any mismatch creates an identity hold and
+forces both origin and activity proposals to unknown. Free-acid/ester, tested
+formulation and source stereochemistry/analytical confirmation remain independent
+review questions. The final source cache explicitly includes the original 2020
+and 2024 efficacy PDFs as well as the recovered 1998 source and occurrence leads;
+its acquisition resource is preserved separately from later annotations.

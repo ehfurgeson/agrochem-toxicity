@@ -26,7 +26,12 @@ def validate_resource(data, names):
     for lead in data['origin_leads'].values():
         if lead['proposal'] not in {'natural', 'unknown'} or not set(lead['sources']) <= ids:
             raise ValueError('Origin proposal requires known source references')
+    named = data.get('named_structure_reconstructions', {})
+    if named and set(named) != set(names):
+        raise ValueError('Named structure reconstructions must cover the exact review cohort')
     for row in data['observations']:
+        if row['study'] not in ids:
+            raise ValueError('Every study observation requires a declared source')
         if row['name'] not in names or row['approval_state'] != 'unreviewed':
             raise ValueError('This workflow accepts unreviewed source observations only')
         if row['proposed_activity'] not in {'active', 'low_response', 'unknown'}:
@@ -99,20 +104,29 @@ def build(resource, literature, sources, output, holds = None):
         name = lead['name']
         origin = data['origin_leads'][name]
         chemistry = features[name]
+        named = data.get('named_structure_reconstructions', {}).get(name, {})
+        named_features = structure_features(named.get('smiles'))
+        named_key = named_features.get('structure_inchikey')
+        named_status = ('unavailable' if named_key is None else 'name_reconstruction_matches_database'
+                        if named_key == lead['pubchem_inchikey'] else 'name_structure_identity_hold')
         worksheets.append({'compound_id': lead['compound_id'], 'name': name, 'axis': 'origin',
                            'proposed_policy': 'PROPOSED-EXACT-NATURAL-OCCURRENCE-v1',
-                           'proposed_decision': origin['proposal'], 'rationale': origin['reason'],
+                           'proposed_decision': origin['proposal'] if named_status != 'name_structure_identity_hold' else 'unknown', 'rationale': origin['reason'],
                            'source_locator': '; '.join(f'{s}: {source_index[s]["locator"]}' for s in origin['sources']),
                            'approval_state': 'unreviewed', 'reviewer': '', 'review_date': '',
-                           'scientific_approval_reference': '', 'identity_status': 'source_structure_review_pending'})
+                           'scientific_approval_reference': '', 'identity_status': named_status if named_status == 'name_structure_identity_hold' else 'source_structure_review_pending'})
         packets.append({'compound_id': lead['compound_id'], 'name': name,
                         'database_smiles': lead['smiles'], 'database_inchikey': lead['pubchem_inchikey'],
                         'stereochemistry': 'Specified E geometry requires source confirmation' if name in
                                            {'Sarmentine','trans-Cinnamic acid','trans-Cinnamaldehyde'}
                                            else 'No specified stereocenters in database identity; source form still pending',
                         'chemical_form': 'Database single-component form; tested free acid/ester/salt/formulation must be checked',
-                        'source_structure_status': 'unapproved; source nomenclature/spectral evidence in linked packet',
-                        'origin_proposal': origin['proposal'], 'origin_rationale': origin['reason'],
+                        'source_structure_status': 'unapproved; original drawings/spectra not adjudicated',
+                        'source_named_structure_smiles': named.get('smiles'),
+                        'source_literal_name': named.get('source_name'),
+                        'source_name_locator': named.get('locator'),
+                        'named_structure_inchikey': named_key, 'named_structure_check': named_status,
+                        'origin_proposal': origin['proposal'] if named_status != 'name_structure_identity_hold' else 'unknown', 'origin_rationale': origin['reason'],
                         'origin_sources': ';'.join(origin['sources']),
                         'source_access': ';'.join(s + '=' + source_status.get(s, 'not_acquired') for s in origin['sources']),
                         'structure_status': chemistry['structure_status'], 'scaffold': chemistry['scaffold'],
@@ -124,12 +138,15 @@ def build(resource, literature, sources, output, holds = None):
     for (cid, policy), rows in sorted(grouped.items()):
         proposals = {r['proposed_activity'] for r in rows} - {'unknown'}
         proposed = next(iter(proposals)) if len(proposals) == 1 else 'unknown'
+        held = any(p['name'] == rows[0]['name'] and p['named_structure_check'] == 'name_structure_identity_hold' for p in packets)
+        if held:
+            proposed = 'unknown'
         worksheets.append({'compound_id': cid, 'name': rows[0]['name'], 'axis': 'activity',
                            'proposed_policy': policy, 'proposed_decision': proposed,
                            'rationale': data['policies'][policy]['scope'],
                            'source_locator': ';'.join(sorted({r['study'] + ': ' + r['locator'] for r in rows})),
                            'approval_state': 'unreviewed', 'reviewer': '', 'review_date': '',
-                           'scientific_approval_reference': '', 'identity_status': 'source_structure_review_pending'})
+                           'scientific_approval_reference': '', 'identity_status': 'name_structure_identity_hold' if held else 'source_structure_review_pending'})
     readiness = []
     for policy in data['policies']:
         proposed = [r for r in worksheets if r['axis'] == 'activity' and r['proposed_policy'] == policy]
@@ -175,7 +192,8 @@ def build(resource, literature, sources, output, holds = None):
     inputs = [resource, literature / 'manifest.json', sources / 'manifest.json', *([holds] if holds else [])]
     manifest = {'input_hashes': hashes(inputs), 'code_hashes': hashes([Path(__file__), HERE / 'labels.py', HERE / 'structure.py']),
                 'lock_hashes': hashes([HERE / 'uv.lock']), 'output_hashes': hashes(list(output.iterdir())),
-                'counts': {'compounds': len(packets), 'observations': len(observations), 'worksheet_rows': len(worksheets)},
+                'counts': {'compounds': len(packets), 'observations': len(observations), 'worksheet_rows': len(worksheets),
+                           'named_structure_matches': sum(r['named_structure_check'] == 'name_reconstruction_matches_database' for r in packets)},
                 'accepted_origin_labels': 0, 'accepted_activity_labels': 0, 'models_fitted': 0,
                 'policy_support': readiness}
     (output / 'manifest.json').write_text(json.dumps(manifest, indent = 2) + '\n')

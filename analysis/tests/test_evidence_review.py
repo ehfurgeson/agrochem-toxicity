@@ -31,6 +31,7 @@ def test_resource_all_fifteen_and_dose_conflict_are_explicit():
 
 def test_build_keeps_seven_column_labels_unknown_and_copies_hold_bytes(tmp_path):
     data = json.loads(RESOURCE.read_text())
+    data.pop('named_structure_reconstructions', None)
     data['origin_leads'] = {'Ethanol': {'proposal': 'unknown', 'sources': [], 'reason': 'No reviewed source'}}
     data['observations'] = [{**data['observations'][0], 'name': 'Ethanol',
                              'activity_policy': 'PROPOSED-K1998-LETTUCE-1MM-6D-v1'}]
@@ -51,3 +52,11 @@ def test_build_keeps_seven_column_labels_unknown_and_copies_hold_bytes(tmp_path)
     assert not pl.read_csv(output / 'policy_readiness.csv')['five_fold_proposed_support'].any()
     with pytest.raises(ValueError, match = 'new output'):
         build(resource, literature, sources, output, holds)
+    data['origin_leads']['Ethanol']['proposal'] = 'natural'
+    data['named_structure_reconstructions'] = {'Ethanol': {'smiles': 'CCC', 'source_name': 'wrong source structure'}}
+    resource.write_text(json.dumps(data))
+    mismatch_output = tmp_path / 'mismatch'
+    build(resource, literature, sources, mismatch_output, holds)
+    worksheet = pl.read_csv(mismatch_output / 'approval_worksheet.csv')
+    assert set(worksheet['proposed_decision']) == {'unknown'}
+    assert set(worksheet['identity_status']) == {'name_structure_identity_hold'}

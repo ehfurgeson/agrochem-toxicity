@@ -453,3 +453,64 @@ Frozen older bundles, raw snapshots, unknown-label worksheets and the Li 7b hold
 were preserved. Full adapter development, primary isolation/source-identity review,
 scientific activity-policy approval and independent negative-bearing chemistry
 remain prerequisites for the intended three-group biological comparison.
+
+## Evidence and comparable-toxicity expansion — 2026-11-11
+
+The [expansion workflows](docs/weekly-pilots.md#expansion-compound-evidence-and-approval-handoff)
+advance source evidence, ECOTOX observations and review preparation. They do not
+approve scientific labels or fit biological models.
+
+- The frozen cohort contains **104 source chemicals**, prioritizing the nine
+  literature overlaps. Its complete **49,760 tests / 79,171 native results /
+  79,302 concentration-slot records** are exported with snapshot/result/slot IDs,
+  raw context JSON and source locators. Equal results remain separate. There are
+  **3,267 complete** bounded-endpoint/unit parses and **76,035 review** slots;
+  unsupported endpoints/codes/units remain visible. All source identity decisions
+  remain candidates, so canonical compound IDs and canonical coverage remain null.
+- Strict aquatic contexts yield **28 trout 96-hour mortality LC50 slots** (six
+  measured, 22 unmeasured exposures) and **13 Daphnia 48-hour immobilization EC50
+  slots** (one measured, 12 unmeasured), all active-ingredient basis and each from
+  a distinct result within its stratum. No canonical comparison is admitted.
+  Bulk source checks established Daphnia **ITX/IMBL**, not the draft BEH/IMBL;
+  `IMM` means immunological. The context-verified bundle records the corrected
+  explicit policy. No mortality/growth/immobilization endpoints are interchanged.
+- All **15 literature leads** have compound packets, with **81 study/condition
+  observations**, four unapproved activity-policy proposals and **32 origin/activity
+  worksheet rows**. The original 1998 paper was recovered and its methods/results
+  and figures inspected: solution tests use three dishes with 20 seeds each;
+  lettuce and barnyard-millet observations occur at six and four days respectively;
+  soil lettuce tests use four cups with five germinating seeds at five days.
+  Graphical response magnitudes were not invented. Primary isolation or analytical
+  characterization leads are linked independently; missing full texts, exact
+  source structures, regiochemistry, stereochemistry and chemical forms remain
+  review fields rather than accepted facts. Named structures reconstructed from
+  the source nomenclature match all **15 database full InChIKeys**, including the
+  three compounds with specified E geometry. This is explicitly a name-to-structure check, not
+  independent spectral/drawing validation or source chemical-form approval.
+- **Sarmentine dose conflict:** the 2015 methods say 10 mg/mL but weed-spectrum
+  Table 1/2 headings say 20 mg/mL. Its seven-day injury band is retained as a band,
+  and its activity proposal remains unknown. The 2020 water-control mortality,
+  2024 site/formulation/dose differences, source melting-point/spectral consistency
+  and natural free-acid versus ester occurrence remain explicit review issues.
+- The historical rat oral baseline remains **43 exact observations / 34 compound
+  medians**, with **25 censored observations** assigned compatible **observation**
+  bins, not invented point values or compound-median labels. Frozen cutoffs remain
+  **1,080/3,400 mg/kg**. Scenario-specific tertiles are separate. The strict
+  reference/sex/strain/elapsed-duration subset is empty and is reported as
+  insufficient documentation. No ECOTOX rat oral observations were admitted.
+- The publication/chemical-hint review queue contains **18,992 pairs**, ranked
+  by explicit context agreements. This is not a count of duplicates. No decisions
+  were approved and no observations collapsed. Cross-source duplicate exclusion
+  requires both source identity approval and signed same-observation evidence.
+- All 15 seven-column accepted-label rows remain **unknown**; the frozen Li 7b
+  identity hold is preserved byte-for-byte. Hypothetical source-policy proposals
+  have positive/low-response counts **5/0, 3/0, 1/4, 0/0**, respectively; none has
+  both-class five-fold scaffold support. These are readiness counts, not model
+  results, and policies are not pooled. The existing 154-compound validator and
+  historical worksheets remain unchanged.
+
+The local final reading artifact is
+`analysis/outputs/expansion-walkthrough-2026-11-11-verified/walkthrough.html`; it verifies
+five upstream input/output manifests and links the editable review worksheets.
+Source availability gaps and scientific approvals are outstanding research work,
+not pipeline zeros, safe/unsafe assignments or permission to train on proposals.
