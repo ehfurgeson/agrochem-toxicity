@@ -52,7 +52,7 @@ def normalize_unit(
 
 
 def duration_hours(value: float | None, unit: str | None) -> float | None:
-    """Convert explicit hours or days; missing/unsupported units remain unknown.
+    """Convert explicit hours, days or weeks; unsupported units remain unknown.
 
     Values must be numeric, nonnegative, and finite. Overflow is rejected.
     Zero is a numeric duration, not a substitute for missing context; endpoint
@@ -75,6 +75,8 @@ def duration_hours(value: float | None, unit: str | None) -> float | None:
         factor = 1.0
     elif name in {"d", "day", "days"}:
         factor = 24.0
+    elif name in {"wk", "wks", "week", "weeks"}:
+        factor = 168.0
     else:
         return None
     result = numeric * factor

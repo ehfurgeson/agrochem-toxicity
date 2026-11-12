@@ -327,6 +327,12 @@ codes are supported; log-transformed and other endpoints are not silently mapped
 Concentration basis, chemical analysis and formulation codes are preserved.
 Observed duration is distinct from exposure duration; event-relative units such
 as hours post hatch do not become elapsed hours.
+Explicit elapsed `h`, `d` and `wk` codes must exist in the snapshot dictionary;
+weeks convert at 168 hours per week. Inequalities remain unknown scalar durations,
+and months/event-relative units are not converted. This preserves a native
+two-week observation as 336 hours without asserting continuous exposure or acute
+eligibility. Rebuild into a new directory to use the expanded unit support;
+historical normalized exports and manifests are unchanged.
 
 Frozen dictionary codes decode the source fields. In particular, `IMM` means
 immunological; immobilization is measurement `IMBL` with effect `ITX`. The example

@@ -52,7 +52,8 @@ not a general ppm conversion. Air, seawater, unknown media, and organism labels
 do not enable it. No molecular-weight-based or gas conversions are implemented.
 
 `duration_hours(value, unit)` converts numeric hours (`h`, `hr`, `hrs`, `hour`,
-`hours`) or days (`d`, `day`, `days`) into Float64-compatible hours. Missing values
+`hours`), days (`d`, `day`, `days`) or weeks (`wk`, `wks`, `week`, `weeks`) into
+Float64-compatible hours. A week is seven days (168 hours). Missing values
 and unsupported units return `None`. Negative, nonfinite, or overflowing durations
 raise `ValueError`; Boolean and nonnumeric values raise `TypeError`. Zero remains
 zero at this conversion boundary; missing never becomes zero.
@@ -81,7 +82,7 @@ en dash, em dash, or `to`. No midpoint or bound becomes an exact scalar.
 
 Supported numeric notation includes properly grouped thousands commas, decimal
 points (including `.5`), and scientific exponents. Endpoint labels and explicit
-hour/day durations can accompany a result; other unconsumed numbers cause
+hour/day/week durations can accompany a result; other unconsumed numbers cause
 rejection. Numeric boundaries prevent unsigned substrings of negative or
 malformed values from being selected.
 

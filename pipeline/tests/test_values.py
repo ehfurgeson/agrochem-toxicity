@@ -22,6 +22,8 @@ from agrotox.normalize import parse_value
     ("5 mg/kg body weight", 5.0, "mg/kg body weight"),
     ("LC50 5 ppm for 96 h", 5.0, "ppm"),
     ("5 mg/L (4 days)", 5.0, "mg/L"),
+    ("5 mg/L (2 weeks)", 5.0, "mg/L"),
+    ("5 mg/L for 2 wk", 5.0, "mg/L"),
     ("(5 mg/L).", 5.0, "mg/L"),
 ])
 def test_exact_values(text, value, unit):

@@ -30,7 +30,7 @@ ROUTES = {
 ENDPOINTS = re.compile(
     r"\b(?:(?:LD|LC|EC|IC|ED|TD|TC)\s*[0-9]+|NOEC|LOEC|NOEL|LOEL)\b", re.IGNORECASE,
 )
-TIME_UNIT = r"(?:hours?|hrs?|h|days?|d|seconds?|secs?|s|minutes?|mins?|weeks?|months?|years?)"
+TIME_UNIT = r"(?:hours?|hrs?|h|days?|d|seconds?|secs?|s|minutes?|mins?|weeks?|wks?|months?|years?)"
 DURATION = re.compile(
     rf"(?<![\w.,+\-−–—])(?P<value>[+\-−]?\s*(?:[0-9][0-9.,eE+\-−–—]*|"
     rf"\.[0-9][0-9eE+\-−]*|nan|inf(?:inity)?|∞))\s*(?P<unit>{TIME_UNIT})\b",

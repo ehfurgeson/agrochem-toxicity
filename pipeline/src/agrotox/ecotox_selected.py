@@ -119,7 +119,7 @@ def normalize(native, dictionaries, compound_id = None, identity_status = 'unkno
         if unit not in dictionaries['duration_unit'] or operator not in {'', '='} or value is None:
             return None
         # hph, dph and other event-relative times must never become elapsed duration.
-        return duration_hours(value, unit) if unit in {'h', 'd'} else None
+        return duration_hours(value, unit) if unit in {'h', 'd', 'wk'} else None
 
     output = []
     slots = [i for i in (1, 2, 3) if any(known(result.get(f'conc{i}_{part}'))

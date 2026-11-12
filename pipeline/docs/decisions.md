@@ -377,8 +377,15 @@ infer water from fish, an endpoint, or a desired comparison. Air, seawater, and
 unknown media remain unsupported; gas and molar conversions require additional
 scientific assumptions and are not implemented.
 
-Duration conversion accepts numeric hours or days and returns float hours.
-Days multiply by 24. Missing values or unsupported/missing units remain null.
+Duration conversion accepts numeric hours, days or weeks and returns float hours.
+Days multiply by 24; explicit weeks (`wk`, `wks`, `week`, `weeks`) multiply by 168.
+Elapsed weeks have a fixed seven-day meaning; months and event-relative times
+remain unsupported. The ECOTOX adapter additionally requires the exact `wk` code
+in its source dictionary and an equality/unqualified scalar. This support was
+added after a primary rat-study review found native two-week observation metadata
+previously normalized to null. Unit conversion does not establish acute dosing or
+turn a follow-up duration into continuous exposure. Frozen exports remain intact.
+Missing values or unsupported/missing units remain null.
 Negative and nonfinite values are rejected before examining unit support;
 conversion overflow also raises `ValueError`. Booleans and numeric strings are
 not duration numbers at this boundary and raise `TypeError`; text extraction is
@@ -409,7 +416,7 @@ the unit helper supplies those separately. Ranges support hyphen/en/em dash or
 mg/L/day are not shortened to a supported unit.
 
 Endpoint labels are masked before matching so their 50 is context, not a
-competing numeric result. Explicit hour/day durations may accompany the result.
+competing numeric result. Explicit hour/day/week durations may accompany the result.
 Other unconsumed numeric content causes rejection, including confidence-interval
 numbers; labelled-field isolation belongs to annotation interpretation. The
 parser does not select a preferred measurement from competing candidates.

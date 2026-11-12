@@ -61,6 +61,22 @@ def test_units_inequalities_multiple_slots_and_missing_duration():
     assert normalize(native(conc1_unit = 'kg/ha'), dictionaries())[0]['value'] is None
 
 
+def test_elapsed_weeks_require_dictionary_and_preserve_separate_times():
+    source = native(obs_duration_mean = '2', obs_duration_unit = 'wk')
+    test = json.loads(source['test_json'])
+    test.update(exposure_duration_mean = '1', exposure_duration_unit = 'wk')
+    source['test_json'] = json.dumps(test)
+    assert normalize(source, dictionaries())[0]['duration_hours'] is None
+    codes = dictionaries()
+    codes['duration_unit'].update(wk = 'Week(s)', wph = 'Weeks post hatch')
+    row = normalize(source, codes)[0]
+    assert row['duration_hours'] == 336 and row['exposure_hours'] == 168
+    assert json.loads(source['result_json'])['obs_duration_unit'] == 'wk'
+    assert normalize(native(obs_duration_unit = 'wph'), codes)[0]['duration_hours'] is None
+    assert normalize(native(obs_duration_unit = 'wk', obs_duration_mean_op = '>'),
+                     codes)[0]['duration_hours'] is None
+
+
 def test_ranges_are_distinct_from_scalars_and_daphnia_effects_do_not_alias():
     row = normalize(native(conc1_mean = 'NR', conc1_min = '2', conc1_max = '5'), dictionaries())[0]
     assert row['qualifier'] == 'range' and row['value'] is None

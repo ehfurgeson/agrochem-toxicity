@@ -55,6 +55,8 @@ def test_ppm_cannot_become_a_dose():
     (2, "d", 48.0), (1.5, " HOURS ", 1.5),
     (1, "hr", 1.0), (1, "hrs", 1.0), (1, "hour", 1.0),
     (0, "h", 0.0), (0, "days", 0.0),
+    (2, "wk", 336.0), (0.5, "week", 84.0), (1, " WEEKS ", 168.0),
+    (0, "wks", 0.0),
 ])
 def test_duration_conversions(value, unit, expected):
     result = duration_hours(value, unit)
@@ -63,7 +65,8 @@ def test_duration_conversions(value, unit, expected):
 
 
 @pytest.mark.parametrize("value, unit", [
-    (None, "h"), (None, None), (1, None), (1, ""), (1, "weeks"), (60, "seconds"),
+    (None, "h"), (None, None), (1, None), (1, ""), (1, "months"), (60, "seconds"),
+    (2, "wph"), (2, "hph"), (2, "dph"),
 ])
 def test_missing_or_unsupported_duration_remains_unknown(value, unit):
     assert duration_hours(value, unit) is None
@@ -76,9 +79,10 @@ def test_invalid_duration_numbers_raise_even_for_unsupported_units(value, unit):
         duration_hours(value, unit)
 
 
-def test_duration_conversion_overflow_raises():
+@pytest.mark.parametrize("unit", ["days", "weeks"])
+def test_duration_conversion_overflow_raises(unit):
     with pytest.raises(ValueError):
-        duration_hours(1e308, "days")
+        duration_hours(1e308, unit)
 
 
 @pytest.mark.parametrize("value", [True, False, "96"])

@@ -34,7 +34,7 @@ RESULT = re.compile(
 )
 ENDPOINT_LABEL = re.compile(r"\b(?:LD|LC|EC)\s*50\b", re.IGNORECASE)
 DURATION_CONTEXT = re.compile(
-    rf"(?<![\w.,]){NUMBER}\s*(?:hours?|hrs?|h|days?|d)\b", re.IGNORECASE,
+    rf"(?<![\w.,]){NUMBER}\s*(?:hours?|hrs?|h|days?|d|weeks?|wks?)\b", re.IGNORECASE,
 )
 UNSUPPORTED_PROSE = re.compile(
     r"[~≈≃≅∼∞±]|\+\s*/\s*-|\b(?:about|approx(?:imately|imate|imation)?|around|"
@@ -54,7 +54,7 @@ def parse_value(text: str | None) -> ParsedValue | None:
     """Extract one positive finite exact value, inequality threshold, or range.
 
     Unsupported, approximate, malformed, and ambiguous results return None.
-    Endpoint labels and explicit hour/day durations may accompany the result;
+    Endpoint labels and explicit hour/day/week durations may accompany the result;
     other unconsumed numbers cause rejection. Preserve raw units without conversion.
     """
     if text is None:

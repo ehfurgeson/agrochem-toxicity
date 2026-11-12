@@ -78,14 +78,20 @@ def test_route_aliases(annotation, text, route):
     assert result["exposure_route"] == route
 
 
-@pytest.mark.parametrize("context, hours", [("96 h", 96.0), ("4 days", 96.0), ("4 days; 96 h", 96.0)])
+@pytest.mark.parametrize("context, hours", [
+    ("96 h", 96.0), ("4 days", 96.0), ("4 days; 96 h", 96.0),
+    ("1 week", 168.0), ("2 wk; 14 days", 336.0),
+])
 def test_explicit_equivalent_durations(annotation, context, hours):
     result = normalize_annotation({**annotation, "description": context})
     assert result["parse_status"] == "complete"
     assert result["duration_hours"] == hours
 
 
-@pytest.mark.parametrize("context", ["-96 h", "− 96 h", "NaN h", "inf h", "∞ h", "0 h", "24-96 h", "1 week"])
+@pytest.mark.parametrize("context", [
+    "-96 h", "− 96 h", "NaN h", "inf h", "∞ h", "0 h", "24-96 h", "1 month",
+    "1–2 weeks", "1 week; 96 h",
+])
 def test_invalid_or_unsupported_exposure_duration_is_partial(annotation, context):
     result = normalize_annotation({**annotation, "description": context})
     assert result["parse_status"] == "partial"
@@ -158,7 +164,7 @@ def test_ancillary_values_cannot_replace_missing_or_ambiguous_concentration(anno
 
 @pytest.mark.parametrize("description", [
     "rat age 28 days", "rat aged 28 days", "rat age of 28 days", "rat age (28 days)",
-    "28 days old rat",
+    "28 days old rat", "rat age 2 weeks", "2 wk old rat",
 ])
 def test_explicit_age_in_metadata_is_not_exposure_duration(annotation, description):
     result = normalize_annotation({**annotation, "description": description})
@@ -310,8 +316,9 @@ def test_narrative_attribution_and_follow_up_are_not_direct_measurement_context(
     assert result["duration_hours"] is None
 
 
-def test_follow_up_duration_in_metadata_is_not_exposure(annotation):
-    result = normalize_annotation({**annotation, "description": "rat oral; follow-up 14 days"})
+@pytest.mark.parametrize("duration", ["14 days", "2 weeks", "2 wk"])
+def test_follow_up_duration_in_metadata_is_not_exposure(annotation, duration):
+    result = normalize_annotation({**annotation, "description": f"rat oral; follow-up {duration}"})
     assert result["parse_status"] == "complete"
     assert result["duration_hours"] is None
 
