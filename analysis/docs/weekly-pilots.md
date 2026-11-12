@@ -164,6 +164,14 @@ source reference; cross-source collapse additionally requires source identity
 approval. Contradictory retention decisions fail. Review decisions are recorded
 assertions rather than automatic verification of scientific approval.
 
+The exported `study_overlap_review.csv` now carries each supplied decision's
+state, retained ID, reviewer, date and reference. Unmentioned pairs remain
+unreviewed. This allows `ecotox_comparison.py` to consume adopted decisions from
+a newly built reconciliation bundle; older frozen queues remain unchanged.
+No direct decision file is required by the downstream comparison. Rebuild the
+reconciliation first when review changes. Duplicate pair IDs and contradictory
+retain/drop chains fail before queue publication.
+
 ## Expansion: compound evidence and approval handoff
 
 `evidence_review.py` uses the separate versioned

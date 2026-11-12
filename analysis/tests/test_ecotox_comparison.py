@@ -11,6 +11,7 @@ from ecotox_comparison import (
     documented_context,
     group_for,
     identity_only_accounting,
+    overlap_scenarios,
     rat_review,
     summarize_strata,
 )
@@ -87,3 +88,46 @@ def test_rat_identity_approval_does_not_solve_unit_or_acute_context():
     assert 'acute_test_type_not_explicit' in result['reasons']
     assert 'not_explicit_gavage_or_oral_capsule' in result['reasons']
     assert 'not_added_to_historical_baseline' in result['status']
+
+
+def test_adopted_duplicate_queue_roundtrip_changes_only_reviewed_summaries(tmp_path):
+    from expansion_toxicity import adopt_duplicate_decisions
+    from review_adoption import read_csv
+    from screen import write_csv
+
+    queue = [{'pair_id': 'EPA:a|slot1', 'left_id': 'EPA:a', 'right_id': 'slot1',
+              'identity_link_status': 'approved', 'decision': 'unreviewed',
+              'retain_id': '', 'reviewer': '', 'review_date': '', 'decision_reference': ''},
+             {'pair_id': 'EPA:b|slot2', 'left_id': 'EPA:b', 'right_id': 'slot2',
+              'identity_link_status': 'approved', 'decision': 'unresolved',
+              'retain_id': '', 'reviewer': '', 'review_date': '', 'decision_reference': ''}]
+    decision = {'pair_id': 'EPA:a|slot1', 'decision': 'same_observation', 'retain_id': 'EPA:a',
+                'reviewer': 'Fixture reviewer', 'review_date': '2026-11-12',
+                'decision_reference': 'Fixture paper table/result'}
+    adopted = adopt_duplicate_decisions(queue, [decision])
+    assert queue[0]['decision'] == 'unreviewed'  # never mutate frozen source queues
+    path = tmp_path / 'study_overlap_review.csv'
+    write_csv(path, adopted, list(adopted[0]))
+    rows = [observation(), observation(measurement_id = 'slot2', value = 30.)]
+    strata, sensitivity, excluded = overlap_scenarios(rows, read_csv(path), ['trout'])
+    assert excluded == {'slot1'}
+    counts = {r['scenario']: r['slots'] for r in sensitivity}
+    assert counts == {'all_core_policy_admitted': 2, 'reviewed_duplicate_decisions': 1,
+                      'exclude_unresolved_overlap_candidates': 0, 'reported_context_only': 1,
+                      'reported_context_exclude_overlap': 0}
+    reviewed = next(r for r in strata if r['scenario'] == 'reviewed_duplicate_decisions')
+    assert reviewed['exact_record_median_mg_l'] == 30.
+    assert rows[0]['measurement_id'] == 'slot1'  # observation archive remains intact
+    adopted[0]['reviewer'] = ''
+    with pytest.raises(ValueError, match = 'signed'):
+        overlap_scenarios(rows, adopted, ['trout'])
+
+
+def test_distinct_observation_decision_resolves_pending_without_dropping():
+    queue = [{'pair_id': 'EPA:a|slot1', 'left_id': 'EPA:a', 'right_id': 'slot1',
+              'identity_link_status': 'approved', 'decision': 'different_observation',
+              'reviewer': 'Fixture reviewer', 'review_date': '2026-11-12',
+              'decision_reference': 'Different primary treatments'}]
+    _, sensitivity, excluded = overlap_scenarios([observation()], queue, ['trout'])
+    assert not excluded
+    assert all(r['slots'] == 1 for r in sensitivity)

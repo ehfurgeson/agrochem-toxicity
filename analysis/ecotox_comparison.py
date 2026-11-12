@@ -11,6 +11,7 @@ from statistics import median
 import altair as alt
 import polars as pl
 
+from expansion_toxicity import duplicate_exclusions
 from review_adoption import K1998, read_csv
 from screen import HERE, hashes, write_csv
 from weekly_report import verify_manifest
@@ -113,6 +114,35 @@ def rat_review(row, source):
             'reasons': ';'.join(reasons) or 'explicit_primary_study_context_adjudication_required'}
 
 
+def overlap_scenarios(observations, queue, policies):
+    """Carry adopted pair decisions into explicit aquatic sensitivity summaries."""
+    if len({r['pair_id'] for r in queue}) != len(queue):
+        raise ValueError('Overlap queue requires unique pair IDs')
+    dropped = duplicate_exclusions(queue, queue)
+    pending = {r[k] for r in queue if r['decision'] in {'unreviewed', 'unresolved'}
+               for k in ('left_id', 'right_id')}
+    strata, sensitivity = [], []
+    for scenario, excluded, documented in [
+        ('all_core_policy_admitted', set(), False),
+        ('reviewed_duplicate_decisions', dropped, False),
+        ('exclude_unresolved_overlap_candidates', pending | dropped, False),
+        ('reported_context_only', dropped, True),
+        ('reported_context_exclude_overlap', pending | dropped, True),
+    ]:
+        records = summarize_strata(observations, excluded, documented)
+        strata.extend({**r, 'scenario': scenario} for r in records)
+        for policy in sorted(policies):
+            chosen = [r for r in observations if r['policy'] == policy and
+                      r['measurement_id'] not in excluded and
+                      (not documented or r['reported_context_complete'])]
+            sensitivity.append({'scenario': scenario, 'policy': policy, 'slots': len(chosen),
+                'distinct_results': len({r['source_result_id'] for r in chosen}),
+                'distinct_compounds': len({r['compound_id'] for r in chosen}),
+                'exact_slots': sum(r['qualifier'] == '=' for r in chosen),
+                'bounded_or_range_slots': sum(r['qualifier'] != '=' for r in chosen)})
+    return strata, sensitivity, dropped
+
+
 def run(ecotox, previous, identities, adoption, selection_path, reconciliation, output):
     ecotox, previous, identities, adoption, selection_path, reconciliation, output = [Path(p).resolve() for p in
         (ecotox, previous, identities, adoption, selection_path, reconciliation, output)]
@@ -158,21 +188,8 @@ def run(ecotox, previous, identities, adoption, selection_path, reconciliation, 
             'control_type_raw': test.get('control_type'),
             'reported_context_complete': not gaps, 'context_gaps': ';'.join(gaps)})
     queue = read_csv(reconciliation/'study_overlap_review.csv')
-    pending = {r[k] for r in queue if r['decision'] in {'unreviewed','unresolved'} for k in ('left_id','right_id')}
-    strata, sensitivity = [], []
-    for scenario, excluded, documented in [('all_core_policy_admitted',set(),False),
-        ('exclude_unresolved_overlap_candidates',pending,False), ('reported_context_only',set(),True),
-        ('reported_context_exclude_overlap',pending,True)]:
-        records = summarize_strata(observations, excluded, documented)
-        strata.extend({**r, 'scenario': scenario} for r in records)
-        for policy in sorted(admission['policy'].unique().to_list()):
-            chosen = [r for r in observations if r['policy'] == policy and r['measurement_id'] not in excluded and
-                      (not documented or r['reported_context_complete'])]
-            sensitivity.append({'scenario': scenario, 'policy': policy, 'slots': len(chosen),
-                'distinct_results': len({r['source_result_id'] for r in chosen}),
-                'distinct_compounds': len({r['compound_id'] for r in chosen}),
-                'exact_slots': sum(r['qualifier'] == '=' for r in chosen),
-                'bounded_or_range_slots': sum(r['qualifier'] != '=' for r in chosen)})
+    strata, sensitivity, dropped = overlap_scenarios(observations, queue, admission['policy'].unique().to_list())
+    aquatic_dropped = sorted(dropped & {r['measurement_id'] for r in observations})
     rats = [rat_review(r, by_native[r['source_result_id']]) for r in measures.filter(
         pl.col('species').str.starts_with('rattus ') & (pl.col('endpoint') == 'LD50')).to_dicts()]
     policy_rows = []
@@ -227,20 +244,21 @@ def run(ecotox, previous, identities, adoption, selection_path, reconciliation, 
 <p>{html.escape(counts)}. The 96/48-hour policy screen uses reported observation duration; exposure duration is a separate field and is often missing. These are ecological endpoints, separate from rat oral LD50. Each observation retains its source, qualifier and exposure context. Slots are not independent experiments.</p>
 <img src="aquatic_observations.svg" alt="Individual trout and Daphnia concentrations with qualifiers">
 <h2>Exposure and documentation</h2><img src="exposure_coverage.svg" alt="Measured and unmeasured exposure coverage">
-<p>Compound summaries stay within policy, measured/unmeasured analysis, concentration basis, formulation, exposure type, medium and exposure duration. Only exact observations enter a record median. Bounds remain separate. These strata do not harmonize all study conditions such as pH, temperature or organism age; record medians are descriptive, not pooled effect estimates. Different source result IDs are preserved; no duplicate-report decisions were approved.</p>
-<p>The reported exposure/control subset contains {sum(r['reported_context_complete_slots'] for r in policy_rows)} observation(s). None is a trout result; one is Daphnia. Reported context does not establish study quality, and missing exposure duration prevents treating the core-policy screen as fully verified continuous 96/48-hour exposure.</p>
-<p>Sensitivity scenarios exclude unresolved overlap candidates and/or require reported control type, exposure type and matching exposure/observation duration. Reported fields do not establish study quality. Empty subsets remain empty.</p>
+<p>Compound summaries stay within policy, measured/unmeasured analysis, concentration basis, formulation, exposure type, medium and exposure duration. Only exact observations enter a record median. Bounds remain separate. These strata do not harmonize all study conditions such as pH, temperature or organism age; record medians are descriptive, not pooled effect estimates. Source observations and the chart above preserve all admitted slots. Reviewed duplicate decisions exclude {len(aquatic_dropped)} aquatic slot(s) in separately named sensitivity summaries.</p>
+<p>The original reported exposure/control subset contains {sum(r['reported_context_complete_slots'] for r in policy_rows)} observation(s). Reported context does not establish study quality, and missing exposure duration prevents treating the core-policy screen as fully verified continuous 96/48-hour exposure.</p>
+<p>The all-core scenario preserves the original admission. All other sensitivity scenarios apply signed duplicate exclusions; conservative scenarios additionally exclude unresolved overlap candidates and/or require reported control type, exposure type and matching exposure/observation duration. Reported fields do not establish study quality. Empty subsets remain empty.</p>
 <h2>Rat oral comparison</h2><p>{len(rats)} rat LD50 records remain in a source-context review queue. Identity approval does not establish acute-study context or resolve body-weight/acid-equivalent unit semantics. No records are added to the historical 43 exact / 25 censored observations or 34 compound medians; 1,080/3,400 mg/kg cutoffs stay frozen.</p>
 <h2>Files</h2><ul>{links}</ul></body></html>'''
         (stage/'walkthrough.html').write_text(body)
         if hashes(inputs) != before:
             raise ValueError('Inputs changed during comparison')
         manifest = {'input_hashes':before, 'output_hashes':{str(output/Path(k).name):v for k,v in hashes(list(stage.iterdir())).items()},
-            'code_hashes':hashes([Path(__file__),HERE/'ecotox_approved.py']),
+            'code_hashes':hashes([Path(__file__),HERE/'ecotox_approved.py',HERE/'expansion_toxicity.py']),
             'lock_hashes':hashes([HERE/'uv.lock',HERE/'pyproject.toml']),
             'identity_approvals':manifests[identities]['approved_source_identities'],
             'policy_coverage':policy_rows,'rat_ld50_review_records':len(rats),
-            'new_rat_baseline_observations':0,'duplicate_observations_collapsed':0,
+            'new_rat_baseline_observations':0,'duplicate_observations_collapsed':len(aquatic_dropped),
+            'aquatic_duplicate_exclusions':aquatic_dropped,
             'scope':'Identity-approved ecological context comparisons; no endpoint pooling, inferred biological labels or new model fitting.'}
         (stage/'manifest.json').write_text(json.dumps(manifest,indent = 2,allow_nan = False)+'\n')
         if output.exists():

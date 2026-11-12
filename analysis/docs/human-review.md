@@ -182,8 +182,19 @@ Record-level exact medians stay within compound, policy, measured/unmeasured
 analysis, concentration basis, formulation, exposure type, medium and exposure
 duration. Bounds/ranges never become point values and are excluded from exact
 medians; repeated source result IDs are not created by joins and different IDs
-remain distinct. Sensitivities exclude unresolved overlap candidates and/or retain
-only the reported-context subset. No endpoint pooling or new activity labels/model
+remain distinct. `all_core_policy_admitted`, the observation export, coverage table
+and chart preserve original admissions. `reviewed_duplicate_decisions` applies
+signed `same_observation` exclusions from the reconciliation queue. All other
+sensitivities apply those exclusions too, and may additionally exclude unresolved
+overlap candidates and/or retain only the reported-context subset. A signed
+`different_observation` removes a pair from the pending set without dropping either
+observation. The comparison revalidates queue decisions and fails on unsigned
+same/different decisions, unapproved identity collapses or contradictory retention.
+The manifest lists aquatic excluded measurement IDs and their count; it does not
+claim records were removed from frozen source data. Rebuild reconciliation with
+`expansion_toxicity.py --decisions` to adopt review fields before this analysis;
+old queues do not contain decisions that were previously lost during export.
+No endpoint pooling or new activity labels/model
 fitting occurs. The 16 rat LD50 records are exported as a separate context-review
 queue; identity approval does not admit them to the frozen rat oral baseline.
 

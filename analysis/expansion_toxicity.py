@@ -133,6 +133,17 @@ def duplicate_exclusions(queue, decisions):
     return dropped
 
 
+def adopt_duplicate_decisions(queue, decisions):
+    """Validate decisions before copying signed review fields into the exported queue."""
+    if len({r['pair_id'] for r in queue}) != len(queue):
+        raise ValueError('Overlap queue requires unique pair IDs')
+    duplicate_exclusions(queue, decisions)
+    by_id = {r['pair_id']: r for r in decisions}
+    fields = ('decision', 'retain_id', 'reviewer', 'review_date', 'decision_reference')
+    return [{**row, **{key: by_id[row['pair_id']].get(key, '') for key in fields}}
+            if row['pair_id'] in by_id else dict(row) for row in queue]
+
+
 def scenario(rows, name, cutoffs):
     grouped = defaultdict(list)
     for row in rows:
@@ -165,6 +176,7 @@ def run(baseline, ecotox, crosswalk, output, decisions = None):
     candidates = pl.read_csv(crosswalk, infer_schema = False).fill_null('').to_dicts()
     queue = overlap_queue(evidence, native, measures, candidates)
     review = pl.read_csv(decisions, infer_schema = False).fill_null('').to_dicts() if decisions else []
+    queue = adopt_duplicate_decisions(queue, review)
     dropped = duplicate_exclusions(queue, review)
     resolved = {r['pair_id'] for r in review if r['decision'] in {'same_observation', 'different_observation'}}
     pending = {r[k] for r in queue if r['pair_id'] not in resolved for k in ('left_id', 'right_id')} - dropped

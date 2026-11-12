@@ -5,7 +5,13 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from expansion_toxicity import compatible_bins, duplicate_exclusions, publication, scenario
+from expansion_toxicity import (
+    adopt_duplicate_decisions,
+    compatible_bins,
+    duplicate_exclusions,
+    publication,
+    scenario,
+)
 
 
 @pytest.mark.parametrize('value,operator,expected', [
@@ -37,6 +43,20 @@ def test_only_signed_approved_source_duplicate_decisions_exclude():
 def test_publication_matching_never_uses_missing_titles_or_dois():
     assert publication('', '-') is None
     assert publication('https://doi.org/10.1000/Test.', '') == 'doi:10.1000/test'
+
+
+def test_queue_adoption_rejects_unknown_duplicate_pairs_and_conflicting_retention():
+    queue = [{'pair_id': 'a|b', 'left_id': 'a', 'right_id': 'b', 'identity_link_status': 'approved'},
+             {'pair_id': 'b|c', 'left_id': 'b', 'right_id': 'c', 'identity_link_status': 'approved'}]
+    def decision(pair_id, keep):
+        return {'pair_id': pair_id, 'decision': 'same_observation', 'retain_id': keep,
+                'reviewer': 'Fixture', 'review_date': '2026-11-12', 'decision_reference': 'Table'}
+    with pytest.raises(ValueError, match = 'Conflicting'):
+        adopt_duplicate_decisions(queue, [decision('a|b', 'a'), decision('b|c', 'b')])
+    with pytest.raises(ValueError, match = 'known unique'):
+        adopt_duplicate_decisions(queue, [decision('missing', 'a')])
+    with pytest.raises(ValueError, match = 'unique pair'):
+        adopt_duplicate_decisions([queue[0], queue[0]], [])
 
 
 def test_compound_medians_give_each_compound_one_tertile_vote():
