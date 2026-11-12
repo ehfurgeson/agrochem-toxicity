@@ -172,3 +172,63 @@ new structures, followed by publication-held-out checks. Relaxing scientific
 adoption made it possible to test this idea; it did not produce a transferable
 model. Binding characterization and supported natural-group toxicity rankings
 remain open research objectives.
+
+## Compatible flavonoid-series expansion
+
+A separate [primary study](https://doi.org/10.3390/ijms13055406) provides all
+27 named compounds across two species, three doses (1/10/100 µM), germination
+counts and radicle lengths at 120 hours: **324 observations**, not independent
+compounds. Tables 1/2 and methods 3.2/3.3/3.5 supply raw means, SDs, controls,
+significance symbols and three Petri dishes of ten seeds per determination.
+Catechol is among the tested compounds despite not being a flavonoid.
+
+The transcription preserves every row, including nonsignificant results.
+Inhibition is derived as `100 × (1 − treated mean / control mean)`; negative
+values retain stimulation. These ratios of rounded means have no reconstructed
+SE, CI or IC50. Source SDs are not SEs, and seeds are not treated as independent
+replicates. Water or 0.5% acetone vehicles are reported without compound-level
+assignment; the authors report no difference between vehicle and water controls.
+
+Twelve separate species × endpoint × dose policies use analyst-defined
+**≥50% inhibition** for high response, **≤20%** for low inhibition, and unknown
+for intermediate responses. These are retrospective experimental rules, without
+score-based threshold tuning. Stimulation counts as low inhibition for this
+narrow target; it does not establish biological inactivity. No assays are pooled.
+All 27 PubChem name queries return one record, with RDKit/full-InChIKey agreement.
+Source stereochemistry and sample mappings remain provisional AI decisions;
+all natural-origin labels remain unknown.
+
+At **100 µM**, each species independently has **2 high / 18 low / 7 intermediate**
+root-growth responses. The 20 labeled structures span two high-bearing and nine
+low-bearing Murcko groups. All four representations fail five-fold preflight;
+three more high compounds and three more high-bearing scaffold groups are needed
+for even the count minimum. Other policies have at most one high response.
+This adds useful low-response chemistry without establishing a fitted classifier.
+
+Six retrospectively selected parent/O-methylated pairs give 36 descriptive
+comparisons across species/doses. Constitutional O-demethylation checks pass while
+explicitly ignoring stereochemistry. Chrysin and pinocembrin dimethyl ethers show
+stronger mean inhibition than their parents in both species at 100 µM; the
+3-hydroxyflavone pair shows a small opposite difference in radish. The result is
+not a universal methylation effect or causal mechanism, and replicate-level data
+are unavailable for uncertainty of the differences. No efficacy or safety
+prediction follows.
+
+Two larger-library leads were recovered but not labeled: the
+[pollen screen](https://doi.org/10.1186/s12870-016-0875-4) reports 19 inhibitors
+and three stimulators as selected hits from 1,040 compounds, with secondary-assay
+time wording requiring reconciliation. Its omitted library members are not
+secondary-assay negatives. The [Prestwick study](https://doi.org/10.1016/j.isci.2025.112375)
+reports 1,519 compounds in a mutant-specific screen, but full datasets/code are
+available on request. An [18-metabolite Cuscuta study](https://doi.org/10.3390/agriculture12101746)
+remains an access-limited lead (403/429), without ingested labels.
+
+The ignored local root `experiments/compatible-assays-2026-11-12/` contains cached
+primary HTML, extraction and identity logs, `transcription-v1/`, verified
+`analysis-v2/`, `verification.json` and `SUMMARY.md`. Acquisition is separate from
+offline analysis. Run `verify.py` there through the locked analysis environment
+to check 324 source cells/ratios, 12 policies, 27 structures, 36 comparisons,
+six constitutional pairs and 136 hashes. The SVG/PNG figure was rendered and
+inspected. The incomplete `analysis-v1/` is retained with its exact source after
+a plotting failure and is superseded. Production code and frozen evidence were
+unchanged; no analysis/pipeline suite was rerun for this evidence-only addition.

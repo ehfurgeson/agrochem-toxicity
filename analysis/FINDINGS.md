@@ -765,3 +765,22 @@ curation and figure manifests verify, and the chemical-form comparison was
 rendered and inspected. **299 analysis tests and Ruff pass**. Pipeline code/tests
 were unchanged/not rerun. Original isolation evidence, density/ligand quality,
 affinity measurements and independent prediction remain unfinished research.
+
+## Compatible-assay low-response expansion — 2026-11-12
+
+The [experimental checkpoint](docs/experimental-expansion-2026-11-12.md#compatible-flavonoid-series-expansion)
+adds 324 source-linked observations for 27 compounds in a complete two-species,
+three-dose germination/root-growth series. Twelve retrospective assay policies
+remain separate. Each 100 µM root-growth policy has 2 high, 18 low-inhibition and
+7 intermediate responses; the labeled structures span two high-bearing and nine
+low-bearing scaffold groups. This recovers broader low-response chemistry, but
+all representations fail five-fold support and no model was fitted.
+
+Six constitutional parent/O-methylated pairs give descriptive comparisons of
+rounded group means, with source SDs preserved and no inferred uncertainty or
+causation. All 27 unique PubChem name mappings remain provisional; no natural
+occurrence or accepted activity labels were added. Local reproduction, figures,
+source checks and 136 verified hashes are in
+`experiments/compatible-assays-2026-11-12/`; use the complete `analysis-v2/`.
+Two recovered large-library papers remain leads rather than negative training
+sets because selection, endpoint and data-access limitations are unresolved.

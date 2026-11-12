@@ -265,3 +265,15 @@ a rendered chemical-form comparison and limitations. Both directories are ignore
 The pilot keeps tentoxin's exact bound form distinct from cornexistin's bound
 diacid; it does not substitute a cofactor, infer affinities, map weed orthologs or
 train a binding model. The preliminary non-final catalog remains preserved.
+
+### Experimental compatible-assay expansion — 2026-11-12
+
+See the [focused checkpoint](../analysis/docs/experimental-expansion-2026-11-12.md#compatible-flavonoid-series-expansion).
+The ignored local `experiments/compatible-assays-2026-11-12/transcription-v1/`
+holds 324 observations for 27 compounds across two species, three doses and two
+endpoints. `analysis-v2/` contains provisional structures, two unsupported
+100 µM root-growth preflights, six parent/O-methylated pairs across 36 conditions,
+descriptors, SVG/PNG figures and hashed manifests. `verification.json` records
+source-cell, policy, constitutional-identity and 136 hash checks. The incomplete
+`analysis-v1/` is superseded. These are experimental evidence and descriptive
+results, with no new fitted model, reviewed labels or safety conclusion.
