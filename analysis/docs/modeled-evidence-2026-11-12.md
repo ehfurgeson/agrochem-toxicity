@@ -163,3 +163,35 @@ is preserved beside it. Scientific plots were rendered and visually inspected;
 residuals use separate panels/scales so cohort-size differences remain readable.
 These checks verify computation and provenance, not human scientific review or
 independent biological validity.
+
+## Same-target OOB exploration and local notebook
+
+The follow-up `separate-evidence-multiclass-oob-2026-11-12-v1/` bundle fits two
+additional full-cohort diagnostic forests on the same three LD50 classes and fixed
+profile as the primary held-out classifiers. It retains ten per-feature OOB
+permutation repeats, probabilities/vote counts and exact source/code hashes.
+Whole-cohort OOB macro-F1 is **0.484 A / 0.729 B**; the original scaffold-held-out
+forest macro-F1 remains **0.430 / 0.616**. These are different evaluation regimes,
+not improvements in the held-out models or independent validation of B.
+
+For three-class A, the largest mean OOB macro-F1 drops are TPSA 0.0310
+(repeat SD 0.0042), fraction sp3 0.0260 (0.0056), and rotatable bonds 0.0184
+(0.0033). For B they are TPSA 0.1600 (0.0008), rotatable bonds 0.1107
+(0.0010), and molecular weight 0.0801 (0.0011). The original binary OOB results
+above remain preserved. Neither set supplies a p-value: repeat SD measures
+permutation stability, and correlated features can share importance.
+
+The gitignored local `notes/notebooks/evidence_experiments.py` explores saved
+model results with native Markdown cells, visible calculation cells, A/B and
+class controls, F1-first scores, standardized logistic coefficient means/fold SDs,
+and same-target forest OOB importance. It also retains assay-policy counts,
+pooled-activity coefficients/fingerprint importance, failed new-paper transfer,
+and the two binding cases. It does not refit on UI changes or recast unknown
+activity as inactivity. `notes/notebooks/evidence_experiments.html` is a static
+reading copy; use live marimo for Python-backed controls.
+
+The notebook's full-key biological join gives A: **1 reviewed K1998-active
+natural, 0 reviewed K1998-low-response naturals, 5 natural activity-unknown,
+28 herbicide comparators and 4,200 other/unclassified**. B has **3, 0, 4, 29
+and 43,092**, respectively. These provisional exact-key cohort intersections are
+separate from the earlier selection-group counts and do not infer new labels.

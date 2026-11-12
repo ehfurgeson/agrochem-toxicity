@@ -849,3 +849,17 @@ CATMoS scale interpretation, original-study/form provenance, publication/provide
 holdouts, qualified external plant-activity models and further source collection
 remain unresolved. The checkpoint lists canonical bundles, exact verification
 and the next-source backlog; all scientific assets remain local and ignored.
+
+
+## Same-target multiclass OOB exploration — 2026-11-12
+
+The frozen A/B cohorts (4,234 experimental / 43,128 external CATMoS estimates)
+now have additional full-cohort forest diagnostics for the primary three-class
+LD50 target. OOB macro-F1 is 0.484 / 0.729; the scaffold-held-out forest
+macro-F1 remains 0.430 / 0.616. Ten within-tree OOB permutation repeats place
+TPSA first in both forests. Repeat SD describes stability, not significance;
+B measures reproduction of stored teacher estimates rather than measured toxicity.
+See the [checkpoint](docs/modeled-evidence-2026-11-12.md#same-target-oob-exploration-and-local-notebook)
+for feature drops, exact biological group intersections, provenance and the local
+experimental notebook. Earlier binary OOB and frozen validation results remain
+preserved.

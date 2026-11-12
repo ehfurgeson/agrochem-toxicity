@@ -201,3 +201,29 @@ log(mg/kg), while current executable code exponentiates its internal prediction
 before export. Do not apply this SDF scale interpretation to a new OPERA executable
 CSV solely because it repeats the column name. Preserve this as an explicit
 provisional normalization boundary, alongside TEST API and held Zenodo scale gaps.
+
+## Same-target forest OOB exploration
+
+The primary three-class LD50 models already have held-out macro-F1, logistic
+class/fold weights and per-class metrics. `evidence_oob.py` adds a separate
+whole-cohort forest diagnostic with the **same three-class target and fixed forest
+profile**: 200 trees, leaf size 5, balanced class weights, seed 20261112. Ten
+fixed-seed repeats shuffle each feature only within each tree's unsampled rows;
+aggregate their changed class-probability votes and measure the macro-F1 drop.
+Every row requires OOB votes. Constant/unused features have zero change.
+
+```bash
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline python analysis/evidence_oob.py \
+  --release analysis/outputs/separate-evidence-2026-11-12-v2 \
+  --models analysis/outputs/separate-evidence-models-2026-11-12-v3 \
+  --output analysis/outputs/separate-evidence-multiclass-oob-NEW_RUN
+```
+
+This fits additional full-cohort diagnostic forests, without changing frozen
+outer-fold predictions, choosing hyperparameters or combining A/B. Outputs retain
+OOB class probabilities, votes, per-repeat macro-F1 drops, mean/SD importance,
+profile, source/code/runtime hashes and class support. Larger positive drops
+indicate greater reliance by that forest. Negative drops remain visible. Repeat
+SD is stability, not a confidence interval or p-value: no formal significance
+null test is performed. OOB F1 does not replace scaffold-held-out F1. A/B outcomes
+and interpretation remain distinct; B measures teacher reproduction.

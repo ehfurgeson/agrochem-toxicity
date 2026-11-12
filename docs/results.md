@@ -331,3 +331,11 @@ carry teacher-training tags; agreement is not independent validation. Archive
 CATMoS scale interpretation is provisional and must not be reused for fresh CLI
 exports. C is deferred. No historical rat labels, human approvals, source exports
 or previous manifests changed. All scientific data remain ignored/local.
+
+The follow-up `analysis/outputs/separate-evidence-multiclass-oob-2026-11-12-v1/`
+adds **same-three-class** forest OOB macro-F1 permutation diagnostics with ten
+repeats and class-probability/vote records. It does not replace the frozen outer
+splits or binary OOB sensitivity. The gitignored local experimental Marimo
+notebook at `notes/notebooks/evidence_experiments.py` begins with Track 1/2
+compound/group counts, then explores F1, logistic coefficients, forest importance
+and publication-transfer failure. See the checkpoint for its scientific scope.

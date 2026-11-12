@@ -177,3 +177,16 @@ See [Nested structural regularization experiments](docs/diagnostics-review.md#ne
 Separate source-first experimental and external-model evidence uses the
 [A/B collection and evaluation protocol](docs/modeled-evidence.md). This workflow
 keeps provisional bulk identities and teacher estimates apart from accepted labels.
+
+For a local experimental reading/exploration notebook (when the ignored scientific
+bundles and notebook are available):
+
+```bash
+uv run --project analysis --locked --offline marimo edit notes/notebooks/evidence_experiments.py
+```
+
+The notebook starts with compound counts for both tracks, then uses F1-first
+scores, class-specific logistic weights and forest OOB permutation importance.
+It distinguishes stability from statistical significance. The maintained
+[same-target OOB command](docs/modeled-evidence.md#same-target-forest-oob-exploration)
+rebuilds the additional diagnostic bundle; the notebook itself stays untracked.
