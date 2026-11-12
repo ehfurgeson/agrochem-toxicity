@@ -151,3 +151,25 @@ The batch writes fresh raw EPA cache envelopes, candidates/crosswalk, separate
 B TEST tables, source-code snapshots and hashes. It refuses an existing output
 root. This is retrieval of existing provider predictions, not novel-structure
 inference or a change to the project's original approved identities.
+
+## Evaluate frozen pathways separately
+
+```bash
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline python analysis/evidence_models.py \
+  --release analysis/outputs/separate-evidence-NEW_RUN \
+  --output analysis/outputs/separate-evidence-models-NEW_RUN
+```
+
+Evaluation verifies every frozen output hash and refuses an existing destination.
+It writes per-fold/pooled metrics, actual train/test membership, all held-out
+predictions, standardized class/fold logistic weights, source/runtime/code
+manifests, static figures and a standalone offline `walkthrough.html`. The
+whole-cohort OOB diagnostic uses the existing binary API on low-LD50 versus the
+other bins, with three repeats and the fixed seed; unsupported binary support
+is explicit. It is separate from the primary three-class held-out metrics.
+Code snapshots make frozen runs recoverable when maintained scripts evolve.
+
+A/B agreement joins exact full keys. Membership `Tr` identifies known
+teacher-training compound overlap, while `Tst`/unknown do not establish an
+independent study or independence from a later model version. The workflow
+writes a defer decision for C when the necessary independent evidence is absent.
