@@ -149,3 +149,55 @@ but does not relax species, endpoint, effect, duration, medium, formulation,
 concentration-basis, analysis-method or unit requirements. Source result/slot IDs
 remain unchanged. Duplicate-study decisions and activity labels are independent.
 All new products remain local; historical candidates and frozen bundles persist.
+
+## Identity-approved ecological comparisons
+
+```bash
+uv run --project analysis --locked python analysis/ecotox_comparison.py \
+  --ecotox <approved-selected-results> --previous <original-candidate-selected-results> \
+  --identities <approved-identity-bundle> --adoption <human-biological-adoption-bundle> \
+  --selection <selection-structural_features.parquet> \
+  --reconciliation <approved-expansion-toxicity-bundle> --output <new-directory>
+```
+
+Rerun `expansion_toxicity.py` with the approved selected bundle/crosswalk before
+this synthesis to refresh overlap-link status and canonical admission summaries.
+Identity approval does not approve any same-observation duplicate decisions.
+
+The comparison requires identical native results and identical scientific
+measurement fields before/after approval; only `compound_id` and `identity_status`
+may change. Result and slot identifiers must remain unique. Every attached
+canonical ID must match the approved source crosswalk. It exports individual
+admitted observations with result/test/reference IDs, source locators, qualifiers,
+exposure data, control fields and documentation gaps.
+
+**Duration distinction:** the existing core policies use 96-/48-hour *observation*
+duration. Exposure duration is separate and often missing. The additional reported-
+context subset requires reported exposure type/control type and exposure duration
+matching observation duration. It is a documentation check, not proof of study
+quality. Empty strata remain empty. pH, temperature, age and other study conditions
+are not fully harmonized by these strata.
+
+Record-level exact medians stay within compound, policy, measured/unmeasured
+analysis, concentration basis, formulation, exposure type, medium and exposure
+duration. Bounds/ranges never become point values and are excluded from exact
+medians; repeated source result IDs are not created by joins and different IDs
+remain distinct. Sensitivities exclude unresolved overlap candidates and/or retain
+only the reported-context subset. No endpoint pooling or new activity labels/model
+fitting occurs. The 16 rat LD50 records are exported as a separate context-review
+queue; identity approval does not admit them to the frozen rat oral baseline.
+
+Current local bundles are `ecotox-identities-approved-2026-11-11`,
+`ecotox-selected-approved-2026-11-11`,
+`ecotox-approved-reconciliation-2026-11-11` and
+`ecotox-approved-comparison-2026-11-11-verified`. All original source/label/result
+bundles remain intact. The new native CSV/Parquet and dictionary files have the
+same bytes as the original exports; verified identical immutable copies share
+filesystem storage to avoid duplicating roughly 770 MB. All paths and manifest
+hashes remain unchanged by that storage deduplication.
+
+All 104 source mappings are approved, but only 103 have result records.
+Acacetin (`ECOTOX:chemical:480444` / `PUBCHEM:5280442`) has zero results in the
+frozen snapshot and remains an assessed zero in source coverage. The reconciliation
+manifest’s `approved_ecotox_identities` counts observed canonical IDs (103), not
+the full approved crosswalk (104). Zero coverage supplies no safety/activity label.

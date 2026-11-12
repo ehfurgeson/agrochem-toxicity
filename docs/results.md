@@ -185,3 +185,27 @@ No source workbook or frozen prior result was overwritten. Activity-specific
 classifiers remain unsupported by within-policy scaffold/class diversity; new
 cohort models do not predict biological activity, safety or origin as a universal
 property. The presentation notebook and HTML remain local under ignored `notes/`.
+
+## Identity-approved ECOTOX comparisons — 2026-11-11
+
+See [identity approval and context-comparison contracts](../analysis/docs/human-review.md#explicit-ecotox-identity-approval)
+and [dated findings](../analysis/FINDINGS.md#explicit-ecotox-identity-approval-and-comparisons--2026-11-11).
+
+| Local bundle under `analysis/outputs/` | Contents |
+|---|---|
+| `ecotox-identities-approved-2026-11-11/` | Snapshot-bound user approval declaration, 104 approved mapping pairs, original-status ledger, preserved cohort |
+| `ecotox-selected-approved-2026-11-11/` | Reimported 79,171 native results / 79,302 slots with approved canonical IDs; unchanged scientific source fields and policies |
+| `ecotox-approved-reconciliation-2026-11-11/` | Refreshed canonical admission and overlap status; unchanged rat baseline; no duplicate decisions |
+| `ecotox-approved-comparison-2026-11-11-verified/` | `walkthrough.html`, 41 core-policy ecological observations, compound/context summaries, exposure/documentation sensitivities, source row accounting, 16-record rat LD50 review queue and figures |
+
+The core duration fields are observation times, distinct from exposure duration.
+The reported exposure/control subset contains zero trout and one Daphnia record.
+Ecological concentrations remain separate from rat oral LD50; identity approval
+supplies no new activity labels, same-study adjudications or universal safety claim.
+The local presentation notebook and HTML remain ignored and uncommitted.
+
+All 104 source mappings are approved, but only 103 have result records.
+Acacetin (`ECOTOX:chemical:480444` / `PUBCHEM:5280442`) has zero results in the
+frozen snapshot and remains an assessed zero in source coverage. The reconciliation
+manifest’s `approved_ecotox_identities` counts observed canonical IDs (103), not
+the full approved crosswalk (104). Zero coverage supplies no safety/activity label.

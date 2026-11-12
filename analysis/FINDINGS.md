@@ -592,3 +592,75 @@ synthesis output hashes match; model scores are independently recomputed from
 held-out predictions. The source workbook hash and original hold bytes are
 unchanged. Final descriptor/model/LD50 figures were rendered and visually
 inspected. No pipeline implementation changed, so its full suite was not rerun.
+
+## Explicit ECOTOX identity approval and comparisons — 2026-11-11
+
+The user explicitly confirmed human review and approval of **all 104 frozen
+ECOTOX source-to-canonical mappings**. The [identity-adoption workflow](docs/human-review.md#explicit-ecotox-identity-approval)
+binds that assertion to the frozen source snapshot and exact mapping pairs,
+checks canonical SMILES/key consistency, and preserves the original candidate
+crosswalk. A whole-form salt mapping remains usable for evidence attachment even
+when its multicomponent structure is excluded from structural models; no parent
+conversion or biological-label inference occurs.
+
+The full selected-cohort reimport reproduces **49,760 tests, 79,171 native results
+and 79,302 concentration slots**. All scientific native/measurement fields are
+identical; only canonical identity attachment/status changes. All 104 mappings
+are approved. Normalization remains 3,267 complete / 76,035 review slots; identity
+approval does not repair unsupported endpoints, codes, units or numeric values.
+
+Core policy admission now attaches canonical IDs to **28 trout mortality LC50
+records across seven compounds** and **13 Daphnia immobilization EC50 records
+across 11 compounds**. There are 39 exact values and two lower bounds. Each slot
+is a distinct native result and test within its policy; publication/study
+independence is not established. Trout exposure analysis is six measured / 22
+unmeasured; Daphnia is one measured / 12 unmeasured, all active-ingredient basis.
+Different formulation, exposure type, medium and exposure duration remain strata.
+
+**Observation duration is not automatically exposure duration.** The core screens
+use reported observation times of 96/48 hours. The reported-context sensitivity
+requires exposure type, a reported control type and equal exposure/observation
+duration. It retains **zero trout and one Daphnia record**. Reported fields do not
+establish study quality. Missing actual exposure-duration metadata limits claims
+of fully harmonized continuous 96-/48-hour exposures, and pH/temperature/age can
+still vary. Source-record medians remain descriptive rather than pooled effects.
+
+Approved natural-occurrence overlaps include six juglone trout records (active
+under K1998), one eugenol trout record (activity unknown under K1998), and benzoic
+acid/salicylic acid Daphnia records (activity unknown). All nine are unmeasured-
+concentration records and fail the additional exposure/control documentation
+subset. None establishes a biological-group safety ranking. The two censored
+Daphnia results remain bounds, not point estimates or substituted medians.
+
+The updated cross-source queue still contains **18,992 candidate pairs**; identity
+link status is now approved where relevant, but no same-observation decisions were
+supplied and no results were collapsed. Excluding unresolved overlap candidates
+does not remove any of the 41 admitted aquatic observations. The 16 ECOTOX rat
+LD50 records retain explicit context-review reasons, including dietary routes,
+unsupported body-weight/acid-equivalent units and absence of an explicit acute
+test type. No title-only acute inference is made. The historical **43 exact /
+25 censored observations, 34 compound medians and 1,080/3,400 mg/kg cutoffs remain
+unchanged**. Plant-activity training labels/features are unchanged; no new
+classifier was fitted for this identity-only update.
+
+The new standalone reading artifact is
+`analysis/outputs/ecotox-approved-comparison-2026-11-11-verified/walkthrough.html`.
+The ignored marimo notebook/HTML now open with the identity-approved coverage,
+individual aquatic values, exposure/context sensitivities, row accounting and rat
+review queue. Older candidate-only status is explicitly historical. A temporary
+disk-space failure was resolved by sharing verified byte-identical native export
+storage; both old/new file paths, scientific bytes and hashes are preserved.
+
+All 104 source mappings are approved, but only 103 have result records.
+Acacetin (`ECOTOX:chemical:480444` / `PUBCHEM:5280442`) has zero results in the
+frozen snapshot and remains an assessed zero in source coverage. The reconciliation
+manifest’s `approved_ecotox_identities` counts observed canonical IDs (103), not
+the full approved crosswalk (104). Zero coverage supplies no safety/activity label.
+
+Verification: **248 analysis tests and 1,057 pipeline tests pass**; analysis and
+notebook Ruff checks pass. All **74 marimo cells** execute and the HTML export
+contains the current coverage/context distinctions. All 31 outputs across the
+four new identity/import/reconciliation/comparison bundles match their manifests.
+Native/result and measurement-field equality, canonical attachment, zero-hit
+coverage, original source hashes, links and native Markdown cells are checked.
+The final aquatic and exposure figures were rendered and visually inspected.
