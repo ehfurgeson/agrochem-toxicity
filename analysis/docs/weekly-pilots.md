@@ -236,3 +236,12 @@ formulation and source stereochemistry/analytical confirmation remain independen
 review questions. The final source cache explicitly includes the original 2020
 and 2024 efficacy PDFs as well as the recovered 1998 source and occurrence leads;
 its acquisition resource is preserved separately from later annotations.
+
+## Primary rat-source review follow-up
+
+The [2026-11-12 source review](rat-source-review-2026-11-12.md) resolves two
+pending result-cell mappings and adopts four experimental different-observation
+decisions in a new reconciliation run. It keeps material and acid-equivalent
+doses separate, flags native dietary metadata and two other source conversion
+discrepancies, and retains the original 43 exact/25 censored baseline. Relaxed
+mixed-basis sensitivities do not establish harmonized new admissions or ranks.

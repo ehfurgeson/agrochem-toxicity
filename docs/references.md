@@ -29,3 +29,15 @@ adds a separate audited route through primary papers and RCSB deposited
 complexes. It preserves exact bound forms, protein construct/organism metadata
 and source uncertainty; it does not alter the original target-table exports or
 fill their unknown affinities/orthologs.
+
+## Source-linked rat toxicity review
+
+[Gorzinski et al., 1987](https://doi.org/10.1016/0272-0590(87)90025-X),
+*Acute, Pharmacokinetic, and Subchronic Toxicological Studies of
+2,4-Dichlorophenoxyacetic Acid*, *Fundamental and Applied Toxicology* 9:423–435,
+is ECOTOX reference 93388. A scanned primary-paper copy was retrieved from an
+accessible third-party mirror and visually checked for the
+[experimental source-review checkpoint](../analysis/docs/rat-source-review-2026-11-12.md).
+The checkpoint preserves material-tested versus acid-equivalent doses, acute
+versus subchronic experiments, two displayed conversion discrepancies and
+provisional review status. Native source exports are unchanged.

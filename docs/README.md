@@ -11,6 +11,7 @@ their test counts and results are historical observations.
 | Research analyst / presenter | [Analysis quickstart](../analysis/README.md), [cached analysis](../analysis/docs/cached-analysis.md) |
 | Structure analyst | [Screening and labels](../analysis/docs/structural-screening.md), [stress/ablations/review](../analysis/docs/diagnostics-review.md) |
 | Protein-interaction analyst | [Experimental structural-evidence pilot](../analysis/docs/binding-evidence.md): exact ligand/form and deposited protein checks; no affinity inference |
+| Toxicity source reviewer | [Experimental rat-source checkpoint](../analysis/docs/rat-source-review-2026-11-12.md): primary result mapping, dose basis, overlap decisions and unresolved source contradictions |
 | Human label reviewer | [Researcher label guide](../analysis/docs/label_review_guide.md) |
 | Data custodian | [Data conventions and bootstrap](data.md), [source catalog](references.md), [frozen results](results.md) |
 

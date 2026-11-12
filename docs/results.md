@@ -289,3 +289,16 @@ unstable predictions. Concrete protocol, extended inputs and verification are in
 `experiments/compatible-assays-2026-11-12/`; 24 reports, 558 predictions and 94
 hashes verify. Assay targets remain incompatible; this is exploratory transfer,
 without a selected model or safety inference.
+
+### Experimental rat-source review — 2026-11-12
+
+See the [source-review checkpoint](../analysis/docs/rat-source-review-2026-11-12.md).
+`experiments/rat-source-review-2026-11-12/` contains cached primary PDF, rendered
+pages, 14 material/sex table cells, two provisional acid-case eligibility records,
+a conversion-discrepancy audit and separate mixed-basis arithmetic sensitivities.
+`analysis/outputs/rat-source-reconciliation-2026-11-12/` adopts four experimental
+`different_observation` decisions without changing historical LD50 admissions.
+The source review flags two other ester conversions without correcting reported
+values. Internal verification covers the source/decision/scenario products and
+45 hashes. These ignored local bundles preserve dose basis, native contradictions
+and AI review status; no harmonized new natural-product comparison is established.

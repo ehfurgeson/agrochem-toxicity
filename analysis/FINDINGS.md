@@ -803,3 +803,29 @@ remain unchanged apart from the extended common experimental policy name.
 publication holdouts. Local verification recomputes 24 reports from 558
 predictions and checks split membership plus 94 hashes. This provides another
 explicit failed transfer experiment, without candidate scoring or a safety claim.
+
+## Primary rat-source review and dose-basis sensitivity — 2026-11-12
+
+The [source-review checkpoint](docs/rat-source-review-2026-11-12.md) maps two
+pending 2,4-D records to male/female single-dose oral results in primary Table 1.
+The source reports acid-equivalent and material-tested doses separately. Native
+dietary metadata conflict with the acute methods; explicit gavage/capsule
+technique remains unresolved. The two source-reported acid-equivalent cases are
+provisionally eligible only under a separate AI experimental single-dose oral
+policy, with zero historical admissions.
+
+Four priority pairs are experimentally adjudicated `different_observation`:
+EPA counterparts are 91-day dietary LOELs rather than acute LD50s. The existing
+importer adopts all four in the new reconciliation queue. Full-table arithmetic
+also flags two other female ester conversions inconsistent with the displayed
+formula; reinspection confirms transcription, and printed values stay unchanged.
+
+Relaxed mixed-basis arithmetic shifts the 2,4-D median from 375 to 607 mg/kg by
+record pooling, or 520.75 after first aggregating the new paper's two sexes.
+Unknown historical dose basis/lineage prevents a harmonized comparison. All
+34 exact-median bins and 1,080/3,400 mg/kg cutoffs remain unchanged; 25 bounds are
+preserved. Verification checks 14 table cells, two flags, two case mappings,
+four adopted decisions, three scenarios and 45 hashes. Separate elapsed-week
+support preserves native two-week times without implying acute exposure;
+1,076 pipeline tests, 299 analysis tests and pipeline Ruff pass. Frozen evidence
+and biological labels remain unchanged; no model or safer candidate is produced.
