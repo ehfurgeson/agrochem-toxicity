@@ -45,7 +45,8 @@ C_GRID = (.01, .1, 1.0, 10.0, 100.0)
 
 
 def _cohort(rows, target):
-    if target not in {"selection_target", "activity_target", "origin_target"}:
+    if target not in {"selection_target", "activity_target", "origin_target",
+                      "provenance_comparator_target"}:
         raise ValueError("Unsupported target")
     ids = [r.get("compound_id") for r in rows]
     if any(not isinstance(i, str) or not i.strip() for i in ids) or len(set(ids)) != len(ids):
@@ -55,6 +56,11 @@ def _cohort(rows, target):
         label = row.get(target)
         if label is not None and (type(label) is not int or label not in (0, 1)):
             raise ValueError("Targets must be binary integers or null")
+        if target == "provenance_comparator_target" and label is not None:
+            expected_group = {0: "reviewed_natural_occurrence",
+                              1: "documented_commercial_herbicide_comparator"}[label]
+            if row.get("contrast_group") != expected_group:
+                raise ValueError("Provenance comparator target/group disagreement")
         if label is None or not eligible(row, "formula"):
             continue
         identity = row.get("canonical_structure")

@@ -179,7 +179,11 @@ def run(features, output, target = 'selection_target', permutation_repeats = 10,
                     'versions': {n: version(n) for n in ('rdkit', 'numpy', 'scikit-learn', 'polars')},
                     'profiles': list(PROFILES), 'reports': result['reports'],
                     'forest': {'n_estimators': 500, 'min_samples_leaf': 2, 'max_features': 'sqrt'},
-                    'scope': 'Exploratory selection diagnostics; no toxicity/activity labels inferred.'}
+                    'scope': 'Exploratory cohort diagnostics; no toxicity/activity labels inferred.',
+                    'class_meanings': ({'0': 'reviewed natural-occurrence cohort',
+                                        '1': 'documented commercial-herbicide comparator cohort'}
+                                       if target == 'provenance_comparator_target' else
+                                       {'0': 'target=0', '1': 'target=1'})}
     (output / 'manifest.json').write_text(json.dumps(manifest, indent = 2, allow_nan = False) + '\n')
     return manifest
 

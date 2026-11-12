@@ -83,3 +83,38 @@ OOB repeat SD is not statistical significance or scaffold validation.
 The local `notes/notebooks/presentation_essentials.py` learning notebook remains
 ignored and uncommitted. New dated findings belong in `analysis/FINDINGS.md` and
 the [result inventory](../../docs/results.md); historical findings remain intact.
+
+## Biological descriptors and fixed-cutoff EPA comparison
+
+```bash
+uv run --project analysis --locked python analysis/reviewed_progress.py \
+  --adoption <adoption-directory> --models <reviewed-cohort-model-directory> \
+  --baseline <frozen-weekly-toxicity-directory> \
+  --selection <frozen-selection-structural_features.parquet> --output <new-directory>
+```
+
+This offline synthesis verifies the upstream manifests, model target, common
+held-out cohort/folds, scaffold separation and recomputed scores. Natural activity
+is interpreted under K1998 only; other policies remain separate. It compares
+individual descriptor values and per-group medians/IQRs for natural active,
+natural activity-unknown, explicit empty natural low-response and selected-herbicide
+comparator groups. Exact full-key overlaps are excluded from the comparator and
+listed. Unsupported/missing values retain their own descriptor denominators.
+
+The EPA baseline is reannotated by exact structural identity. Its observations,
+compound medians, censored-only coverage and frozen 1,080/3,400 mg/kg bins are
+unchanged. Original groups remain in companion columns. No ECOTOX candidate
+identity or duplicate-study decision is inferred from blanket review approval.
+The output provides group tables, descriptor and LD50 figures, verified model
+metrics and a standalone `walkthrough.html`; publication uses a fresh staged
+output directory and preserves all scientific inputs.
+
+The current local bundles are `human-review-adopted-2026-11-11-final`,
+`reviewed-cohort-models-2026-11-11-final` and
+`human-reviewed-progress-2026-11-11-complete` under `analysis/outputs/`.
+The source workbook hash is recorded independently of historical manifests.
+All 19 occurrence decisions and 80 policy-specific activity decisions are adopted
+under the user's human-review declaration; specific unresolved outcomes prevail.
+The new 30-compound cohort task is explicitly supported by the matched model
+workflow, which rejects disagreement between its target and declared contrast
+group. Historical targets and their existing safeguards are unchanged.

@@ -514,3 +514,81 @@ The local final reading artifact is
 five upstream input/output manifests and links the editable review worksheets.
 Source availability gaps and scientific approvals are outstanding research work,
 not pipeline zeros, safe/unsafe assignments or permission to train on proposals.
+
+## Human review adoption and new cohort models — 2026-11-11
+
+The user supplied a human-reviewed second-pass workbook and explicitly approved
+remaining supported prior proposals. The [adoption workflow](docs/human-review.md)
+records that human-review assertion separately from the workbook's historical
+AI-only wording. Specific second-pass decisions override the original proposals.
+Original files, historical labels/results and the Li 7b hold remain unchanged.
+
+- **Adopted evidence:** 19 natural-occurrence labels (15 second-pass compounds and
+  four earlier ophiobolins), plus 80 bounded activity decisions under four separate
+  policies. K1998 has 5 active/0 low-response; Okamoto 1991 4/0; Li 2006 11/10;
+  He 2011 29/21. The latter three are adopted under the user's assertion of source
+  review, with original review flags retained in the ledger. Three explicit Li
+  identity gaps remain excluded: 7b constitutional isomer, unreadable 7w and
+  unresolved comparator geometry. Manufacturing provenance is not converted to
+  a canonical synthetic-origin label. Unknown outcomes remain unknown.
+- **Revised evidence interpretation:** the second-pass workbook contains 119
+  study/treatment observations. It withdraws formulation-only ingredient activity
+  and field low-response labels; LSD non-significance does not establish
+  equivalence. Sarmentine remains unknown due to dose/formulation ambiguity.
+  Five 1998 classifications reproduce the authors' two-species very-active reagent
+  category at 1 mM (lettuce day six, millet day four), not a general quantitative
+  efficacy estimate. Walker 2003 is retracted and excluded; independent Farag 2022
+  evidence supports trans-cinnamic-acid occurrence. Independent sources also
+  replace the anomalous salicylic-acid isolation citation and support free
+  pelargonic-acid occurrence.
+- **Activity model checks:** no activity estimator is fitted. Li's 21 accepted
+  examples occupy three active-bearing/two low-response-bearing scaffolds; He
+  has only two scaffolds in each class. K1998 and Okamoto lack a low-response
+  class. All four representations retain explicit class/scaffold insufficiency
+  and null scores under each policy; no incompatible assays are pooled.
+- **New structural models:** a distinct 30-compound purposive cohort contrast uses
+  19 approved natural-occurrence examples (seven scaffold groups) versus 11
+  documented commercial-herbicide manufacturing comparators (six scaffold groups).
+  Target 1 is commercial comparator membership, not activity or absence of natural
+  occurrence. Eight fixed profiles share all 30 structures and five scaffold folds.
+  Raw/PCA formula F1 is **0.8421**, Morgan logistic **0.6667**, forest **0.6000**,
+  and halogen-only/presence **0.9000**. Formula AUROC is 1.0, with three false
+  negatives at the fixed 0.5 threshold; perfect ranking is not calibration or
+  prospective validation. These scores cannot be interpreted as changes in the
+  historical 171-compound task's performance.
+- **Interpretation:** new raw-formula mean coefficients include distinct-element
+  count +0.9123, chlorine count +0.8404 and nitrogen count +0.5141 on the fold-local
+  standardized scale. They are correlated-feature associations, not causal
+  molecular modifications. The separate full-cohort forest OOB F1 is **0.9000**
+  with at least **111** OOB votes per compound and 10-repeat permutation summaries
+  for all 2,048 bits. The gap from scaffold-held-out F1 illustrates the weaker
+  structural separation of OOB evaluation. Repeat SD is not statistical significance.
+- **Biological description:** five approved K1998 natural active compounds span
+  three scaffolds, with median MW **150.177 g/mol**, calculated logP **1.7038** and
+  TPSA **37.3 Å²**. The 58 supported unique selected-herbicide comparators have
+  corresponding medians **279.1135**, **2.90424**, **62.73**. Fourteen other approved
+  natural compounds remain activity-unknown under K1998. The natural low-response
+  group is explicitly empty; these are descriptive samples, not a validated
+  three-class biological dataset.
+- **Rat oral LD50:** all 43 exact observations, 34 exact compound medians, 25 bounds
+  and frozen 1,080/3,400 mg/kg cutoffs remain unchanged. Approved occurrence now
+  identifies coumarin (active under K1998, median **520 mg/kg**), salicylic acid
+  (activity unknown, **891 mg/kg**), benzoic acid (activity unknown, **2,565 mg/kg**)
+  and trans-cinnamic acid (active, censored-only). The three exact reviewed-natural
+  medians and single active exact median cannot establish a safety advantage.
+  ECOTOX source identities remain candidates rather than inheriting approval from
+  DTXSID overlap; no ecological or mammalian endpoints are pooled.
+
+The local [result inventory](../docs/results.md) links the adopted evidence,
+new model bundle and `human-reviewed-progress-2026-11-11-complete/walkthrough.html`.
+The ignored learning notebook's opening now shows the new decisions, 30-compound
+scores, coefficients/OOB diagnostics, policy support, biological descriptors and
+LD50 annotations. Historical 171-compound results remain separately labeled.
+
+Verification for this adoption/modeling checkpoint: **232 analysis tests pass**,
+analysis and notebook Ruff checks pass, and the updated marimo notebook executes
+all **67 cells** and exports without errors. All 22 adoption, six model and 11
+synthesis output hashes match; model scores are independently recomputed from
+held-out predictions. The source workbook hash and original hold bytes are
+unchanged. Final descriptor/model/LD50 figures were rendered and visually
+inspected. No pipeline implementation changed, so its full suite was not rerun.

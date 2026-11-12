@@ -107,3 +107,20 @@ def test_f1_is_from_scaffold_held_out_predictions():
         predictions = [r for r in result['oof'] if r['profile'] == report['profile']]
         assert report['f1'] == f1_score([r['label'] for r in predictions],
                                       [r['probability'] >= .5 for r in predictions])
+
+
+def test_reviewed_cohort_target_is_explicit_and_does_not_use_other_labels():
+    rows = examples()
+    for r in rows:
+        r['provenance_comparator_target'] = r['selection_target']
+        r['contrast_group'] = ('documented_commercial_herbicide_comparator'
+                               if r['selection_target'] else 'reviewed_natural_occurrence')
+        r['selection_target'] = None
+        r['activity_target'] = None
+        r['origin_target'] = None
+    result = followup.diagnose(rows, target = 'provenance_comparator_target', permutation_repeats = 0)
+    assert {r['status'] for r in result['reports']} == {'evaluated'}
+    assert {r['target'] for r in result['reports']} == {'provenance_comparator_target'}
+    rows[0]['contrast_group'] = 'unreviewed_natural_product_selection'
+    with pytest.raises(ValueError, match = 'target/group disagreement'):
+        followup.diagnose(rows, target = 'provenance_comparator_target')

@@ -166,3 +166,22 @@ The initial ECOTOX expansion bundle records the earlier draft context policy;
 use the explicitly `context-verified` bundle above. Source dictionary/record
 inspection corrected Daphnia immobilization to ITX/IMBL before the final checkpoint.
 None of these bundles approves biological labels or canonical ECOTOX identities.
+
+## Human-reviewed adoption and cohort models — 2026-11-11
+
+See the [adoption/modeling contract](../analysis/docs/human-review.md) and
+[dated findings](../analysis/FINDINGS.md#human-review-adoption-and-new-cohort-models--2026-11-11).
+Local ignored products:
+
+| Bundle under `analysis/outputs/` | Contents |
+|---|---|
+| `human-review-adopted-2026-11-11-final/` | Human declaration and source-workbook hash; 19 natural-origin labels; 80 activity decisions in four separate policies; original/adopted ledgers; 119 second-pass condition observations; activity support/empty predictions; preserved identity hold; 30-compound contrast features |
+| `reviewed-cohort-models-2026-11-11-final/` | Eight matched five-fold cohort classifiers, out-of-fold predictions, raw-formula coefficients, held-out permutation and 2,048-bit OOB diagnostics; target is 19 natural-occurrence versus 11 commercial-herbicide comparator membership |
+| `human-reviewed-progress-2026-11-11-complete/` | `walkthrough.html`, verified model metrics, biological group counts, descriptor summaries/figures and historical LD50 values with updated reviewed-group annotations |
+
+The source workbook is
+`expansion-review-2026-11-11-verified/compound_evidence_second_pass_2026-11-11.xlsx`.
+No source workbook or frozen prior result was overwritten. Activity-specific
+classifiers remain unsupported by within-policy scaffold/class diversity; new
+cohort models do not predict biological activity, safety or origin as a universal
+property. The presentation notebook and HTML remain local under ignored `notes/`.
