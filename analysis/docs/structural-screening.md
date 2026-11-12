@@ -105,6 +105,9 @@ the adoption-ledger source gaps as well as the original global identity audit.
 Known activity on a held ID or its canonical alias fails. Holds outside the
 input cohort are reported; absent held structures cannot be compared to aliases.
 Holds are caller-supplied, hashed inputs, not independently verified approvals.
+Input hashes are captured before reading and checked again after inspection.
+If compounds, labels or holds change during the check, the command fails before
+creating output rather than attributing results to a different input version.
 
 The fresh output directory contains `support.csv` with class/scaffold counts and
 lower-bound deficits for all four representations, `members.csv` with exclusions

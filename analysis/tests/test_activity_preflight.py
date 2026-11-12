@@ -118,3 +118,27 @@ def test_run_hashes_preserves_sources_and_requires_fresh_output(tmp_path):
     with pytest.raises(ValueError, match = 'seven label'):
         run(compounds, labels, [holds], tmp_path / 'invalid')
     assert not (tmp_path / 'invalid').exists()
+
+
+def test_input_change_during_inspection_is_rejected_before_output(tmp_path, monkeypatch):
+    compounds = tmp_path / 'compounds.csv'
+    compounds.write_text('compound_id,smiles\na,CCO\n')
+    labels = tmp_path / 'labels.csv'
+    with labels.open('w', newline = '') as stream:
+        writer = csv.DictWriter(stream, fieldnames = sorted(LABEL_FIELDS))
+        writer.writeheader()
+        writer.writerow(label('a'))
+    holds = tmp_path / 'holds.csv'
+    holds.write_text('compound_id\n')
+    original = inspect
+
+    def changed_input(*args):
+        result = original(*args)
+        holds.write_text('compound_id\na\n')
+        return result
+
+    monkeypatch.setattr('activity_preflight.inspect', changed_input)
+    output = tmp_path / 'output'
+    with pytest.raises(ValueError, match = 'Inputs changed'):
+        run(compounds, labels, [holds], output)
+    assert not output.exists()

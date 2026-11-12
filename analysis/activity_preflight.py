@@ -88,6 +88,7 @@ def run(compounds, labels, holds, output):
         raise ValueError('Output must be outside input paths')
     if output.exists() and any(output.iterdir()):
         raise ValueError('Use an empty output directory')
+    before = hashes(inputs)
     with inputs[1].open(encoding = 'utf-8-sig', newline = '') as stream:
         reader = csv.DictReader(stream)
         fields = reader.fieldnames or []
@@ -106,6 +107,8 @@ def run(compounds, labels, holds, output):
                     raise ValueError('Hold compound_id must be nonempty')
                 hold_ids.add(identity)
     result = inspect(read_records(inputs[0]), proposed, hold_ids)
+    if hashes(inputs) != before:
+        raise ValueError('Inputs changed during activity preflight')
     output.mkdir(parents = True, exist_ok = True)
     write_csv(output / 'support.csv', result['reports'], list(result['reports'][0]))
     write_csv(output / 'members.csv', result['members'], [
@@ -115,7 +118,7 @@ def run(compounds, labels, holds, output):
         'representation', 'fold', 'partition', 'compound_id', 'label', 'scaffold'])
     manifest = {key: value for key, value in result.items() if key not in {'members', 'assignments'}}
     manifest.update(
-        input_hashes = hashes(inputs), code_hashes = hashes(list(HERE.glob('*.py'))),
+        input_hashes = before, code_hashes = hashes(list(HERE.glob('*.py'))),
         lock_hashes = hashes([HERE / 'uv.lock', HERE / 'pyproject.toml']),
         output_hashes = hashes(list(output.iterdir())), seed = SEED, requested_folds = 5,
         versions = {name: version(name) for name in ('rdkit', 'scikit-learn', 'numpy', 'polars')},
