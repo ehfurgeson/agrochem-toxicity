@@ -733,3 +733,35 @@ proposals, verification and the exact hash-matching run source are under ignored
 manifest verify. **287 analysis tests and Ruff pass**; pipeline code/tests were
 unchanged/not rerun. The experiment demonstrates the software integration and its
 limits: abstract metadata do not replace original protocol/result-cell recovery.
+
+## Natural-product structural binding pilot — 2026-11-12
+
+The [binding-evidence contract and checkpoint](docs/binding-evidence.md) audits
+**two experimental X-ray complexes and three deposited protein constructs** from
+primary sources/RCSB, separately from activity/origin labels and toxicity models.
+Tentoxin in [1KMH](https://www.rcsb.org/structure/1KMH) matches its parent full
+InChIKey and involves spinach chloroplast ATPase alpha/beta entities. The
+[8CI0](https://www.rcsb.org/structure/8CI0) inhibitor is cornexistin's diacid `UP0`,
+with a different exact identity from parent cornexistin. The paper's presumed
+anhydride-hydrolysis relationship is connectivity-consistent; full stereochemical
+provenance remains a review task.
+
+The default 8CI0 ligand-interaction link instead selected `8EL`, a thiamine-related
+cofactor. Following the actual non-polymer inventory and checking chemical form
+rejected that erroneous parent/inhibitor substitution. The cofactor is not a
+negative-binding example. Maize protein origin remains distinct from its E. coli
+expression host; UniProt sequence versions and weed ortholog mappings are unknown.
+
+A companion table retains 15 author-reported contacts without remapping paper
+residue/monomer labels or calculating distances. The reported maize transketolase
+IC50 50 ±5 μM remains functional inhibition, and the tentoxin preparation
+concentration remains preparation metadata. Neither becomes a Kd/Ki. No binding
+classifier, new natural-origin label or safety claim is produced.
+
+Local sources/resource/curation/figure are under
+`experiments/binding-pilot-2026-11-12/`; the canonical output is
+`analysis/outputs/binding-structural-pilot-2026-11-12-final/`. Final catalog,
+curation and figure manifests verify, and the chemical-form comparison was
+rendered and inspected. **299 analysis tests and Ruff pass**. Pipeline code/tests
+were unchanged/not rerun. Original isolation evidence, density/ligand quality,
+affinity measurements and independent prediction remain unfinished research.

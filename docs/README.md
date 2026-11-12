@@ -10,6 +10,7 @@ their test counts and results are historical observations.
 | Evidence analyst | [Normalization](../pipeline/docs/normalization.md), [endpoint comparisons](../pipeline/docs/endpoints-comparisons.md), [EPA/ChEMBL](../pipeline/docs/epa-chembl.md) |
 | Research analyst / presenter | [Analysis quickstart](../analysis/README.md), [cached analysis](../analysis/docs/cached-analysis.md) |
 | Structure analyst | [Screening and labels](../analysis/docs/structural-screening.md), [stress/ablations/review](../analysis/docs/diagnostics-review.md) |
+| Protein-interaction analyst | [Experimental structural-evidence pilot](../analysis/docs/binding-evidence.md): exact ligand/form and deposited protein checks; no affinity inference |
 | Human label reviewer | [Researcher label guide](../analysis/docs/label_review_guide.md) |
 | Data custodian | [Data conventions and bootstrap](data.md), [source catalog](references.md), [frozen results](results.md) |
 

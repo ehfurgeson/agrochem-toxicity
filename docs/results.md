@@ -248,3 +248,20 @@ verified unchanged. No source-context assumption supplies a new rat admission or
 safety claim. `experiments/aquatic-context-2026-11-12/` contains the source registry,
 NCBI XML snapshot, acquisition logs, original-value-bound proposals, executed
 verification and exact run source; all remain ignored.
+
+### Experimental structural binding pilot — 2026-11-12
+
+See [contract and checkpoint](../analysis/docs/binding-evidence.md) and
+[dated findings](../analysis/FINDINGS.md#natural-product-structural-binding-pilot--2026-11-12).
+
+`analysis/outputs/binding-structural-pilot-2026-11-12-final/` contains two audited
+experimental-complex records, three protein entity/sequence records, parent versus
+bound-form identities, source/host distinction, DOI/revision/resolution metadata
+and hashed provenance. `experiments/binding-pilot-2026-11-12/` contains bounded
+public snapshots, the declared source resource, 15 manually transcribed author
+contacts, two quantities with separate roles, an executed wrong-cofactor rejection,
+a rendered chemical-form comparison and limitations. Both directories are ignored.
+
+The pilot keeps tentoxin's exact bound form distinct from cornexistin's bound
+diacid; it does not substitute a cofactor, infer affinities, map weed orthologs or
+train a binding model. The preliminary non-final catalog remains preserved.

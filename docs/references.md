@@ -23,3 +23,9 @@ The [source-table guide](../herbicide_target_tables/README.md) catalogs all four
 exports and their positional schemas. HRAC grouping, target proteins, species,
 resistance and ortholog references provide curation/binding context. Their presence
 does not establish measured binding of a particular natural product.
+
+The [experimental structural-evidence pilot](../analysis/docs/binding-evidence.md)
+adds a separate audited route through primary papers and RCSB deposited
+complexes. It preserves exact bound forms, protein construct/organism metadata
+and source uncertainty; it does not alter the original target-table exports or
+fill their unknown affinities/orthologs.
