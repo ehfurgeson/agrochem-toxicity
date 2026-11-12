@@ -156,7 +156,9 @@ def ice_observation(raw, locator, identity):
             'source_locator': f'Data!row{locator}', 'full_key': identity.get('full_key'),
             'dtxsid': raw.get('DTXSID'), 'value_mg_kg': value, 'qualifier': qualifier,
             'reference': raw.get('Reference'), 'sex': raw.get('Sex'),
-            'status': status, 'reasons': ';'.join(reasons), 'evidence_class': 'experimental',
+            'status': status, 'reasons': ';'.join(reasons), 'evidence_class':
+            {'In Vivo': 'experimental', 'In Vitro': 'experimental',
+             'In Silico': 'predicted'}.get(raw.get('Data_Type'), 'unknown'),
             'source_record_json': json.dumps(raw, sort_keys = True)}
 
 

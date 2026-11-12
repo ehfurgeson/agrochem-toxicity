@@ -22,6 +22,8 @@ A outcome labels must be experimental. Structural descriptors are calculated
 from supplied structures; they are not measured inputs. A stricter both-X-and-y
 measured policy is unsupported here. Retain all source rows, including mixtures,
 missing structures, reference gaps, inequalities, unknown domains and failures.
+Retain each ICE row’s source evidence type even when excluded: In Vivo/In Vitro
+is experimental, In Silico is predicted, and unrecognized types stay unknown.
 Do not admit provider experimental comparator fields to A without original-study
 review. The source-first inventory does not inherit the project's human-approved
 identities or activity labels. No historical medians, cutoffs or labels change.

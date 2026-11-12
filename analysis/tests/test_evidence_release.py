@@ -44,6 +44,8 @@ def test_incompatible_records_are_retained_but_excluded(change, reason):
     assert row['status'] == 'excluded'
     assert reason in row['reasons']
     assert row['source_record_json']
+    if change.get('Data_Type') == 'In Silico':
+        assert row['evidence_class'] == 'predicted'
 
 
 def test_catmos_uses_prediction_not_experimental_or_consensus_field():
