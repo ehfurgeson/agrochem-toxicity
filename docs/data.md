@@ -157,3 +157,16 @@ Historical absolute paths remain intact, so another checkout location requires
 an explicit mapping. Archive integrity does not establish scientific validity,
 complete historical environment reproducibility, or permission to publish the
 contained source papers/private research notes. Data remain outside Git.
+
+## Separate A/B source-first inputs — 2026-11-12
+
+The [A/B workflow](../analysis/docs/modeled-evidence.md) has an explicit public
+bulk collector plus a separate credentialed stored-TEST expansion command.
+The [dated checkpoint](../analysis/docs/modeled-evidence-2026-11-12.md) identifies
+canonical releases, immutable scientific inputs and normalization limits. A clone
+contains the software and source URLs, but not the original selection's trait/
+identity caches, the resolved dietary feature inventory or the new research
+bundles. Acquisition and offline normalization/evaluation are separate operations.
+Preserve raw workbook/archive bytes and code/protocol/lock snapshots. Do not share
+raw scientific assets or credentials without separate authorization. Existing
+archives/manifests are historical evidence and must not be rewritten by new runs.

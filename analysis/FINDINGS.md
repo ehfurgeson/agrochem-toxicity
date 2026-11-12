@@ -829,3 +829,23 @@ four adopted decisions, three scenarios and 45 hashes. Separate elapsed-week
 support preserves native two-week times without implying acute exposure;
 1,076 pipeline tests, 299 analysis tests and pipeline Ruff pass. Frozen evidence
 and biological labels remain unchanged; no model or safer candidate is produced.
+
+## Separate experimental and external-model evidence — 2026-11-12
+
+The [first A/B checkpoint](docs/modeled-evidence-2026-11-12.md) records new public
+bulk acquisition and separate provisional outcomes: 4,234 exact experimental
+compound summaries and 43,128 eligible CATMoS structures. A separate dietary
+TEST batch raises coverage from 136 to 173 full structures, leaving two identity
+reviews open. All measured/predicted labels, raw failures and exclusions remain
+separate; historical rat admissions and human labels are unchanged.
+
+Fixed scaffold/connectivity-held-out forest macro-F1 is 0.430 A versus majority
+0.226, and 0.616 B versus majority 0.200. A forest log-dose MAE is 0.636 versus
+median baseline 0.650; B MAE is teacher reproduction, not experimental accuracy.
+Per-fold coefficients, OOB stability, metrics, support and membership are retained.
+Only 3,361 structures pair; 3,359 carry teacher-training tags, so their high
+agreement cannot supply independent validation. C is deferred. Archive-specific
+CATMoS scale interpretation, original-study/form provenance, publication/provider
+holdouts, qualified external plant-activity models and further source collection
+remain unresolved. The checkpoint lists canonical bundles, exact verification
+and the next-source backlog; all scientific assets remain local and ignored.

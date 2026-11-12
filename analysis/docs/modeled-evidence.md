@@ -173,3 +173,31 @@ A/B agreement joins exact full keys. Membership `Tr` identifies known
 teacher-training compound overlap, while `Tst`/unknown do not establish an
 independent study or independence from a later model version. The workflow
 writes a defer decision for C when the necessary independent evidence is absent.
+
+## Compare sources and describe selection groups
+
+```bash
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline python analysis/evidence_comparison.py \
+  --release analysis/outputs/separate-evidence-NEW_RUN \
+  --models analysis/outputs/separate-evidence-models-NEW_RUN \
+  --dietary experiments/external-evidence-NEW_RUN/dietary-test \
+  --traits experiments/data/compound_traits.parquet \
+  --output analysis/outputs/separate-evidence-comparison-NEW_RUN
+```
+
+The comparison verifies frozen input hashes and the exact traits input, reconciles
+repeat TEST retrievals without votes or silent averaging, and reports unique full
+structures. It retains source-cohort memberships separately from inferred labels.
+Group descriptions use original selection membership; unknown origin/activity is
+not converted into tested inactivity. Paired chemistry similarity uses radius-2,
+1,024-bit Morgan fingerprints against the archived training-tag inventory. It does
+not establish independence from an updated teacher or identify original studies.
+A standalone offline walkthrough shows completed/provisional/planned status, the
+actual metrics and the C decision. The [dated checkpoint](modeled-evidence-2026-11-12.md)
+records the canonical local bundles and scientific limits.
+
+The CATMoS SDF contract here is archive-specific. Provider documentation identifies
+log(mg/kg), while current executable code exponentiates its internal prediction
+before export. Do not apply this SDF scale interpretation to a new OPERA executable
+CSV solely because it repeats the column name. Preserve this as an explicit
+provisional normalization boundary, alongside TEST API and held Zenodo scale gaps.

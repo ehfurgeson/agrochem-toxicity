@@ -199,6 +199,16 @@ def svg(chart):
     return vlc.vegalite_to_svg(chart.to_dict())
 
 
+def residual_plot(residuals):
+    """Facet counts so cohort sizes and profiles stay readable without stacked bars."""
+    return alt.Chart(alt.Data(values = residuals)).mark_bar(opacity = .5).encode(
+        x = alt.X('left:Q', title = 'Prediction − target (log10 dose)',
+                  scale = alt.Scale(domain = [-6, 6])), x2 = 'right:Q',
+        y = alt.Y('count:Q', stack = None),
+        color = alt.Color('profile:N', legend = None), row = 'pathway:N',
+        column = 'profile:N').properties(width = 190, height = 150).resolve_scale(y = 'independent')
+
+
 def run(release, output):
     release, output = Path(release), Path(output)
     if output.exists() or output.resolve().is_relative_to(release.resolve()):
@@ -273,12 +283,7 @@ def run(release, output):
                               'left': float(edges[i]), 'right': float(edges[i + 1]),
                               'count': int(n)} for i, n in enumerate(hist))
     write_csv(output / 'residual_histogram.csv', residuals)
-    residual_svg = svg(alt.Chart(alt.Data(values = residuals)).mark_bar(opacity = .5).encode(
-        x = alt.X('left:Q', title = 'Held-out prediction minus target: log10 dose',
-                  scale = alt.Scale(domain = [-6, 6])), x2 = 'right:Q',
-        y = alt.Y('count:Q', stack = None),
-        color = alt.Color('profile:N', legend = None), row = 'pathway:N',
-        column = 'profile:N').properties(width = 190, height = 150).resolve_scale(y = 'independent'))
+    residual_svg = svg(residual_plot(residuals))
     (output / 'residuals.svg').write_text(residual_svg)
     metric_rows = ''.join('<tr>' + ''.join('<td>' + html.escape(str(r.get(k, ''))) + '</td>'
                                          for k in ['pathway', 'task', 'profile', 'n', 'mae_log10',

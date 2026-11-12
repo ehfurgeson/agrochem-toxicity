@@ -311,3 +311,23 @@ before local main integration. It preserves current experimental files and their
 hash-linked dependencies, including unfinished work, without promoting their
 scientific status. One superseded preliminary transfer run retains an unresolved
 historical script hash; canonical final runs remain separately identified.
+
+## Separate experimental and external-model evidence — 2026-11-12
+
+The [first A/B checkpoint](../analysis/docs/modeled-evidence-2026-11-12.md)
+records a source-first provisional release and fixed separate evaluations.
+
+| Local bundle | Contents |
+|---|---|
+| `analysis/outputs/separate-evidence-2026-11-12-v2/` | Separate A/B observations/targets: 4,234 experimental and 43,128 CATMoS full structures; source/identity/lineage/exclusion audits and code/lock snapshots |
+| `experiments/external-evidence-2026-11-12-run1/dietary-test-v1/` | 40 dietary identity attempts; 38 stored TEST successes, two review cases; raw response/code preservation |
+| `analysis/outputs/separate-evidence-models-2026-11-12-v3/` | Five scaffold/connectivity outer folds per pathway; baselines, regression/classification, weights, OOB stability, figures and C decision |
+| `analysis/outputs/separate-evidence-comparison-2026-11-12-v3/` | Offline `walkthrough.html`, TEST union of 173 full structures, cohort/group descriptions, duplicate audit and paired training-lineage/similarity |
+
+The work root also retains downloaded source packages, a held 13,680-row author
+aggregation, API/platform access logs, source-specific normalization review,
+independent verification and source backlog. Almost all paired A/B structures
+carry teacher-training tags; agreement is not independent validation. Archive
+CATMoS scale interpretation is provisional and must not be reused for fresh CLI
+exports. C is deferred. No historical rat labels, human approvals, source exports
+or previous manifests changed. All scientific data remain ignored/local.
