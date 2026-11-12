@@ -118,3 +118,34 @@ under the user's human-review declaration; specific unresolved outcomes prevail.
 The new 30-compound cohort task is explicitly supported by the matched model
 workflow, which rejects disagreement between its target and declared contrast
 group. Historical targets and their existing safeguards are unchanged.
+
+## Explicit ECOTOX identity approval
+
+A separate source-identity declaration is required; biological-label approval does
+not automatically approve ECOTOX mappings. The user explicitly approved all 104
+frozen ECOTOX mappings on 11 November 2026. `ecotox_approved.py adopt` records that
+assertion, binds it to the source snapshot hash and exact selected mapping pairs,
+and writes a fresh crosswalk and companion ledger without changing old candidates.
+
+```bash
+uv run --project analysis --locked python analysis/ecotox_approved.py adopt \
+  --cohort <frozen-cohort-directory> --selected-bundle <frozen-selected-results> \
+  --selection <selection-structural_features.parquet> --review <frozen-literature-review> \
+  --approval <explicit-ecotox-approval.json> --output <new-identity-directory>
+```
+
+The declaration requires `approval_id`, `reviewer`, ISO `review_date`, `statement`,
+`snapshot_sha256` and scope `all_selected_ecotox_identity_mappings`. Every selected
+source needs exactly one known canonical candidate. Ambiguous/missing candidates,
+explicit conflicts, canonical SMILES/key disagreement, duplicate source IDs and
+snapshot disagreement fail. Canonical consistency is checked computationally;
+source equivalence is recorded as the user's human-review assertion. A salt's
+multicomponent status can prevent structural modeling without preventing an
+explicitly approved whole-form identity mapping; no salt-parent conversion occurs.
+
+Use the new `approved_crosswalk.csv` and preserved `chemical_ids.csv` with the
+maintained `agrotox.ecotox_selected` command. Approval attaches canonical identities
+but does not relax species, endpoint, effect, duration, medium, formulation,
+concentration-basis, analysis-method or unit requirements. Source result/slot IDs
+remain unchanged. Duplicate-study decisions and activity labels are independent.
+All new products remain local; historical candidates and frozen bundles persist.
