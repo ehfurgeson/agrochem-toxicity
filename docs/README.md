@@ -26,6 +26,7 @@ their test counts and results are historical observations.
 - [Structural validation, 2026-10-28](../analysis/docs/structural_validation_check.md).
 - [Feature combinations, 2026-10-29](../analysis/docs/feature_combination_check.md).
 - [Compound expansion evidence](../analysis/docs/compound_sources.md): checked sources supporting the selection.
+- [Experimental expansion, 2026-11-12](../analysis/docs/experimental-expansion-2026-11-12.md): permissive assay-pooling experiment, source transcription and failed publication transfer; separate from accepted labels.
 - [Live retrieval checkpoint](../pipeline/docs/live_retrieval_check.md) and [point-of-departure checkpoint](../pipeline/docs/point_of_departure_check.md): dated evidence checks, not clean-clone fixtures.
 
 ## Historical and local material

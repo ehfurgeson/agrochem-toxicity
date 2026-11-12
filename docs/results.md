@@ -209,3 +209,25 @@ Acacetin (`ECOTOX:chemical:480444` / `PUBCHEM:5280442`) has zero results in the
 frozen snapshot and remains an assessed zero in source coverage. The reconciliation
 manifest’s `approved_ecotox_identities` counts observed canonical IDs (103), not
 the full approved crosswalk (104). Zero coverage supplies no safety/activity label.
+
+## Local experimental expansion — 2026-11-12
+
+The [experimental checkpoint](../analysis/docs/experimental-expansion-2026-11-12.md)
+records permissive AI proposals and intentionally heterogeneous assay pooling.
+These results are separate from the 2026-11-11 human-reviewed datasets.
+
+| Local bundle under `analysis/outputs/` | Contents |
+|---|---|
+| `experimental-heterogeneous-activity-2026-11-12/` | 73-structure pooled sensitivity; four PCA activity models, support statuses and held-out predictions |
+| `experimental-heterogeneous-diagnostics-2026-11-12/` | Eight fixed profiles; formula coefficients; held-out and tree-specific OOB permutations |
+| `experimental-heterogeneous-controls-2026-11-12/` | Twenty shuffled-label repeats per PCA representation and fold/scaffold stress statuses |
+| `experimental-publication-transfer-2026-11-12-final/` | Three publication holdouts; raw formula/Morgan logistic and forest; scaffold-purged comparison, baselines and actual split membership |
+| `experimental-ecotox-decisions-2026-11-12/` | Rebuilt 41 aquatic observations with explicit duplicate-decision scenarios; no new real decisions or rat admissions |
+| `experimental-research-checkpoint-2026-11-12/` | Offline walkthrough, figures, compact metrics/weights/null controls and verified summary manifest |
+
+Ignored `experiments/bioherbicide-expansion-2026-11-12/` holds source snapshots,
+the 16-study screen, 304 provisional plant and 59 other endpoint observations,
+policy assumptions, source-specific proposals, identity gaps, no-fit support runs
+and reproducible local scripts. Use `pooled-v2-corrected-doi/` inputs; the initial
+mistyped-DOI draft is retained as superseded. The pool passes computational gates
+but fails publication transfer; it is not an accepted activity or safety model.

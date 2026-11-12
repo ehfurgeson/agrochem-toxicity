@@ -1,0 +1,174 @@
+# Experimental activity expansion — 2026-11-12
+
+This local-only experiment deliberately relaxed scientific adoption requirements,
+with the owner's authorization. It made a model computationally fit-able but did
+**not** establish transferable activity or safer natural herbicides. Original
+human-reviewed labels, sources and frozen results remain unchanged. New source
+mappings and decisions are explicitly AI experimental proposals.
+
+## What was tested
+
+The four accepted activity policies were independently checked with
+[expanded-cohort preflight](structural-screening.md#expanded-activity-cohort-preflight).
+Counts reproduce the handoff: K1998 has 5 active / 0 low-response compounds and
+3 / 0 class-bearing scaffolds; Okamoto 4 / 0 and 1 / 0; Li 11 / 10 and 3 / 2;
+He 29 / 21 and 2 / 2. No accepted individual policy supports five-fold fitting.
+
+A deliberately heterogeneous sensitivity policy,
+`EXPERIMENT-HETEROGENEOUS-REPORTED-EXTREMES-v1`, combines the **21 Li and 50 He**
+known activity rows with **two provisional Ambrosia rows**. The latter map
+confertin and neoambrosin to unique PubChem name hits; their primary assay has
+lettuce ordinal responses 4 and 0 at 1 mM after seven days. The proposed source
+rule uses grades 4/5 for high response and 0/1 for low response; other grades stay
+unknown. Isolation is reported in the same [primary paper](https://doi.org/10.3390/molecules24050835).
+The source-to-database stereochemical mapping, vehicle details and replication
+remain provisional. No unknown was converted into a negative.
+
+The pooled target is **source-specific high versus low response**, with parent
+policies retained in `pooled_lineage.csv`. It is not a common efficacy estimand:
+Li uses 150 g a.i./ha visual response, He 1,500 g a.i./ha fresh-weight response,
+and Ambrosia a lettuce solution/well assay. Combining these endpoints was an
+intentional experimental assumption, not a revision of the accepted policies.
+
+The pool has **73 unique eligible structures**, 41 high-response and 32 low-response
+labels, with six and five class-bearing scaffold groups. Its actual five-fold
+partitions contain both classes. Representation, seed, threshold 0.5, fixed
+regularization, fold-local preprocessing and scaffold grouping were preserved.
+The experiment protocol was written before model scores were computed; source
+rules were proposed retrospectively after inspecting the literature.
+
+## Results and what failed
+
+| Fixed profile | Scaffold F1 | Precision | Recall | Balanced accuracy | AUROC |
+|---|---:|---:|---:|---:|---:|
+| Formula PCA logistic | 0.5714 | 0.5581 | 0.5854 | 0.4958 | 0.4897 |
+| Standardized raw-formula logistic | 0.5128 | 0.5405 | 0.4878 | 0.4783 | 0.5111 |
+| Raw Morgan logistic | 0.7273 | 0.6809 | 0.7805 | 0.6559 | 0.6791 |
+| Raw Morgan forest | 0.6804 | 0.5893 | 0.8049 | 0.5431 | 0.5831 |
+
+The training-majority scaffold baseline has **F1 0.7193**, balanced accuracy 0.5.
+Thus F1 0.7273 alone is weak evidence of improvement. All eight fixed profiles,
+confusion counts and held-out predictions are retained; no favorable profile was
+selected for candidate scoring.
+
+[Publication transfer](diagnostics-review.md#publication-transfer) gave a much
+less favorable assessment:
+
+| Held-out publication | Test n | Raw Morgan logistic F1 | Balanced accuracy | AUROC | Majority F1 |
+|---|---:|---:|---:|---:|---:|
+| Li 2006 | 21 | 0.3000 | 0.3364 | 0.3818 | 0.6875 |
+| He 2011 | 50 | 0.5538 | 0.3818 | 0.3547 | 0.7342 |
+| Ambrosia 2019 | 2 | 0.0000 | 0.0000 | 0.0000 | 0.6667 |
+
+The two-compound test is descriptive and exceptionally small. Publication-only
+and publication-plus-scaffold-purge splits coincide in this cohort: publications
+share no scaffold groups. A forest predicts every He test compound high-response,
+reproducing majority F1 0.7342 while balanced accuracy remains 0.5. That illustrates
+why a seemingly useful F1 can coexist with failed transfer. These results do not
+support new-compound screening, a universal activity label or a safety claim.
+
+Twenty fixed-seed label shuffles were run for each PCA representation. Formula
+PCA actual F1 0.5714 lies inside the shuffled range 0.4348–0.7160. Morgan PCA
+actual F1 0.6897 exceeds the 20 observed shuffled values (range 0.4167–0.6329),
+but this small exploratory control is not a formal multiplicity-adjusted
+significance claim and does not repair publication-transfer failure. These are
+PCA controls, distinct from the raw-Morgan profiles above.
+
+The full-cohort forest's tree-specific **OOB F1 is 0.7436**. Each bit has ten OOB
+permutation repeats; repeat SD is descriptive, not a p-value, and OOB does not
+hold out structural families. The largest reported mean F1 drop is bit 294,
+0.0403 ± 0.0115 across repeats. Hashed fingerprint bits are not unique chemical
+motifs. Raw-formula coefficient means include Cl fraction +0.5852 (fold SD
+0.1644) and O count −0.4440 (SD 0.3946), on training-fold standard-deviation
+scales with positive meaning experimental high response. Correlated composition
+features, small chemical series and failed transfer prevent causal interpretation.
+
+## New evidence and unresolved leads
+
+The local literature screen has **16 primary-study leads**, eight cached full
+texts and complete selected-table transcriptions from seven studies:
+
+| Primary source | Plant observations | Other endpoint observations | Important limit |
+|---|---:|---:|---|
+| [Ambrosia 2019](https://doi.org/10.3390/molecules24050835) | 12 | 0 | Two compounds; doses/species remain separate |
+| [Nonenolides 2021](https://doi.org/10.3390/jof7100829) | 39 | 39 | Includes controls; related lactones; `n/a` is not zero |
+| [Sorbicillinoids 2019](https://doi.org/10.3389/fchem.2019.00435) | 80 | 0 | Cited assay duration/vehicle unresolved; ambiguous database hits |
+| [Cleomside 2020](https://doi.org/10.3390/molecules25194461) | 40 | 0 | Includes extract; germination index; six-/seven-day and vehicle gaps |
+| [Rosemary 2018](https://doi.org/10.3390/toxins10120498) | 42 | 0 | Twenty-one species represent one tested compound |
+| [Marine fungi 2018](https://doi.org/10.1039/c8ra08047j) | 51 | 0 | Three qualitative null statements retain their wording; no invented numbers |
+| [Ophiobolins 2021](https://doi.org/10.47371/mycosci.2020.11.002) | 40 | 20 | Separate intact/punctured leaves; raw intervals/bounds; delayed-lesion text conflict |
+
+These **304 plant and 59 other endpoint observations** include controls, extracts,
+multiple doses, species and endpoints. They are not 363 independent compounds,
+new training labels, rat LD50 measurements or comparable safety observations.
+Each row retains raw response, context, source locator/hash, extraction status and
+unresolved reasons. No new observation received independent human review.
+
+A separate proposed 48-hour, intact-foxtail policy at 1 mg/mL gives one high-response,
+three exact-zero low-response and one unknown ophiobolin. `<1 mm` remains unknown,
+not zero. Only two of five database structures were recovered by name; one has
+known low response and the other unknown response. The three missing identities
+are explicitly excluded from computational support; no standalone activity model
+was fitted. Ambrosia's separate two-compound policy also remains unsupported.
+
+Other screened leads remain useful without becoming labels. Pileostegia isolated
+31 compounds and tested a 12-compound subset; the USDA summary renumbers that
+subset. This is not evidence that the other 25 isolated compounds were tested
+negatives. Semenovia's furanocoumarins include low-response results, but local PDF
+retrieval returned 403 and visual verification was unavailable. Dittrichia has
+figure/method dose differences and a supplement URL returning HTTP 200 with an
+HTML download page rather than a ZIP; that response was rejected as data.
+Additional perlatolic-acid, diarylamine, artemisinin, lignan and pine-metabolite
+leads retain access/method/identity limits in `literature_screen.csv`.
+
+## Reproduction and local files
+
+Work root: `experiments/bioherbicide-expansion-2026-11-12/` (ignored). It contains
+acquisition scripts/logs, source hashes, `EXPERIMENT_PROTOCOL.json`, baseline
+preflights, `source-policies-v1/`, `transcription-v1/`,
+`transcription-additional-v1/` and the 16-row literature screen. Use
+`pooled-v2-corrected-doi/` for pooled inputs: the first draft mistyped the Ambrosia
+DOI and is retained as superseded, without model fitting from that version.
+
+Model/result bundles under `analysis/outputs/` are
+`experimental-heterogeneous-activity-2026-11-12/`,
+`experimental-heterogeneous-diagnostics-2026-11-12/`,
+`experimental-heterogeneous-controls-2026-11-12/`,
+`experimental-publication-transfer-2026-11-12-final/` and
+`experimental-research-checkpoint-2026-11-12/`. The last provides `walkthrough.html`,
+figures, compact metrics/weights and a verified manifest. Run the following commands from the repository root:
+
+```bash
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline python analysis/screen.py --compounds YOUR_WORK/pooled_compounds.csv \
+  --labels YOUR_WORK/pooled_labels.csv --output analysis/outputs/NEW_SCREEN
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline python analysis/professor_followup.py --features YOUR_SCREEN/structural_features.parquet \
+  --target activity_target --permutation-repeats 10 --oob-repeats 10 \
+  --output analysis/outputs/NEW_DIAGNOSTICS
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline python analysis/stress.py --features YOUR_SCREEN/structural_features.parquet \
+  --target activity_target --permutations 20 --output analysis/outputs/NEW_CONTROLS
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline python analysis/publication_transfer.py --features YOUR_SCREEN/structural_features.parquet \
+  --lineage YOUR_WORK/pooled_lineage.csv --output analysis/outputs/NEW_TRANSFER
+```
+
+Replace all placeholders and use fresh output directories. The software commands
+remain offline; source acquisition is separate and may encounter access failures.
+The local experiment scripts preserve the concrete input paths and extraction
+assertions. Fifteen input/result manifests were verified when the checkpoint was
+built. Both summary figures were rendered to PNG and inspected.
+
+The toxicity integration experiment additionally fixed lost duplicate-review
+states between reconciliation export and downstream aquatic sensitivities, with
+regression checks. A fresh real-data run in
+`experimental-ecotox-decisions-2026-11-12/` preserves the 28 trout and 13 Daphnia
+admissions, 16 rat review cases and zero new duplicate decisions. Frozen source
+exports and rat medians/cutoffs are unchanged.
+
+Verification: **270 analysis tests passed**, analysis Ruff passed, and diff
+whitespace checks passed. Pipeline code did not change and its suite was not
+rerun. This is software verification, not independent biological validation.
+
+The next useful experiments require compatible external assay evidence and exact
+new structures, followed by publication-held-out checks. Relaxing scientific
+adoption made it possible to test this idea; it did not produce a transferable
+model. Binding characterization and supported natural-group toxicity rankings
+remain open research objectives.

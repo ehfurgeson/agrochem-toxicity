@@ -1,6 +1,8 @@
 # Seven-endpoint analysis checkpoint
 
 Navigation updated 2026-11-02; the dated checkpoint results below are preserved.
+For the separate local-only permissive activity experiment, see
+[2026-11-12](#permissive-activity-expansion-and-publication-transfer--2026-11-12).
 For the latest structural feature/regularization comparison, start at
 [2026-10-29](#feature-combinations-and-nested-regularization--2026-10-29).
 For toxicity evidence availability and presentation, start at
@@ -664,3 +666,41 @@ four new identity/import/reconciliation/comparison bundles match their manifests
 Native/result and measurement-field equality, canonical attachment, zero-hit
 coverage, original source hashes, links and native Markdown cells are checked.
 The final aquatic and exposure figures were rendered and visually inspected.
+
+## Permissive activity expansion and publication transfer — 2026-11-12
+
+The [experimental checkpoint](docs/experimental-expansion-2026-11-12.md) records
+the owner's authorized relaxation of scientific adoption for local experiments.
+It does not change accepted human labels or frozen sources. Sixteen primary-study
+leads were screened; eight full texts cached; seven studies yielded **304 plant
+and 59 other endpoint observations**, including controls and repeated conditions.
+New transcriptions and source-to-structure mappings remain explicitly provisional.
+
+The accepted four activity policies still fail five-fold class/scaffold support.
+An intentionally heterogeneous sensitivity policy pools 21 Li rows, 50 He rows
+and two provisional Ambrosia compounds: **73 structures, 41 high-response and
+32 low-response labels**, with six/five class-bearing scaffold groups. It predicts
+source-specific response extremes under different species/dose/endpoint rules,
+not a shared herbicidal-activity definition.
+
+Raw Morgan logistic scaffold F1 is **0.7273**, versus training-majority F1
+**0.7193**; balanced accuracy is 0.6559 and AUROC 0.6791. Publication-held-out F1
+drops to **0.3000 for Li and 0.5538 for He**, both below their majority baselines.
+Formula PCA is near chance; the forest's OOB F1 0.7436 does not supply scaffold
+independence or formal significance. Fixed shuffled-label controls, standardized
+formula weights, tree-specific OOB permutation and all predefined model reports
+are retained. No profile was promoted to candidate screening.
+
+The work also adds generic no-fit activity preflight, alias-aware publication
+transfer with scaffold purging, and fixes duplicate decisions lost between
+reconciliation queues and downstream aquatic sensitivities. A fresh ECOTOX run
+preserves the 28 trout/13 Daphnia admissions and 16 rat review records; no real
+duplicate decisions or rat additions were inferred.
+
+The local entry point is
+`analysis/outputs/experimental-research-checkpoint-2026-11-12/walkthrough.html`;
+the tracked checkpoint gives assumptions, failed retrievals, unresolved identities,
+commands and exact input/output locations. Fifteen manifests verified; figures
+rendered/inspected; **270 analysis tests and Ruff passed**. Pipeline tests were
+not rerun because pipeline code did not change. No transferable activity model,
+safer candidate or validated binding workflow is established by these experiments.
