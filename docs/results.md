@@ -302,3 +302,12 @@ The source review flags two other ester conversions without correcting reported
 values. Internal verification covers the source/decision/scenario products and
 45 hashes. These ignored local bundles preserve dose basis, native contradictions
 and AI review status; no harmonized new natural-product comparison is established.
+
+### Pre-integration preservation
+
+The [local preservation inventory](data.md#local-experimental-preservation--2026-11-12)
+records the verified research archive and historical-code Git bundle created
+before local main integration. It preserves current experimental files and their
+hash-linked dependencies, including unfinished work, without promoting their
+scientific status. One superseded preliminary transfer run retains an unresolved
+historical script hash; canonical final runs remain separately identified.

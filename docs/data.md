@@ -121,3 +121,39 @@ Transfer both directories and their manifest for the exact 40-identity checkpoin
 A fresh clone can perform a new explicit acquisition but cannot recreate an old
 PubChem response from its query alone. See the
 [source and review contract](../analysis/docs/compound_sources.md#dietary-comparator-review-pilot--2026-11-04).
+
+## Local experimental preservation — 2026-11-12
+
+Before integration into local main, the research snapshot at
+`f597eed0cb60b705f77d8fb807a0386da3649363` was preserved under the ignored
+`experiments/backups/pre-main-2026-11-12/` directory. This is a same-disk local
+preservation copy; no off-device backup or distribution is claimed.
+
+`research-preservation.tar.gz` contains 677 workspace files and a complete-history
+Git bundle, inventory and creation script. The workspace includes every dated
+experimental root, including unfinished/failed work, and hash-linked dependencies
+from result manifests. The archive is 288,172,502 bytes; its SHA-256 is
+`8e9045f46c0e164681793a90eceef6bff56d39bea22101f94b70d46c951dd4d8`.
+Every workspace file was read back and hash-verified, including three internal
+hard links. A separate bare restoration of the Git bundle passed full `git fsck`
+and contains the recorded snapshot commit.
+
+`historical-supplement.tar.gz` preserves the exact earlier weekly-literature
+acquisition resource, its manifest, verification/recovery tools and history audit.
+Its SHA-256 is
+`104b5c9f5edf429e5350fa89b375691b623c68f98130c7db759e86549e4c8eb4`.
+Forty-four of 45 historical hash differences resolve to exact archived files or
+code in the bundled history. One unresolved script hash belongs to the superseded
+non-final `experimental-publication-transfer-2026-11-12/` run. Its results are
+preserved, but exact historical code reproducibility is unproven; the canonical
+`-final` transfer run has recoverable source. Frozen manifests remain unchanged.
+
+Use the archive directory's `README.md`, `inventory.json`, `verification.json`,
+`historical_reference_resolution.json` and `supplement-verification.json` for
+scope and recovery details. `verify_archive.py` checks the main archive without
+extracting over the checkout. Restore into a new empty directory and explicitly
+select the recorded Git commit; the bundled main ref is the earlier baseline.
+Historical absolute paths remain intact, so another checkout location requires
+an explicit mapping. Archive integrity does not establish scientific validity,
+complete historical environment reproducibility, or permission to publish the
+contained source papers/private research notes. Data remain outside Git.
