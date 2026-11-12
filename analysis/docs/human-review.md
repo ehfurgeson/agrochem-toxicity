@@ -1,0 +1,85 @@
+# Human review adoption and reviewed-cohort comparison
+
+Run from the repository root in the locked analysis environment. This workflow
+uses local reviewed evidence; it does not obtain additional scientific approvals.
+
+## Adoption
+
+`review_adoption.py` reads literal XLSX cells without editing the workbook. It
+requires a separate JSON human-adoption declaration with `approval_id`, `reviewer`,
+`review_date` (ISO date) and `statement`. The declaration records what the user
+asserted; the program does not independently certify reviewer expertise or work.
+
+```bash
+uv run --project analysis --locked python analysis/review_adoption.py \
+  --workbook <human-reviewed-second-pass.xlsx> \
+  --review <frozen-expansion-review-directory> \
+  --release <historical-verification-release-directory> \
+  --audit <frozen-verification-audit-directory> \
+  --legacy-features <frozen-assay-structural_features.parquet> \
+  --approval <human-adoption.json> --output <new-directory>
+```
+
+The workbook must contain `Reviewed Worksheet` and cover every original
+compound/axis/policy exactly once. A known decision requires approved status,
+checked source identity, reviewer/date and source references. Specific workbook
+revisions supersede earlier automatic proposals. Unreviewed/unknown outcomes
+remain unknown even under a general human adoption declaration. All workbook
+sheets are exported with source row locators; formulas and Excel errors are
+rejected rather than trusting stale cached decisions.
+
+Supported historical assay proposals are adopted under the user's asserted human
+review in separate datasets. Original review flags remain in a companion ledger.
+Li source-identity conflict, unreadable source assignment and unresolved comparator
+stereochemistry remain excluded; missing outcomes and gray bands remain unknown.
+Manufacturing provenance does not become a canonical `synthetic` origin label.
+The original seven-column label interface remains unchanged, with one activity
+policy per dataset and companion evidence/approval history.
+
+The 1998 policy is explicitly the authors' two-species very-active reagent
+category at 1 mM (lettuce day six, millet day four). It is not a quantitative
+vehicle-controlled efficacy estimate and supplies no inactive threshold. The
+second-pass workbook withdraws the earlier field low-response proposals:
+non-significance is not equivalence, and formulated-product results do not
+establish isolated-ingredient activity. The sarmentine dose conflict persists.
+Retracted Walker 2003 origin evidence is excluded in favor of the workbook's
+independent Farag 2022 citation for trans-cinnamic acid.
+
+Products include policy-specific labels, origin labels, original and adopted
+decision ledgers, 119 second-pass treatment observations, policy definitions,
+activity model/support reports, any supported activity out-of-fold predictions,
+and a separate provenance-cohort feature table. Existing five-fold class/scaffold
+guards are applied without lowering their thresholds. Unsupported models retain
+null metrics, no predictions and explicit support statuses. Unknown is never zero.
+
+Publication uses a staging sibling directory and a final rename; existing outputs
+are refused and inputs are hashed before/after execution. Frozen bundles, original
+workbook and identity holds are preserved. Use a fresh run directory after changes.
+
+## Reviewed provenance-cohort models
+
+The contrast feature table contains approved natural-occurrence examples
+(target 0) and documented commercial-herbicide manufacturing comparators (target 1).
+This is **purposive cohort classification**, not an origin or herbicidal-activity
+classifier. Natural occurrence and commercial manufacture are not mutually
+exclusive biological properties. No activity-unknown natural compound becomes
+an inactive example. The contrast groups require distinct canonical structures.
+
+Run the maintained matched diagnostic workflow on that explicit target:
+
+```bash
+uv run --project analysis --locked python analysis/professor_followup.py \
+  --features <adoption-directory>/contrast_features.parquet \
+  --target provenance_comparator_target --output <new-model-directory>
+```
+
+The eight fixed profiles use the same cohort and five scaffold folds. Formula
+coefficients, held-out AUROC permutation and forest tree-specific OOB F1
+permutation retain their existing contracts. Target 1 now means the commercial
+comparator group. Model scores cannot be compared as improvements over the
+historical 171-compound task because the cohort and group definitions changed.
+OOB repeat SD is not statistical significance or scaffold validation.
+
+The local `notes/notebooks/presentation_essentials.py` learning notebook remains
+ignored and uncommitted. New dated findings belong in `analysis/FINDINGS.md` and
+the [result inventory](../../docs/results.md); historical findings remain intact.
