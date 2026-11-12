@@ -83,6 +83,42 @@ supplies activity or origin ground truth automatically.
 Run `uv run --project analysis pytest analysis/tests/test_labels.py -q`.
 
 
+## Expanded activity cohort preflight
+
+New compounds do not fit the frozen 154-ID proposal validator. Inspect a new
+single-policy cohort without fitting or fetching data:
+
+```bash
+uv run --project analysis --locked python analysis/activity_preflight.py \
+  --compounds YOUR_WORK/compounds.csv --labels YOUR_WORK/labels_ONE_POLICY.csv \
+  --holds YOUR_WORK/identity_holds.csv --holds YOUR_WORK/additional_holds.csv \
+  --output analysis/outputs/NEW_PREFLIGHT_DIRECTORY
+```
+
+Compound CSV/Parquet inputs use the same identity checks as `screen.py`. Labels
+must have exactly the seven review columns; missing compound labels remain
+unknown. All duplicate/orphan IDs, conflicting canonical labels and mixed known
+activity policies fail. Supply at least one hold CSV with `compound_id` (a
+header-only file explicitly represents no holds). Each listed ID is treated as
+held regardless of other columns; supply current unresolved holds only. Include
+the adoption-ledger source gaps as well as the original global identity audit.
+Known activity on a held ID or its canonical alias fails. Holds outside the
+input cohort are reported; absent held structures cannot be compared to aliases.
+Holds are caller-supplied, hashed inputs, not independently verified approvals.
+
+The fresh output directory contains `support.csv` with class/scaffold counts and
+lower-bound deficits for all four representations, `members.csv` with exclusions
+and deterministic canonical representatives, `folds.csv` with actual train/test
+membership when supported, and `manifest.json` with input/code/lock/product hashes
+and package versions. Five-fold grouping and seed match the screening workflow;
+`supported` means both classes occur in each actual partition. No estimator is
+fitted, no feature-variation gate is checked, and scientific approval is not
+verified. Five class-bearing scaffold groups per class are necessary but not
+sufficient. Canonicalization does not normalize tautomers or salt parents.
+
+Focused checks: `uv run --project analysis --locked pytest
+analysis/tests/test_activity_preflight.py -q`.
+
 ## Scaffold-held-out structural models
 
 `structure_models.evaluate(rows, target, representation)` compares `formula`,
