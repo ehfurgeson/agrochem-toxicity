@@ -6,6 +6,50 @@ Commands below run from the repository root. Real-data examples require the loca
 
 ## Structural stress diagnostics
 
+### Publication transfer
+
+Use `publication_transfer.py` to test source transfer on prepared features and an
+explicit compound/publication crosswalk, in a fresh output directory:
+
+```bash
+uv run --project analysis --locked python analysis/publication_transfer.py \
+  --features YOUR_RUN/structural_features.parquet \
+  --lineage YOUR_WORK/lineage.csv --target activity_target \
+  --output analysis/outputs/NEW_PUBLICATION_TRANSFER
+```
+
+The lineage CSV needs `compound_id,publication`; extra provenance columns are
+ignored. A compound can belong to several publications, but repeated identical
+pairs, unknown IDs, mixed known activity policies and missing lineage for any
+labeled row fail. Canonical aliases
+share the union of their publications before splitting, so an alias cannot leak
+the held publication into training. Formula eligibility and deterministic
+canonical representatives match the existing diagnostics.
+
+Every publication is held out in two predefined scenarios: `publication_only`
+and `publication_and_scaffold`, which also removes every training structure
+whose Murcko scaffold appears in that test set. `membership.csv` exposes actual
+partitions; `reports.csv` includes shared-scaffold and purge counts, class counts,
+F1/precision/recall, balanced accuracy, AUROC, confusion counts and a training-
+majority baseline. `predictions.csv` contains held-out probabilities. A split
+missing either class in training or testing returns an explicit status, null
+metrics and no fit. The three fixed profiles are standardized raw-formula
+logistic, unscaled raw Morgan logistic and raw Morgan forest, with the settings
+from `professor_followup.py`; threshold is 0.5 and no tuning occurs.
+
+This diagnostic does not replace the five-fold support gate or certify assay
+compatibility, identities or scientific approval. Very small publication tests
+remain very small. When structures have multiple sources, publication test sets
+can overlap: do not combine their predictions as independent out-of-fold rows.
+Heterogeneous assay labels require a separate explicitly experimental policy;
+the command does not authorize pooling existing reviewed policies. The manifest
+hashes inputs, code, locks and products and records dependency versions.
+
+Focused checks: `uv run --project analysis --locked pytest
+analysis/tests/test_publication_transfer.py -q`.
+
+### Scaffold and shuffled-label checks
+
 `stress.stress(rows, target = "selection_target", permutations = 20)` compares
 all four representations on the same formula-eligible, labeled, deduplicated
 cohort. It retains five-fold reports, three-/ten-fold sensitivity reports,
