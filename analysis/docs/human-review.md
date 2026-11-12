@@ -212,3 +212,67 @@ Acacetin (`ECOTOX:chemical:480444` / `PUBCHEM:5280442`) has zero results in the
 frozen snapshot and remains an assessed zero in source coverage. The reconciliation
 manifest’s `approved_ecotox_identities` counts observed canonical IDs (103), not
 the full approved crosswalk (104). Zero coverage supplies no safety/activity label.
+
+## Source-linked aquatic context overlays
+
+`context_overlay.py` creates a separate versioned context sensitivity from an
+existing comparison bundle. Native source exports, concentrations, qualifiers,
+identities, original core admission and rat LD50 estimates remain unchanged.
+Run from the repository root with a fresh output directory:
+
+```bash
+uv run --project analysis --locked python analysis/context_overlay.py \
+  --comparison analysis/outputs/EXISTING_COMPARISON \
+  --overlays YOUR_WORK/context_decisions.json --sources YOUR_WORK/sources \
+  --mode reviewed --output analysis/outputs/NEW_CONTEXT_RUN
+```
+
+The evidence directory needs `sources.json`, a list of records with unique
+`source_id`, `reference_number`, `kind`, relative `file` and lowercase SHA-256
+`sha256`. Kinds are `primary_fulltext`, `primary_abstract`, or `secondary`.
+Every file must resolve inside that directory and match its hash. Source kind,
+authenticity and reviewer identity are caller assertions; hashes verify bytes,
+not scientific conclusions. The source reference must match each observation.
+
+The overlay JSON is a list of decisions. Every decision requires
+`measurement_id`, `field`, `original`, `proposed`, `status`, `review_level`,
+`source_id`, `source_locator`, `rationale`, `reviewer` and ISO `review_date`.
+`original` must match the frozen comparison's field value (null for absent
+metadata). Allowed fields are `exposure_type`, `exposure_hours`, `medium`,
+`control_type_raw`, `initial_ph` and `temperature_c`. Numeric proposals must be
+finite; hours positive; pH within 0–14; text proposals nonmissing. Raw values,
+units, duration of observation, endpoints and identities cannot be edited.
+
+Statuses are `verified_from_primary_source`, `provisional`, `not_reported`,
+`access_gap`, `ambiguous` or `contradiction`. Review levels are
+`scientific_review` and `AI_experimental`. In default **reviewed** mode only
+verified full-text decisions with scientific review apply. **Experimental** mode
+also allows explicitly provisional primary full-text/abstract evidence and AI
+review. Secondary evidence never applies. Unresolved/contradictory decisions
+remain in the audit and never change context. An abstract cannot be marked as
+verified primary full-text evidence. This mode distinction supports authorized
+experiments without presenting AI proposals as independent scientific review.
+
+Duplicate measurement/field decisions, stale original values, orphan IDs and
+nonmissing native disagreements fail. A contradictory proposed value can instead
+be retained with status `contradiction` for further review. Test-level changes
+require explicit consistent decisions for every admitted slot sharing that test;
+there is no implicit last-write-wins or hidden propagation.
+
+Outputs are a byte-identical `original_aquatic_observations.csv`, separate
+`source_adjudicated_observations.csv` with original-context JSON and applied-field
+names, `context_decisions.csv` with per-field status/provenance/application flags,
+`coverage.csv`, within-context summaries and a hashed manifest. Original and
+source-adjudicated all-core/reported-context scenarios remain separately named.
+
+The reported-context calculation still checks presence of exposure type, control
+type and exposure duration matching observation duration. In experimental mode
+this is conditional on the explicitly provisional overlay assumptions, not new
+proof of protocol adequacy or verified exposure. Initial pH/temperature metadata
+are retained in observations but do not automatically enter the existing strata;
+those summaries still do not harmonize all study conditions. This standalone
+comparison does not adopt duplicate exclusions, promote new core records or admit
+rat cases; use the separate duplicate-review workflow for that sensitivity.
+
+Focused checks:
+`uv run --project analysis --locked pytest analysis/tests/test_context_overlay.py -q`.

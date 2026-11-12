@@ -704,3 +704,32 @@ commands and exact input/output locations. Fifteen manifests verified; figures
 rendered/inspected; **270 analysis tests and Ruff passed**. Pipeline tests were
 not rerun because pipeline code did not change. No transferable activity model,
 safer candidate or validated binding workflow is established by these experiments.
+
+## Source-linked aquatic context sensitivity — 2026-11-12
+
+The new [context-overlay contract](docs/human-review.md#source-linked-aquatic-context-overlays)
+preserves native observations while accepting explicit field-level proposals with
+source hashes, original-value checks, reviewer/date and uncertainty states.
+Default reviewed mode requires verified full-text scientific review. Explicit
+experimental mode also permits provisional primary abstracts and AI review; those
+conditions remain visible in the audit and manifest. Nonmissing contradictions
+cannot silently override the native context. All admitted sibling slots of a test
+need consistent explicit decisions.
+
+A real-data experiment uses the [primary-authored Kamaya abstract](https://pubmed.ncbi.nlm.nih.gov/15722097/)
+retrieved as verified PMID-matching NCBI XML after HTML-content checks failed.
+Its initial pH 7.45 ±0.05 is provisionally associated with eight reference80404
+observations. Reviewed mode applies zero fields; experimental mode adds eight pH
+metadata fields. **All original fields of the 41 observations remain unchanged**,
+including concentrations/qualifiers, native contexts and identities. Core counts
+remain 28 trout/13 Daphnia; the reported-context subset stays zero trout/one Daphnia.
+No exposure duration, measured concentration, control response or rat admission is
+inferred. pH metadata do not automatically harmonize the existing summary strata.
+
+Local bundles are `aquatic-context-reviewed-2026-11-12/` and
+`aquatic-context-experimental-2026-11-12/` under `analysis/outputs/`; acquisition,
+proposals, verification and the exact hash-matching run source are under ignored
+`experiments/aquatic-context-2026-11-12/`. Both new manifests and the frozen input
+manifest verify. **287 analysis tests and Ruff pass**; pipeline code/tests were
+unchanged/not rerun. The experiment demonstrates the software integration and its
+limits: abstract metadata do not replace original protocol/result-cell recovery.

@@ -231,3 +231,20 @@ policy assumptions, source-specific proposals, identity gaps, no-fit support run
 and reproducible local scripts. Use `pooled-v2-corrected-doi/` inputs; the initial
 mistyped-DOI draft is retained as superseded. The pool passes computational gates
 but fails publication transfer; it is not an accepted activity or safety model.
+
+### Aquatic context overlay sensitivity — 2026-11-12
+
+See the [overlay contract](../analysis/docs/human-review.md#source-linked-aquatic-context-overlays)
+and [dated findings](../analysis/FINDINGS.md#source-linked-aquatic-context-sensitivity--2026-11-12).
+
+| Local bundle under `analysis/outputs/` | Contents |
+|---|---|
+| `aquatic-context-reviewed-2026-11-12/` | Frozen original observations, eight audited provisional pH proposals, zero adopted fields, original/source-adjudicated summaries and coverage |
+| `aquatic-context-experimental-2026-11-12/` | Same source observations; eight explicitly provisional initial-pH enrichments from a primary-authored abstract; field-level provenance and uncertainty preserved |
+
+Both retain 28 trout/13 Daphnia records and zero trout/one Daphnia in the reported-
+context subset. All original row fields and the frozen comparison's hashes were
+verified unchanged. No source-context assumption supplies a new rat admission or
+safety claim. `experiments/aquatic-context-2026-11-12/` contains the source registry,
+NCBI XML snapshot, acquisition logs, original-value-bound proposals, executed
+verification and exact run source; all remain ignored.
