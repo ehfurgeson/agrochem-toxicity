@@ -277,3 +277,15 @@ descriptors, SVG/PNG figures and hashed manifests. `verification.json` records
 source-cell, policy, constitutional-identity and 136 hash checks. The incomplete
 `analysis-v1/` is superseded. These are experimental evidence and descriptive
 results, with no new fitted model, reviewed labels or safety conclusion.
+
+### Fixed transfer to the new root-growth paper — 2026-11-12
+
+`analysis/outputs/experimental-flavonoid-transfer-2026-11-12/` contains a separate
+four-publication fixed-model diagnostic; see the [checkpoint](../analysis/docs/experimental-expansion-2026-11-12.md#fixed-transfer-to-the-recovered-root-growth-series).
+The primary new-paper test trains exclusively on the unchanged earlier 73
+compounds and evaluates 20 new radish root-growth compounds. All three profiles
+miss both high responses. Scaffold-purged sensitivities expose low precision and
+unstable predictions. Concrete protocol, extended inputs and verification are in
+`experiments/compatible-assays-2026-11-12/`; 24 reports, 558 predictions and 94
+hashes verify. Assay targets remain incompatible; this is exploratory transfer,
+without a selected model or safety inference.

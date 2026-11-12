@@ -784,3 +784,22 @@ source checks and 136 verified hashes are in
 `experiments/compatible-assays-2026-11-12/`; use the complete `analysis-v2/`.
 Two recovered large-library papers remain leads rather than negative training
 sets because selection, endpoint and data-access limitations are unresolved.
+
+## Fixed-model transfer to a new root-growth paper — 2026-11-12
+
+The [follow-on transfer experiment](docs/experimental-expansion-2026-11-12.md#fixed-transfer-to-the-recovered-root-growth-series)
+keeps the earlier 73 training compounds and model settings fixed, testing 20 new
+radish root-growth compounds (2 high/18 low) from the recovered paper. Formula
+logistic, Morgan logistic and Morgan forest all miss both high responses: F1 0,
+balanced accuracy 0.4444/0.2778/0.2500. Training-majority baseline F1 is 0.1818.
+Scaffold purging removes 21 He2011 benzene-group compounds; Morgan recall rises
+to 1.0 but precision is only 0.1333/0.1111, with 13/16 false positives. This is
+unstable transfer across incompatible assay contexts, not a selected improvement.
+
+The primary test was specified before these scores, with no tuning. Seven
+intermediate responses stay unknown and all original 73 feature/label values
+remain unchanged apart from the extended common experimental policy name.
+`analysis/outputs/experimental-flavonoid-transfer-2026-11-12/` retains all four
+publication holdouts. Local verification recomputes 24 reports from 558
+predictions and checks split membership plus 94 hashes. This provides another
+explicit failed transfer experiment, without candidate scoring or a safety claim.

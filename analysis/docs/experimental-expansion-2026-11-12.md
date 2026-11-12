@@ -232,3 +232,55 @@ six constitutional pairs and 136 hashes. The SVG/PNG figure was rendered and
 inspected. The incomplete `analysis-v1/` is retained with its exact source after
 a plotting failure and is superseded. Production code and frozen evidence were
 unchanged; no analysis/pipeline suite was rerun for this evidence-only addition.
+
+## Fixed transfer to the recovered root-growth series
+
+After the separate evidence checkpoint, an explicit local protocol selected the
+radish 100 µM/120 h root-growth policy **before new model scores**. It preserves
+the original 73-compound pool and fixed raw-formula logistic, Morgan logistic and
+Morgan forest profiles, with threshold 0.5. Twenty new known-response compounds
+form the primary publication-held-out test (2 high, 18 low); seven intermediate
+responses remain unknown. No structure overlaps canonically with training.
+The common experimental policy is explicitly extended to
+`EXPERIMENT-HETEROGENEOUS-REPORTED-EXTREMES-plus-FLAV2012-v2`; its constituent
+assays still do not measure a common efficacy endpoint.
+
+| Fixed profile, original 73 training compounds | F1 | Precision | Recall | Balanced accuracy | AUROC | TN / FP / FN / TP |
+|---|---:|---:|---:|---:|---:|---|
+| Raw-formula logistic | 0 | 0 | 0 | 0.4444 | 0.5000 | 16 / 2 / 2 / 0 |
+| Morgan logistic | 0 | 0 | 0 | 0.2778 | 0.3333 | 10 / 8 / 2 / 0 |
+| Morgan forest | 0 | 0 | 0 | 0.2500 | 0.2778 | 9 / 9 / 2 / 0 |
+
+All three miss both high responses. The training-majority baseline predicts all
+high (F1 0.1818, balanced accuracy 0.5). Maximum radius-2, 2,048-bit Morgan Tanimoto
+to training ranges 0.1111–0.2388 for these 20 compounds; this describes chemical
+distance, without a validated applicability cutoff or calibrated uncertainty.
+
+Scaffold purging removes **21 He2011 training compounds**, whose benzene Murcko
+group is shared with test catechol. This broad group is not a near-duplicate
+criterion. Training falls to 52 compounds, 27 high/25 low. Formula still misses
+both positives; Morgan logistic instead predicts 15/20 high with 13 false
+positives (F1 0.2353, precision 0.1333, recall 1.0, balanced accuracy 0.6389,
+AUROC 0.4167). Forest predicts 18/20 high with 16 false positives (F1 0.2,
+precision 0.1111, recall 1.0, balanced accuracy 0.5556, AUROC 0.3333). These
+sensitivities expose instability; neither is selected as an improved model.
+
+Secondary four-publication diagnostics retain all held-out sources. Adding the
+new low-response panel does not repair transfer: publication-only He2011 F1 is
+0 for formula/forest and 0.0645 for Morgan logistic; Li2006 F1 is 0, 0.3333 and 0,
+respectively. The expanded labeled pool has 43 high/50 low compounds with
+source-dependent class balance. Assay incompatibility, chemistry and class
+composition remain entangled; these results cannot isolate a cause of failure
+or validate a general herbicidal endpoint. No threshold changes, model selection,
+new candidate ranking or safety inference followed the test.
+
+Local `external_protocol.json`, `external_transfer.py` and `external-inputs-v1/`
+under `experiments/compatible-assays-2026-11-12/` retain the concrete inputs,
+parent policies and nearest-training comparisons. The new output is
+`analysis/outputs/experimental-flavonoid-transfer-2026-11-12/`, with predictions,
+membership, metrics and manifest. `verify_external.py` independently recomputes
+24 metric/confusion reports from 558 predictions, checks all 73 old rows unchanged
+apart from policy name, split membership/scaffold disjointness and 94 hashes;
+`external_verification.json` records success. Source-specific no-fit preflights
+and earlier pooled results remain frozen. No production code changed or suite
+was rerun for this experiment.
