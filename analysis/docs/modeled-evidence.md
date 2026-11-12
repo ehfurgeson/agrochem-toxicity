@@ -126,3 +126,26 @@ EPA TEST coverage expansion still requires approved new identities and API acces
 or a qualified local installation; the current reader only audits stored output.
 The source registry records documentation-only platforms separately from actual
 prediction products. A catalog page is not a successful prediction batch.
+
+## Additional stored TEST coverage
+
+`expand_test_evidence.py` accepts the locally resolved dietary feature inventory
+(`compound_id`, `query`, `canonical_structure`, `structure_inchikey`). It rechecks
+the structure/key, then reuses the EPA full-key identity resolver. Only an
+unambiguous exact match may fetch stored predictions. Ambiguous/unresolved
+identities, empty stored outputs and sanitized request failures remain in the
+collection ledger. Each chemical can fail without erasing other results. The
+source inventory's dietary membership supplies no tested-inactive label.
+
+```bash
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline python analysis/expand_test_evidence.py \
+  --features analysis/outputs/dietary-review-2026-11-04-final/features.parquet \
+  --output experiments/external-evidence-NEW_RUN/dietary-test
+```
+
+Supply `COMPTOX_API_KEY` through the established local environment setup. Never
+copy the key, `.env` file, request headers or exception messages into outputs.
+The batch writes fresh raw EPA cache envelopes, candidates/crosswalk, separate
+B TEST tables, source-code snapshots and hashes. It refuses an existing output
+root. This is retrieval of existing provider predictions, not novel-structure
+inference or a change to the project's original approved identities.
