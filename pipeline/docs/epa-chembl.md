@@ -220,6 +220,16 @@ model name and identifier, the endpoint, the predicted value and its unit, the
 applicability domain method, value, conclusion, and reasoning, and the quality
 reference. Every row records `evidence_class` as `predicted`.
 
+Reparsing also retains `provider_record_id`, `source_name` (including the raw
+version label, for example TEST5.1.3), source description, DTXCID, provider and
+QSAR structures, endpoint description, provider error text and the complete
+`source_record_json`. Numeric/nontext error metadata remains recoverable in that
+JSON. Embedded `provider_experimental_value`/`provider_experimental_text` are
+unreviewed comparators, not admissions to measured evidence: their original study,
+chemical form and training lineage need a separate audit. Older stored tables
+require reparsing immutable raw responses to recover these fields. Missing fields
+remain null. Provider Inside is a domain conclusion, not an accuracy guarantee.
+
 `agrotox.epa_test.prediction_coverage(predictions)` reports the number of
 predictions, the number of distinct models, and the number of predictions the
 source places outside the model's applicability domain.

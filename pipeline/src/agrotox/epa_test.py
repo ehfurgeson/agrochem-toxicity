@@ -45,7 +45,7 @@ def parse_test_predictions(
 
     Only the records the source attributes to a TEST model are kept. The
     applicability domain information is kept with the prediction, so a caller
-    can tell a confident prediction from one outside the model's domain.
+    can distinguish provider domain strata without treating Inside as accuracy.
     """
     rows: list[dict[str, Any]] = []
     for record in records:
@@ -57,6 +57,17 @@ def parse_test_predictions(
         rows.append({
             "compound_id": compound_id,
             "dtxsid": _text(record.get("dtxsid")),
+            "provider_record_id": str(record["id"]) if record.get("id") is not None else None,
+            "source_name": _text(record.get("sourceName")),
+            "source_description": _text(record.get("sourceDescription")),
+            "dtxcid": _text(record.get("dtxcid")),
+            "smiles": _text(record.get("smiles")),
+            "qsar_smiles": _text(record.get("canonQsarSmiles")),
+            "property_description": _text(record.get("propDescription")),
+            "provider_experimental_value": _number(record.get("propValueExperimental")),
+            "provider_experimental_text": _text(record.get("propValueExperimentalString")),
+            "provider_error": _text(record.get("propValueError")),
+            "source_record_json": json.dumps(dict(record), sort_keys = True),
             "model_name": model,
             "model_id": _number(record.get("modelId")),
             "endpoint": _text(record.get("propName")),

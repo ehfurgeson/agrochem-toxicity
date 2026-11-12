@@ -123,3 +123,28 @@ def test_the_cached_predicted_response_is_reused(tmp_path):
 def test_a_malformed_record_is_rejected():
     with pytest.raises(TypeError):
         parse_test_predictions(["not a record"], "PUBCHEM:1", "now")
+
+
+def test_raw_lineage_and_embedded_comparator_are_preserved_without_admission():
+    record = {**PREDICTED_RECORD, 'id': 123, 'sourceName': 'TEST5.1.3',
+              'smiles': 'CCO', 'canonQsarSmiles': 'CCO',
+              'propValueExperimental': 42, 'propValueExperimentalString': '>42',
+              'propValueError': 'not calculable', 'newProviderField': {'unknown': True}}
+    table = prediction_table(parse_test_predictions([record], 'PUBCHEM:1', 'now'))
+    row = table.to_dicts()[0]
+    assert row['source_name'] == 'TEST5.1.3'
+    assert row['provider_record_id'] == '123'
+    assert row['provider_experimental_value'] == 42
+    assert row['provider_experimental_text'] == '>42'
+    assert row['provider_error'] == 'not calculable'
+    assert json.loads(row['source_record_json']) == record
+    assert row['evidence_class'] == 'predicted'
+    assert row['predicted_value'] == PREDICTED_RECORD['propValue']
+
+
+def test_older_records_leave_new_provenance_nullable():
+    row = prediction_table(parse_test_predictions(
+        [PREDICTED_RECORD], 'PUBCHEM:1', 'now')).to_dicts()[0]
+    assert row['provider_record_id'] is None
+    assert row['provider_experimental_value'] is None
+    assert row['smiles'] is None
