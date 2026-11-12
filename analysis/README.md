@@ -173,3 +173,7 @@ See [Structural feature-block ablations](docs/diagnostics-review.md#structural-f
 ## Nested structural regularization experiments
 
 See [Nested structural regularization experiments](docs/diagnostics-review.md#nested-structural-regularization-experiments).
+
+Separate source-first experimental and external-model evidence uses the
+[A/B collection and evaluation protocol](docs/modeled-evidence.md). This workflow
+keeps provisional bulk identities and teacher estimates apart from accepted labels.

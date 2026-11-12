@@ -274,3 +274,17 @@ mammalian availability policies remain unchanged. Group membership requires
 independent origin/activity review; source selection and dietary status cannot
 establish negative activity. See [pilot contract](weekly-pilots.md) for duplicate
 handling, provenance and interpretation limits.
+
+
+## Separate bulk experimental and external-model releases (2026-11-12)
+
+The [A/B protocol](modeled-evidence.md) retains measured outcomes and outside-model
+estimates in separate physical tables and target cohorts. Bulk provider identities
+are provisional and cannot alter approved crosswalks or human labels. Source
+references and repeated consortium outputs are not independent studies or votes.
+Embedded teacher experimental values require original-source review before A
+admission. Unknown teacher overlap allows agreement analysis, not independent
+validation. The first release uses structure-derived features; a both-X-and-y
+measured cohort remains unsupported. Combined pathway C requires a later design
+decision after separate evaluation, and no combined fit is authorized by this
+workflow.
