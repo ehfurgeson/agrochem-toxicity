@@ -1,5 +1,8 @@
 # Seven-endpoint analysis checkpoint
 
+For the latest natural-catalog and new-source yield audit, see the
+[data-first sprint checkpoint](docs/data-sprint-2026-11-17.md).
+
 Navigation updated 2026-11-02; the dated checkpoint results below are preserved.
 For the separate local-only permissive activity experiment, see
 [2026-11-12](#permissive-activity-expansion-and-publication-transfer--2026-11-12).

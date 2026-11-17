@@ -142,3 +142,27 @@ Raw source URLs, UTC times, versions, license qualifications, failures, native a
 stored hashes, output hashes and executed code snapshots remain local. Source text
 is losslessly compressed because local disk space is limited. Byte-identical new
 working products can share storage without changing bytes or manifest hashes.
+
+## Verification and stop decision
+
+The final locked suites pass: **352 analysis tests**, **1,078 pipeline tests**,
+Ruff for both components and Git whitespace checks. Source qualification tests
+cover unknown experimental status, censoring, ambiguous identifier links, stereo
+and salt holds, missing taxonomy sentinels, source formulation and dose-summary
+holds, malformed exports and changed upstream inputs. The two scientific plots
+were rendered and visually inspected. Source PDF visual verification remains
+unavailable; the review explicitly retains that limitation.
+
+The independent local `verify_run.py` checks 53 canonical product hashes and their
+upstream inputs, recomputes A catalog intersections and the 445/884 candidate
+novelty counts, checks the endpoint contract in all 12,198 ToxValDB candidate rows,
+reparses 23 sampled catalog identity pairs, and confirms unknown new plant labels.
+It records `verification.json`. These checks verify arithmetic, identities and
+provenance integrity, not original-study independence or biological validity.
+
+Stop the broad ingestion pass under the sprint's evidence-yield rules. NPASS adds
+catalog/occurrence links but cannot qualify toxicity context; the bounded ToxValDB
+pass reaches tested-form/lineage holds; the selected primary plant series reaches
+formulation, dose-attribution and source-access holds. No new model has sufficient
+newly qualified evidence. The next work is the bounded review queue and primary
+source reconciliation, rather than claiming more usable labels from bulk counts.
