@@ -1,8 +1,10 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from sprint_natural import catalog_matches, identity, npass_toxicity
+from sprint_natural import catalog_matches, identity, npass_toxicity, tab_rows
 
 
 def test_identity_keeps_salts_and_provider_conflicts_out_of_exact_matches():
@@ -43,3 +45,12 @@ def test_npass_ld50_without_context_never_becomes_training_label():
     assert row['is_existing_a_structure']
     assert row['exclusion_reason'].split(';') == [
         'route_not_reported', 'acute_context_not_reported', 'experimental_status_not_reported']
+
+
+def test_delimiter_only_separators_are_not_records_but_truncated_rows_fail(tmp_path):
+    path = tmp_path / 'source.tsv'
+    path.write_text('id\tname\textra\n1\tone\tok\n\t\n2\ttwo\tok\n')
+    assert [r['id'] for _, r in tab_rows(path)] == ['1', '2']
+    path.write_text('id\tname\textra\n1\tone\n')
+    with pytest.raises(ValueError, match = 'Malformed source row'):
+        list(tab_rows(path))

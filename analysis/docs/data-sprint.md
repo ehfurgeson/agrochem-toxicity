@@ -128,6 +128,8 @@ can appear. NPASS target IDs are **not assay IDs**. Reported activity values are
 automatically experimental doses. Dose, duration and controls remain missing until
 original-assay retrieval. The registry groups target/reference/endpoint leads only;
 no high/low labels or independent studies are inferred from these rows.
+The provider's delimiter-only general-information separator is ignored; populated
+rows with missing/extra fields still fail rather than shifting columns silently.
 
 Use exact full keys for admitted joins. Connectivity matches are review candidates.
 Catalog membership, taxon/reference occurrence, measured toxicity and plant phenotype

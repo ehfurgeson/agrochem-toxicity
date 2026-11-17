@@ -37,6 +37,8 @@ def tab_rows(path):
         if not reader.fieldnames or len(reader.fieldnames) != len(set(reader.fieldnames)):
             raise ValueError('Missing or duplicate source headers')
         for ordinal, row in enumerate(reader, 1):
+            if all(value in ('', None) for value in row.values()):
+                continue  # NPASS general export includes a delimiter-only separator record.
             if None in row or None in row.values():
                 raise ValueError(f'Malformed source row {ordinal}')
             yield ordinal, row
