@@ -863,3 +863,19 @@ See the [checkpoint](docs/modeled-evidence-2026-11-12.md#same-target-oob-explora
 for feature drops, exact biological group intersections, provenance and the local
 experimental notebook. Earlier binary OOB and frozen validation results remain
 preserved.
+# Data-first source yield — 17 November 2026
+
+The [dated sprint checkpoint](docs/data-sprint-2026-11-17.md) records an AI
+experimental, provenance-linked source audit against unchanged A/B and selection
+memberships. COCONUT matches 1,478/4,234 A structures (34.9%), NPASS 793, and either
+catalog 1,617. NPASS taxon/publication links cover 476 A structures, pending primary
+review. Catalog membership does not establish independently verified occurrence.
+
+NPASS toxicity lacks route/acute/experimental-status fields. Bounded ToxValDB source
+screening finds 445 candidate new exact-value structures and 884 additional
+censored-only structures through local identifier links; form/independence holds
+prevent admission. Confirmed net-new eligible structures remain zero, independent
+study novelty unknown. ECOTOX adds a review inventory of 73,317 non-algal plant
+growth/germination/biomass results, with no new labels. All four accepted plant
+policies still fail existing class/scaffold support. Only one A structure has
+already adopted occurrence and plant-response evidence. No new model was fitted.

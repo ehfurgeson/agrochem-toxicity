@@ -131,6 +131,27 @@ no high/low labels or independent studies are inferred from these rows.
 The provider's delimiter-only general-information separator is ignored; populated
 rows with missing/extra fields still fail rather than shifting columns silently.
 
+Synthesize the canonical products into an auditable local report:
+
+```bash
+uv run --project analysis --locked python analysis/sprint_report.py \
+  --baseline YOUR_RUN/baseline --npass YOUR_RUN/npass --coconut YOUR_RUN/coconut \
+  --context YOUR_RUN/npass-context --toxval YOUR_RUN/toxval --plant YOUR_RUN/plant-inventory \
+  --adoption analysis/outputs/human-review-adopted-2026-11-11-final \
+  --output YOUR_RUN/reports
+```
+
+This dated synthesis requires the frozen 4,234 A / 43,128 B / 176 selection rows.
+It verifies upstream scientific inputs and products, retains catalog, unreviewed
+taxon/publication and already adopted occurrence tiers separately, and joins the
+already adopted assay-specific plant responses without pooling labels. Outputs are
+`cohort_overlap.csv.gz`, count/denominator tables, `source_waterfall.csv`, the complete
+selection evidence queue, a 28-row computational audit sample, two rendered scientific
+plots and `DATA_YIELD_REPORT.md`. Code, package versions and current lock hashes are
+retained. Historical manifests and dependency edits are preserved. The queue ranks
+evidence completeness for research follow-up, not safety or predicted efficacy.
+See the [dated checkpoint](data-sprint-2026-11-17.md) for this acquisition's results.
+
 Use exact full keys for admitted joins. Connectivity matches are review candidates.
 Catalog membership, taxon/reference occurrence, measured toxicity and plant phenotype
 remain separate axes. Missing evidence never means synthetic origin, low hazard or

@@ -339,3 +339,10 @@ splits or binary OOB sensitivity. The gitignored local experimental Marimo
 notebook at `notes/notebooks/evidence_experiments.py` begins with Track 1/2
 compound/group counts, then explores F1, logistic coefficients, forest importance
 and publication-transfer failure. See the checkpoint for its scientific scope.
+# Data-first evidence sprint, 17 November 2026
+
+The [source-yield checkpoint](../analysis/docs/data-sprint-2026-11-17.md) records
+exact natural-catalog overlays for frozen A/B, bounded NPASS/ToxValDB eligibility
+audits, non-algal ECOTOX plant leads and the distinct occurrence/plant/LD50 overlap
+tiers. COCONUT matches 1,478/4,234 A structures; 445 candidate new exact-value
+ToxValDB structures retain form/lineage holds. Zero new labels are admitted.
