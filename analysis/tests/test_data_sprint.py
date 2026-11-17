@@ -44,3 +44,33 @@ def test_freeze_rejects_tampered_upstream(tmp_path):
     with pytest.raises(ValueError, match = 'hash mismatch'):
         freeze_baseline(release, selection, tmp_path / 'freeze')
     assert not (tmp_path / 'freeze').exists()
+
+
+def test_acquisition_preserves_native_bytes_and_failure_status(tmp_path, monkeypatch):
+    import gzip
+    import hashlib
+
+    from collect_data_sprint import collect
+
+    class Response:
+        status_code = 503
+        url = 'https://example.test/source'
+        headers = {'Content-Type': 'text/plain'}
+        ok = False
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def iter_content(self, size):
+            yield b'provider failure body\n'
+
+    monkeypatch.setattr('collect_data_sprint.requests.get', lambda *a, **kw: Response())
+    record = collect(tmp_path, ['npass-toxicity'])[0]
+    assert record['status'] == 'http_error'
+    assert gzip.decompress((tmp_path / record['file']).read_bytes()) == b'provider failure body\n'
+    assert record['native_sha256'] == hashlib.sha256(b'provider failure body\n').hexdigest()
+    with pytest.raises(ValueError, match = 'overwrite'):
+        collect(tmp_path, ['npass-toxicity'])
