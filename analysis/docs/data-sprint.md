@@ -108,6 +108,27 @@ different dose/reference text does not prove independence. ChemIDplus's actual
 experimental status is `undetermined`; TEST has explicitly experimental source rows
 which still need their original lineage reviewed.
 
+Join NPASS occurrence references and screen plant activity without adopting labels:
+
+```bash
+uv run --project analysis --locked python analysis/sprint_npass_context.py \
+  --registry YOUR_RUN/acquisition-v2/sources.json --npass YOUR_RUN/npass \
+  --baseline YOUR_RUN/baseline/cohort_membership.csv --output YOUR_RUN/npass-context
+```
+
+`npass_occurrences.csv.gz` covers the exact cohort-key subset, retaining original
+organism/isolation/reference fields. Publication-plus-taxon links are distinct from
+catalog/database links and remain unreviewed database assertions. Organism engineering,
+coculture and symbiont flags remain in raw organism JSON. They require interpretation
+before any accepted occurrence claim. `npass_plant_assay_leads.csv.gz` separates plant
+protein mechanisms, explicit phenotype candidates, unresolved organism endpoints and
+tissue/other channels. The taxonomy screen uses populated numeric IDs from source
+Viridiplantae records; missing IDs never join, coverage is incomplete and green algae
+can appear. NPASS target IDs are **not assay IDs**. Reported activity values are not
+automatically experimental doses. Dose, duration and controls remain missing until
+original-assay retrieval. The registry groups target/reference/endpoint leads only;
+no high/low labels or independent studies are inferred from these rows.
+
 Use exact full keys for admitted joins. Connectivity matches are review candidates.
 Catalog membership, taxon/reference occurrence, measured toxicity and plant phenotype
 remain separate axes. Missing evidence never means synthetic origin, low hazard or
