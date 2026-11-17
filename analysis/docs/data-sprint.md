@@ -152,6 +152,38 @@ retained. Historical manifests and dependency edits are preserved. The queue ran
 evidence completeness for research follow-up, not safety or predicted efficacy.
 See the [dated checkpoint](data-sprint-2026-11-17.md) for this acquisition's results.
 
+For the targeted six-assay ChEMBL follow-up, preserve complete assay snapshots
+with the existing `agrotox.chembl.fetch_assay` adapter. The local acquisition script
+and request logs retain the exact selected IDs. The offline source review uses
+the snapshot registry and complete 12-molecule podolactone identity response:
+
+```bash
+uv run --project analysis --locked python analysis/sprint_chembl_review.py \
+  --snapshots YOUR_RUN/chembl-assays-v1 --output YOUR_RUN/chembl-review
+```
+
+The source-specific review retains all bounds and native rows. Podolactone assay
+bounds remain unresolved to a single dose because the primary qualitative table
+summarizes activity across concentrations. The Logran control has a specific
+formulation-versus-single-ingredient hold. Primary text was available through web
+parsing, but PDF bytes and screenshots were inaccessible; visual verification is
+explicitly unavailable. No bounds or unknowns become adopted labels. Supply
+`--chembl YOUR_RUN/chembl-review` to `sprint_report.py` to include the held source
+package and separate exact-identity candidate coverage in the synthesis.
+
+Complete the all-NPASS catalog crosswalk without repeating chemistry normalization:
+
+```bash
+uv run --project analysis --locked python analysis/sprint_catalog_cross.py \
+  --npass YOUR_RUN/npass --coconut YOUR_RUN/coconut --output YOUR_RUN/catalog-cross
+```
+
+The crosswalk verifies both input bundles, excludes every held COCONUT source ID,
+and uses the already verified provider full keys. All NPASS source IDs remain in
+the output, with exact, connectivity-only, unresolved or held identity status.
+Counts distinguish source IDs from distinct full keys; catalog overlap does not
+add occurrence corroboration, toxicity labels or independent studies.
+
 Use exact full keys for admitted joins. Connectivity matches are review candidates.
 Catalog membership, taxon/reference occurrence, measured toxicity and plant phenotype
 remain separate axes. Missing evidence never means synthetic origin, low hazard or

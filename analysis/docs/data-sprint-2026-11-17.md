@@ -89,11 +89,43 @@ and **one** has already adopted occurrence plus that response. These are distinc
 evidence tiers. The small accepted intersection, sparse comparable controls and
 unresolved tested forms remain the binding constraints.
 
+## Targeted phenotype follow-up
+
+Two ChEMBL searches returned 184 lettuce functional assays and 15 Arabidopsis
+assays mentioning roots. Six selected complete snapshots contain **40 observations,
+28 source compounds and five publications**, retaining every record, assay
+description and qualifier. These remain review leads. The two podolactone assays
+each include 12 tested materials, four inhibition bounds above 40%, three below
+20%, and five without a resolved numerical bound. Cultivars remain separate.
+
+The [primary paper](https://doi.org/10.1021/jf990321y), available as
+[author-hosted parsed text](https://bibrepo.uca.es/articuloscientificos/31850200.pdf),
+raises two holds. Its positive comparator is formulated Logran (terbutryn plus
+triasulfuron), whereas ChEMBL maps it to one chemical. Its Table 1 summarizes
+activity across tested concentrations without a single-dose heading, so assigning
+every bound to the database's 0.1 mM description needs reconciliation. Excluding
+the comparator leaves three over-40 and three under-20 bounds per cultivar, still
+held. The methods describe buffered Petri dishes, darkness, 25 C, five days for
+lettuce, parallel controls and 100 seeds per condition. Sample stereochemistry
+requires review against original structures.
+
+This review used web-parsed text. Direct PDF attempts returned 403 and screenshots
+failed with a cache miss; visual verification is unavailable. All 24 podolactone
+rows agree with molecule API keys computationally, but tested-product form and
+dose attribution remain unresolved. The other 16 observations retain derived
+keys without separate provider verification. No new label or model was adopted;
+no provider-verified, form-unheld podolactone identity matches A.
+
 ## Local products and reproduction
 
 Run root: `experiments/data_acquisition/2026-11-17-data-sprint/` (ignored).
 Canonical products use `baseline/`, `npass-v3/`, `coconut-v2/`, `toxval-v2/`,
 `plant-inventory-v2/`, `npass-context-v1/` and `accepted-preflight-v1/`.
+`catalog-cross-v1/` completes the full NPASS-to-COCONUT overlay: 173,475 distinct
+valid NPASS full keys match exactly, 15,814 have connectivity-only candidates,
+and 260 have neither; 13,746 NPASS source IDs remain on identity holds.
+The targeted source package is `chembl-assays-v1/` with `chembl-review-v1/`;
+`reports-v3/` is the final synthesis including that review.
 Preliminary and aborted attempts remain distinct. No historical manifest was rewritten.
 
 The [workflow contract](data-sprint.md) owns commands, inclusion policy and output

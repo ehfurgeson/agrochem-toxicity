@@ -39,12 +39,13 @@ def summarize_overlap(rows):
         for field in ['coconut_exact', 'npass_exact', 'either_catalog_exact',
                       'taxon_publication_linked_unreviewed', 'adopted_occurrence',
                       'measured_a', 'adopted_plant_response', 'catalog_measured_plant',
-                      'linked_occurrence_measured_plant', 'adopted_occurrence_measured_plant']:
+                      'linked_occurrence_measured_plant', 'adopted_occurrence_measured_plant',
+                      'chembl_plant_review_candidate']:
             summary.append({'cohort': cohort, 'metric': field,
-                            'rows_with_evidence': sum(bool(r[field]) for r in members),
+                            'rows_with_evidence': sum(bool(r.get(field)) for r in members),
                             'cohort_rows': len(members),
                             'unique_full_structures': len({r['full_inchikey'] for r in members
-                                                           if r[field] and r['full_inchikey']})})
+                                                           if r.get(field) and r['full_inchikey']})})
     return summary
 
 
@@ -52,6 +53,8 @@ def run(paths, output):
     output = Path(output)
     manifests = {name: verify_bundle(paths[name])
                  for name in ['baseline', 'npass', 'coconut', 'context', 'toxval', 'plant']}
+    if 'chembl' in paths:
+        manifests['chembl'] = verify_bundle(paths['chembl'])
     adoption = paths['adoption']
     adoption_manifest = json.loads((adoption / 'manifest.json').read_text())
     for name, digest in adoption_manifest['output_hashes'].items():
@@ -64,6 +67,11 @@ def run(paths, output):
     baseline = read_csv(paths['baseline'] / 'cohort_membership.csv')
     if Counter(r['cohort'] for r in baseline) != {'A': 4234, 'B': 43128, 'selection': 176}:
         raise ValueError('This dated synthesis requires the frozen 2026-11-12 cohorts')
+    selection_paths = [Path(p) for p in manifests['baseline']['inputs'] if p.endswith('.parquet')]
+    if len(selection_paths) != 1:
+        raise ValueError('One frozen selection source required for compound names')
+    selection_names = {r['compound_id']: r['query']
+                       for r in pl.read_parquet(selection_paths[0]).to_dicts()}
     catalog = {}
     for name in ('npass', 'coconut'):
         catalog[name] = {(r['cohort'], r['compound_id']): r
@@ -85,6 +93,12 @@ def run(paths, output):
                            if r['natural_origin'] == 'natural' and r['compound_id'] in native_keys}
     a_keys = {r['full_inchikey'] for r in baseline if r['cohort'] == 'A'}
     b_keys = {r['full_inchikey'] for r in baseline if r['cohort'] == 'B'}
+    chembl_keys = set()
+    if 'chembl' in paths:
+        chembl_keys = {r['full_inchikey']
+                       for r in read_csv(paths['chembl'] / 'plant_activity_observations.csv')
+                       if r['identity_status'] == 'valid' and
+                       'Logran_formulated_control' not in r['hold_reasons']}
     rows, queue = [], []
     for row in baseline:
         key = row['full_inchikey']
@@ -100,6 +114,7 @@ def run(paths, output):
                     adopted_occurrence = key in adopted_occurrences,
                     measured_a = key in a_keys, teacher_b_screening_only = key in b_keys,
                     adopted_plant_response = key in activity_keys,
+                    chembl_plant_review_candidate = key in chembl_keys,
                     occurrence_citations = ';'.join(sorted(occurrence_refs[key])))
         item['catalog_measured_plant'] = (item['either_catalog_exact'] and item['measured_a'] and
                                           item['adopted_plant_response'])
@@ -120,12 +135,17 @@ def run(paths, output):
             if not item['adopted_plant_response']:
                 missing.append('recover_compatible_plant_high_low_response')
             queue.append({'compound_id': row['compound_id'], 'full_inchikey': key,
+                          'compound_name': selection_names.get(row['compound_id'], ''),
                           'selection_group': row['selection_group'],
                           'priority_score': int(item['either_catalog_exact']) + int(item['measured_a'])
                                             + int(item['adopted_plant_response'])
                                             + int(item['taxon_publication_linked_unreviewed']),
                           'missing_evidence': ';'.join(missing),
                           'occurrence_citations': item['occurrence_citations'],
+                          'measured_a': item['measured_a'],
+                          'adopted_plant_response': item['adopted_plant_response'],
+                          'coconut_match_tier': item['coconut_match_tier'],
+                          'npass_match_tier': item['npass_match_tier'],
                           'teacher_b_screening_only': item['teacher_b_screening_only'],
                           'review_status': 'research_queue_not_safety_ranking'})
     queue.sort(key = lambda r: (-r['priority_score'], r['compound_id']))
@@ -206,6 +226,24 @@ def run(paths, output):
                    candidate_new_censored_only_structures = manifests['toxval'][
                        'candidate_net_new_censored_only_full_structures'],
                    adopted_occurrence_structures_resolved = len(adopted_occurrences))
+    chembl_text = ''
+    if 'chembl' in manifests:
+        c = manifests['chembl']
+        chembl_text = f'''
+Targeted ChEMBL searches found 184 lettuce functional assays and 15 Arabidopsis
+root-description assays. Six complete selected assays provide {c['activity_observations']}
+observations from {c['source_publications']} publications, all review-only. Two
+lettuce cultivars each contain 12 tested materials in the podolactone series.
+Parsed primary text flags a formulated Logran control mapped to a single chemical
+and an across-dose qualitative summary not clearly assignable to the database dose.
+Primary PDF downloads returned 403 and screenshots failed; visual verification is
+unavailable. These source-form/dose holds prevent new labels. Complete raw assay
+rows, descriptions, bound qualifiers, molecule identities and hold reasons are
+retained in the separate ChEMBL review bundle. No response bound is turned into an
+exact effect. {metrics['chembl_plant_review_candidate']} A structures match the
+provider-verified ChEMBL candidate identities after excluding the Logran form hold;
+these remain distinct from adopted plant responses.
+'''
     text = f'''# Data yield report — 17 November 2026
 
 AI experimental source audit; new source evidence has not received independent scientific review.
@@ -242,6 +280,7 @@ non-algal plant growth/germination/biomass review records. Aquatic vascular plan
 remain included and require habitat review. NPASS adds organism/protein/tissue
 leads without enough protocol, dose, duration or control metadata to adopt labels.
 No missing value, NOEC or publication omission becomes a tested low-response label.
+{chembl_text}
 
 ## Integration and next decisions
 
@@ -305,5 +344,9 @@ if __name__ == '__main__':
     names = ['baseline', 'npass', 'coconut', 'context', 'toxval', 'plant', 'adoption']
     for name in [*names, 'output']:
         parser.add_argument('--' + name, type = Path, required = True)
+    parser.add_argument('--chembl', type = Path)
     args = parser.parse_args()
-    print(json.dumps(run({k: getattr(args, k) for k in names}, args.output), indent = 2))
+    paths = {k: getattr(args, k) for k in names}
+    if args.chembl:
+        paths['chembl'] = args.chembl
+    print(json.dumps(run(paths, args.output), indent = 2))
