@@ -55,8 +55,10 @@ def test_acquisition_preserves_native_bytes_and_failure_status(tmp_path, monkeyp
     class Response:
         status_code = 503
         url = 'https://example.test/source'
-        headers = {'Content-Type': 'text/plain'}
         ok = False
+
+        def __init__(self):
+            self.headers = {'Content-Type': 'text/plain'}
 
         def __enter__(self):
             return self

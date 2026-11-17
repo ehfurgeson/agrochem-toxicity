@@ -61,6 +61,53 @@ All new labels stay unknown, including NOEC and nonsignificant effects. Numerica
 effect values do not establish high/low response without a compatible within-assay
 policy and primary source review. Existing identity holds remain in force.
 
+Normalize NPASS identities/toxicity and COCONUT catalog overlaps offline:
+
+```bash
+uv run --project analysis --locked python analysis/sprint_natural.py npass \
+  --structures YOUR_RUN/sources.json --toxicity YOUR_RUN/sources.json \
+  --baseline YOUR_RUN/baseline/cohort_membership.csv --output YOUR_RUN/npass
+uv run --project analysis --locked python analysis/sprint_natural.py coconut \
+  --registry YOUR_RUN/sources.json \
+  --baseline YOUR_RUN/baseline/cohort_membership.csv --output YOUR_RUN/coconut
+```
+
+Each source registry entry must report a successful download with matching stored
+SHA256. RDKit recomputes full keys, records unassigned atom stereocenters and holds
+multicomponent structures and provider-key disagreements. NPASS duplicate source
+IDs are logged: identical repeats collapse for identity membership; conflicting
+structures quarantine the ID. Raw source bytes remain recoverable. All original
+toxicity fields are retained in `npass_toxicity_all.csv.gz`. The actual export has
+no route, acute context or experimental-status columns, so its eligible table is
+empty until primary-source qualification. Rat/LD50 alone does not establish oral.
+COCONUT validates every exported structure and writes cohort matches plus identity
+conflicts. It adds catalog coverage and zero toxicity observations. Exact full-key
+matches still do not resolve unspecified source stereochemistry or tested forms.
+
+Screen selected ToxValDB workbooks offline:
+
+```bash
+uv run --project analysis --locked python analysis/sprint_toxval.py \
+  --registry YOUR_RUN/toxval-acquisition/sources.json \
+  --release analysis/outputs/separate-evidence-2026-11-12-v2 \
+  --baseline YOUR_RUN/baseline/cohort_membership.csv --output YOUR_RUN/toxval
+```
+
+The screen requires explicit experimental/rat/oral/acute/LD50, positive finite
+mg/kg values, supported exact/bound qualifiers, record references and no source
+QC failure. Every source row and all linked `record_source` records are retained
+in compressed observations; exclusions are counted by reason. **Endpoint-eligible
+candidates are not admitted labels.** Source DTXSIDs link only when existing valid
+ICE/CATMoS identities agree on one full key; ambiguity remains unresolved, without
+salt/parent or stereo merging. These are local identifier links, not new tested-form
+verification. All candidates retain tested-material and original-study independence
+holds. Candidate exact versus censored-only novelty is reported separately from
+confirmed net-new eligible structures (zero until holds resolve). Study novelty
+remains null. Reference/dose overlaps with A flag possible mirrors for review;
+different dose/reference text does not prove independence. ChemIDplus's actual
+experimental status is `undetermined`; TEST has explicitly experimental source rows
+which still need their original lineage reviewed.
+
 Use exact full keys for admitted joins. Connectivity matches are review candidates.
 Catalog membership, taxon/reference occurrence, measured toxicity and plant phenotype
 remain separate axes. Missing evidence never means synthetic origin, low hazard or
