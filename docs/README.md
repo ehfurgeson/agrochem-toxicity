@@ -11,6 +11,7 @@ their test counts and results are historical observations.
 | Research analyst / presenter | [Analysis quickstart](../analysis/README.md), [cached analysis](../analysis/docs/cached-analysis.md) |
 | Separate measured / modeled toxicity | [A/B protocol and release workflow](../analysis/docs/modeled-evidence.md) |
 | New source evidence and natural-product overlap | [Data-first sprint](../analysis/docs/data-sprint.md) |
+| Accepted-data experimental continuation | [Accepted sprint cohorts and experiments](../analysis/docs/accepted-sprint.md) |
 | Structure analyst | [Screening and labels](../analysis/docs/structural-screening.md), [stress/ablations/review](../analysis/docs/diagnostics-review.md) |
 | Protein-interaction analyst | [Experimental structural-evidence pilot](../analysis/docs/binding-evidence.md): exact ligand/form and deposited protein checks; no affinity inference |
 | Toxicity source reviewer | [Experimental rat-source checkpoint](../analysis/docs/rat-source-review-2026-11-12.md): primary result mapping, dose basis, overlap decisions and unresolved source contradictions |

@@ -1,5 +1,18 @@
 # Structural analysis policies
 
+## Accepted-data experiments
+
+The user's 17 November 2026 continuation explicitly accepts all acquired data and
+authorizes full experimental freedom. The [accepted-sprint workflow](accepted-sprint.md)
+implements a separate experimental scope rather than rewriting prior evidence.
+Within that scope, source-form, context and independent-review holds no longer
+block experiments. Accepted assumptions remain machine-readable alongside original
+source fields. Unknown numerical outcomes are not invented, censoring remains
+explicit and measured versus teacher-derived targets remain distinguishable.
+Exploratory pooled plant models and alternative split sensitivities are authorized;
+their evaluation must report actual study/chemical overlap and endpoint context.
+The earlier workflow policies below continue to describe their original releases.
+
 Topic index (policy rationale; workflow commands live in the component guides):
 
 - [Source-identity holds](#source-identity-holds)
