@@ -1,5 +1,9 @@
 # Seven-endpoint analysis checkpoint
 
+For the user-accepted experimental continuation, including expanded toxicity,
+plant models and three-axis candidates, see
+[accepted-data experiments](docs/accepted-sprint-2026-11-17.md).
+
 For the latest natural-catalog and new-source yield audit, see the
 [data-first sprint checkpoint](docs/data-sprint-2026-11-17.md).
 

@@ -148,3 +148,28 @@ Descriptor-space nearest distances describe coverage and are not chemical simila
 or calibrated uncertainty. Original selection names/IDs and unscorable input rows
 remain recoverable. The queue is an experimental research screen, not a validated
 efficacy or safety ranking.
+
+## Conditional uncertainty and final report
+
+```bash
+uv run --project analysis --locked python analysis/accepted_uncertainty.py \
+  --models experiments/data_acquisition/NEW_ACCEPTED_RUN/toxicity-models \
+  --output experiments/data_acquisition/NEW_ACCEPTED_RUN/uncertainty
+uv run --project analysis --locked python analysis/accepted_report.py \
+  --accepted experiments/data_acquisition/2026-11-17-accepted-experiments \
+  --output experiments/data_acquisition/NEW_ACCEPTED_RUN/results
+```
+
+Uncertainty uses 2,000 paired bootstrap draws over 1,096 scaffold/connectivity
+clusters in unchanged A, retaining paired held-out predictions. It does not refit
+the models or account for source-study independence. The all-accepted expansion's
+macro-F1 difference is +0.0161 with conditional 95% interval −0.0080 to +0.0363;
+MAE difference −0.0079 has interval −0.0171 to +0.0018. Both intervals include zero.
+
+The dated report requires this exact accepted release and its canonical bundle
+names; it does not silently substitute these results for different inputs.
+`RESULTS.md`, self-contained `walkthrough.html`, three rendered PNG/SVG figures,
+original-selection scores, metric tables and a hashed manifest form the final
+reading package. The figures distinguish held-out toxicity comparisons, plant
+split sensitivity and full-fit prediction tradeoffs. The detailed
+[dated results](accepted-sprint-2026-11-17.md) own the findings and verification.

@@ -1,5 +1,11 @@
 # Frozen result and export inventory
 
+The [17 November accepted-data continuation](../analysis/docs/accepted-sprint-2026-11-17.md)
+adds 4,147 exact toxicity structures under the user's acceptance assumptions,
+evaluates expanded toxicity and pooled plant models, and links 120 structures
+across natural catalog, exact toxicity and plant-response evidence. Its local
+reading package is `experiments/data_acquisition/2026-11-17-accepted-experiments/results-v2/`.
+
 Inventory inspected **2026-11-02**. Paths below `analysis/outputs/` are local,
 ignored and absent from a clone. Dates in folder names are run identifiers;
 only manifest timestamps establish actual generation times. Exact inputs/settings,
