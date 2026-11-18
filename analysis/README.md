@@ -190,3 +190,13 @@ scores, class-specific logistic weights and forest OOB permutation importance.
 It distinguishes stability from statistical significance. The maintained
 [same-target OOB command](docs/modeled-evidence.md#same-target-forest-oob-exploration)
 rebuilds the additional diagnostic bundle; the notebook itself stays untracked.
+
+## Local import inventory
+
+Run `python analysis/import_inventory.py data_imports <fresh-output.jsonl>`
+from the repository root. It records each file's SHA-256 and size, profiles
+delimited tables including nested archives, and counts populated workbook
+rows by sheet. The [import audit](docs/import-coverage-2026-11-18.md) maps
+the sources to prior workflows.
+
+From `analysis/`, run `uv run --locked python -m pytest tests/test_import_inventory.py -q`.

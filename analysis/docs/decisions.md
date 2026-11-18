@@ -301,3 +301,12 @@ validation. The first release uses structure-derived features; a both-X-and-y
 measured cohort remains unsupported. Combined pathway C requires a later design
 decision after separate evaluation, and no combined fit is authorized by this
 workflow.
+
+## Import inventory counts
+
+Delimited-table counts exclude the header and report blank records and
+nonblank records with unexpected widths separately. Workbook counts include
+headings and metadata rows and exclude cells containing only formatting.
+An archive member name includes its container chain for traceability.
+Recorded use is assessed from repository evidence, with version differences
+and direct use of local bytes assessed independently.
