@@ -262,3 +262,6 @@ From `analysis/`, run `uv run --locked python -m pytest tests/test_import_screen
 
 See the [18 November import results](docs/import-results-2026-11-18.md)
 for the completed public reruns, evidence counts and original-panel dependency.
+The [Parthenium evidence workflow](docs/parthenium-evidence.md) extracts
+controlled literature dose points and reconciles printed and recalculated
+inhibition.
