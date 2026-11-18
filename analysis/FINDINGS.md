@@ -3,7 +3,9 @@
 The accepted sprint's original plant labels and ranking require the response-scale
 correction documented at the top of [its dated checkpoint](docs/accepted-sprint-2026-11-17.md).
 Percent of control must be converted before interpreting inhibition. Toxicity-only
-results are unaffected; original plant-derived metrics are superseded.
+results are unaffected; original plant-derived metrics are superseded. Read the
+[corrected candidate audit](docs/candidate-audit-2026-11-17.md) for current counts,
+model results and the LD50/plant-impact shortlist.
 
 For the user-accepted experimental continuation, including expanded toxicity,
 plant models and three-axis candidates, see

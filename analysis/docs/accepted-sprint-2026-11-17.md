@@ -6,7 +6,7 @@ experimental run and are superseded. Its ECOTOX labeler confused percent of cont
 with percent inhibition. The corrected builder transforms the documented scale
 and retains unknown scales without labels. Original data and frozen artifacts are
 preserved. Toxicity-only cohort sizes and evaluations are unaffected. The corrected
-candidate-audit checkpoint will own the replacement results.
+[candidate-audit checkpoint](candidate-audit-2026-11-17.md) owns the replacement results.
 
 This continuation follows the user's explicit instruction to assume all acquired
 data is accepted and work with full experimental freedom. It advances beyond the

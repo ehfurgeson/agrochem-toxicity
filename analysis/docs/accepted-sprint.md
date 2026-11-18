@@ -6,8 +6,9 @@ percent inhibition. Their plant labels and prediction rankings are superseded.
 The corrected builder requires documented response scale, transforms percent of
 control as `100 − response`, and reverses inequality qualifiers. Undocumented
 scales stay unknown. Accepting source data does not change this arithmetic.
-Use `plant-v3/` and a newly fitted plant model for current candidate interpretation;
-the earlier toxicity-only results remain unchanged.
+Use `plant-v3/`, `plant-models-v3/` and `integrated-screen-v3/` for current candidate
+interpretation. The [candidate audit](candidate-audit-2026-11-17.md) owns the
+replacement results; the earlier toxicity-only results remain unchanged.
 
 On 17 November 2026 the user explicitly authorized treating all acquired data as
 accepted and working with full experimental freedom. This continuation implements
@@ -109,9 +110,9 @@ podolactone holds, are usable under the user's assumption. Original fields persi
 The prior flavonoid mean-ratio responses and original accepted categorical policies
 are included, with the latter retaining their own thresholds.
 
-The first dataset has 2,260 observations, 365 full structures and 342 references:
-1,862 ECOTOX, 24 ChEMBL, 294 flavonoid and 80 accepted categorical responses.
-There are 1,099 high and 1,161 low responses; 118 structures have both outcomes in
+The corrected dataset has 733 observations, 211 full structures and 76 references:
+335 ECOTOX, 24 ChEMBL, 294 flavonoid and 80 accepted categorical responses.
+There are 208 high and 525 low responses; 32 structures have both outcomes in
 different contexts. Observations remain distinct rather than assigning one universal
 activity to each compound. The audit retains every screened native source record
 with explicit missing-response and unresolved-identity counts.
@@ -136,6 +137,7 @@ is distinct from the chemically balanced held-out fits.
 uv run --project analysis --locked python analysis/accepted_screen.py \
   --accepted experiments/data_acquisition/2026-11-17-accepted-experiments \
   --sprint experiments/data_acquisition/2026-11-17-data-sprint \
+  --plant-bundle plant-v3 --plant-models plant-models-v3 \
   --output experiments/data_acquisition/NEW_ACCEPTED_RUN/integrated-screen
 ```
 
@@ -147,9 +149,9 @@ It exports 469 plant-protein evidence records from 181 source references; 40 Kd/
 records remain separately tagged as affinity endpoints, while enzyme/other activity
 records retain their own endpoints rather than becoming direct binding affinities.
 
-The first screen has 2,985 candidate structures, 2,637 with both accepted catalog
-membership and exact toxicity, 185 with exact toxicity and plant responses, and
-**120 with all three evidence axes**. The 15-member prediction Pareto front maximizes
+The corrected screen has 2,908 candidate structures, 2,637 with both accepted catalog
+membership and exact toxicity, 69 with exact toxicity and plant responses, and
+**49 with all three evidence axes**. The 13-member prediction Pareto front maximizes
 predicted LD50 and predicted high plant-response probability. These are full-data
 experimental fits, including in-sample compounds, separate from held-out scores.
 Observed LD50 and contextual plant-response fractions remain separate columns.
@@ -175,10 +177,11 @@ the models or account for source-study independence. The all-accepted expansion'
 macro-F1 difference is +0.0161 with conditional 95% interval −0.0080 to +0.0363;
 MAE difference −0.0079 has interval −0.0171 to +0.0018. Both intervals include zero.
 
-The dated report requires this exact accepted release and its canonical bundle
+The historical dated report requires its original accepted release and canonical bundle
 names; it does not silently substitute these results for different inputs.
 `RESULTS.md`, self-contained `walkthrough.html`, three rendered PNG/SVG figures,
 original-selection scores, metric tables and a hashed manifest form the final
 reading package. The figures distinguish held-out toxicity comparisons, plant
 split sensitivity and full-fit prediction tradeoffs. The detailed
-[dated results](accepted-sprint-2026-11-17.md) own the findings and verification.
+[dated results](accepted-sprint-2026-11-17.md) preserve that run. Its plant-derived
+figures and rankings are superseded by the [candidate audit](candidate-audit-2026-11-17.md).

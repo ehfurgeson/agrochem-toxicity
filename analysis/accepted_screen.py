@@ -30,15 +30,15 @@ def pareto_front(points):
     return [not np.any(np.all(points >= p, axis = 1) & np.any(points > p, axis = 1)) for p in points]
 
 
-def run(accepted, sprint, output):
+def run(accepted, sprint, output, plant_bundle = 'plant-v1', plant_models = 'plant-models-v2'):
     accepted, sprint, output = Path(accepted), Path(sprint), Path(output)
-    for name in ['toxicity-v1', 'toxicity-models-v1', 'plant-v1', 'plant-models-v2']:
+    for name in ['toxicity-v1', 'toxicity-models-v1', plant_bundle, plant_models]:
         verify_bundle(accepted / name)
     for name in ['npass-v3', 'coconut-v2', 'baseline', 'npass-context-v1']:
         verify_bundle(sprint / name)
     paths = [accepted / 'toxicity-v1/all_accepted_exact_compounds.csv',
              accepted / 'toxicity-v1/all_accepted_classification_compounds.csv',
-             accepted / 'plant-v1/plant_training_observations.csv',
+             accepted / plant_bundle / 'plant_training_observations.csv',
              sprint / 'baseline/cohort_membership.csv', sprint / 'npass-v3/npass_identity.csv.gz',
              sprint / 'npass-context-v1/npass_plant_assay_leads.csv.gz']
     baseline_manifest = json.loads((sprint / 'baseline/manifest.json').read_text())
@@ -48,6 +48,10 @@ def run(accepted, sprint, output):
     cmanifest = json.loads(cmanifest_path.read_text())
     archives = [Path(p) for p in cmanifest['inputs'] if Path(p).name == 'coconut-lite']
     paths += [cmanifest_path, archives[0], sprint / 'coconut-v2/coconut_identity_conflicts.csv.gz']
+    toxicity_manifest = json.loads((accepted / 'toxicity-v1/manifest.json').read_text())
+    a_observations = next(Path(p).with_name('A_observations.csv')
+                          for p in toxicity_manifest['inputs'] if p.endswith('/A_compounds.csv'))
+    paths.append(a_observations)
     before = {str(p): sha256(p) for p in paths}
     exact, classification, plant = [read_csv(p) for p in paths[:3]]
     structure_index = {r['full_key']: r for r in [*classification, *plant]}
@@ -59,6 +63,12 @@ def run(accepted, sprint, output):
     wanted = set(structure_index)
     names = {r['structure_inchikey']: r['query'] for r in pl.read_parquet(selection_path).to_dicts()
              if r['structure_inchikey']}
+    for r in rows(a_observations):
+        if r['full_key'] in wanted and r['full_key'] not in names:
+            native = json.loads(r['source_record_json'])
+            label = native.get('Preferred_Name') or native.get('Chemical_Name')
+            if label:
+                names[r['full_key']] = label
     catalog = defaultdict(set)
     for r in rows(paths[4]):
         if r['full_inchikey'] in wanted and r['identity_status'] in {'valid', 'provider_key_conflict'}:
@@ -173,6 +183,7 @@ def run(accepted, sprint, output):
                           'class_counts': json.dumps(dict(Counter(int(exact_bykey[k]['ld50_bin']) for k in keys)))})
     write_csv(output / 'natural_toxicity_summary.csv', summaries, list(summaries[0]))
     result = {'inputs': before, 'candidate_structures': len(candidates),
+              'plant_bundle': plant_bundle, 'plant_models': plant_models,
               'unscorable_selection_rows': len(unscorable),
               'pareto_prediction_front': sum(front),
               'natural_catalog_exact_toxicity': len(natural_keys & set(exact_bykey)),
@@ -203,5 +214,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description = __doc__)
     for name in ['accepted', 'sprint', 'output']:
         parser.add_argument('--' + name, type = Path, required = True)
+    parser.add_argument('--plant-bundle', default = 'plant-v1')
+    parser.add_argument('--plant-models', default = 'plant-models-v2')
     args = parser.parse_args()
-    print(json.dumps(run(args.accepted, args.sprint, args.output), indent = 2))
+    print(json.dumps(run(args.accepted, args.sprint, args.output,
+                         args.plant_bundle, args.plant_models), indent = 2))
