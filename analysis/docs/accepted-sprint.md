@@ -1,14 +1,17 @@
 # Accepted-data sprint experiments
 
-**Response-scale correction:** the original `plant-v1/`, `plant-models-v2/` and
-`integrated-screen-v2/` artifacts interpreted ECOTOX percent-of-control values as
-percent inhibition. Their plant labels and prediction rankings are superseded.
-The corrected builder requires documented response scale, transforms percent of
-control as `100 − response`, and reverses inequality qualifiers. Undocumented
-scales stay unknown. Accepting source data does not change this arithmetic.
-Use `plant-v3/`, `plant-models-v3/` and `integrated-screen-v3/` for current candidate
-interpretation. The [candidate audit](candidate-audit-2026-11-17.md) owns the
-replacement results; the earlier toxicity-only results remain unchanged.
+**Retracted run:** `plant-v1/`, `plant-models-v2/`, `integrated-screen-v2/` and
+`results-v2/` interpreted ECOTOX percent of control as percent inhibition and
+reported 120 three-axis structures. That run is not current. `plant-v3/` corrected
+the scale. `plant-v4/` then scored every percent-of-control value at or below 100
+with direction INC as stimulation unless the comment recorded a decrease. That is
+superseded by `plant-v5/`: stimulation (−response, low) applies only when the
+comment documents an increase or stimulation. A comment that only names percent of
+control keeps inhibition = 100 − response. An unresolved contradiction is unlabeled.
+Values above 100 stay `100 − response`. Use `plant-v5/`, `plant-models-v5/`,
+`integrated-screen-v5/`, `toxicity-v2/`, `toxicity-models-v2/`, `uncertainty-v2/`
+and `results-v5/`. The [candidate audit](candidate-audit-2026-11-17.md) owns the
+shortlist. `toxicity-models-v1/` and `uncertainty-v1/` are the pre-median forests.
 
 On 17 November 2026 the user explicitly authorized treating all acquired data as
 accepted and working with full experimental freedom. This continuation implements
@@ -32,8 +35,11 @@ assumptions. The missing source fields remain missing in original records, and
 the applied assumptions remain named in every normalized row.
 
 The exact cohorts preserve all frozen A targets and add new full structures using
-medians of distinct reported exact mass doses. Repeated identical values cannot
-increase their weight. Explicit g/kg and ug/kg convert to mg/kg; volume/kg and
+the median of distinct reported doses on the log10 scale. An even count is not the
+arithmetic mean of the mg/kg values. Spans greater than 100-fold, and a lone assumed
+dose below 0.05 mg/kg, are withheld instead of collapsed to one exact target.
+Repeated identical values cannot increase their weight and are not multiple studies.
+The 1,080 and 3,400 mg/kg bins are project tertiles, not EPA or GHS categories. Explicit g/kg and ug/kg convert to mg/kg; volume/kg and
 daily dose units do not. Unparsable identities remain computationally unavailable;
 source disagreements do not justify inventing a structure or stripping salts.
 Existing B structures can resolve identities, while teacher predictions never
@@ -75,15 +81,20 @@ held-out predictions, split membership, standardized logistic weights and binary
 low-LD50 OOB permutation diagnostics. Five OOB repeats measure stability, not
 statistical significance or held-out publication performance.
 
-The first accepted run has 4,679 source-asserted exact structures (+445) and 8,381
-all-accepted exact structures (+4,147). Bound-compatible classification expands
-these to 5,004 and 9,526 structures. Local products are under
-`experiments/data_acquisition/2026-11-17-accepted-experiments/`.
-On the same 4,234 A held-out outcomes, forest macro-F1 is 0.4235 for original A,
-0.4355 for source-asserted expansion and 0.4396 for all-accepted expansion.
-Forest log10-dose MAE is 0.6342, 0.6305 and 0.6263 respectively. These are modest
-improvements in this fixed experimental comparison; broader evidence acceptance
-does not by itself establish a large accuracy gain.
+`toxicity-models-v2` was refit on `toxicity-v2`. That cohort has 4,678
+source-asserted exact structures (+444) and 8,375 all-accepted exact structures
+(+4,141). Those additions are not 4,141 newly verified oral LD50s; 3,934 of the
+new exact rows still carry an experimental-status, route, or acute-context
+assumption. The pre-median `toxicity-v1` cohort (4,679 / 8,381 exact structures)
+is not the current training set. On the same 4,234 unchanged A outcomes, forest
+macro-F1 is 0.4167, 0.4311 and 0.4387. Forest log10-dose MAE is 0.6336, 0.6295
+and 0.6254. The all-accepted macro-F1 difference is +0.0220, conditional 95%
+interval +0.0030 to +0.0430. The MAE difference is −0.0083, interval −0.0181 to
+−0.0009. Neither interval includes zero. They condition on the refit predictions
+and do not refit inside the bootstrap. Ten retained new structures change tertile
+relative to the arithmetic mean of mg/kg. Four wide exact-dose spans and two lone
+assumed doses below 0.05 mg/kg are withheld. The 1,080 and 3,400 mg/kg cuts are
+project tertiles, not EPA or GHS categories.
 
 ## Accepted plant-response experiments
 
@@ -102,18 +113,21 @@ uv run --project analysis --locked python analysis/accepted_plant_models.py \
 The retrospective numerical policy uses inhibition at least 40% for high response,
 at most 20% for low inhibition and intermediate/absent results as unknown. Complete
 bound intervals can establish a class; approximate numerical responses are accepted
-as reported points. ECOTOX DEC/INC represent inhibition/stimulation in this experiment;
-stimulation is low inhibition, not a claim of general inactivity. NOEC and NEF do
+as reported points. ECOTOX DEC/INC represent inhibition/stimulation when the
+comment documents a percent change. A comment that only names percent of control
+keeps inhibition = 100 − response even if direction is INC. Stimulation is low
+inhibition, not a claim of general inactivity. NOEC and NEF do
 not create numerical zero values when reported responses are missing. The accepted
 ChEMBL source dose and identity mappings, including the previous Logran and
 podolactone holds, are usable under the user's assumption. Original fields persist.
 The prior flavonoid mean-ratio responses and original accepted categorical policies
 are included, with the latter retaining their own thresholds.
 
-The corrected dataset has 733 observations, 211 full structures and 76 references:
+`plant-v5` has 733 observations, 211 full structures and 76 references:
 335 ECOTOX, 24 ChEMBL, 294 flavonoid and 80 accepted categorical responses.
-There are 208 high and 525 low responses; 32 structures have both outcomes in
-different contexts. Observations remain distinct rather than assigning one universal
+There are 207 high and 526 low responses; 32 structures have both outcomes in
+different contexts. The `plant-v4` counts of 204 high and 529 low are stale.
+Observations remain distinct rather than assigning one universal
 activity to each compound. The audit retains every screened native source record
 with explicit missing-response and unresolved-identity counts.
 
@@ -137,24 +151,26 @@ is distinct from the chemically balanced held-out fits.
 uv run --project analysis --locked python analysis/accepted_screen.py \
   --accepted experiments/data_acquisition/2026-11-17-accepted-experiments \
   --sprint experiments/data_acquisition/2026-11-17-data-sprint \
-  --plant-bundle plant-v3 --plant-models plant-models-v3 \
   --output experiments/data_acquisition/NEW_ACCEPTED_RUN/integrated-screen
 ```
 
-The integrated screen covers selected compounds, accepted natural-catalog exact
-toxicity structures and measured plant-response structures. Natural membership uses
-exact keys from the previously verified COCONUT snapshot and computed NPASS source
-structures under user acceptance. Missing catalog membership stays unknown origin.
+Defaults are `plant-v5`, `plant-models-v5` and `toxicity-v2`. The screen covers
+selected compounds, exact catalog hits and measured plant-response structures.
+Catalog membership is a valid COCONUT or NPASS full key. Provider-key conflicts
+are not hits. Selected herbicides are excluded from `exact_catalog_hit`. That
+column is not an origin claim. Missing catalog membership stays unknown origin.
 It exports 469 plant-protein evidence records from 181 source references; 40 Kd/Ki
 records remain separately tagged as affinity endpoints, while enzyme/other activity
 records retain their own endpoints rather than becoming direct binding affinities.
 
-The corrected screen has 2,908 candidate structures, 2,637 with both accepted catalog
-membership and exact toxicity, 69 with exact toxicity and plant responses, and
-**49 with all three evidence axes**. The 13-member prediction Pareto front maximizes
-predicted LD50 and predicted high plant-response probability. These are full-data
-experimental fits, including in-sample compounds, separate from held-out scores.
-Observed LD50 and contextual plant-response fractions remain separate columns.
+`integrated-screen-v5` has 2,890 candidate structures, 2,619 with an exact catalog
+hit and exact toxicity, 69 with exact toxicity and plant responses, and
+**49 with all three**. Of those 49, 10 are selected herbicides and 4 are selected
+natural products. The 11-member set is a mathematical prediction front, not a
+safer-herbicide or natural-product shortlist. Predicted log10 LD50 is a model
+number. A measured LD50 is shown from the same full key or the same connectivity
+key. These are full-data fits, including in-sample compounds, separate from held-out
+scores. Catalog-versus-other median LD50 is not an origin effect.
 Descriptor-space nearest distances describe coverage and are not chemical similarity
 or calibrated uncertainty. Original selection names/IDs and unscorable input rows
 remain recoverable. The queue is an experimental research screen, not a validated
@@ -172,16 +188,16 @@ uv run --project analysis --locked python analysis/accepted_report.py \
 ```
 
 Uncertainty uses 2,000 paired bootstrap draws over 1,096 scaffold/connectivity
-clusters in unchanged A, retaining paired held-out predictions. It does not refit
-the models or account for source-study independence. The all-accepted expansion's
-macro-F1 difference is +0.0161 with conditional 95% interval −0.0080 to +0.0363;
-MAE difference −0.0079 has interval −0.0171 to +0.0018. Both intervals include zero.
+clusters in unchanged A, retaining paired held-out predictions from
+`toxicity-models-v2`. The bootstrap does not refit the forests or account for
+source-study independence. The all-accepted expansion's macro-F1 difference is
++0.0220 with conditional 95% interval +0.0030 to +0.0430; MAE difference −0.0083
+has interval −0.0181 to −0.0009. Neither interval includes zero. That is a
+conditional statement about these fixed predictions, not a safety claim.
 
-The historical dated report requires its original accepted release and canonical bundle
-names; it does not silently substitute these results for different inputs.
-`RESULTS.md`, self-contained `walkthrough.html`, three rendered PNG/SVG figures,
-original-selection scores, metric tables and a hashed manifest form the final
-reading package. The figures distinguish held-out toxicity comparisons, plant
-split sensitivity and full-fit prediction tradeoffs. The detailed
-[dated results](accepted-sprint-2026-11-17.md) preserve that run. Its plant-derived
-figures and rankings are superseded by the [candidate audit](candidate-audit-2026-11-17.md).
+`accepted_report.py` reads `plant-v5`, `plant-models-v5`, `integrated-screen-v5`,
+`toxicity-v2`, and the refit `toxicity-models-v2` / `uncertainty-v2` metrics.
+It refuses the retracted 2,260-observation / 120-structure release. The banner
+counts come from the manifests. `results-v5/` is the current reading package.
+`results-v2/` is the retracted plant report. `results-v3/` is the plant-v4 report.
+`results-v4/` quoted the pre-refit forests.

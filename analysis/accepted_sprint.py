@@ -19,6 +19,11 @@ ACCEPTANCE = ('Continue working on this, assuming that all data is good. Work wi
               'assuming that all data has been accepted. Make sure that you continue to make '
               'local commits, but work with full experimental freedom.')
 SCENARIOS = ('source_asserted', 'all_accepted')
+# An exact 100-fold pair uses the log10 median (10 and 1,000 mg/kg → 100).
+# Wider spans are not collapsed to one target. The 17 November wide spans all exceed this.
+WIDE_DOSE_SPAN = 100
+# A lone undetermined secondary point this far below the 1,080 mg/kg tertile is not an exact target.
+LONE_IMPLAUSIBLE_MG_KG = 0.05
 
 
 def rows(path):
@@ -84,8 +89,40 @@ def observation(raw, source, identities):
             'source_record_json': json.dumps(raw, sort_keys = True)}
 
 
+def linear_bin_disagreements(observations, new_exact):
+    """How many retained new structures change tertile versus the arithmetic-dose median."""
+    wanted = {r['full_key'] for r in new_exact}
+    bykey = defaultdict(set)
+    for row in observations:
+        if row['eligible'] and row['qualifier'] == '=' and row['full_key'] in wanted:
+            bykey[row['full_key']].add(row['value_mg_kg'])
+    flips = 0
+    for doses in bykey.values():
+        doses = sorted(doses)
+        if len(doses) < 2:
+            continue
+        if ld50_bin(math.log10(median(doses))) != ld50_bin(log_median(doses)):
+            flips += 1
+    return flips
+
+
+def log_median(doses):
+    """Median on the log10(mg/kg) scale. An even count is not the mean of the linear doses."""
+    return median([math.log10(dose) for dose in doses])
+
+
+def lone_implausible_assumed_dose(obs, doses):
+    """One assumed source and a dose below 0.05 mg/kg is not an exact oral LD50 target."""
+    exact = [r for r in obs if r['qualifier'] == '=']
+    if len(doses) != 1 or doses[0] >= LONE_IMPLAUSIBLE_MG_KG:
+        return False
+    if any(r.get('source_asserted') in (True, 'True') for r in exact):
+        return False
+    return len({r.get('reference', '') for r in exact}) == 1
+
+
 def aggregate(base, observations, identities, scenario):
-    """Never relabel frozen A. New exact targets use distinct-dose medians; bounds stay bounds."""
+    """Never relabel frozen A. New exact targets use log10-dose medians; bounds stay bounds."""
     selected = [r for r in observations if r['eligible'] and
                 (scenario == 'all_accepted' or r['source_asserted'])]
     bykey = defaultdict(list)
@@ -95,23 +132,39 @@ def aggregate(base, observations, identities, scenario):
     for key in sorted(set(base) | set(bykey)):
         obs = bykey[key]
         doses = sorted({r['value_mg_kg'] for r in obs if r['qualifier'] == '='})
+        bounds_only = False
         if key in base:
             row = dict(base[key])
             row.update(membership = 'frozen_A', assumptions = '',
                        new_source_records = len(obs), source_cohort = 'ICE_frozen_A')
+        elif doses and max(doses) / min(doses) > WIDE_DOSE_SPAN:
+            conflicts.append({'full_key': key, 'status': 'wide_exact_dose_span',
+                              'retained_class': '',
+                              'reported_classes': f'{min(doses):g}:{max(doses):g}'})
+            row = None
+            bounds_only = True
+        elif doses and lone_implausible_assumed_dose(obs, doses):
+            conflicts.append({'full_key': key, 'status': 'single_implausible_assumed_dose',
+                              'retained_class': '', 'reported_classes': f'{doses[0]:g}'})
+            row = None
+            bounds_only = True
         elif doses:
-            target = median(doses)
+            target_log = log_median(doses)
             identity = identities[key]
             row = {k: identity[k] for k in ['full_key', 'connectivity', 'smiles', 'scaffold', *FEATURES]}
-            row.update(target_log10_mg_kg = math.log10(target), ld50_bin = ld50_bin(math.log10(target)),
+            row.update(target_log10_mg_kg = target_log, ld50_bin = ld50_bin(target_log),
                        membership = 'new_external_exact', source_cohort = ';'.join(sorted({
                            r['source'] for r in obs})), new_source_records = len(obs),
                        assumptions = ';'.join(sorted({a for r in obs for a in r['assumptions'].split(';')
                                                        if a})))
         else:
             row = None
-        interval_classes = {r['class_from_interval'] for r in obs
-                            if r['class_from_interval'] is not None}
+        if bounds_only:
+            interval_classes = {r['class_from_interval'] for r in obs
+                                if r['qualifier'] != '=' and r['class_from_interval'] is not None}
+        else:
+            interval_classes = {r['class_from_interval'] for r in obs
+                                if r['class_from_interval'] is not None}
         if row is not None:
             exact_rows.append(row)
             class_rows.append({**row, 'target_kind': 'exact_compound_median'})
@@ -188,11 +241,18 @@ def run(sprint, release, output):
             write_csv(output / f'{scenario}_{name}.csv', data, fields)
         write_csv(output / f'{scenario}_source_conflicts.csv', conflicts,
                   ['full_key', 'status', 'retained_class', 'reported_classes'])
+        new_exact = [r for r in exact if r.get('membership') == 'new_external_exact']
         counts[scenario] = {'exact_structures': len(exact), 'new_exact_structures': len(exact) - len(base),
                             'classification_structures': len(classes),
                             'censored_only_class_additions': len(classes) - len(exact),
                             'class_counts': dict(Counter(int(r['ld50_bin']) for r in classes)),
-                            'source_conflicts': len(conflicts)}
+                            'source_conflicts': len(conflicts),
+                            'new_exact_with_context_assumption': sum(
+                                1 for r in new_exact if r.get('assumptions')),
+                            'wide_exact_dose_spans': sum(c['status'] == 'wide_exact_dose_span' for c in conflicts),
+                            'single_implausible_assumed_doses': sum(
+                                c['status'] == 'single_implausible_assumed_dose' for c in conflicts),
+                            'log_median_bin_disagreements': linear_bin_disagreements(observations, new_exact)}
     write_csv(output / 'frozen_A_compounds.csv', list(base.values()), list(next(iter(base.values()))))
     overlaps = list(rows(sprint / 'reports-v3/cohort_overlap.csv.gz'))
     natural = {r['full_inchikey']: r for r in overlaps if r['either_catalog_exact'] == 'True'}
@@ -201,10 +261,16 @@ def run(sprint, release, output):
                'source_observations': len(observations),
                'eligible_observations': sum(r['eligible'] for r in observations),
                'exclusions': dict(Counter(r['exclusion_reason'] for r in observations if not r['eligible'])),
-               'policy': 'Frozen A targets unchanged; new exact targets use medians of distinct '
-                         'reported mass doses. Censored values never become point targets. '
-                         'Source-asserted and user-assumed context stay distinguishable. '
-                         'B structures can resolve identities; B teacher predictions are not labels.',
+               'policy': 'Frozen A targets unchanged. New exact targets use the median of distinct '
+                         'reported doses on the log10 scale, so an even count is not the arithmetic '
+                         'mean of mg/kg. Spans greater than 100-fold are conflicts and do not become '
+                         'one exact target. A lone assumed dose below 0.05 mg/kg is the same kind of '
+                         'withheld point. Censored bounds never become point targets; when the exact '
+                         'target is withheld they can still assign a class. Source-asserted and '
+                         'user-assumed context stay distinguishable. Repeated copies of one value are '
+                         'one reported dose, not multiple studies. B structures can resolve identities; '
+                         'B teacher predictions are not labels. Project bins at 1,080 and 3,400 mg/kg '
+                         'are tertiles, not EPA or GHS categories.',
                'inputs': before}
     if before != {str(p): sha256(p) for p in inputs}:
         raise ValueError('Inputs changed during accepted release')

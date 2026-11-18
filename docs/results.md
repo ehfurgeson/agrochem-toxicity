@@ -1,10 +1,31 @@
 # Frozen result and export inventory
 
+The [plant evidence feasibility pass](../analysis/docs/plant-evidence-experiments-2026-11-17.md)
+owns the complete-series recovery, context/continuous-response experiments and
+diagnostic selection queue under `experiments/plant-evidence-2026-11-17/`
+(`experiments-v3`, `validation-queue-v2`, `report-v4`; `experiments-v2` used plant-v3 labels).
+
+The [17 November research follow-up](../analysis/docs/research-followup-2026-11-17.md)
+adds a LOTUS occurrence overlay, fixed representation pilots and selection/analogue
+screens. Local products are under
+`experiments/data_acquisition/2026-11-17-review-followup/pilot-v2/` and `report-v3/`;
+the linked report records scope, uncertainty and reproduction commands.
+
 The [17 November accepted-data continuation](../analysis/docs/accepted-sprint-2026-11-17.md)
-adds 4,147 exact toxicity structures under the user's acceptance assumptions,
-evaluates expanded toxicity and pooled plant models, and links 120 structures
-across natural catalog, exact toxicity and plant-response evidence. Its local
-reading package is `experiments/data_acquisition/2026-11-17-accepted-experiments/results-v2/`.
+evaluates expanded toxicity and pooled plant models under the user's acceptance
+assumptions. The current release is `plant-v5`, `plant-models-v5`,
+`integrated-screen-v5`, `toxicity-v2`, `toxicity-models-v2`, `uncertainty-v2`,
+and `results-v5`. It links **49 structures**
+that have a catalog hit, an exact LD50, and a plant label; **10** are selected
+herbicides and **4** are selected natural products. Plant labels are 733
+observations / 211 structures / 76 references, with 207 high and 526 low.
+The screen has 2,890 candidates and an 11-member mathematical prediction front.
+The original 120-structure count, `plant-v1`, and `results-v2` are retracted.
+`plant-v4` scored every percent-of-control value at or below 100 with direction
+INC as low unless the comment recorded a decrease. Stimulation is now used only
+when the comment documents an increase or stimulation. A comment that only names
+percent of control keeps inhibition = 100 − response.
+See the [corrected candidate audit](../analysis/docs/candidate-audit-2026-11-17.md).
 
 Inventory inspected **2026-11-02**. Paths below `analysis/outputs/` are local,
 ignored and absent from a clone. Dates in folder names are run identifiers;

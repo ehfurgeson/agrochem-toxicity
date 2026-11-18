@@ -1,11 +1,24 @@
 # Seven-endpoint analysis checkpoint
 
-The accepted sprint's original plant labels and ranking require the response-scale
-correction documented at the top of [its dated checkpoint](docs/accepted-sprint-2026-11-17.md).
-Percent of control must be converted before interpreting inhibition. Toxicity-only
-results are unaffected; original plant-derived metrics are superseded. Read the
-[corrected candidate audit](docs/candidate-audit-2026-11-17.md) for current counts,
-model results and the LD50/plant-impact shortlist.
+The [plant evidence experiments](docs/plant-evidence-experiments-2026-11-17.md)
+recover complete primary series, evaluate context and assay-specific models,
+reconstruct dose responses and stress-test experimental selection. Read their
+feasibility decisions and evidence limitations before using the new working tables.
+
+For the latest branch review, LOTUS overlay, protected model pilots, selection
+screens and analogue queue, read the
+[17 November research follow-up](docs/research-followup-2026-11-17.md).
+
+Current accepted-sprint bundles are `plant-v5`, `plant-models-v5`,
+`integrated-screen-v5`, `toxicity-v2`, `toxicity-models-v2`, `uncertainty-v2`,
+and `results-v5`. The 120-structure `results-v2` run is retracted. A
+percent-of-control value above 100 has inhibition = 100 − value (120% of control
+is −20, low). At or below 100, stimulation (−value, low) is used only when the
+comment documents an increase or stimulation. A comment that only names percent
+of control keeps inhibition = 100 − response, even if direction is INC. The
+toxicity forests were refit on the log10-median targets. Read the
+[dated checkpoint](docs/accepted-sprint-2026-11-17.md) and the
+[candidate audit](docs/candidate-audit-2026-11-17.md).
 
 For the user-accepted experimental continuation, including expanded toxicity,
 plant models and three-axis candidates, see

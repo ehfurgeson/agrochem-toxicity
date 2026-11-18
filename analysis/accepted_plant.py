@@ -49,12 +49,65 @@ def ecotox_basis(native):
     return 'unknown'
 
 
+def native_comment(row):
+    return ' '.join(str(row.get(name) or '') for name in (
+        'effect_pct_comments', 'additional_comments')).lower()
+
+
+def documents_decrease(row):
+    """True when the native comment itself records a decrease, reduction, or inhibition."""
+    return re.search(r'\b(?:decrease|reduction|inhibition)\b', native_comment(row)) is not None
+
+
+def documents_increase(row):
+    """True when the native comment itself records an increase or stimulation."""
+    return re.search(r'\b(?:increase|stimulation|stimulated)\b', native_comment(row)) is not None
+
+
+_CONTROL_SCALE = re.compile(
+    r'\b(?:percent(?:age)?(?:\s+of)?\s+controls?|of\s+controls?)\b')
+
+
+def percent_control_scale_only(row):
+    """True when the effect comment only names a percent-of-control scale."""
+    text = str(row.get('effect_pct_comments') or '').lower().replace('%', 'percent')
+    if _CONTROL_SCALE.search(text) is None:
+        return False
+    return re.sub(r'[^a-z]+', '', _CONTROL_SCALE.sub(' ', text)) == ''
+
+
+def percent_control_direction_unresolved(row, value):
+    """INC at or below 100% of control, with a comment that does not resolve the scale."""
+    return (row.get('effect_direction') == 'INC' and value <= 100
+            and not documents_decrease(row) and not percent_control_scale_only(row)
+            and not documents_increase(row))
+
+
+def percent_control_increase_contradiction(row, value):
+    """Stimulation override: INC at or below 100 only when the comment says increase.
+
+    A comment that only names percent of control does not match, so inhibition
+    stays 100 − value. Decrease language keeps that reading too.
+    """
+    return (row.get('effect_direction') == 'INC' and value <= 100
+            and documents_increase(row) and not documents_decrease(row))
+
+
 def ecotox_response(row):
     value = finite(row['observed_response'])
     if value is None:
         return None, None
     basis = row.get('response_basis', 'unknown')
     if basis == 'percent_control' and value >= 0:
+        # Above 100% of control is stimulation (120% of control → inhibition −20).
+        # At or below 100, direction INC is stimulation only when the comment
+        # documents an increase or stimulation. A bare percent-of-control comment
+        # keeps inhibition = 100 − value. Decrease language does too. If the
+        # comment does not resolve the contradiction, withhold the label.
+        if percent_control_increase_contradiction(row, value):
+            return -value, 0
+        if percent_control_direction_unresolved(row, value):
+            return None, None
         inhibition = 100 - value
         reverse = {'<': '>', '<=': '>=', '>': '<', '>=': '<='}
         qualifier = reverse.get(row['qualifier'], row['qualifier'])
@@ -108,9 +161,15 @@ def run(sprint, frozen, adoption, flavonoids, output):
         key = next(iter(keys)) if len(keys) == 1 else ''
         identity = identities.get(key)
         raw = json.loads(row['source_record_json'])
-        row['response_basis'] = ecotox_basis(raw['result'])
+        result = raw['result']
+        row['response_basis'] = ecotox_basis(result)
+        row['effect_pct_comments'] = result.get('effect_pct_comments', '')
+        row['additional_comments'] = result.get('additional_comments', '')
         reference = row['doi'] or 'ECOTOX_REF:' + raw['test']['reference_number']
         value, label = ecotox_response(row)
+        observed = finite(row['observed_response'])
+        contradicts = (row['response_basis'] == 'percent_control' and observed is not None
+                       and percent_control_increase_contradiction(row, observed))
         item = {'observation_id': 'ECOTOX:' + row['source_record_id'], 'source': 'ECOTOX',
                 'source_assay_id': row['source_assay_id'], 'reference_id': reference.lower(),
                 'full_key': key, 'plant_species': row['plant_species'],
@@ -119,9 +178,10 @@ def run(sprint, frozen, adoption, flavonoids, output):
                 'duration': row['duration'], 'duration_unit': row['duration_unit'],
                 'signed_inhibition_percent': value, 'qualifier': row['qualifier'],
                 'response_basis': row['response_basis'],
-                'normalized_qualifier': ({'<': '>', '<=': '>=', '>': '<', '>=': '<='}.get(
-                    row['qualifier'], row['qualifier']) if row['response_basis'] == 'percent_control'
-                    else row['qualifier']),
+                'normalized_qualifier': (row['qualifier'] if contradicts or
+                    row['response_basis'] != 'percent_control' else
+                    {'<': '>', '<=': '>=', '>': '<', '>=': '<='}.get(
+                        row['qualifier'], row['qualifier'])),
                 'label_kind': 'quantitative', 'control_context': row['control_context'],
                 'assumptions': 'response_basis=' + row['response_basis'],
                 'source_locator': row['source_locator']}
@@ -197,8 +257,13 @@ def run(sprint, frozen, adoption, flavonoids, output):
                          'compatible bound intervals; stimulation is low inhibition. Categorical '
                          'accepted policies retain their original thresholds. Missing numerical '
                          'responses and undocumented response scales remain unknown. Explicit '
-                         'percent-of-control is transformed as 100 minus response, with reversed '
-                         'bound qualifiers. Individual assay/dose/time/endpoint are retained.',
+                         'percent-of-control above 100 is transformed as 100 minus response, with '
+                         'reversed bound qualifiers. A percent-of-control value at or below 100 '
+                         'keeps inhibition = 100 − response when the comment only names that scale, '
+                         'even if direction is INC, and when the comment records a decrease. '
+                         'Stimulation (−response, low) applies only when the comment documents an '
+                         'increase or stimulation. An unresolved INC contradiction is unlabeled. '
+                         'Individual assay/dose/time/endpoint are retained.',
                'limits': 'Heterogeneous observed response, not universal herbicidal activity. '
                          'Same chemical can have different outcomes in different contexts; these '
                          'are retained as separate observations. Unit/context differences are '

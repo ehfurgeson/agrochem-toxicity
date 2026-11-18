@@ -12,6 +12,13 @@ from data_sprint import read_csv, sha256, write_csv
 from sprint_report import verify_bundle
 
 
+# Corrected release. plant-v1 / integrated-screen-v2 / the 120-structure count are retracted.
+# Counts below are filled from the regenerated manifests and checked by require_corrected_release.
+BUNDLES = ('toxicity-v1', 'toxicity-v2', 'toxicity-models-v2', 'plant-v5', 'plant-models-v5',
+           'integrated-screen-v5', 'uncertainty-v2')
+CORRECTED = {'plant_observations': 733, 'all_three_structures': 49}
+
+
 def table(rows, fields):
     return '<table><thead><tr>' + ''.join(f'<th>{html.escape(k.replace("_", " "))}</th>' for k in fields) + (
         '</tr></thead><tbody>') + ''.join('<tr>' + ''.join(
@@ -19,22 +26,35 @@ def table(rows, fields):
                 '</tbody></table>')
 
 
+def class_count(counts, label):
+    return int(counts.get(str(label), counts.get(label)))
+
+
+def require_corrected_release(plant_observations, all_three_structures):
+    """Reject the retracted 2,260-observation / 120-structure release."""
+    if plant_observations == 2260 or all_three_structures == 120:
+        raise ValueError('Retracted 120-structure plant release')
+    if (CORRECTED['plant_observations'] is None or CORRECTED['all_three_structures'] is None or
+            plant_observations != CORRECTED['plant_observations'] or
+            all_three_structures != CORRECTED['all_three_structures']):
+        raise ValueError('This report requires the corrected release counts')
+
+
 def run(accepted, output):
     accepted, output = Path(accepted), Path(output)
-    names = ['toxicity-v1', 'toxicity-models-v1', 'plant-v1', 'plant-models-v2',
-             'integrated-screen-v2', 'uncertainty-v1']
+    names = list(BUNDLES)
     manifests = {name: verify_bundle(accepted / name) for name in names}
     before = {str(accepted / name / 'manifest.json'): sha256(accepted / name / 'manifest.json')
               for name in names}
-    toxicity = read_csv(accepted / 'toxicity-models-v1/metrics.csv')
-    plant = read_csv(accepted / 'plant-models-v2/metrics.csv')
-    intervals = read_csv(accepted / 'uncertainty-v1/paired_cluster_intervals.csv')
-    screen = read_csv(accepted / 'integrated-screen-v2/candidate_screen.csv')
-    profiles = read_csv(accepted / 'integrated-screen-v2/natural_toxicity_summary.csv')
-    tm, pm, sm = [manifests[name] for name in ['toxicity-v1', 'plant-v1', 'integrated-screen-v2']]
-    if (tm['scenarios']['all_accepted']['exact_structures'] != 8381 or pm['observations'] != 2260 or
-            sm['all_three_structures'] != 120):
-        raise ValueError('This dated report requires the 17 November accepted experimental release')
+    toxicity = read_csv(accepted / 'toxicity-models-v2/metrics.csv')
+    plant = read_csv(accepted / 'plant-models-v5/metrics.csv')
+    intervals = read_csv(accepted / 'uncertainty-v2/paired_cluster_intervals.csv')
+    screen = read_csv(accepted / 'integrated-screen-v5/candidate_screen.csv')
+    profiles = read_csv(accepted / 'integrated-screen-v5/catalog_toxicity_summary.csv')
+    trained, corrected, pm, sm = [manifests[name] for name in
+                                  ['toxicity-v1', 'toxicity-v2', 'plant-v5', 'integrated-screen-v5']]
+    frozen_n = manifests['toxicity-models-v2']['cohort_sizes']['frozen_A']
+    require_corrected_release(pm['observations'], sm['all_three_structures'])
     output.mkdir(parents = True, exist_ok = False)
     figures = output / 'figures'
     figures.mkdir()
@@ -47,7 +67,8 @@ def run(accepted, output):
         x = alt.X('training:N', title = None, sort = list(training_names.values()),
                   axis = alt.Axis(labelAngle = 0)),
         y = alt.Y('macro_f1:Q', scale = alt.Scale(domain = [0, 1]), title = 'Held-out macro-F1')
-    ).properties(width = 500, height = 240, title = 'Same 4,234 A outcomes; matched chemical holdouts')
+    ).properties(width = 500, height = 240,
+                 title = f'Same {frozen_n:,} A outcomes; matched chemical holdouts')
     chart.save(figures / 'matched_toxicity.png')
     chart.save(figures / 'matched_toxicity.svg')
     split_names = {'random_row': 'Random rows', 'publication': 'Publication holdout',
@@ -61,7 +82,8 @@ def run(accepted, output):
                   axis = alt.Axis(labelAngle = 0)),
         xOffset = 'profile:N', color = alt.Color('profile:N', title = None),
         y = alt.Y('macro_f1:Q', scale = alt.Scale(domain = [0, 1]), title = 'Equal-structure macro-F1')
-    ).properties(width = 530, height = 240, title = 'Pooled plant response: 2,260 accepted observations')
+    ).properties(width = 530, height = 240,
+                 title = f"Pooled plant response: {pm['observations']:,} accepted observations")
     chart.save(figures / 'plant_holdouts.png')
     chart.save(figures / 'plant_holdouts.svg')
     plot_rows = []
@@ -72,7 +94,7 @@ def run(accepted, output):
                               'plant_probability': float(r['predicted_high_plant_response_probability']),
                               'front': 'Prediction front' if r['exploratory_prediction_pareto_front'] == 'True'
                                        else 'Other candidates',
-                              'measured_toxicity': bool(r['accepted_exact_log10_ld50'])})
+                              'measured_toxicity': bool(r.get('measured_log10_ld50'))})
     chart = alt.Chart(alt.Data(values = plot_rows)).mark_circle(size = 28, opacity = .55).encode(
         x = alt.X('predicted_log10_ld50:Q', title = 'Full-fit predicted log10(LD50, mg/kg)'),
         y = alt.Y('plant_probability:Q', title = 'Full-fit high plant-response probability',
@@ -85,96 +107,179 @@ def run(accepted, output):
     write_csv(output / 'toxicity_comparison.csv', [r for r in toxicity if r['evaluation_stratum'] == 'frozen_A'],
               list(toxicity[0]))
     write_csv(output / 'plant_comparison.csv', [r for r in plant if r['source'] == 'all_sources'], list(plant[0]))
+    score_fields = ['compound_name', 'measured_log10_ld50', 'measured_ld50_scope',
+                    'measured_ld50_qualifier', 'measured_ld50_support', 'predicted_log10_ld50',
+                    'predicted_high_plant_response_probability', 'exact_catalog_hit',
+                    'selected_herbicide', 'selected_natural_product']
     original = [r for r in screen if r['selection_ids']]
     original.sort(key = lambda r: -float(r['predicted_high_plant_response_probability']))
     write_csv(output / 'original_selection_screen.csv', original, list(screen[0]))
+    front_rows = [r for r in screen if r['exploratory_prediction_pareto_front'] == 'True']
+    write_csv(output / 'prediction_front.csv', front_rows, list(screen[0]))
+
+    def forest_metric(rows, scenario, task, field):
+        match = [r for r in rows if r['scenario'] == scenario and r['evaluation_stratum'] == 'frozen_A'
+                 and r['task'] == task and r['profile'] == 'forest']
+        return float(match[0][field])
+
+    def plant_metric(scenario, protocol, source = 'all_sources', field = 'macro_f1'):
+        match = [r for r in plant if r['scenario'] == scenario and r['protocol'] == protocol and
+                 r['profile'] == 'forest' and r['source'] == source and r['weighting'] == 'equal_structure']
+        return float(match[0][field])
+
+    f1 = [forest_metric(toxicity, name, 'classification', 'macro_f1')
+          for name in ('frozen_A', 'source_asserted', 'all_accepted')]
+    mae = [forest_metric(toxicity, name, 'regression', 'mae_log10')
+           for name in ('frozen_A', 'source_asserted', 'all_accepted')]
+    macro_interval = next(r for r in intervals if r['scenario'] == 'all_accepted' and r['metric'] == 'macro_f1')
+    mae_interval = next(r for r in intervals if r['scenario'] == 'all_accepted' and r['metric'] == 'mae_log10')
+
+    def covers_zero(row):
+        return float(row['conditional_bootstrap_lower95']) <= 0 <= float(row['conditional_bootstrap_upper95'])
+
+    macro_zero = 'includes zero' if covers_zero(macro_interval) else 'excludes zero'
+    mae_zero = 'includes zero' if covers_zero(mae_interval) else 'excludes zero'
+    source_exact = corrected['scenarios']['source_asserted']['exact_structures']
+    trained_broad = trained['scenarios']['all_accepted']
+    broad = corrected['scenarios']['all_accepted']
+    high, low = class_count(pm['class_counts'], 1), class_count(pm['class_counts'], 0)
+    flav_high_f1 = plant_metric('quantitative_only', 'chemical_group', 'Flavonoids2012', 'high_response_f1')
+    flav_random_f1 = plant_metric('quantitative_only', 'random_row', 'Flavonoids2012', 'high_response_f1')
+    chemical_f1 = plant_metric('with_accepted_categories', 'chemical_group')
     text = f'''# Accepted-data experimental results — 17 November 2026
 
-The user explicitly accepted all acquired data and authorized full experimental
-freedom. These experiments implement that instruction, retaining original fields,
-prior holds, named acceptance assumptions and separate frozen historical releases.
+The earlier plant-v1 / integrated-screen-v2 / results-v2 run reported 2,260 plant
+observations and 120 three-axis structures. That count treated percent of control
+as percent inhibition and is retracted. plant-v3 corrected the scale. plant-v4
+then scored every direction-INC value at or below 100% of control as stimulation
+unless the comment recorded a decrease, which mislabeled bare percent-of-control
+rows. Here, stimulation is used only when the comment documents an increase or
+stimulation. A comment that only names percent of control keeps inhibition =
+100 − response. An unresolved contradiction stays unlabeled. Frozen A labels
+are unchanged.
 
 ## Data expansion and integration
 
-Frozen A has 4,234 exact structures. The source-asserted expansion has 4,679 exact
-structures (+445); the all-accepted expansion has **8,381 (+4,147)**. Classification
-also uses unambiguous censored intervals: **9,526 structures**, including 1,145
-censored-only additions. Censored doses never become regression targets. NPASS's
-missing acute/oral/experimental context and ChemIDplus's experimental flag are
-accepted assumptions in the broader scenario, while original source fields persist.
+Frozen A has {frozen_n:,} exact structures, and those labels are unchanged.
+The forests below were refit on `toxicity-v2`: source-asserted **{source_exact:,}**
+exact structures and all-accepted **{broad['exact_structures']:,}**
+(+{broad['new_exact_structures']:,}). Those additions are not
+{broad['new_exact_structures']:,} newly verified oral LD50s.
+**{broad['new_exact_with_context_assumption']:,}** of the
+**{broad['new_exact_structures']:,}** new exact structures still carry an
+experimental-status, route, or acute-context assumption.
+Classification also uses unambiguous censored intervals. Censored doses never
+become regression targets. The 1,080 and 3,400 mg/kg bins are this project's
+tertiles, not EPA or GHS categories.
+
+`toxicity-v1` is the pre-median cohort: all-accepted **{trained_broad['exact_structures']:,}**
+exact structures (+{trained_broad['new_exact_structures']:,}). It is not the
+training set for these forests. `toxicity-v2` rebuilds new targets as the median
+on the log10 scale. It withholds **{broad['wide_exact_dose_spans']}** new structures
+whose distinct exact doses span more than 100-fold and
+**{broad['single_implausible_assumed_doses']}** lone assumed doses below 0.05 mg/kg.
+**{broad['log_median_bin_disagreements']}** retained new structures change tertile
+relative to the arithmetic mean of mg/kg. Frozen A is not relabeled.
+`toxicity-models-v2` and `uncertainty-v2` were fit on these targets.
 
 The plant pool contains **{pm['observations']:,} observations / {pm['full_structures']}
-structures / {pm['references']} references**, with 1,099 high and 1,161 low responses.
-Low inhibition includes stimulation; it does not imply universal inactivity.
-There are 118 structures with different responses in different assay contexts.
-The combined evidence has **{sm['all_three_structures']} structures** with accepted
-natural-catalog membership, exact toxicity and observed plant response. Catalog
-membership + exact toxicity covers {sm['natural_catalog_exact_toxicity']:,} structures.
-The source-annotated plant-protein table has 469 records, including 40 Kd/Ki records;
-enzyme/IC50 effects remain distinct from binding affinities.
+structures / {pm['references']} references**, with {high:,} high and {low:,} low
+responses. Low inhibition includes stimulation; it does not imply universal inactivity.
+There are {pm['mixed_response_structures']} structures with different responses in
+different assay contexts. **{sm['all_three_structures']} structures** have an exact
+catalog hit, an exact LD50, and a plant-response label. Of those,
+**{sm['all_three_selected_herbicides']}** are selected herbicides and
+**{sm['all_three_selected_natural_products']}** are selected natural products.
+An exact catalog hit is a valid COCONUT or NPASS full key. Provider-key conflicts
+are not hits. Selected herbicides are removed from `exact_catalog_hit`. That flag
+is not an origin claim. The plant-protein table has {sm['plant_protein_records']}
+records, including {sm['affinity_endpoint_records']} Kd/Ki records.
 
 ## What the fixed models show
 
-All toxicity models share the same five scaffold/connectivity partitions on the
-widest cohort. On unchanged A outcomes, forest macro-F1 is **0.4235 → 0.4355 →
-0.4396** for original A, source-asserted and all-accepted training. Log-dose MAE is
-**0.6342 → 0.6305 → 0.6263**. The broad expansion's paired macro-F1 difference is
-+0.0161; its conditional chemical-cluster bootstrap 95% interval is approximately
-−0.0080 to +0.0363. Its MAE difference is −0.0079, interval −0.0171 to +0.0018.
-Those intervals include zero. They condition on fixed held-out predictions and
-do not include model-refitting or study-independence uncertainty.
+On the unchanged {frozen_n:,} A outcomes, forest macro-F1 moves from
+**{f1[0]:.4f}** to **{f1[1]:.4f}** to **{f1[2]:.4f}**. Log10-dose MAE moves from
+**{mae[0]:.4f}** to **{mae[1]:.4f}** to **{mae[2]:.4f}**. The all-accepted macro-F1
+difference is {float(macro_interval['difference_expanded_minus_baseline']):+.4f};
+its conditional 95% interval is {float(macro_interval['conditional_bootstrap_lower95']):+.4f}
+to {float(macro_interval['conditional_bootstrap_upper95']):+.4f} and {macro_zero}.
+The MAE difference is {float(mae_interval['difference_expanded_minus_baseline']):+.4f},
+interval {float(mae_interval['conditional_bootstrap_lower95']):+.4f} to
+{float(mae_interval['conditional_bootstrap_upper95']):+.4f}, and {mae_zero}.
+These intervals condition on the fixed held-out predictions in `uncertainty-v2`,
+which was computed from the `toxicity-models-v2` refit. The bootstrap does not
+refit the forests, adjust for source-study dependence, or support a safety or
+screening claim. Fold membership follows the corrected `toxicity-v2` cohort, so
+these scores replace the pre-median `toxicity-models-v1` / `uncertainty-v1` table.
 
-The pooled plant forest has equal-structure macro-F1 **0.6816** with random rows,
-**0.5211** with publication holdout and **0.5154** with chemical-group holdout.
-The quantitative-only sensitivity is 0.6935 / 0.5211 / 0.5237. More accepted labels
-make the experiment possible, while protected holdouts still show weak transfer.
-Logistic coefficients, per-class support, fold overlaps, and OOB permutation
-stability remain in the model bundles. OOB is a separate unweighted observation
-diagnostic because inverse-frequency bootstrap weights can eliminate OOB votes
-for rare records; OOB repeat SD is not statistical significance.
+Pooled plant chemical-holdout macro-F1 is **{chemical_f1:.4f}**. That is weak
+transfer. On the flavonoid root/germination series, forest high-response F1 is
+**{flav_random_f1:.4f}** under random-row holdout and **{flav_high_f1:.4f}** under
+chemical-group holdout. These scores do not validate the plant model and do not
+support a screening claim beyond what the holdout shows. Random-row scores reuse
+chemicals and papers.
 
 ## Experimental candidate screen
 
-The screen contains **{sm['candidate_structures']:,} structures** and a
-**{sm['pareto_prediction_front']}-member prediction Pareto front**, maximizing
-predicted LD50 and predicted high-response probability. Original selection names
-and IDs are retained; {sm['unscorable_selection_rows']} structurally unscorable
-selection rows remain in an audit file. Full-data predictions are separate from
-observed LD50, observed response fractions and held-out evaluation. Some candidates
-are in the training data. Descriptor distances show representation coverage, not
-calibrated chemical similarity or uncertainty. Use this as an experimental research
-queue rather than a validated efficacy or safety ranking.
+The screen contains **{sm['candidate_structures']:,} structures**. The
+**{sm['pareto_prediction_front']}-member set is a mathematical prediction front**
+on predicted LD50 and predicted high-response probability. It is not a
+safer-herbicide list and not a natural-product shortlist. Displayed model numbers
+are predictions. A measured LD50 is shown when one exists on the same full key or
+the same connectivity key; stereoisomers can share a prediction because the seven
+descriptors are stereo-blind. Butyl stearate's stored 32,000 mg/kg is one ICE/HSDB
+record (`acute_oral_1852`, qualifier stored as `=`) repeated in later ToxVal and
+NPASS rows. Those copies are not additional studies. The shortlist shows qualifier
+`>` and does not replace 32,000 with the shrunken prediction. Project bins remain
+the 1,080 and 3,400 mg/kg tertiles.
 
-Accepted catalog chemicals have median log10 LD50 3.1647 (n=2,637); remaining or
-unknown-origin chemicals 2.9345 (n=5,744). The source-selected groups are unmatched,
-so this descriptive difference is not a causal natural-versus-synthetic safety effect.
+Catalog-hit versus other median LD50 values are not an origin effect and are not
+used as one. {sm['unscorable_selection_rows']} structurally unscorable selection
+rows remain in an audit file. Full-data predictions include training compounds.
+Descriptor distances are coverage diagnostics, not calibrated similarity.
 
 ## Reproduction
 
-Canonical local bundles are listed in this report's manifest. Inputs and outputs
-are hashed; code snapshots are retained. The maintained workflow is
-`analysis/docs/accepted-sprint.md`. No teacher-derived B values entered the
-experimental outcome targets. No prior frozen evidence or dependency edits were
-rewritten, and all commits remain local.
+Canonical local bundles are `toxicity-v2` (corrected aggregation and the cohort
+these forests were fit on), `toxicity-models-v2`, `uncertainty-v2`, `plant-v5`,
+`plant-models-v5`, and `integrated-screen-v5`. `toxicity-v1`, `toxicity-models-v1`,
+and `uncertainty-v1` predate the log10-median refit and are not the current metrics.
+`plant-v1`, `plant-models-v2`, `integrated-screen-v2`, and `results-v2` are the
+retracted 120-structure run. `plant-v4` is the prior INC-as-stimulation release
+and is superseded by `plant-v5`. `results-v4` quoted the pre-refit forests.
+The maintained workflow is `analysis/docs/accepted-sprint.md`.
+No teacher-derived B values entered the experimental outcome targets.
 '''
     (output / 'RESULTS.md').write_text(text)
     rendered = ''.join((figures / f'{name}.svg').read_text() for name in
                        ['matched_toxicity', 'plant_holdouts', 'experimental_screen'])
-    selected_table = table([{**r, 'predicted_high_plant_response_probability': round(float(
-        r['predicted_high_plant_response_probability']), 3), 'predicted_log10_ld50': round(float(
-            r['predicted_log10_ld50']), 3)} for r in original[:15]],
-        ['compound_name', 'accepted_exact_log10_ld50', 'plant_observations',
-         'predicted_log10_ld50', 'predicted_high_plant_response_probability'])
+
+    def present(rows):
+        shown = []
+        for r in rows:
+            shown.append({**r,
+                          'predicted_high_plant_response_probability': round(float(
+                              r['predicted_high_plant_response_probability']), 3),
+                          'predicted_log10_ld50': round(float(r['predicted_log10_ld50']), 3)})
+        return shown
+
+    selected_table = table(present(original[:15]), score_fields)
+    front_table = table(present(front_rows), score_fields)
+    banner = (f"{broad['exact_structures']:,} exact structures in the refit forest cohort, "
+              f"most of the additions assumed rather than newly verified · "
+              f"{pm['observations']:,} plant observations · "
+              f"{sm['all_three_structures']} structures with a catalog hit, an exact LD50, and a plant label")
     page = f'''<!doctype html><html><meta charset="utf-8"><title>Accepted-data experiments</title>
 <style>body{{max-width:1100px;margin:40px auto;padding:0 22px;font:17px system-ui;color:#243e46}}
 h1,h2{{color:#174f61}}svg{{max-width:100%;height:auto}}table{{border-collapse:collapse;font-size:13px}}
 td,th{{padding:9px;border-bottom:1px solid #ccd4d7;text-align:left;max-width:260px;overflow-wrap:anywhere}}
 section{{background:#edf5f5;padding:20px;margin:24px 0}}pre{{white-space:pre-wrap;font:15px system-ui;line-height:1.5}}</style>
-<h1>Accepted-data experimental results</h1><p>17 November 2026 · local research</p>
-<section><strong>8,381 exact toxicity structures · 2,260 plant observations · 120 three-axis structures</strong>
-<p>All acquired data is accepted under the user's experimental instruction. Raw context and assumptions
-remain explicit. Predicted scores are separate from observed evidence and held-out results.</p></section>
-{rendered}<h2>Original selection: experimental screening scores</h2>{selected_table}
+<h1>Accepted-data experimental results</h1><p>17 November 2026 · corrected release</p>
+<section><strong>{html.escape(banner)}</strong>
+<p>Predicted log10 LD50 is a model number. Measured log10 LD50 is a stored dose on the same
+full key or the same connectivity key. The 120-structure plant-v1 run is retracted.</p></section>
+{rendered}<h2>Original selection: measured LD50 and model prediction</h2>{selected_table}
+<h2>Mathematical prediction front, not a natural-product shortlist</h2>{front_table}
 <h2>Methods, findings and interpretation</h2><pre>{html.escape(text)}</pre></html>'''
     (output / 'walkthrough.html').write_text(page)
     write_csv(output / 'paired_cluster_intervals.csv', intervals, list(intervals[0]))

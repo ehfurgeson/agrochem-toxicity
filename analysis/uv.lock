@@ -7,16 +7,24 @@ name = "agrotox"
 version = "0.1.0"
 source = { editable = "../pipeline" }
 dependencies = [
+    { name = "altair" },
+    { name = "marimo" },
+    { name = "numpy" },
     { name = "polars" },
     { name = "pyyaml" },
     { name = "requests" },
+    { name = "scikit-learn" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "altair", specifier = ">=6.3.0" },
+    { name = "marimo", specifier = ">=0.25.2" },
+    { name = "numpy", specifier = ">=2.5.4" },
     { name = "polars", specifier = ">=1.30,<3" },
     { name = "pyyaml", specifier = ">=6,<7" },
     { name = "requests", specifier = ">=2.32,<3" },
+    { name = "scikit-learn", specifier = ">=1.9.1" },
 ]
 
 [package.metadata.requires-dev]

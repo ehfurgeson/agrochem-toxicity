@@ -12,6 +12,10 @@ dependencies = [
     "requests>=2.32,<3",
     "polars>=1.30,<3",
     "pyyaml>=6,<7",
+    "marimo>=0.25.2",
+    "altair>=6.3.0",
+    "numpy>=2.5.4",
+    "scikit-learn>=1.9.1",
 ]
 
 [dependency-groups]

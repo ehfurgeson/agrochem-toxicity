@@ -14,44 +14,58 @@ under our policy, rather than a high-response label of 70% inhibition. We now
 require an explicit response basis, convert control percentages as `100 − value`,
 reverse inequality qualifiers, and leave undocumented scales unknown.
 
-The corrected `plant-v3` contains 733 observations, 211 structures and 76 references:
+`plant-v5` contains 733 observations, 211 structures and 76 references:
 335 ECOTOX, 24 ChEMBL, 294 flavonoid and 80 accepted categorical observations.
-There are 208 high and 525 low responses; 32 structures have outcomes in both bands.
-The original raw source records, earlier runs and frozen toxicity labels persist.
+There are **207 high and 526 low** responses; 32 structures have outcomes in both bands.
+`plant-v4` had labeled three bare percent-of-control INC rows as stimulation (204 high /
+529 low). Those are high again: atrazine / Lemna gibba `ECOTOX:2170933` (8% of control,
+inhibition 92) and `ECOTOX:2170996` (2.6% of control, inhibition 97.4), and Brassica
+napus `ECOTOX:2543100` (6% of control, inhibition 94). CL-20 on ryegrass
+(`ECOTOX:2063905`, comment “OF CONTROL, FROM GRAPH, SIGNIFICANT INCREASE OVER CONTROL”)
+stays low. Helianthus `ECOTOX:2075225` (97% of control) and Malus `ECOTOX:2493439`
+(87% of control) also stay low; signed inhibition is 3 and 13 rather than −97 and −87.
+`plant-v3` and `plant-v4` are superseded. Frozen toxicity labels are unchanged.
 
-`plant-models-v3` forest results, with equal total weight per structure:
+`plant-models-v5` forest results, with equal total weight per structure:
 
 | Training pool | Random-row macro-F1 | Publication-held-out | Chemical-group-held-out |
 | --- | ---: | ---: | ---: |
-| Quantitative only | 0.727 | 0.573 | 0.552 |
-| Including accepted categories | 0.668 | 0.570 | 0.533 |
+| Quantitative only | 0.716 | 0.591 | 0.486 |
+| Including accepted categories | 0.720 | 0.556 | 0.535 |
 
-These results support exploratory screening, with weak transfer to unseen chemistry.
-The screen fits all accepted training rows; these candidate scores are separate
-from held-out evaluation, and toxicity predictions can include training compounds.
+Quantitative chemical-holdout macro-F1 is 0.486, and 0.535 with accepted categories.
+That is weak transfer. On the flavonoid root/germination series, quantitative forest
+high-response F1 is 0.000 under random-row holdout and 0.088 under chemical-group
+holdout. These scores do not validate the plant model and do not support a screening
+claim beyond the holdout. The `plant-models-v4` table (0.729 / 0.585 / 0.565 and
+0.708 / 0.564 / 0.553) is stale. Candidate scores are full fits and can include training compounds.
 Seven descriptors also give identical scores to several stereoisomers.
 
-The corrected `integrated-screen-v3` has 2,908 candidates, 13 Pareto-front members,
-2,637 catalog-plus-exact-toxicity structures, 69 plant-plus-exact-toxicity structures,
-and **49 structures with all three axes**. These replace the earlier 2,985, 15,
-185 and 120 counts respectively. Toxicity-only evaluations are unchanged.
+`integrated-screen-v5` has 2,890 candidates, an **11-member mathematical prediction
+front**, 2,619 catalog-plus-exact-toxicity structures, 69 plant-plus-exact-toxicity
+structures, and **49 structures with all three axes**. Of those 49, 10 are selected
+herbicides and 4 are selected natural products. This replaces the retracted 120-structure
+`results-v2` run and the `integrated-screen-v3` counts (2,908 candidates, 13 on the
+front). The front is not a safer-herbicide list and not a natural-product shortlist.
+`exact_catalog_hit` is a valid catalog key with selected herbicides removed, not an
+origin claim. Provider-key conflicts are excluded. Triasulfuron and pethoxamid remain
+catalog-key collisions; they are synthetic herbicides and are not selected natural
+products. Triasulfuron is not on this prediction front. Catalog-versus-other median LD50 is not an origin effect.
 
 ## Illustrative shortlist
 
 These four were selected for interpretable names and joint model scores, rather
 than by a newly validated threshold. They are not an exhaustive or validated ranking.
 
-| Compound | Predicted LD50, mg/kg | High plant-response score | Labeled plant observations in current pool |
-| --- | ---: | ---: | ---: |
-| Butyl stearate (butyl octadecanoate) | 7,491 | 0.825 | 0 |
-| Borneol | 3,009 | 0.811 | 0 |
-| Linoleic acid | 4,921 | 0.694 | 0 |
-| Citral | 2,899 | 0.688 | 0 |
+| Compound | Measured LD50 | Predicted LD50 (model) | High plant-response score | Labeled plant observations |
+| --- | --- | --- | ---: | ---: |
+| Butyl stearate (butyl octadecanoate) | >32,000 mg/kg. One ICE/HSDB limit figure (`acute_oral_1852`), stored qualifier `=`, repeated in later ToxVal and NPASS rows. Not three studies and not a new numeric LD50. | 6,761 mg/kg (log10 3.830) | 0.844 | 0 |
+| Borneol, unspecified stereo | No exact LD50 on this key. Same connectivity: isoborneol 5,200 mg/kg (log10 3.716) and (1S)-endo-borneol 5,800 mg/kg (log10 3.763). | 3,081 mg/kg (log10 3.489) | 0.838 | 0 |
+| Linoleic acid | No exact LD50 on this key or its connectivity. | 4,754 mg/kg (log10 3.677) | 0.783 | 0 |
+| Citral (geranial selection key) | No exact LD50 on this key. Same connectivity: about 4,950 mg/kg (log10 3.695 and 3.696). | 2,972 mg/kg (log10 3.473) | 0.732 | 0 |
 
-LD50 predictions target the accepted rat acute oral endpoint, including explicitly
-accepted context assumptions for sources with missing metadata. The plant score is
-an uncalibrated response-band classifier output; 0.82 does not mean 82% inhibition.
-The models do not estimate a dose-matched plant/animal selectivity ratio.
+Predicted LD50 is the model number from `integrated-screen-v5`. It is not the
+compound's LD50. The plant score is an uncalibrated response-band classifier output.
 
 Citral has the strongest direct phytotoxic literature support among these checked
 leads: [Dudai et al., Weed Science](https://www.cambridge.org/core/journals/weed-science/article/abs/phytotoxic-potential-of-the-terpenoid-citral-on-seedlings-and-adult-plants/283BD0C10FFCD575EE53A9535AFDA535)
@@ -59,12 +73,10 @@ report effects on seedlings and adult plants. That evidence is outside the curre
 labeled modeling pool and does not validate our exact structure/form prediction.
 [Bundit et al.](https://doi.org/10.26651/allelo.j/2021-54-1-1345) report linoleic-acid
 phytotoxicity in lettuce assays. Butyl stearate and borneol remain prediction-led
-hypotheses in this audit. Butyl stearate has an accepted exact aggregate LD50 of
-32,000 mg/kg, distinct from its model prediction; source acceptance does not make
-that value proof of human safety. Its nearest plant-training descriptor distance
-is 2.09 standardized units, indicating extrapolation without calibrated uncertainty.
-The unspecified-stereochemistry borneol row has no exact LD50 aggregate; related
-stereoisomer rows must not be silently substituted.
+hypotheses in this audit. Butyl stearate's measured figure is the limit above,
+not the model prediction, and source acceptance does not make it proof of human
+safety. The unspecified-stereochemistry borneol row has no exact LD50 of its own;
+the table shows the measured stereoisomers instead of substituting the prediction.
 
 A high acute LD50 leaves chronic, developmental, reproductive and nonmammalian
 hazards unanswered. DEHP illustrates the problem: it also scores favorably on this
@@ -80,16 +92,17 @@ Run the documented plant builder and evaluator into fresh directories. Then:
 uv run --project analysis --locked python analysis/accepted_screen.py \
   --accepted experiments/data_acquisition/2026-11-17-accepted-experiments \
   --sprint experiments/data_acquisition/2026-11-17-data-sprint \
-  --plant-bundle plant-v3 --plant-models plant-models-v3 \
   --output experiments/data_acquisition/NEW_RUN/integrated-screen
 ```
 
-Local canonical bundles: `plant-v3`, `plant-models-v3`, `integrated-screen-v3`.
-Each retains input/output hashes and reproduction code. The local
-`candidate-audit/candidate_shortlist.csv` preserves exact keys and unrounded scores.
-The historical `results-v2` report and its generator still describe the old run;
-they must not be used as the corrected plant report.
+Defaults are `plant-v5`, `plant-models-v5`, `toxicity-v2`, `toxicity-models-v2`
+and `uncertainty-v2`. Current local bundles: `plant-v5`, `plant-models-v5`,
+`integrated-screen-v5`, `toxicity-v2`, `toxicity-models-v2`, `uncertainty-v2`,
+and `results-v5`. The historical `results-v2` report is the
+retracted 120-structure run. `results-v4` quoted the pre-refit forests.
+`accepted_report.py` renders the corrected release and refuses 2,260 observations
+or 120 three-axis structures.
 
-Verification: all corrected bundles pass hash verification; independent CSV checks
-confirm counts, unique candidate keys, response-scale labels and shortlist conversion.
-Analysis tests: 372 passed; pipeline tests: 1,078 passed; both Ruff checks passed.
+Verification: the report builder hash-checks the corrected bundles and refuses
+2,260 observations or 120 three-axis structures. Analysis tests: 390 passed.
+Pipeline tests were not re-run.

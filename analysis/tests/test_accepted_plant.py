@@ -50,6 +50,26 @@ def test_response_scale_requires_explicit_native_documentation(comment, basis):
     assert ecotox_basis({'effect_pct_comments': comment}) == basis
 
 
+def test_cl20_increase_over_control_is_low_not_high_inhibition():
+    """Rocheleau et al. 2008: CL-20 had no adverse effect on ryegrass growth."""
+    comment = 'OF CONTROL, FROM GRAPH, SIGNIFICANT INCREASE OVER CONTROL'
+    assert ecotox_basis({'effect_pct_comments': comment}) == 'percent_control'
+    row = {'observed_response': '20', 'effect_direction': 'INC', 'qualifier': '~',
+           'response_basis': 'percent_control', 'effect_pct_comments': comment}
+    assert ecotox_response(row) == (-20, 0)
+    # 8% of control is 92% inhibition. Direction INC does not override a bare scale comment.
+    lemna = row | {'observed_response': '8', 'qualifier': '',
+                   'effect_pct_comments': 'PERCENT OF CONTROL'}
+    assert ecotox_response(lemna) == (92, 1)
+    documented_decrease = row | {'observed_response': '40', 'qualifier': '',
+                                 'effect_pct_comments': 'PERCENT OF CONTROL, DECREASE'}
+    assert ecotox_response(documented_decrease) == (60, 1)
+    # Extra wording that is neither increase nor a bare scale stays unlabeled.
+    ambiguous = row | {'observed_response': '20', 'qualifier': '',
+                       'effect_pct_comments': 'OF CONTROL, FROM GRAPH'}
+    assert ecotox_response(ambiguous) == (None, None)
+
+
 def test_training_weights_give_equal_total_mass_to_repeated_structures():
     rows = [{'full_key': 'a'}, {'full_key': 'a'}, {'full_key': 'b'}]
     w = chemical_weights(rows)
