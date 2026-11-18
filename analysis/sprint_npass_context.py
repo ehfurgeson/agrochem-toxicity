@@ -12,6 +12,29 @@ from pathlib import Path
 from data_sprint import sha256, write_csv
 from sprint_natural import baseline_members, source_file, tab_rows
 
+PRODUCTION_TABLES = {
+    'Coculture': 'producer_inducer_context',
+    'Elicitation': 'elicited_production_context',
+    'Engineer': 'engineered_production_context',
+    'Symbiont': 'symbiont_association_context',
+}
+
+
+def production_rows(path, evidence_type, identities, wanted):
+    for ordinal, raw in tab_rows(path):
+        identity = identities.get(raw['np_id'], {})
+        key = identity.get('full_inchikey', '')
+        if key not in wanted:
+            status = 'outside_cohort'
+        elif identity['identity_status'] != 'valid':
+            status = 'identity_hold'
+        else:
+            status = 'exact_catalog_structure'
+        yield {'source_table': Path(path).name, 'source_record_ordinal': ordinal,
+               'source_compound_id': raw['np_id'], 'full_inchikey': key,
+               'evidence_type': evidence_type, 'join_status': status,
+               'source_record_json': json.dumps(raw, sort_keys=True)}
+
 
 def plant_taxa(species):
     # Missing sentinels must never join to each other as a taxonomic match.
@@ -43,7 +66,7 @@ def occurrence_tier(raw, organism, compound):
     return 'catalog_or_incomplete_occurrence_link'
 
 
-def run(registry, npass, baseline_path, output):
+def run(registry, npass, baseline_path, output, production=None):
     npass, output = Path(npass), Path(output)
     names = ['npass-species', 'npass-occurrence', 'npass-activity', 'npass-target', 'npass-general']
     sources = {name: source_file(registry, name) for name in names}
@@ -52,6 +75,11 @@ def run(registry, npass, baseline_path, output):
     if sha256(identity_path) != upstream['products'][identity_path.name]:
         raise ValueError('NPASS identity bundle hash mismatch')
     inputs = [*sources.values(), identity_path, Path(baseline_path)]
+    production_paths = {
+        Path(production) / f'NPASS3.0_{table}.tsv': kind
+        for table, kind in PRODUCTION_TABLES.items()
+    } if production is not None else {}
+    inputs.extend(production_paths)
     before = {str(p): sha256(p) for p in inputs}
     baseline = baseline_members(baseline_path)
     wanted = {r['full_inchikey'] for r in baseline if r['identity_status'] == 'valid'}
@@ -62,6 +90,16 @@ def run(registry, npass, baseline_path, output):
     general = {r['np_id']: r for _, r in tab_rows(sources['npass-general'])}
     taxa = plant_taxa(species)
     output.mkdir(parents = True, exist_ok = False)
+    if production_paths:
+        production_counts = {}
+        with gzip.open(output / 'npass_production_context.jsonl.gz', 'wt',
+                       encoding='utf-8') as stream:
+            for path, kind in production_paths.items():
+                counts = Counter()
+                for record in production_rows(path, kind, identities, wanted):
+                    counts[record['join_status']] += 1
+                    stream.write(json.dumps(record) + '\n')
+                production_counts[path.name] = dict(counts)
     tiers, channels, occurrence_keys, activity_keys = Counter(), Counter(), set(), set()
     occurrences, acquired_occurrences = 0, 0
     occurrence_fields = ['full_inchikey', 'source_database', 'source_compound_id',
@@ -158,6 +196,8 @@ def run(registry, npass, baseline_path, output):
                          'activity values are endpoint scalars, not necessarily tested doses. '
                          'Plant taxonomy is bounded by the species export, includes green algae, '
                          'and excludes missing taxonomy sentinels from all joins.'}
+    if production_paths:
+        summary['production_context'] = production_counts
     if before != {str(p): sha256(p) for p in inputs}:
         raise ValueError('Inputs changed during context extraction')
     reproduction = output / 'reproduction'
@@ -175,5 +215,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description = __doc__)
     for name in ('registry', 'npass', 'baseline', 'output'):
         parser.add_argument('--' + name, type = Path, required = True)
+    parser.add_argument('--production', type=Path, help='Directory with the four NPASS TSVs')
     args = parser.parse_args()
-    print(json.dumps(run(args.registry, args.npass, args.baseline, args.output), indent = 2))
+    print(json.dumps(run(args.registry, args.npass, args.baseline, args.output, args.production),
+                     indent = 2))

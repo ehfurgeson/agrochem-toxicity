@@ -83,6 +83,10 @@ structures quarantine the ID. Raw source bytes remain recoverable. All original
 toxicity fields are retained in `npass_toxicity_all.csv.gz`. The actual export has
 no route, acute context or experimental-status columns, so its eligible table is
 empty until primary-source qualification. Rat/LD50 alone does not establish oral.
+The NPASS context command optionally accepts `--production data_imports/NPASS`
+to inventory Coculture, Elicitation, Engineer and Symbiont beside the main
+species, occurrence, activity and target tables. It preserves all native
+production rows, including rows outside the supplied cohort.
 COCONUT validates every exported structure and writes cohort matches plus identity
 conflicts. It adds catalog coverage and zero toxicity observations. Exact full-key
 matches still do not resolve unspecified source stereochemistry or tested forms.

@@ -335,3 +335,11 @@ The ecological source inventory can run without a local adopted-label bundle.
 In archive-only mode all observations retain their review status and refer
 back to the native test, species, result and reference. No adopted policy
 or training label is reconstructed from the archive.
+
+## NPASS production context
+
+The four production tables keep producer, inducer, elicitor, engineering and
+symbiont fields under their original source definitions. A successful join
+requires an eligible NPASS full structure in the requested cohort. The result
+retains the provenance and association type and leaves natural occurrence,
+independent corroboration and activity for separate review.
