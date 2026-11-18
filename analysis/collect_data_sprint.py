@@ -34,6 +34,14 @@ for name, file_id in [
     ('toxval-echa', '68d3f824e4b02565fc7deb2d'),
     ('toxval-test', '68d3f81ee4b02565fc7dea49'),
     ('toxval-dictionary', '68d3f77be4b02565fc7de6bb'),
+    ('toxval-opp', '68d3f81ee4b02565fc7dea4c'),
+    ('toxval-tsca8e', '68d3f81ee4b02565fc7dea63'),
+    ('toxval-hpvis', '68d3f81fe4b02565fc7deac6'),
+    ('toxval-dod', '68d3f81fe4b02565fc7deae6'),
+    ('toxval-toxref', '68d3f821e4b02565fc7deb07'),
+    ('toxval-efsa', '68d3f81fe4b02565fc7deaca'),
+    ('toxval-ecotox', '68d3f820e4b02565fc7deaf8'),
+    ('toxval-jecfa-studies', '68d3f81ee4b02565fc7de9e3'),
 ]:
     SOURCES[name] = (f'https://clowder.edap-cluster.com/api/files/{file_id}/blob',
                      'ToxValDB v9.7.0', 'EPA public data; retain upstream source restrictions')

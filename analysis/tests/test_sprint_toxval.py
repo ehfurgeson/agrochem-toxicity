@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from sprint_toxval import screen_row
+from sprint_toxval import run, screen_row
 
 
 def source_row():
@@ -46,3 +46,11 @@ def test_ambiguous_dtxsid_is_never_resolved_by_first_hit():
     assert row['candidate_full_inchikeys'] == 'KEY1;KEY2'
     assert row['is_existing_a_structure'] == 'unknown'
     assert 'ambiguous_dtxsid_structure' in row['admission_holds']
+
+
+def test_audit_rejects_duplicate_source_ids_before_creating_output(tmp_path):
+    output = tmp_path / 'output'
+    with pytest.raises(ValueError, match='at least one unique ToxValDB source'):
+        run(tmp_path / 'missing.json', tmp_path, tmp_path / 'missing.csv', output,
+            source_ids=['toxval-opp', 'toxval-opp'])
+    assert not output.exists()

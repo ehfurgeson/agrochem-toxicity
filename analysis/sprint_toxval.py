@@ -97,9 +97,13 @@ def reference_token(text):
     return re.sub(r'[^a-z0-9]', '', text.lower())
 
 
-def run(registry, release, baseline_path, output):
+DEFAULT_SOURCES = ('toxval-test', 'toxval-chemid', 'toxval-echa')
+
+
+def run(registry, release, baseline_path, output, *, source_ids=DEFAULT_SOURCES):
     release, output = Path(release), Path(output)
-    source_ids = ['toxval-test', 'toxval-chemid', 'toxval-echa']
+    if not source_ids or len(source_ids) != len(set(source_ids)):
+        raise ValueError('Select at least one unique ToxValDB source')
     sources = {name: source_file(registry, name) for name in source_ids}
     inputs = [*sources.values(), Path(baseline_path), release / 'chemical_identity.csv',
               release / 'A_observations.csv', release / 'B_predictions.csv']
@@ -179,5 +183,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description = __doc__)
     for name in ('registry', 'release', 'baseline', 'output'):
         parser.add_argument('--' + name, type = Path, required = True)
+    parser.add_argument('--only', nargs='+', default=DEFAULT_SOURCES,
+                        help='Registered source IDs to audit with the same endpoint policy')
     args = parser.parse_args()
-    print(json.dumps(run(args.registry, args.release, args.baseline, args.output), indent = 2))
+    print(json.dumps(run(args.registry, args.release, args.baseline, args.output,
+                         source_ids=args.only), indent = 2))

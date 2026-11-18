@@ -350,3 +350,9 @@ The optional cohort-only scan limits recomputation to the provider connectivity
 blocks under consideration. Any eligible full-key match requires agreement
 between the provider key and recomputed key. Skipping other provider blocks
 preserves eligible matches while leaving those records unqualified.
+
+## ToxValDB source subsets
+
+Endpoint screening accepts an explicit, unique subset of version-pinned
+ToxValDB workbooks. Each workbook keeps its native evidence and table locator.
+Adding source tables leaves the endpoint and study-lineage gates in place.

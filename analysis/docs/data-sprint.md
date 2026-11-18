@@ -104,6 +104,11 @@ uv run --project analysis --locked python analysis/sprint_toxval.py \
   --baseline YOUR_RUN/baseline/cohort_membership.csv --output YOUR_RUN/toxval
 ```
 
+The default audit covers TEST, ChemIDplus and ECHA. To audit other v9.7.0
+tables, acquire them with `collect_data_sprint.py --only` and use the same
+unique source IDs in `sprint_toxval.py --only`. Options include HPV, TSCA 8(e),
+OPP, DoD, ToxRefDB, EFSA, ECOTOX and WHO JECFA study tables.
+
 The screen requires explicit experimental/rat/oral/acute/LD50, positive finite
 mg/kg values, supported exact/bound qualifiers, record references and no source
 QC failure. Every source row and all linked `record_source` records are retained
