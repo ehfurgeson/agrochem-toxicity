@@ -259,3 +259,6 @@ LD50 bins, and analogues to source-supported plant structures. A second EPA
 audit can be passed with `--toxval-extra`.
 
 From `analysis/`, run `uv run --locked python -m pytest tests/test_import_screen.py -q`.
+
+See the [18 November import results](docs/import-results-2026-11-18.md)
+for the completed public reruns, evidence counts and original-panel dependency.
