@@ -1,5 +1,13 @@
 # Accepted-data experiments — 17 November 2026
 
+**Correction discovered during candidate review:** the plant labels, plant-model
+scores, three-axis counts and candidate rankings below describe the original
+experimental run and are superseded. Its ECOTOX labeler confused percent of control
+with percent inhibition. The corrected builder transforms the documented scale
+and retains unknown scales without labels. Original data and frozen artifacts are
+preserved. Toxicity-only cohort sizes and evaluations are unaffected. The corrected
+candidate-audit checkpoint will own the replacement results.
+
 This continuation follows the user's explicit instruction to assume all acquired
 data is accepted and work with full experimental freedom. It advances beyond the
 [earlier source audit](data-sprint-2026-11-17.md) without modifying that audit,

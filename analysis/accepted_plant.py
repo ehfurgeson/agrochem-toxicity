@@ -39,9 +39,27 @@ def inhibition_label(value, qualifier = '=', high = 40, low = 20):
     return None
 
 
+def ecotox_basis(native):
+    text = (native.get('effect_pct_comments', '') + ' ' +
+            native.get('additional_comments', '')).lower().replace('%', 'percent')
+    if re.search(r'percent (?:reduction|inhibition|decrease|increase|change)', text):
+        return 'percent_change'
+    if re.search(r'\bof controls?\b|percent(?:age)? controls?\b', text):
+        return 'percent_control'
+    return 'unknown'
+
+
 def ecotox_response(row):
     value = finite(row['observed_response'])
     if value is None:
+        return None, None
+    basis = row.get('response_basis', 'unknown')
+    if basis == 'percent_control' and value >= 0:
+        inhibition = 100 - value
+        reverse = {'<': '>', '<=': '>=', '>': '<', '>=': '<='}
+        qualifier = reverse.get(row['qualifier'], row['qualifier'])
+        return inhibition, inhibition_label(inhibition, qualifier)
+    if basis != 'percent_change':
         return None, None
     direction = row['effect_direction']
     if direction == 'INC' and value >= 0:
@@ -72,8 +90,12 @@ def run(sprint, frozen, adoption, flavonoids, output):
     matrix, audit, registry = [], [], Counter()
 
     def retain(item, identity, label, status):
+        item.setdefault('response_basis', 'source_category' if item['label_kind'] == 'categorical'
+                        else 'percent_change')
+        item.setdefault('normalized_qualifier', item['qualifier'])
         audit.append({k: item.get(k, '') for k in ['observation_id', 'source', 'source_assay_id',
-                                                   'full_key', 'reference_id']} |
+                                                   'full_key', 'reference_id', 'response_basis',
+                                                   'normalized_qualifier']} |
                      {'label': label, 'status': status})
         registry[(item['source'], status)] += 1
         if label is not None and identity and identity['identity_status'] == 'valid':
@@ -86,6 +108,7 @@ def run(sprint, frozen, adoption, flavonoids, output):
         key = next(iter(keys)) if len(keys) == 1 else ''
         identity = identities.get(key)
         raw = json.loads(row['source_record_json'])
+        row['response_basis'] = ecotox_basis(raw['result'])
         reference = row['doi'] or 'ECOTOX_REF:' + raw['test']['reference_number']
         value, label = ecotox_response(row)
         item = {'observation_id': 'ECOTOX:' + row['source_record_id'], 'source': 'ECOTOX',
@@ -95,8 +118,12 @@ def run(sprint, frozen, adoption, flavonoids, output):
                 'dose': row['concentration'], 'dose_unit': row['concentration_unit'],
                 'duration': row['duration'], 'duration_unit': row['duration_unit'],
                 'signed_inhibition_percent': value, 'qualifier': row['qualifier'],
+                'response_basis': row['response_basis'],
+                'normalized_qualifier': ({'<': '>', '<=': '>=', '>': '<', '>=': '<='}.get(
+                    row['qualifier'], row['qualifier']) if row['response_basis'] == 'percent_control'
+                    else row['qualifier']),
                 'label_kind': 'quantitative', 'control_context': row['control_context'],
-                'assumptions': 'source_effect_pct_as_response;DEC_inhibition_INC_stimulation',
+                'assumptions': 'response_basis=' + row['response_basis'],
                 'source_locator': row['source_locator']}
         status = ('missing_or_ambiguous_structure' if not identity else
                   'missing_intermediate_or_ambiguous_response' if label is None else 'accepted_label')
@@ -169,7 +196,9 @@ def run(sprint, frozen, adoption, flavonoids, output):
                'policy': 'User-accepted experimental pool: numeric inhibition >=40 high, <=20 low; '
                          'compatible bound intervals; stimulation is low inhibition. Categorical '
                          'accepted policies retain their original thresholds. Missing numerical '
-                         'responses remain missing. Individual assay/dose/time/endpoint are retained.',
+                         'responses and undocumented response scales remain unknown. Explicit '
+                         'percent-of-control is transformed as 100 minus response, with reversed '
+                         'bound qualifiers. Individual assay/dose/time/endpoint are retained.',
                'limits': 'Heterogeneous observed response, not universal herbicidal activity. '
                          'Same chemical can have different outcomes in different contexts; these '
                          'are retained as separate observations. Unit/context differences are '

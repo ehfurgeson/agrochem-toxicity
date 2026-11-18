@@ -1,5 +1,14 @@
 # Accepted-data sprint experiments
 
+**Response-scale correction:** the original `plant-v1/`, `plant-models-v2/` and
+`integrated-screen-v2/` artifacts interpreted ECOTOX percent-of-control values as
+percent inhibition. Their plant labels and prediction rankings are superseded.
+The corrected builder requires documented response scale, transforms percent of
+control as `100 − response`, and reverses inequality qualifiers. Undocumented
+scales stay unknown. Accepting source data does not change this arithmetic.
+Use `plant-v3/` and a newly fitted plant model for current candidate interpretation;
+the earlier toxicity-only results remain unchanged.
+
 On 17 November 2026 the user explicitly authorized treating all acquired data as
 accepted and working with full experimental freedom. This continuation implements
 that instruction. The [earlier audit](data-sprint-2026-11-17.md), source records,

@@ -1,5 +1,10 @@
 # Seven-endpoint analysis checkpoint
 
+The accepted sprint's original plant labels and ranking require the response-scale
+correction documented at the top of [its dated checkpoint](docs/accepted-sprint-2026-11-17.md).
+Percent of control must be converted before interpreting inhibition. Toxicity-only
+results are unaffected; original plant-derived metrics are superseded.
+
 For the user-accepted experimental continuation, including expanded toxicity,
 plant models and three-axis candidates, see
 [accepted-data experiments](docs/accepted-sprint-2026-11-17.md).
