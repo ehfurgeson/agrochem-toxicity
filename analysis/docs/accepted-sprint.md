@@ -120,3 +120,31 @@ The OOB diagnostic fits a separate forest without inverse-frequency sample
 weights: weighted bootstrap sampling can otherwise include rare observations in
 every tree and leave them without any OOB vote. Its observation-weighted result
 is distinct from the chemically balanced held-out fits.
+
+## Integrated evidence and experimental screen
+
+```bash
+uv run --project analysis --locked python analysis/accepted_screen.py \
+  --accepted experiments/data_acquisition/2026-11-17-accepted-experiments \
+  --sprint experiments/data_acquisition/2026-11-17-data-sprint \
+  --output experiments/data_acquisition/NEW_ACCEPTED_RUN/integrated-screen
+```
+
+The integrated screen covers selected compounds, accepted natural-catalog exact
+toxicity structures and measured plant-response structures. Natural membership uses
+exact keys from the previously verified COCONUT snapshot and computed NPASS source
+structures under user acceptance. Missing catalog membership stays unknown origin.
+It exports 469 plant-protein evidence records from 181 source references; 40 Kd/Ki
+records remain separately tagged as affinity endpoints, while enzyme/other activity
+records retain their own endpoints rather than becoming direct binding affinities.
+
+The first screen has 2,985 candidate structures, 2,637 with both accepted catalog
+membership and exact toxicity, 185 with exact toxicity and plant responses, and
+**120 with all three evidence axes**. The 15-member prediction Pareto front maximizes
+predicted LD50 and predicted high plant-response probability. These are full-data
+experimental fits, including in-sample compounds, separate from held-out scores.
+Observed LD50 and contextual plant-response fractions remain separate columns.
+Descriptor-space nearest distances describe coverage and are not chemical similarity
+or calibrated uncertainty. Original selection names/IDs and unscorable input rows
+remain recoverable. The queue is an experimental research screen, not a validated
+efficacy or safety ranking.
