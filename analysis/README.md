@@ -268,3 +268,5 @@ for the completed public reruns, evidence counts and original-panel dependency.
 The [Parthenium evidence workflow](docs/parthenium-evidence.md) extracts
 controlled literature dose points and reconciles printed and recalculated
 inhibition.
+The [low-LD50 catalog review](docs/catalog-hazard-review.md) traces the
+underlying ICE reports and separates NPASS links from reviewed origin evidence.
