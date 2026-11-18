@@ -208,7 +208,7 @@ def finish(output, inputs, before, summary):
     return summary
 
 
-def run_coconut(registry, baseline_path, output):
+def run_coconut(registry, baseline_path, output, *, cohort_only=False):
     source = source_file(registry, 'coconut-lite')
     inputs = [source, Path(baseline_path)]
     before = {str(p): sha256(p) for p in inputs}
@@ -235,6 +235,9 @@ def run_coconut(registry, baseline_path, output):
                 if native in ids or not native:
                     raise ValueError('Missing or duplicate COCONUT ID')
                 ids.add(native)
+                if cohort_only and row['standard_inchi_key'].split('-')[0] not in wanted:
+                    statuses['outside_provider_connectivity_index'] += 1
+                    continue
                 item = {'source_compound_id': native,
                         **identity(row['canonical_smiles'], row['standard_inchi_key'])}
                 statuses[item['identity_status']] += 1
@@ -257,6 +260,7 @@ def run_coconut(registry, baseline_path, output):
         writer.writerows(conflicts)
     write_csv(output / 'coconut_matched_identity.csv', matched, fields)
     summary = {'source_records': len(ids), 'identity_status': dict(statuses),
+               'qualification_scope': 'cohort_provider_connectivity' if cohort_only else 'full',
                'unique_valid_full_keys': len(source_keys),
                'overlap': {cohort: dict(Counter(r['match_tier'] for r in matches
                                                if r['cohort'] == cohort))
@@ -275,11 +279,13 @@ if __name__ == '__main__':
     npass.add_argument('--toxicity', type = Path, required = True)
     coconut = sub.add_parser('coconut')
     coconut.add_argument('--registry', type = Path, required = True)
+    coconut.add_argument('--cohort-only', action='store_true',
+                         help='Recompute keys within the cohort provider-connectivity index')
     for child in (npass, coconut):
         child.add_argument('--baseline', type = Path, required = True)
         child.add_argument('--output', type = Path, required = True)
     args = parser.parse_args()
     result = (run_npass(args.structures, args.toxicity, args.baseline, args.output)
               if args.command == 'npass' else
-              run_coconut(args.registry, args.baseline, args.output))
+              run_coconut(args.registry, args.baseline, args.output, cohort_only=args.cohort_only))
     print(json.dumps(result, indent = 2))

@@ -1,10 +1,12 @@
+import json
 import sys
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from sprint_natural import catalog_matches, identity, npass_toxicity, tab_rows
+from sprint_natural import catalog_matches, identity, npass_toxicity, run_coconut, sha256, tab_rows
 
 
 def test_identity_keeps_salts_and_provider_conflicts_out_of_exact_matches():
@@ -54,3 +56,27 @@ def test_delimiter_only_separators_are_not_records_but_truncated_rows_fail(tmp_p
     path.write_text('id\tname\textra\n1\tone\n')
     with pytest.raises(ValueError, match = 'Malformed source row'):
         list(tab_rows(path))
+
+
+def test_coconut_cohort_index_requalifies_keys_inside_the_block(tmp_path):
+    exact = 'LFQSCWFLJHTTHZ-UHFFFAOYSA-N'
+    other = 'VNWKTOKETHGBQD-UHFFFAOYSA-N'
+    source = tmp_path / 'source.zip'
+    with ZipFile(source, 'w') as archive:
+        archive.writestr('catalog.csv', 'identifier,canonical_smiles,standard_inchi_key\n'
+                         f'exact,CCO,{exact}\nwrong,CC,{exact}\noutside,C,{other}\n')
+    registry = tmp_path / 'sources.json'
+    registry.write_text(json.dumps([{'source_id': 'coconut-lite', 'status': 'downloaded',
+                                     'file': source.name, 'sha256': sha256(source)}]))
+    baseline = tmp_path / 'baseline.csv'
+    baseline.write_text('full_inchikey,identity_status,cohort,compound_id,selection_group\n'
+                        f'{exact},valid,A,1,\n')
+    (tmp_path / 'manifest.json').write_text(json.dumps({
+        'products': {baseline.name: sha256(baseline)},
+    }))
+    full = run_coconut(registry, baseline, tmp_path / 'full')
+    targeted = run_coconut(registry, baseline, tmp_path / 'targeted', cohort_only=True)
+    assert full['overlap'] == targeted['overlap'] == {'A': {'exact_full_key': 1}}
+    assert targeted['identity_status'] == {
+        'valid': 1, 'provider_key_conflict': 1, 'outside_provider_connectivity_index': 1,
+    }

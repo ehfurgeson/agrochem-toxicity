@@ -343,3 +343,10 @@ symbiont fields under their original source definitions. A successful join
 requires an eligible NPASS full structure in the requested cohort. The result
 retains the provenance and association type and leaves natural occurrence,
 independent corroboration and activity for separate review.
+
+## COCONUT cohort-indexed validation
+
+The optional cohort-only scan limits recomputation to the provider connectivity
+blocks under consideration. Any eligible full-key match requires agreement
+between the provider key and recomputed key. Skipping other provider blocks
+preserves eligible matches while leaving those records unqualified.

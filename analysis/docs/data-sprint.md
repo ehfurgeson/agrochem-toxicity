@@ -90,6 +90,10 @@ production rows, including rows outside the supplied cohort.
 COCONUT validates every exported structure and writes cohort matches plus identity
 conflicts. It adds catalog coverage and zero toxicity observations. Exact full-key
 matches still do not resolve unspecified source stereochemistry or tested forms.
+For a faster cohort overlay, `coconut --cohort-only` scans all source IDs and
+recomputes structures only when the source connectivity block is relevant to
+the supplied cohort. The resulting counts explicitly describe that qualification
+scope. Use the default mode for a catalog-wide identity-quality census.
 
 Screen selected ToxValDB workbooks offline:
 
