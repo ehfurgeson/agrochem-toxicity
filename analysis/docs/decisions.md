@@ -318,3 +318,13 @@ as the frozen release. It preserves source qualifiers and separates the
 provisional measured A targets from the CATMoS teacher B targets. No modeled
 values enter the A targets. The reconstruction has no original selection,
 manually reviewed identity decisions, or CTX TEST cache.
+
+## NICE context linkage
+
+Exact linkage uses a valid single-component full key and holds conflicts with
+ICE identifiers. An unambiguous DTXSID can supply an identifier-only lead when
+the source omits structure. Mixtures and unreadable or conflicting source
+structures stay on hold. The descriptive reader preserves unevaluated
+expressions, cached cells and populated unheaded cells as tokens. The original
+acute-oral parser retains its stricter admission rules. These workbook matches
+are descriptive evidence and preserve the source-specific endpoints and units.

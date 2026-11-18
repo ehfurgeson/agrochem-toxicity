@@ -219,3 +219,12 @@ feed `evidence_models.py` and the existing sprint overlays when reviewed
 selection files and the historical cache are unavailable.
 
 From `analysis/`, run `uv run --locked python -m pytest tests/test_public_toxicity.py -q`.
+
+## NICE workbook context
+
+`nice_context.py --nice data_imports/NICE --release <public-cohorts> --output <fresh-dir>`
+profiles the other NICE workbooks against the measured ICE cohort. Its
+compressed JSON Lines export retains native contexts and locators. The manifest
+reports all scanned rows and coverage by identity tier per sheet.
+
+From `analysis/`, run `uv run --locked python -m pytest tests/test_nice_context.py -q`.
