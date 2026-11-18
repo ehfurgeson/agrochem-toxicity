@@ -80,3 +80,22 @@ a plant-effect lead whose higher LD50 needs confirmation.
 [root-effect study](https://doi.org/10.3390/plants12061278),
 [1974 citation](https://pubmed.ncbi.nlm.nih.gov/4280278/) and
 [oral limit study](https://pubmed.ncbi.nlm.nih.gov/27133199/).
+
+## High-bin sensitivity
+
+`integrated-v6/` preserves the 399-structure high-median pool and reranks the
+same queries against the 360 structures whose eligible exact ICE reports all
+fall in the high bin. The two rankings and the source-support ledger retain
+the number of point records, distinct dose values, distinct citation strings,
+and censored records. A single report can pass the sensitivity screen.
+Citation agreement leaves study independence and tested-form verification
+open. Censored reports remain visible outside the exact-value check.
+
+The all-exact-high pass removes terephthalic acid from the ranked pool. The
+new p-anisic acid leader is 1,4-dimethoxybenzene (Tanimoto 0.550), supported by
+one exact ICE report (`acute_oral_2897`, 3,600 mg/kg). Primary field sampling
+identifies it in willow floral scent and reports attraction of a specialist
+bee. The plant-growth response remains unknown in the reviewed evidence.
+Scopoletin remains the leading trans-ferulic match under this narrower test
+because its sole ICE report is high. Its citation hold still applies.
+[Willow floral scent study](https://pubmed.ncbi.nlm.nih.gov/16258713/).

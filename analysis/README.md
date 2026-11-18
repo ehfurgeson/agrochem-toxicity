@@ -260,6 +260,8 @@ verifies the public cohort, ECOTOX, NPASS, COCONUT and ToxValDB bundles. It writ
 dose-point plant responses, catalog-linked EPA leads, group descriptors and
 LD50 bins, and analogues to source-supported plant structures. A second EPA
 audit can be passed with `--toxval-extra`.
+The analogue output includes a sensitivity ranking restricted to structures
+whose exact ICE reports all fall in the high LD50 bin.
 
 From `analysis/`, run `uv run --locked python -m pytest tests/test_import_screen.py -q`.
 

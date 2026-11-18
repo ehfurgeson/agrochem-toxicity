@@ -11,6 +11,7 @@ from rdkit import Chem
 
 from accepted_plant import ecotox_basis, ecotox_response, finite
 from accepted_sprint import rows
+from catalog_hazard_review import ld50_support
 from data_sprint import read_csv, sha256
 from evidence_release import ld50_bin, write_csv
 from research_followup import GENERATOR, analogue_queue, evidence_band
@@ -49,6 +50,24 @@ def structure_profile(group, rows):
                for element in ('F', 'Cl', 'Br', 'I', 'any')},
             'median_molecular_weight': median(float(r['molecular_weight']) for r in rows),
             'median_tpsa': median(float(r['tpsa']) for r in rows)}
+
+
+def high_ld50_support(keys, observations):
+    by_key = defaultdict(list)
+    for row in observations:
+        if row['full_key'] in keys and row['status'] in {'exact', 'censored'}:
+            by_key[row['full_key']].append(row)
+    return {key: ld50_support(by_key[key]) for key in sorted(keys)}
+
+
+def ranked_analogues(queries, pool, support):
+    fingerprints = [GENERATOR.GetFingerprint(Chem.MolFromSmiles(row['smiles'])) for row in pool]
+    analogues = analogue_queue(queries, pool, fingerprints)
+    for row in analogues:
+        row['provisional_ice_mg_kg'] = row.pop('accepted_ld50_mg_kg')
+        row['evidence'] = 'catalog membership and provisional ICE dose'
+        row.update(support[row['analogue_full_key']])
+    return analogues
 
 
 def run(root, panel, output, coconut=None, toxval_extra=None):
@@ -148,15 +167,17 @@ def run(root, panel, output, coconut=None, toxval_extra=None):
                 (r['panel'] in {'Annona_reticulata', 'reviewed_selection_natural_product'}
                  or r.get('source_kind') == 'plant_literature')]
     queries = list({(r['compound_id'], r['full_inchikey']): r for r in queries}.values())
-    fingerprints = [GENERATOR.GetFingerprint(Chem.MolFromSmiles(row['smiles'])) for row in pool]
-    analogues = analogue_queue(queries, pool, fingerprints)
-    for row in analogues:
-        row['provisional_ice_mg_kg'] = row.pop('accepted_ld50_mg_kg')
-        row['evidence'] = 'catalog membership and provisional ICE dose'
+    support = high_ld50_support({r['full_key'] for r in pool},
+                                read_csv(public / 'A_observations.csv'))
+    all_exact_high_pool = [r for r in pool if support[r['full_key']]['exact_report_bins'] == 'high']
+    analogues = ranked_analogues(queries, pool, support)
+    exact_high_analogues = ranked_analogues(queries, all_exact_high_pool, support)
     output.mkdir(parents=True, exist_ok=False)
     products = {
         'measured_context': measured, 'plant_response_leads': plant,
         'catalog_new_epa_exact_leads': epa, 'primary_plant_analogues': analogues,
+        'primary_plant_analogues_all_exact_high': exact_high_analogues,
+        'analogue_pool_ld50_support': [{'full_key': key, **value} for key, value in support.items()],
         'group_structure_profiles': [structure_profile(group, members)
                                      for group, members in sorted(groups.items())],
         'group_ld50_bins': [{'group': group, 'bin': int(bucket), 'structures': count}
@@ -174,6 +195,8 @@ def run(root, panel, output, coconut=None, toxval_extra=None):
             str(next(iter(bands))) if len(bands) == 1 else 'conflict'
             for bands in epa_bins.values())),
         'plant_point_structures': len(labels),
+        'analogue_pool_structures': {'median_high': len(pool),
+                                     'all_exact_reports_high': len(all_exact_high_pool)},
         'limits': 'Catalog and DTXSID links are review leads. Rat LD50 is one hazard endpoint.',
     }
     (output / 'manifest.json').write_text(json.dumps(summary, indent=2) + '\n')
