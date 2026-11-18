@@ -356,3 +356,10 @@ preserves eligible matches while leaving those records unqualified.
 Endpoint screening accepts an explicit, unique subset of version-pinned
 ToxValDB workbooks. Each workbook keeps its native evidence and table locator.
 Adding source tables leaves the endpoint and study-lineage gates in place.
+
+## NICE archive evidence roles
+
+ClassyFire supplies predicted structural taxonomy for matched identities.
+cHTS counts are coverage indexed by DTXSID and endpoint. A count says
+nothing about response direction or assay quality. Interpreting activity
+requires reviewing the assay, flags, cytotoxicity and chemical QC together.

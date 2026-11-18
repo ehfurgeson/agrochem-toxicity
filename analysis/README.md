@@ -228,3 +228,12 @@ compressed JSON Lines export retains native contexts and locators. The manifest
 reports all scanned rows and coverage by identity tier per sheet.
 
 From `analysis/`, run `uv run --locked python -m pytest tests/test_nice_context.py -q`.
+
+## NICE archive coverage
+
+`nice_archive_coverage.py --nice data_imports/NICE --release <public-cohorts> --output <fresh-dir>`
+retains matched ClassyFire records and counts NICE cHTS endpoint rows per
+unambiguous measured-cohort DTXSID. It reads the nested archive without
+expanding it into the workspace. The exported cHTS counts show availability.
+
+From `analysis/`, run `uv run --locked python -m pytest tests/test_nice_archive_coverage.py -q`.
