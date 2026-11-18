@@ -237,3 +237,15 @@ unambiguous measured-cohort DTXSID. It reads the nested archive without
 expanding it into the workspace. The exported cHTS counts show availability.
 
 From `analysis/`, run `uv run --locked python -m pytest tests/test_nice_archive_coverage.py -q`.
+
+## Public reference panel
+
+`public_panel.py --release <public-cohorts> --models <evaluated-models> --hrac <master-list.xlsx>
+--literature resources/annona_primary_review_2026-11-18.csv --output <fresh-dir>`
+checks cohort and model hashes and emits per-record forest probabilities plus
+observed ICE and CATMoS teacher evidence when available. Use the
+`analysis/resources/` path for the literature input from the repository root.
+Pass `--selection <original-structural_features.parquet>` to include an
+original reviewed panel. Missing and held structures remain as output rows.
+
+From `analysis/`, run `uv run --locked python -m pytest tests/test_public_panel.py -q`.

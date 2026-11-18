@@ -59,6 +59,7 @@ def run(ice, opera, output):
         raise ValueError('Public inputs changed during reconstruction')
     products = {p.name: sha256(p) for p in output.iterdir()}
     manifest = {'inputs': inputs, 'outputs': products, 'products': products,
+                'protocol_sha256': sha256(Path(__file__).with_name('docs') / 'modeled-evidence.md'),
                 'code': {name: sha256(Path(__file__).with_name(name))
                          for name in ('public_toxicity.py', 'evidence_release.py')},
                 'status': 'reconstructed_public_cohorts',

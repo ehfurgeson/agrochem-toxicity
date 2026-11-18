@@ -363,3 +363,13 @@ ClassyFire supplies predicted structural taxonomy for matched identities.
 cHTS counts are coverage indexed by DTXSID and endpoint. A count says
 nothing about response direction or assay quality. Interpreting activity
 requires reviewing the assay, flags, cytotoxicity and chemical QC together.
+
+## Public panel identity and scoring
+
+The public HRAC workbook provides herbicide-use groups. Literal names
+and explicitly separated aliases link to source structures, retaining
+ambiguities and original tested-form review status. For CATMoS name links
+the input structure precedes the standardized QSAR parent. Reviewed panel
+rows additionally require agreement between the recorded and recomputed
+full key. Forest outputs use group-held-out predictions for training-cohort
+members and clearly labeled exploratory full-fit estimates for other rows.
