@@ -310,3 +310,11 @@ headings and metadata rows and exclude cells containing only formatting.
 An archive member name includes its container chain for traceability.
 Recorded use is assessed from repository evidence, with version differences
 and direct use of local bytes assessed independently.
+
+## Public toxicity reconstruction
+
+The public-only reconstruction uses the same exact-dose and CATMoS aggregation
+as the frozen release. It preserves source qualifiers and separates the
+provisional measured A targets from the CATMoS teacher B targets. No modeled
+values enter the A targets. The reconstruction has no original selection,
+manually reviewed identity decisions, or CTX TEST cache.

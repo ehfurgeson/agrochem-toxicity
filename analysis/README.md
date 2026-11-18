@@ -200,3 +200,22 @@ rows by sheet. The [import audit](docs/import-coverage-2026-11-18.md) maps
 the sources to prior workflows.
 
 From `analysis/`, run `uv run --locked python -m pytest tests/test_import_inventory.py -q`.
+
+## Public toxicity cohort reconstruction
+
+From the repository root, run:
+
+```bash
+uv run --project analysis --locked python analysis/public_toxicity.py \
+  --ice data_imports/NICE/acute_oral.xlsx --opera <pinned-OPERA_Data.zip> \
+  --output experiments/import-expansion/public-cohorts
+```
+
+Use the pinned OPERA archive in [modeled evidence](docs/modeled-evidence.md).
+The command uses the established A/B filters and aggregation, preserves source
+observations, and emits a hash-verified cohort membership table for catalog
+overlays. Its manifest identifies this as a public-only reconstruction. It can
+feed `evidence_models.py` and the existing sprint overlays when reviewed
+selection files and the historical cache are unavailable.
+
+From `analysis/`, run `uv run --locked python -m pytest tests/test_public_toxicity.py -q`.
