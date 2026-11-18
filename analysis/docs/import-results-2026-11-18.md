@@ -117,3 +117,18 @@ that file with `--selection`.
   queries and a broader, assumption-sensitive toxicity pool. Neither search
   transfers observed plant activity or establishes human safety.
   [FDA-hosted toxicology dossier](https://www.fda.gov/media/152671/download?attachment=).
+
+## Two exact-structure evidence checks
+
+| Compound | Plant result | ICE rat acute oral evidence |
+| --- | --- | --- |
+| Vanillin | An isolated-compound study reports suppression of radish root and shoot elongation. The trial concerns a single species and its tested exposures. | Five eligible records span 1,580–3,925 mg/kg. The cohort median is 3,300 mg/kg (medium). The held-out A forest assigns low. OECD summarizes the underlying rat studies, with some point estimates and intervals crossing the project's medium/high boundary. |
+| Decanoic acid (capric acid) | A commercial caprylic/capric acid blend was tested in field and greenhouse weed-control experiments. Individual ingredient efficacy remains unresolved in that trial. | Three eligible reports span 3,320–15,800 mg/kg. The cohort median is 3,730 mg/kg (high). The held-out A forest assigns medium. The source values cross the project's medium/high boundary. |
+
+The vanillin records are ICE `Data` rows 570, 572, 573, 575 and 576.
+The decanoic acid records are rows 15409–15411. Both cases depend on
+retaining individual records and tested form when the aggregate crosses a
+class boundary or a published efficacy result involves a formulation.
+[Vanillin plant study](https://www.scielo.br/j/pat/a/zL4YBLxMTTNMVXS5qVkVFMB/),
+[OECD vanillin assessment](https://hpvchemicals.oecd.org/ui/handler.axd?id=2928e1f3-70af-4d2c-80a8-3c1205d0daa3)
+and [commercial formulation trial](https://doi.org/10.1002/ps.8711).
