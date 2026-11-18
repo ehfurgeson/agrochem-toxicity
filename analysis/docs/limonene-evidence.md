@@ -44,6 +44,13 @@ B uses an exploratory full-fit prediction outside the teacher cohort
 compound in the high bin. These predictions show why measured evidence
 matters for shortlisting.
 
+`integrated-v7/` adds the five highest-ranked matches from each of the
+two high-LD50 analogue pools. The high-median leader's exact points span
+1,640–5,900 mg/kg, so the all-exact-high ranking removes it. The leader
+in that ranking is the stereochemistry-unspecified α-terpineol entry
+(Morgan Tanimoto 0.455), supported by one eligible exact ICE point.
+These are structural leads requiring source and plant-response review.
+
 To reproduce the scoring row, pass
 `--extra-literature analysis/resources/limonene_primary_review_2026-11-18.csv`
 to `public_panel.py` with the public cohort and benchmark inputs described
