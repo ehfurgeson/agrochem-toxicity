@@ -71,6 +71,8 @@ bonds in A (0.033) and polar surface area in B (0.110). Three repeats measure
 shuffle stability. They do not provide significance tests or an independent
 chemical holdout. The complete per-class metrics, fold predictions, weights,
 OOB results and model manifest are in `public-models-v2/`.
+The [block permutation test](oob-null-test.md) evaluates global binary OOB F1
+against a scaffold-preserving null.
 
 The [2026 HRAC master list](https://hracglobal.com/tools/2026-hrac-global-herbicide-moa-classification)
 provides an independent herbicide-use benchmark. The panel scores 274 of 365
@@ -89,6 +91,13 @@ the original reviewed list or `structural_features.parquet`. The panel accepts
 that file with `--selection`.
 
 ## Plant evidence and analogue results
+
+The follow-up [Parthenium review](parthenium-evidence.md) adds a separate
+plant dose-response study and checks analogue rank sensitivity to exact ICE
+reports. The [limonene review](limonene-evidence.md) links enantiomer-specific
+lab germination effects, primary biosynthesis evidence and a high rat oral
+LD50 record. The [catalog hazard review](catalog-hazard-review.md) gives
+the record-level low-bin evidence and the LOTUS/NPASS comparison.
 
 * `integrated-v4/` retains 14 precise ECOTOX response points over eight
   structures. These require a reported concentration and control context,
