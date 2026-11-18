@@ -214,7 +214,7 @@ def lotus_overlay(path, wanted):
     if hashlib.md5(Path(path).read_bytes()).hexdigest() != expected:
         raise ValueError('LOTUS v11 archive does not match publisher MD5')
     selected, fields, total = [], None, 0
-    with gzip.open(path, 'rt', newline = '') as stream:
+    with gzip.open(path, 'rt', encoding = 'utf-8', newline = '') as stream:
         reader = csv.DictReader(stream)
         fields = reader.fieldnames
         key_columns = [f for f in fields if f.lower() in {'structure_inchikey', 'inchikey'}]

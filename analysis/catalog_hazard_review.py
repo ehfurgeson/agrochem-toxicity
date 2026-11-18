@@ -10,6 +10,7 @@ from pathlib import Path
 
 from data_sprint import read_csv, sha256
 from evidence_release import ld50_bin
+from research_followup import lotus_overlay
 from sprint_report import verify_bundle
 
 BINS = ('low', 'medium', 'high')
@@ -53,7 +54,37 @@ def write_rows(path, records, fields):
         writer.writerows(records)
 
 
-def run(root, integrated, review, output):
+def comparison_rows(leads, triplets):
+    by_key = defaultdict(list)
+    for record in triplets:
+        by_key[record['structure_inchikey']].append(record)
+    for lead in leads:
+        key = lead['full_key']
+        found = by_key[key]
+        yield {
+            'full_key': key,
+            'npass_taxon_reference_lead': lead['npass_taxon_reference_lead'] == 'True',
+            'lotus_links': len(found),
+            'lotus_rows_with_doi': sum(bool(r['reference_doi'].strip()) for r in found),
+            'lotus_manual_validation_rows': sum(r['manual_validation'] == 'Y' for r in found),
+        }
+
+
+def compare_lotus(lotus, leads, output):
+    triplets, fields, summary = lotus_overlay(lotus, {row['full_key'] for row in leads})
+    rows = list(comparison_rows(leads, triplets))
+    write_rows(output / 'lotus_source_links.csv', triplets, fields)
+    write_rows(output / 'lotus_npass_coverage.csv', rows, rows[0])
+    categories = {(True, True): 'both', (True, False): 'npass_only',
+                  (False, True): 'lotus_only', (False, False): 'neither'}
+    groups = Counter(categories[row['npass_taxon_reference_lead'], row['lotus_rows_with_doi'] > 0]
+                     for row in rows)
+    return {**summary, 'provider_record': 'https://zenodo.org/records/19360665',
+            'provider_version': 'v11', 'doi_linkage_comparison': dict(groups),
+            'matched_manual_validation_rows': sum(r['lotus_manual_validation_rows'] for r in rows)}
+
+
+def run(root, integrated, review, output, lotus=None):
     root, integrated, review, output = map(Path, (root, integrated, review, output))
     cohort, occurrence = root / 'public-cohorts', root / 'npass-context-v2'
     for bundle in (cohort, occurrence, integrated):
@@ -94,6 +125,7 @@ def run(root, integrated, review, output):
             for r in csv.DictReader(stream) if r['full_inchikey'] in selection
         ]
     write_rows(output / 'npass_source_links.csv', linked, ('full_key', *OCCURRENCE_FIELDS))
+    lotus_summary = compare_lotus(lotus, leads, output) if lotus is not None else None
     manifest = {
         'inputs': {str(path): sha256(path) for path in (
             measured_path, observations_path, occurrences_path, review,
@@ -108,6 +140,9 @@ def run(root, integrated, review, output):
         'dose_agreement': dict(Counter(r['low_bin_report_agreement'] for r in leads)),
         'origin_review': dict(Counter(r['origin_review'] for r in leads)),
     }
+    if lotus_summary is not None:
+        manifest['inputs'][str(lotus)] = sha256(lotus)
+        manifest['lotus'] = lotus_summary
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     return manifest
 
@@ -116,4 +151,5 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('root', 'integrated', 'review', 'output'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--lotus', type=Path)
     print(json.dumps(run(**vars(parser.parse_args())), indent=2))

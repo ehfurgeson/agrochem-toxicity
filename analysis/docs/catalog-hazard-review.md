@@ -31,3 +31,26 @@ The three CSV files retain structure-level agreement, observation-level
 toxicity context, and NPASS taxon and reference associations. Censored reports
 remain separate from exact values. The run manifest hashes the inputs and
 outputs.
+
+## LOTUS adds study leads for 118 structures
+
+The optional cross-reference uses the 20.6 MB core triplet file from the
+13 April 2026 release. The runner checks the publisher MD5 before loading
+the exact full InChIKey links, then preserves all matching raw triplets.
+[LOTUS v11 archive](https://zenodo.org/records/19360665).
+
+```powershell
+$run = 'experiments/import-expansion'
+curl.exe -fLsS -o "$run/raw/lotus-v11.csv.gz" 'https://zenodo.org/records/19360665/files/260413_frozen.csv.gz?download=1'
+uv run --project analysis --locked python -X utf8 analysis/catalog_hazard_review.py --root $run --integrated "$run/integrated-v6" --review analysis/resources/catalog_low_origin_review.csv --lotus "$run/raw/lotus-v11.csv.gz" --output "$run/catalog-hazard-review-v2"
+```
+
+LOTUS matched 5,411 triplets for 233 of the 702 structures. Of those, 232
+structures have a DOI-bearing LOTUS link. Comparing that criterion with
+NPASS taxon/reference linkage gives 114 with both, 118 with LOTUS alone,
+33 with NPASS alone and 437 with neither. The combined queues therefore have
+265 structures with a source reference lead. Two LOTUS rows have the
+provider's manual-validation flag. The review retains those flags without
+treating them as confirmed biosynthesis. Both providers can cite the same
+study. Repeated triplets and overlap between the providers leave scientific
+independence unresolved.

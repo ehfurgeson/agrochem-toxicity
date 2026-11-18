@@ -1,4 +1,4 @@
-from catalog_hazard_review import ld50_support, summarize_catalog
+from catalog_hazard_review import comparison_rows, ld50_support, summarize_catalog
 
 
 def test_cross_bin_reports_and_censored_points_stay_separate():
@@ -25,3 +25,15 @@ def test_catalog_membership_does_not_promote_an_origin_claim():
     assert row['origin_review'] == 'unreviewed'
     assert row['screen_disposition'] == 'exclude_from_low_acute_lethality_shortlist'
     assert row['low_bin_report_agreement'] == 'all_exact_reports_low'
+
+
+def test_lotus_links_track_doi_and_manual_validation_separately():
+    leads = [{'full_key': 'one', 'npass_taxon_reference_lead': 'False'},
+             {'full_key': 'two', 'npass_taxon_reference_lead': 'True'}]
+    records = [{'structure_inchikey': 'one', 'reference_doi': '', 'manual_validation': 'Y'},
+               {'structure_inchikey': 'one', 'reference_doi': ' doi ', 'manual_validation': ''}]
+    one, two = comparison_rows(leads, records)
+    assert one == {'full_key': 'one', 'npass_taxon_reference_lead': False,
+                   'lotus_links': 2, 'lotus_rows_with_doi': 1, 'lotus_manual_validation_rows': 1}
+    assert two == {'full_key': 'two', 'npass_taxon_reference_lead': True,
+                   'lotus_links': 0, 'lotus_rows_with_doi': 0, 'lotus_manual_validation_rows': 0}
