@@ -82,11 +82,32 @@ def reviewed_panel(rows, structures):
                'identity_status': status, 'candidate_full_keys': key or ''}
 
 
+def literature_panel(rows, structures):
+    studies = defaultdict(list)
+    for row in rows:
+        studies[row.get('panel') or 'Annona_reticulata', row['compound_name']].append(row)
+    for (study, name), records in studies.items():
+        variants = {(r['smiles'], r['identity_status']) for r in records}
+        smiles, status = next(iter(variants)) if len(variants) == 1 else ('', 'source_identity_conflict')
+        key = ''
+        if status == 'structure_supported':
+            identity = structure(smiles)
+            if identity['identity_status'] == 'valid':
+                key = identity['full_key']
+                structures[key] = identity
+            else:
+                status = identity['identity_status']
+        locators = sorted({r['doi'] + ' ' + r['source_locator'] for r in records})
+        yield {'panel': study, 'compound_name': name, 'source_locator': '; '.join(locators),
+               'hrac_group': '', 'full_key': key, 'identity_status': status,
+               'candidate_full_keys': key, 'source_kind': 'plant_literature'}
+
+
 def features(row):
     return [float(row[field]) for field in FEATURES]
 
 
-def run(release, models, hrac, literature, output, selection=None):
+def run(release, models, hrac, literature, output, selection=None, extra_literature=()):
     release, models, hrac, literature, output = map(Path, (release, models, hrac, literature, output))
     verify_bundle(release)
     model_manifest = json.loads((models / 'manifest.json').read_text())
@@ -108,20 +129,14 @@ def run(release, models, hrac, literature, output, selection=None):
     for row in read_csv(prediction_file):
         if row['profile'] == 'forest' and row['task'] == 'classification':
             scores[row['pathway'], row['full_key']] = row
-    for row in {r['compound_name']: r for r in read_csv(literature)}.values():
-        identity = structure(row['smiles']) if row['smiles'] else {}
-        key = identity.get('full_key', '') if (row['identity_status'] == 'structure_supported'
-              and identity.get('identity_status') == 'valid') else ''
-        if key:
-            structures[key] = identity
-        panel.append({'panel': 'Annona_reticulata', 'compound_name': row['compound_name'],
-                      'source_locator': row['doi'] + ' ' + row['source_locator'],
-                      'hrac_group': '', 'full_key': key, 'identity_status': row['identity_status'],
-                      'candidate_full_keys': key})
+    literature_sources = [literature, *map(Path, extra_literature)]
+    panel.extend(literature_panel((r for path in literature_sources for r in read_csv(path)),
+                                  structures))
     fitted = {}
     for row in panel:
         key = row['full_key']
         item = structures.get(key)
+        row.setdefault('source_kind', '')
         row['canonical_smiles'] = item['smiles'] if item else ''
         measured = cohorts['A'].get(key)
         row['ice_mg_kg'] = 10 ** float(measured['target_log10_mg_kg']) if measured else None
@@ -149,7 +164,7 @@ def run(release, models, hrac, literature, output, selection=None):
     tally = Counter((r['panel'], r['A_score_mode'], r['B_score_mode']) for r in panel)
     counts = [{'panel': p, 'A_mode': a, 'B_mode': b, 'rows': n} for (p, a, b), n in sorted(tally.items())]
     write_csv(output / 'coverage.csv', counts)
-    inputs = [hrac, literature, prediction_file, models / 'manifest.json', release / 'manifest.json',
+    inputs = [hrac, *literature_sources, prediction_file, models / 'manifest.json', release / 'manifest.json',
               *(release / f'{name}.csv' for name in [
                   'A_compounds', 'B_compounds', 'A_observations', 'B_predictions'])]
     if selection is not None:
@@ -167,4 +182,5 @@ if __name__ == '__main__':
     for name in ('release', 'models', 'hrac', 'literature', 'output'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--selection', type=Path, help='Optional original structural_features.parquet')
+    parser.add_argument('--extra-literature', type=Path, action='append', default=[])
     print(json.dumps(run(**vars(parser.parse_args())), indent=2))

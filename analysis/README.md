@@ -247,6 +247,9 @@ observed ICE and CATMoS teacher evidence when available. Use the
 `analysis/resources/` path for the literature input from the repository root.
 Pass `--selection <original-structural_features.parquet>` to include an
 original reviewed panel. Missing and held structures remain as output rows.
+Repeat `--extra-literature <panel.csv>` to score evidence from named plant
+studies separately. A study row needs a panel, compound name, SMILES,
+identity status, DOI and source locator.
 
 From `analysis/`, run `uv run --locked python -m pytest tests/test_public_panel.py -q`.
 

@@ -28,3 +28,10 @@ acid, and p-anisic acid. Four other standards and the blend remain in the
 response table with identity holds. These data support dose- and
 species-specific inhibition. They leave field efficacy, crop selectivity,
 natural origin confirmation, and human safety open.
+
+The study's `panel.csv` can be passed to `public_panel.py` using
+`--extra-literature`. Each named standard gets one score row within this
+study. Multiple records for a standard retain their distinct source
+locators. Conflicting structure assertions prevent scoring. The integrated
+screen also uses valid structures from additional literature panels as
+queries against the high-LD50 catalog pool.

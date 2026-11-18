@@ -145,7 +145,8 @@ def run(root, panel, output, coconut=None, toxval_extra=None):
                  else r['compound_name'], 'original_structure': r['canonical_smiles'],
                  'full_inchikey': r['full_key']}
                 for r in panel_rows if r.get('canonical_smiles') and
-                r['panel'] in {'Annona_reticulata', 'reviewed_selection_natural_product'}]
+                (r['panel'] in {'Annona_reticulata', 'reviewed_selection_natural_product'}
+                 or r.get('source_kind') == 'plant_literature')]
     queries = list({(r['compound_id'], r['full_inchikey']): r for r in queries}.values())
     fingerprints = [GENERATOR.GetFingerprint(Chem.MolFromSmiles(row['smiles'])) for row in pool]
     analogues = analogue_queue(queries, pool, fingerprints)

@@ -1,4 +1,4 @@
-from public_panel import benchmark_panel, reviewed_panel
+from public_panel import benchmark_panel, literature_panel, reviewed_panel
 
 
 def test_hrac_aliases_do_not_hide_conflicting_forms():
@@ -22,3 +22,16 @@ def test_reviewed_panel_keeps_rows_with_conflicting_structure():
     assert row['full_key'] == ''
     assert row['candidate_full_keys'] == 'wrong'
     assert row['identity_status'] == 'structure_key_conflict'
+
+
+def test_literature_panel_keeps_studies_separate_and_holds_disagreement():
+    common = {'compound_name': 'standard', 'doi': 'doi', 'source_locator': 'table',
+              'smiles': 'CCO', 'identity_status': 'structure_supported'}
+    rows = [common | {'panel': 'study A'}, common | {'panel': 'study B'},
+            common | {'panel': 'study B', 'smiles': 'CCN'}]
+    supported, conflict = literature_panel(rows, {})
+    assert supported['panel'] == 'study A'
+    assert supported['full_key'] == 'LFQSCWFLJHTTHZ-UHFFFAOYSA-N'
+    assert conflict['panel'] == 'study B'
+    assert conflict['identity_status'] == 'source_identity_conflict'
+    assert conflict['full_key'] == ''
