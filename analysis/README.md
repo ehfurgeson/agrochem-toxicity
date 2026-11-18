@@ -249,3 +249,13 @@ Pass `--selection <original-structural_features.parquet>` to include an
 original reviewed panel. Missing and held structures remain as output rows.
 
 From `analysis/`, run `uv run --locked python -m pytest tests/test_public_panel.py -q`.
+
+## Public evidence intersection
+
+`import_screen.py --root <public-run> --panel <public-panel> --output <fresh-dir>`
+verifies the public cohort, ECOTOX, NPASS, COCONUT and ToxValDB bundles. It writes
+dose-point plant responses, catalog-linked EPA leads, group descriptors and
+LD50 bins, and analogues to source-supported plant structures. A second EPA
+audit can be passed with `--toxval-extra`.
+
+From `analysis/`, run `uv run --locked python -m pytest tests/test_import_screen.py -q`.

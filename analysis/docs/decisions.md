@@ -373,3 +373,14 @@ the input structure precedes the standardized QSAR parent. Reviewed panel
 rows additionally require agreement between the recorded and recomputed
 full key. Forest outputs use group-held-out predictions for training-cohort
 members and clearly labeled exploratory full-fit estimates for other rows.
+
+## Public evidence intersection
+
+The plant subset uses an unambiguous source DTXSID link, a positive scalar
+concentration, an available control context and an explicit response scale.
+It assigns the existing high and low response bands to eligible ECOTOX points
+with endpoint NR. Threshold-derived endpoints such as NOEC, censored responses
+and bounds on exposure remain available in the source inventory. The bins on
+EPA leads describe qualifying exact source reports with conflicts retained.
+Catalog, taxon/reference association and herbicide use remain separate evidence.
+Structural profiles are descriptive and use each full key once within a group.
