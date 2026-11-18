@@ -61,3 +61,8 @@ def test_native_bounds_and_unknown_labels_survive_export(tmp_path):
     assert row['qualifier'] == '<'
     assert row['endpoint'] == 'NOEC'
     assert json.loads(row['source_record_json'])['result'] == result
+    standalone = tmp_path / 'standalone'
+    assert run(None, source, standalone)['includes_adopted_inputs'] is False
+    assert not (standalone / 'accepted_policy_inventory.csv').exists()
+    assert (standalone / 'plant_assay_registry.csv').read_bytes() == (
+        output / 'plant_assay_registry.csv').read_bytes()

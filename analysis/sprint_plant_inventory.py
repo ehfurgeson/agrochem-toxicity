@@ -42,15 +42,20 @@ def accepted_inventory(adoption):
 
 
 def run(adoption, source, output):
-    adoption, source, output = Path(adoption), Path(source), Path(output)
-    inputs = [source, adoption / 'policies.json', adoption / 'accepted_activity_features.csv',
-              adoption / 'identity_holds.csv', adoption / 'activity_observations.csv']
+    source, output = Path(source), Path(output)
+    inputs = [source]
+    if adoption is not None:
+        adoption = Path(adoption)
+        inputs.extend(adoption / name for name in (
+            'policies.json', 'accepted_activity_features.csv', 'identity_holds.csv',
+            'activity_observations.csv'))
     before = {str(p): sha256(p) for p in inputs}
     output.mkdir(parents = True, exist_ok = False)
-    accepted = accepted_inventory(adoption)
-    write_csv(output / 'accepted_policy_inventory.csv', accepted, list(accepted[0]))
-    observations = read_csv(adoption / 'activity_observations.csv')
-    write_csv(output / 'accepted_source_observations.csv', observations, list(observations[0]))
+    if adoption is not None:
+        accepted = accepted_inventory(adoption)
+        write_csv(output / 'accepted_policy_inventory.csv', accepted, list(accepted[0]))
+        observations = read_csv(adoption / 'activity_observations.csv')
+        write_csv(output / 'accepted_source_observations.csv', observations, list(observations[0]))
     with ZipFile(source) as archive:
         mapping = members(archive)
         species = keyed(archive, mapping['validation/species.txt'], {'species_number', 'kingdom'},
@@ -136,6 +141,7 @@ def run(adoption, source, output):
               'source_tests', 'review_status', 'high_labels', 'low_labels']
     write_csv(output / 'plant_assay_registry.csv', registry, fields)
     summary = {'inputs': before, 'nonalgal_plant_tests': len(tests),
+               'includes_adopted_inputs': adoption is not None,
                'growth_germination_biomass_results': len(seen), 'discovery_strata': len(groups),
                'endpoints': dict(counts), 'new_adopted_labels': 0, 'models_fitted': 0,
                'limits': 'Non-algal includes aquatic vascular plants. No effect/NOEC is not '
@@ -150,7 +156,8 @@ def run(adoption, source, output):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description = __doc__)
-    parser.add_argument('--adoption', type = Path, required = True)
+    parser.add_argument('--adoption', type = Path,
+                        help = 'Optional reviewed activity bundle to inventory alongside ECOTOX')
     parser.add_argument('--ecotox', type = Path, required = True)
     parser.add_argument('--output', type = Path, required = True)
     args = parser.parse_args()

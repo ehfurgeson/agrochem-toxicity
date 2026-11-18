@@ -60,6 +60,9 @@ growth observations. Registry strata are discovery groups, not harmonized assays
 All new labels stay unknown, including NOEC and nonsignificant effects. Numerical
 effect values do not establish high/low response without a compatible within-assay
 policy and primary source review. Existing identity holds remain in force.
+Omit `--adoption` for an archive-only inventory in a fresh checkout. This
+produces the same ecological observations and assay registry without the
+reviewed-policy exports.
 
 Normalize NPASS identities/toxicity and COCONUT catalog overlaps offline:
 

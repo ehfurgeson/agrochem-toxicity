@@ -328,3 +328,10 @@ structures stay on hold. The descriptive reader preserves unevaluated
 expressions, cached cells and populated unheaded cells as tokens. The original
 acute-oral parser retains its stricter admission rules. These workbook matches
 are descriptive evidence and preserve the source-specific endpoints and units.
+
+## Standalone ECOTOX discovery
+
+The ecological source inventory can run without a local adopted-label bundle.
+In archive-only mode all observations retain their review status and refer
+back to the native test, species, result and reference. No adopted policy
+or training label is reconstructed from the archive.
