@@ -99,3 +99,15 @@ bee. The plant-growth response remains unknown in the reviewed evidence.
 Scopoletin remains the leading trans-ferulic match under this narrower test
 because its sole ICE report is high. Its citation hold still applies.
 [Willow floral scent study](https://pubmed.ncbi.nlm.nih.gov/16258713/).
+
+Isophthalic acid leads the vanillic acid reranking (Tanimoto 0.414).
+Four ICE point values span 10,400–13,000 mg/kg and cite the same secondary
+database. OECD's dossier resolves the four values to older test reports
+and a handbook entry. It also describes a separate rat oral limit study
+above 5,000 mg/kg. These records support the high rat oral bin. The exact
+COCONUT match (`CNP0265672.0`) provides catalog membership. A 1972 primary
+paper's abstract lists isophthalic acid among the compounds tested in
+three plant assays. Its accessible abstract leaves the compound-specific
+results and natural origin unverified.
+[OECD dossier](https://hpvchemicals.oecd.org/UI/handler.axd?id=a2ab2415-8bdd-4338-88a1-156ba0a24145)
+and [plant study abstract](https://hero.epa.gov/reference/5551990/).
