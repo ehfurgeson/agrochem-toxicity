@@ -272,3 +272,5 @@ controlled literature dose points and reconciles printed and recalculated
 inhibition.
 The [low-LD50 catalog review](docs/catalog-hazard-review.md) traces the
 underlying ICE reports and separates NPASS links from reviewed origin evidence.
+The [OOB randomization check](docs/oob-null-test.md) compares the binary
+forests with a whole-block label permutation null.
