@@ -74,3 +74,49 @@ On the same 4,234 A held-out outcomes, forest macro-F1 is 0.4235 for original A,
 Forest log10-dose MAE is 0.6342, 0.6305 and 0.6263 respectively. These are modest
 improvements in this fixed experimental comparison; broader evidence acceptance
 does not by itself establish a large accuracy gain.
+
+## Accepted plant-response experiments
+
+```bash
+uv run --project analysis --locked python analysis/accepted_plant.py \
+  --sprint experiments/data_acquisition/2026-11-17-data-sprint \
+  --frozen analysis/outputs/separate-evidence-2026-11-12-v2 \
+  --adoption analysis/outputs/human-review-adopted-2026-11-11-final \
+  --flavonoids experiments/compatible-assays-2026-11-12 \
+  --output experiments/data_acquisition/NEW_ACCEPTED_RUN/plant
+uv run --project analysis --locked python analysis/accepted_plant_models.py \
+  --release experiments/data_acquisition/NEW_ACCEPTED_RUN/plant \
+  --output experiments/data_acquisition/NEW_ACCEPTED_RUN/plant-models
+```
+
+The retrospective numerical policy uses inhibition at least 40% for high response,
+at most 20% for low inhibition and intermediate/absent results as unknown. Complete
+bound intervals can establish a class; approximate numerical responses are accepted
+as reported points. ECOTOX DEC/INC represent inhibition/stimulation in this experiment;
+stimulation is low inhibition, not a claim of general inactivity. NOEC and NEF do
+not create numerical zero values when reported responses are missing. The accepted
+ChEMBL source dose and identity mappings, including the previous Logran and
+podolactone holds, are usable under the user's assumption. Original fields persist.
+The prior flavonoid mean-ratio responses and original accepted categorical policies
+are included, with the latter retaining their own thresholds.
+
+The first dataset has 2,260 observations, 365 full structures and 342 references:
+1,862 ECOTOX, 24 ChEMBL, 294 flavonoid and 80 accepted categorical responses.
+There are 1,099 high and 1,161 low responses; 118 structures have both outcomes in
+different contexts. Observations remain distinct rather than assigning one universal
+activity to each compound. The audit retains every screened native source record
+with explicit missing-response and unresolved-identity counts.
+
+The pooled model is an authorized experimental response-band classifier. It compares
+numeric-only versus numeric-plus-categorical cohorts, and random rows versus
+reference-held-out versus scaffold/connectivity-held-out partitions. Repeated
+chemicals receive inverse-frequency training weights. Source-specific and pooled
+metrics are shown both per observation and with equal total weight per structure.
+Chemical and reference overlap are counted for every fold. Random-row and OOB
+performance can contain repeated chemistry/study context and must be read alongside
+the protected split results. Logistic coefficients and OOB feature diagnostics are
+descriptive, without causal or statistical-significance interpretation.
+The OOB diagnostic fits a separate forest without inverse-frequency sample
+weights: weighted bootstrap sampling can otherwise include rare observations in
+every tree and leave them without any OOB vote. Its observation-weighted result
+is distinct from the chemically balanced held-out fits.
