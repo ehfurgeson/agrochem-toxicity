@@ -253,10 +253,14 @@ def fit_endpoint(endpoint, targets, identities, panel_keys):
     return stats, predictions, screened
 
 
-def run(nice, release, panel, output, toxval=()):
-    nice, release, panel, output = map(Path, (nice, release, panel, output))
+def run(nice, release, panel, output, toxval=(), dermal_evidence=None):
+    nice, release, output = map(Path, (nice, release, output))
+    panel = Path(panel) if panel is not None else None
     toxval = list(map(Path, toxval))
-    for bundle in (release, panel, *toxval):
+    if toxval and dermal_evidence:
+        raise ValueError('Choose one dermal evidence input')
+    bundles = [release, *([panel] if panel else []), *toxval]
+    for bundle in bundles:
         verify_bundle(bundle)
     identities = {}
     for row in read_csv(release / 'chemical_identity.csv'):
@@ -267,8 +271,16 @@ def run(nice, release, panel, output, toxval=()):
     if toxval:
         csv.field_size_limit(max(csv.field_size_limit(), 1 << 25))
         observations.extend(dermal_observations(toxval, identities, counts))
+    elif dermal_evidence:
+        for row in read_csv(dermal_evidence):
+            value = number(row['value'])
+            if (row['endpoint'] != DERMAL or row['unit'] != 'mg/kg' or row['full_key'] not in identities
+                    or value is None or value <= 0):
+                raise ValueError('Invalid frozen dermal observation')
+            observations.append({**row, 'value': value})
+            counts[DERMAL]['usable_records'] += 1
     cohorts, conflicts = aggregate(observations)
-    panel_rows = read_csv(panel / 'panel.csv')
+    panel_rows = read_csv(panel / 'panel.csv') if panel else []
     panel_keys = set()
     for row in panel_rows:
         key = row['full_key']
@@ -279,7 +291,7 @@ def run(nice, release, panel, output, toxval=()):
         if key in identities:
             panel_keys.add(key)
     metrics, predictions, screen, coverage = [], [], [], []
-    for endpoint in (*NICE_ENDPOINTS, *((DERMAL,) if toxval else ())):
+    for endpoint in (*NICE_ENDPOINTS, *((DERMAL,) if toxval or dermal_evidence else ())):
         cohort = cohorts.get(endpoint, [])
         result = fit_endpoint(endpoint, cohort, identities, panel_keys) if cohort else None
         coverage.append({'endpoint': endpoint, **counts[endpoint], 'target_structures': len(cohort),
@@ -300,7 +312,9 @@ def run(nice, release, panel, output, toxval=()):
                 'held_out_predictions.csv': predictions, 'panel_screen.csv': screen,
                 'reviewed_panel_screen.csv': [r for r in screen if r['panel'].startswith('reviewed_selection_')]}
     inputs = [nice / (name + '.xlsx') for name in sorted({row[0] for row in NICE_ENDPOINTS.values()})]
-    inputs.extend(b / 'manifest.json' for b in (release, panel, *toxval))
+    inputs.extend(b / 'manifest.json' for b in bundles)
+    if dermal_evidence:
+        inputs.append(dermal_evidence)
     output.mkdir(parents=True, exist_ok=False)
     for name, rows in products.items():
         write_csv(output / name, rows)
@@ -312,7 +326,9 @@ def run(nice, release, panel, output, toxval=()):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ('nice', 'release', 'panel', 'output'):
+    for name in ('nice', 'release', 'output'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--panel', type=Path)
+    parser.add_argument('--dermal-evidence', type=Path)
     parser.add_argument('--toxval', type=Path, action='append', default=[])
     print(json.dumps(run(**vars(parser.parse_args())), indent=2))
