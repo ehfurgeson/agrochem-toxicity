@@ -95,3 +95,6 @@ uv run --project analysis --locked python -X utf8 analysis/nice_endpoint_models.
 The run exports per-endpoint coverage, observations, derived targets,
 held-out predictions and metrics. The full and reviewed-only panel screens
 are included alongside the manifest.
+The [natural-product rescreen](natural-product-rescreen.md) extends the
+same endpoint models to the previously toxicity-linked catalog structures
+and adds the oral-model and plant-evidence overlays.
