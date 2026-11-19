@@ -86,6 +86,54 @@ results support further evaluation of assay calls where available. The
 test reuses an existing measured cohort and does not establish transfer
 to natural-product scaffolds with sparse assay coverage.
 
+## Expansion under the trusted-source assumption
+
+The broader NPASS run uses the provider's rat LD50 results without requiring
+an EPA link or an original study report. Missing route, acute context and
+experimental status are assumed compatible with measured ICE. An oral
+benchmark still tests whether that assumption helps predict observed oral
+outcomes. The run deduplicates equal value/qualifier pairs per structure and
+uses the median on the log10 scale for exact doses. A bounds-only structure
+contributes a class when its reported bounds identify one bin. The source
+values and disagreements remain visible in the decision ledger.
+
+Of the 715 structures considered, 361 supply exact targets and 207 supply
+classification-only bounds. Another 107 have ambiguous or conflicting
+bounds and 40 have structural conflicts or multiple components. Among the
+361 exact targets, 28 span more than one bin before aggregation and 21
+have bounds incompatible with the assigned bin. The broadest arm adds
+314–540 structures in individual folds after group exclusion.
+
+| Training on the fixed 4,234-structure ICE holdout | Macro-F1 | Low-LD50 recall | High-LD50 recall |
+| --- | ---: | ---: | ---: |
+| Original structure-only | 0.431 | 52.2% | 43.0% |
+| Plus 361 NPASS exact targets | 0.422 | 54.4% | 38.0% |
+| Plus 568 NPASS exact or single-bin targets | 0.422 | 54.3% | 38.3% |
+
+With all 568 targets, the paired low-LD50 recall gain was 2.1 percentage
+points (conditional 95% interval +0.6 to +4.6). The macro-F1 difference
+was −0.0083 (−0.0189 to +0.0061). The broader labels helped low-bin recall
+at the expense of high-bin recall in this holdout.
+
+The NICE expansion added positive finite AC50 measurements for 33,152
+quality-filtered active structure–assay pairs. It joined potency by the
+same substance, assay and record ID as the active call. The added features
+were negative log10 molar AC50 and whether that value was present. Binary
+calls plus AC50 achieved **0.460 macro-F1 and 57.1% low-LD50 recall** on
+the 1,423 matched structures. Calls alone gave **0.464 and 58.2%**. The
+paired uncertainty intervals for the incremental effects both include zero.
+
+The original provenance checks also addressed target comparability and
+duplicate evidence. An LD50 can be experimental and still describe
+injection, dermal exposure, or another protocol. A database can also
+re-export a result already present in another source. Endpoint and form
+checks affect what a model learns, and group-held-out evaluation reduces
+the chance of overstating performance through shared chemistry.
+
+The [separate toxicity endpoint models](other-toxicity-endpoints.md) use
+the provider's reported measurements to screen the same compound panel
+for endpoints beyond rat oral LD50.
+
 ## Reproduction
 
 ```powershell
@@ -98,6 +146,13 @@ uv run --project analysis --locked python -X utf8 analysis/nice_assay_model.py `
   --archive data_imports/NICE/cHTS_AllDownloadFiles.zip `
   --release "$run/public-cohorts-v2" --models "$run/public-models-v2" `
   --output "$run/nice-assay-model-v2"
+uv run --project analysis --locked python -X utf8 analysis/npass_label_model.py `
+  --release "$run/public-cohorts-v2" --models "$run/public-models-v2" `
+  --npass "$run/npass" --trust-provider --output "$run/npass-label-trusted-v2"
+uv run --project analysis --locked python -X utf8 analysis/nice_assay_model.py `
+  --archive data_imports/NICE/cHTS_AllDownloadFiles.zip `
+  --release "$run/public-cohorts-v2" --models "$run/public-models-v2" `
+  --include-potency --output "$run/nice-assay-potency-v1"
 ```
 
 The output directories contain metrics, paired intervals, per-structure
