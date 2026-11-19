@@ -73,6 +73,8 @@ chemical holdout. The complete per-class metrics, fold predictions, weights,
 OOB results and model manifest are in `public-models-v2/`.
 The [block permutation test](oob-null-test.md) evaluates global binary OOB F1
 against a scaffold-preserving null.
+The [NPASS and NICE experiments](import-model-experiments.md) evaluate
+source-linked training labels and curated assay features on measured ICE splits.
 
 The [2026 HRAC master list](https://hracglobal.com/tools/2026-hrac-global-herbicide-moa-classification)
 provides an independent herbicide-use benchmark. The panel scores 274 of 365
