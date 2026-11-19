@@ -21,6 +21,10 @@ from evidence_release import FEATURES, structure
 from plant_evidence_experiments import inhibition_label
 
 
+def assay_forest():
+    return RandomForestRegressor(n_estimators=200, min_samples_leaf=5, random_state=20261117, n_jobs=2)
+
+
 def cluster_mae_interval(y, baseline, proposed, groups, repeats = 2000):
     groups, inverse = np.unique(groups, return_inverse = True)
     counts = np.bincount(inverse)
@@ -63,8 +67,7 @@ def run(flavonoids, output):
                 models = {'median': DummyRegressor(strategy = 'median'),
                     'dose_only_ridge': make_pipeline(StandardScaler(), Ridge(alpha = 1)),
                     'chemistry_dose_ridge': make_pipeline(StandardScaler(), Ridge(alpha = 10)),
-                    'chemistry_dose_forest': RandomForestRegressor(n_estimators = 200,
-                        min_samples_leaf = 5, random_state = 20261117, n_jobs = 2)}
+                          'chemistry_dose_forest': assay_forest()}
                 split_rows.extend({'species': species, 'endpoint': endpoint, 'protocol': protocol,
                     'fold': fold, 'observation_id': rows[i]['observation_id'], 'full_key': rows[i]['full_key'],
                     'group': str(groups[i]), 'role': role} for role, indices in [('train', train), ('test', test)] for i in indices)
