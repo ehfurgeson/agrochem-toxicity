@@ -1,11 +1,22 @@
-# Seven-endpoint analysis checkpoint
+# Analysis checkpoints
+
+The current catalog analysis joins plant and toxicity scores for **768,439**
+unique structures. The measured-oral comparison has **166** high-LD50 and
+high-plant-score overlaps after treating the butyl stearate limit as a lower
+bound. The separate model-score comparison has **11,557** overlaps. Explore
+the experimental evidence, held-out model metrics, and out-of-bag importance
+for all 20 screening forests in the [joint catalog notebook](docs/joint-catalog-notebook.md).
+The [joint screen report](docs/joint-catalog-screen.md) records thresholds and
+why high oral LD50 alone leaves other hazards unresolved.
+
+## Earlier seven-endpoint and accepted-data checkpoints
 
 The [plant evidence experiments](docs/plant-evidence-experiments-2026-11-17.md)
 recover complete primary series, evaluate context and assay-specific models,
 reconstruct dose responses and stress-test experimental selection. Read their
 feasibility decisions and evidence limitations before using the new working tables.
 
-For the latest branch review, LOTUS overlay, protected model pilots, selection
+For the earlier LOTUS overlay, protected model pilots, selection
 screens and analogue queue, read the
 [17 November research follow-up](docs/research-followup-2026-11-17.md).
 
