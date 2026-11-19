@@ -44,9 +44,15 @@ across all four panels, which use the same training chemistry. The count only de
 extrapolation beyond individual descriptor ranges. It does not quantify
 distance within the ranges or validate activity for unfamiliar scaffolds.
 
-The pooled model needs the 733-observation `plant-v5` training table from the
-original experiments. It can be added with `--pooled` when that table is
-available. [Pooled model release](candidate-audit-2026-11-17.md)
+The pooled forest also scored all 768,439 catalog structures after restoration
+of the original `plant-v5` training table. The table matches the supplied
+release fingerprint and contains 733 observations across 211 structures.
+The `pooled_high_response_score` column has chemical-group-held-out scores for
+98 exact training matches and full-fit scores for 768,341 other structures.
+The `pooled_outside_descriptor_ranges` column flags 252,958 structures with at
+least one descriptor beyond the pooled training range. The score is an
+uncalibrated estimate of the high-response class across historical assays with
+different species, doses, and durations. [Pooled model release](candidate-audit-2026-11-17.md)
 
 ## Reproduction
 
@@ -59,5 +65,6 @@ uv run --project analysis --locked python -X utf8 analysis/plant_catalog_screen.
   --catalog "$run/catalog-bulk-public-v1/catalog_scores.parquet" `
   --xml "$run/plant-screen-inputs/de-martino-2012.xml" `
   --compounds "$run/plant-screen-inputs/pubchem-compounds.json" `
-  --output "$run/catalog-plant-activity-v2"
+  --pooled data_imports/plant-v5/plant_training_observations.csv `
+  --output "$run/catalog-plant-activity-v3"
 ```
