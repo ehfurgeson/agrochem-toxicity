@@ -13,6 +13,7 @@ from accepted_uncertainty import paired_intervals
 from data_sprint import read_csv, sha256
 from evidence_models import classification_metrics, merged_groups, toxicity_forest
 from evidence_release import FEATURES, ld50_bin, number, structure, write_csv
+from expansion_toxicity import compatible_bins
 from sprint_report import compressed_rows, verify_bundle
 
 UNIT_SCALE = {'mg/kg': 1, 'mg.kg-1': 1, 'g/Kg': 1000}
@@ -89,7 +90,45 @@ def build_labels(matches, exact, identities, reviews):
     return labels, decisions
 
 
-def evaluate(measured, folds, additions):
+def trusted_labels(leads, identities):
+    records = defaultdict(set)
+    for row in leads:
+        records[row['full_inchikey']].add((row['normalized_mg_kg'], row['qualifier']))
+    smiles = {r['full_inchikey']: r['original_structure'] for r in identities
+              if r['full_inchikey'] in records and r['identity_status'] == 'valid'}
+    labels, decisions = [], []
+    names = {'low': 0, 'medium': 1, 'high': 2}
+    for key, observations in sorted(records.items()):
+        identity = structure(smiles.get(key))
+        exact = sorted(dose for dose, qualifier in observations if qualifier == '=')
+        bounds = sorted((dose, qualifier) for dose, qualifier in observations if qualifier != '=')
+        admissible = set(names)
+        for dose, qualifier in bounds:
+            admissible.intersection_update(compatible_bins(dose, qualifier))
+        log_dose = median(map(log10, exact)) if exact else None
+        dose = 10 ** log_dose if log_dose is not None else None
+        bucket = (ld50_bin(log_dose) if log_dose is not None else
+                  names[next(iter(admissible))] if len(admissible) == 1 else None)
+        if identity.get('full_key') != key or identity['identity_status'] != 'valid':
+            disposition = 'identity_hold'
+        elif exact:
+            disposition = 'trusted_exact'
+        elif bucket is not None:
+            disposition = 'trusted_single_bin_bounds'
+        else:
+            disposition = 'ambiguous_or_conflicting_bounds'
+        details = {'full_key': key, 'disposition': disposition, 'distinct_exact_points': len(exact),
+                   'distinct_bounds': len(bounds), 'exact_points_cross_bins':
+                   len({ld50_bin(log10(value)) for value in exact}) > 1,
+                   'bounds_compatible_with_assigned_bin': not bounds or bucket is None or
+                   bucket in {names[name] for name in admissible}, 'ld50_bin': bucket, 'dose_mg_kg': dose}
+        decisions.append(details)
+        if disposition.startswith('trusted_'):
+            labels.append({**identity, **details})
+    return labels, decisions
+
+
+def evaluate(measured, folds, additions, trust_provider=False):
     rows = [*measured, *additions]
     x = np.array([[float(row[f]) for f in FEATURES] for row in rows])
     y = np.array([int(row['ld50_bin']) for row in rows])
@@ -100,8 +139,11 @@ def evaluate(measured, folds, additions):
     assignment = np.array([int(folds[key]['fold']) for key in keys[:n]])
     baseline_groups = np.array([folds[key]['group'] for key in keys[:n]])
     joint_groups = merged_groups(rows)
-    verified = np.array([r.get('disposition') == 'endpoint_confirmed' for r in rows])
-    names = ('structure', 'source_checked_additions', 'all_source_linked_additions')
+    subgroup, exact_profile, all_profile = (
+        ('trusted_exact', 'trusted_npass_exact', 'trusted_npass_exact_and_bounds') if trust_provider else
+        ('endpoint_confirmed', 'source_checked_additions', 'all_source_linked_additions'))
+    narrow_subset = np.array([r.get('disposition') == subgroup for r in rows])
+    names = ('structure', exact_profile, all_profile)
     held = {name: np.full((n, 3), np.nan) for name in names}
     training = []
     for fold in sorted(set(assignment)):
@@ -110,7 +152,7 @@ def evaluate(measured, folds, additions):
         if set(baseline_groups[test]) & set(baseline_groups[baseline]):
             raise ValueError('Original split contains group leakage')
         allowed = (np.arange(len(rows)) >= n) & ~np.isin(joint_groups, joint_groups[test])
-        for name, extra in zip(names, ([], np.flatnonzero(allowed & verified), np.flatnonzero(allowed)),
+        for name, extra in zip(names, ([], np.flatnonzero(allowed & narrow_subset), np.flatnonzero(allowed)),
                                strict=True):
             train = np.concatenate((baseline, np.asarray(extra, dtype=int)))
             model = toxicity_forest().fit(x[train], y[train])
@@ -133,9 +175,11 @@ def evaluate(measured, folds, additions):
             'held_out_predictions.csv': predictions, 'training_support.csv': training}
 
 
-def run(release, models, npass, toxval, review, output):
-    release, models, npass, review, output = map(Path, (release, models, npass, review, output))
+def run(release, models, npass, toxval, review, output, trust_provider=False):
+    release, models, npass, output = map(Path, (release, models, npass, output))
     toxval = list(map(Path, toxval))
+    if not trust_provider and (review is None or not toxval):
+        raise ValueError('The source-linked experiment requires the review ledger and ToxVal inputs')
     for bundle in (release, npass, *toxval):
         verify_bundle(bundle)
     metadata = json.loads((models / 'manifest.json').read_text())
@@ -150,28 +194,42 @@ def run(release, models, npass, toxval, review, output):
         compressed_rows(npass / 'npass_toxicity_all.csv.gz'),
         (row for folder in toxval for row in compressed_rows(folder / 'toxval_candidate_rat_oral.csv.gz')),
         {r['full_key'] for r in measured})
-    reviews = {row['full_key']: row for row in read_csv(review)}
-    additions, decisions = build_labels(matches, exact, compressed_rows(npass / 'npass_identity.csv.gz'), reviews)
-    results = evaluate(measured, folds, additions)
-    products = {**results, 'npass_leads.csv': leads, 'epa_links.csv': matches,
+    identities = compressed_rows(npass / 'npass_identity.csv.gz')
+    if trust_provider:
+        additions, decisions = trusted_labels(leads, identities)
+    else:
+        review = Path(review)
+        reviews = {row['full_key']: row for row in read_csv(review)}
+        additions, decisions = build_labels(matches, exact, identities, reviews)
+    results = evaluate(measured, folds, additions, trust_provider)
+    products = {**results, 'npass_leads.csv': leads,
                 'label_decisions.csv': decisions, 'candidate_labels.csv': additions}
+    if toxval:
+        products['epa_links.csv'] = matches
     output.mkdir(parents=True, exist_ok=False)
     for name, rows in products.items():
         write_csv(output / name, rows)
-    inputs = [review, split_path, *(p / 'manifest.json' for p in (release, models, npass, *toxval))]
+    inputs = [split_path, *(p / 'manifest.json' for p in (release, models, npass, *toxval))]
+    if not trust_provider:
+        inputs.append(review)
     summary = {'inputs': {str(p): sha256(p) for p in inputs},
                'products': {name: sha256(output / name) for name in products},
                'decisions': dict(Counter(row['disposition'] for row in decisions)),
                'lead_records': len(leads), 'lead_structures': len({r['full_inchikey'] for r in leads}),
                'linked_records': len({r['npass_record'] for r in matches}),
-               'linked_structures': len({r['full_key'] for r in matches})}
+               'linked_structures': len({r['full_key'] for r in matches}),
+               'label_policy': ('Assume missing NPASS rat LD50 route, acute context and experimental '
+                                'status are compatible with the ICE target.' if trust_provider else
+                                'Require endpoint-eligible EPA links for the sensitivity cohort.')}
     (output / 'manifest.json').write_text(json.dumps(summary, indent=2) + '\n')
     return summary
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ('release', 'models', 'npass', 'review', 'output'):
+    for name in ('release', 'models', 'npass', 'output'):
         parser.add_argument('--' + name, type=Path, required=True)
-    parser.add_argument('--toxval', type=Path, action='append', required=True)
+    parser.add_argument('--review', type=Path)
+    parser.add_argument('--toxval', type=Path, action='append', default=[])
+    parser.add_argument('--trust-provider', action='store_true')
     print(json.dumps(run(**vars(parser.parse_args())), indent=2))
