@@ -10,19 +10,20 @@ uncalibrated. The ICE and augmented models share training data.
 
 | Result | Structures |
 | --- | ---: |
-| High measured ICE rat oral LD50 | 416 |
-| High measured oral LD50 and pooled plant score at least 0.50 | 167 |
+| High measured ICE rat oral LD50 after record-level review | 415 |
+| High measured oral LD50 and pooled plant score at least 0.50 | 166 |
 | High scores for plant and both primary oral classifiers without a measured ICE aggregate | 12,352 |
 | High scores for plant and all three oral classifiers without a measured ICE aggregate | 11,557 |
 | At least 40% predicted radish or cress root inhibition at 100 µM and high measured oral LD50 | 0 |
 | At least 40% predicted radish or cress root inhibition at 100 µM and high scores on all three oral classifiers without a measured ICE aggregate | 0 |
 
-Of the 416 high ICE aggregates, 41 have at least one eligible exact oral report
+Of the 415 high ICE aggregates, 41 have at least one eligible exact oral report
 at or below the cutoff. The per-compound export retains the report minimum,
 maximum, count, and number at or below the cutoff. These are provider-reported
-values. The `>` qualifier on the historical butyl stearate limit illustrates
-why individual study context sometimes changes the interpretation of a catalog
-value. [Prior source audit](candidate-audit-2026-11-17.md#illustrative-shortlist)
+values. This release counts butyl stearate separately as a reviewed lower bound
+above 32,000 mg/kg. The original `catalog-joint-screen-v1` counted that report
+as exact, yielding 416 high aggregates and 167 overlaps. The input cohort and
+previous model scores remain frozen for comparability. [Source audit](candidate-audit-2026-11-17.md#illustrative-shortlist) · [HSDB summary in PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/31278)
 
 ## Selected compounds with observed plant responses
 
@@ -53,9 +54,9 @@ training-table count. [Apple pollen study](https://doi.org/10.1080/00221589.1977
 
 ## Additional toxicity endpoints
 
-Of the 167 measured-oral and pooled-plant matches, 14 had at least one
+Of the 166 measured-oral and pooled-plant matches, 14 had at least one
 observed positive binary endpoint and 165 had an observed positive or an
-unmeasured binary endpoint score at or above 0.50. The two with no binary
+unmeasured binary endpoint score at or above 0.50. The one with no binary
 flags had zero measured outcomes across the seven binary endpoints. Of the
 11,557 model-screen overlaps, 10,360 had one or more binary flags. A recorded
 assay outcome takes precedence for that assay. Five continuous endpoints
@@ -66,8 +67,8 @@ unresolved. [Endpoint definitions and evaluation](other-toxicity-endpoints.md)
 ## Outputs and reproduction
 
 - `joint_scores.parquet` contains all matched structures and every endpoint.
-- `measured_high_oral.csv` includes the 416 high-oral structures, ICE ranges,
-  and the flag `pooled_plant_score_ge_half` for the 167 overlaps.
+- `measured_high_oral.csv` includes the 415 high-oral structures, ICE ranges,
+  and the flag `pooled_plant_score_ge_half` for the 166 overlaps.
 - `model_only_overlap.parquet` contains 11,557 joint model-score overlaps.
 - `quantitative_plant_evidence.csv` gives high-response records from the
   original plant training cohort. `reviewed_plant_evidence.csv` gives prior
@@ -78,5 +79,5 @@ unresolved. [Endpoint definitions and evaluation](other-toxicity-endpoints.md)
 $run = 'experiments/import-expansion'
 uv run --project analysis --locked python -X utf8 analysis/joint_catalog_screen.py `
   --root $run --training data_imports/plant-v5/plant_training_observations.csv `
-  --output "$run/catalog-joint-screen-v1"
+  --output "$run/catalog-joint-screen-v2"
 ```

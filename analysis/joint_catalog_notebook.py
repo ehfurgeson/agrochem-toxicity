@@ -28,8 +28,8 @@ def _():
 @app.cell
 def _(Path, json, mo, os, pl):
     root = Path(os.environ.get('AGROTOX_JOINT_ROOT', mo.notebook_location().parent / 'experiments/import-expansion'))
-    joint = root / 'catalog-joint-screen-v1'
-    diagnostics = root / 'catalog-joint-diagnostics-v1'
+    joint = root / 'catalog-joint-screen-v2'
+    diagnostics = root / 'catalog-joint-diagnostics-v2'
     mo.stop(not (joint / 'manifest.json').exists() or not (diagnostics / 'manifest.json').exists(),
             mo.md('**Analysis files are missing.** Set `AGROTOX_JOINT_ROOT` to the local run folder. '
                   'The reproduction commands are in `analysis/docs/joint-catalog-notebook.md`.'))
@@ -115,7 +115,7 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
-def _(alt, data, measured, mo, pl, plant_cutoff):
+def _(alt, counts, data, measured, mo, pl, plant_cutoff):
     plant_high = pl.col('pooled_high_response_score') >= plant_cutoff.value
     screen = data.select(
         (plant_high & pl.col('measured_oral_high')).sum().alias('measured'),
@@ -140,13 +140,15 @@ def _(alt, data, measured, mo, pl, plant_cutoff):
 
         At the selected cutoff, **{screen['measured']:,}** structures have a high measured oral LD50
         and **{screen['model']:,}** have high scores from all three oral models with no exact ICE
-        oral aggregate. The chart shows all 416 measured high-LD50 structures. Orange marks a positive
+        oral aggregate. The chart shows all {measured.height} measured high-LD50 structures. Orange marks a positive
         measured result on at least one of the seven other binary toxicity assays.
         '''),
         (scatter + cutoff_line).properties(height=280, width='container'),
-        mo.md('The default cutoff is 0.50. At that cutoff, **14 of the 167** had an observed positive '
-              'binary result. **165** had an observed positive or a model flag on an unmeasured assay. '
-              'The two without flags had no measured results across those seven assays. The narrower '
+        mo.md('The default cutoff is 0.50. At that cutoff, '
+              f"**{counts['measured_oral_high_and_high_plant_score_with_observed_binary_flags']} of the "
+              f"{counts['measured_high_oral_high_pooled_plant']}** had an observed positive binary result. "
+              f"**{counts['measured_oral_high_and_high_plant_score_with_any_binary_flags']}** had an observed "
+              'positive or a model flag on an unmeasured assay. The narrower '
               'radish and garden cress models produced **zero overlaps** at 40% root inhibition at '
               '100 µM with either high measured oral LD50 or high scores from all three oral models.'),
     ])
@@ -154,8 +156,8 @@ def _(alt, data, measured, mo, pl, plant_cutoff):
 
 
 @app.cell(hide_code=True)
-def _(mo):
-    mo.md("""
+def _(counts, mo):
+    mo.md(f"""
     ## Three compounds that explain the result
 
     - **(R)-(+)-Limonene, 4,400 mg/kg.** A published study found strong wild oat germination
@@ -171,16 +173,18 @@ def _(mo):
       [EPA evaluation](https://www.epa.gov/assessing-and-managing-chemicals-under-tsca/risk-evaluation-dibutyl-phthalate-12-benzene)
 
     The original plant training table also flagged triforine. Its source measured **apple pollen**
-    germination, a different biological outcome from weed seed germination. Of the 416 high ICE
-    aggregates, **41** include an eligible individual report at or below 3,400 mg/kg. The table
-    below preserves those report ranges. [Apple pollen study](https://doi.org/10.1080/00221589.1977.11514772)
+    germination, a different biological outcome from weed seed germination. Of the
+    {counts['measured_high_oral']} high ICE aggregates, **{counts['measured_high_oral_with_report_at_or_below_cutoff']}**
+    include an eligible individual report at or below 3,400 mg/kg. Butyl stearate has a reviewed
+    lower bound above 32,000 mg/kg, separate from the exact values. The table below preserves
+    the report ranges. [Apple pollen study](https://doi.org/10.1080/00221589.1977.11514772)
     """)
     return
 
 
 @app.cell(hide_code=True)
-def _(mo):
-    compound_query = mo.ui.text(value='limonene', label='Name or InChIKey in the 416 measured high-LD50 entries')
+def _(counts, mo):
+    compound_query = mo.ui.text(value='limonene', label=f"Name or InChIKey in {counts['measured_high_oral']} entries")
     compound_query
     return (compound_query,)
 
@@ -362,20 +366,20 @@ def _(alt, forest_choice, mo, oob, pl):
 
 
 @app.cell(hide_code=True)
-def _(joint, mo, pl):
+def _(counts, joint, mo, pl):
     coverage = pl.read_csv(joint / 'endpoint_coverage.csv').filter(
         pl.col('group') == 'high_measured_oral_high_plant_model').drop('group')
-    mo.vstack([mo.md('''## What would establish a stronger result?
+    mo.vstack([mo.md(f'''## What would establish a stronger result?
 
     A strong follow-up has a confirmed tested structure, reproducible inhibition in an assay relevant
     to the target weed, evidence of crop selectivity, and route-specific toxicity measurements.
-    This table shows how much additional toxicity evidence is actually available for the 167
+    This table shows how much additional toxicity evidence is available for the {counts['measured_high_oral_high_pooled_plant']}
     measured-oral overlaps. The model flags use a 0.50 cutoff on unmeasured binary outcomes.
     The numerical endpoints remain on separate scales.
     '''), mo.ui.table(coverage, selection=None, show_download=False),
         mo.md('**Data products.** The full one-row-per-structure join is `joint_scores.parquet`. '
               'The measured oral follow-up is `measured_high_oral.csv`. The purely score-based '
-              'selection is `model_only_overlap.parquet`. All are under `catalog-joint-screen-v1`. '
+              'selection is `model_only_overlap.parquet`. All are under `catalog-joint-screen-v2`. '
               'Reproduction commands and model inputs are documented in `analysis/docs/joint-catalog-notebook.md`.')])
     return
 

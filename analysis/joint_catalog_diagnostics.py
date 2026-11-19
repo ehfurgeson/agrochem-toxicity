@@ -80,7 +80,7 @@ def matrix(rows):
 
 def run(root, training, nice, output):
     joint, plant, tox, ice, npass, endpoints = (root / name for name in (
-        'catalog-joint-screen-v1', 'catalog-plant-activity-v3', 'catalog-bulk-public-v1',
+        'catalog-joint-screen-v2', 'catalog-plant-activity-v3', 'catalog-bulk-public-v1',
         'public-cohorts-v2', 'npass-label-trusted-v2', 'other-toxicity-endpoints-v2'))
     summary = verify_bundle(joint)['counts']
     for folder in (plant, tox, ice, npass, endpoints):

@@ -12,10 +12,11 @@ from sprint_report import verify_bundle
 SCORE_CUTOFF = 0.5
 ROOT_CUTOFF = 40
 ORAL_HIGH_CUTOFF = 3400
+RESOURCES = Path(__file__).with_name('resources') / 'joint-reproduction'
 
 
 def screening_flags(endpoints):
-    ice_high = pl.col('ice_oral_bin') == 2
+    ice_high = (pl.col('ice_oral_bin') == 2) & pl.col('ice_reviewed_lower_bound_mg_kg').is_null()
     ice_missing = pl.col('ice_oral_bin').is_null()
     high_plant = pl.col('pooled_high_response_score') >= SCORE_CUTOFF
     oral_models = [pl.col(f'oral_{p}__high') >= SCORE_CUTOFF for p in ('A', 'B', 'augmented')]
@@ -38,10 +39,10 @@ def screening_flags(endpoints):
     ]
 
 
-def run(root, training, output):
-    tox, plant, local, oral = (root / name for name in ('catalog-bulk-public-v1', 'catalog-plant-activity-v3',
-                                                        'natural-rescreen-v1', 'public-cohorts-v2'))
-    for folder in (tox, plant, local, oral):
+def run(root, training, output, review=RESOURCES / 'reviewed-plant-context.csv'):
+    tox, plant, oral = (root / name for name in ('catalog-bulk-public-v1', 'catalog-plant-activity-v3',
+                                                'public-cohorts-v2'))
+    for folder in (tox, plant, oral):
         verify_bundle(folder)
     training_manifest = training.with_name('manifest.json')
     if sha256(training) != json.loads(training_manifest.read_text())['products'][training.name]:
@@ -51,6 +52,17 @@ def run(root, training, output):
     joint = toxicity.join(plants, on='full_key', validate='1:1', maintain_order='left')
     if joint.height != toxicity.height or joint.height != plants.height:
         raise ValueError('The plant and toxicity catalog key sets differ')
+    reports = pl.read_csv(oral / 'A_observations.csv', infer_schema_length=0).filter(pl.col('status') == 'exact')
+    reports = reports.with_columns(pl.col('value_mg_kg').cast(pl.Float64))
+    review_path = RESOURCES / 'oral-qualifier-review.csv'
+    bounds = pl.read_csv(review_path)
+    matched_bounds = reports.join(bounds, on=['full_key', 'source_record_id'], validate='m:1')
+    if (matched_bounds.height != bounds.height
+            or not matched_bounds.select((pl.col('value_mg_kg') == pl.col('ice_reviewed_lower_bound_mg_kg')).all()).item()
+            or reports.join(bounds.select('full_key'), on='full_key').height != bounds.height):
+        raise ValueError('The reviewed bound must match the sole frozen exact report for its structure')
+    joint = joint.join(bounds.select('full_key', 'ice_reviewed_lower_bound_mg_kg'), on='full_key',
+                       validate='1:1', how='left', maintain_order='left')
     endpoints = pl.read_csv(tox / 'endpoint_summary.csv').to_dicts()
     joint = joint.with_columns(screening_flags(endpoints))
     measured = joint.filter('measured_oral_high')
@@ -59,11 +71,9 @@ def run(root, training, output):
     keys = ['full_key', 'name', 'ice_oral_ld50_mg_kg', 'pooled_high_response_score']
     observed = (pl.read_csv(training).filter((pl.col('label_kind') == 'quantitative') & (pl.col('label') == 1))
                 .join(measured.select(keys), on='full_key', validate='m:1'))
-    reviewed = (pl.read_csv(local / 'plant_and_other_evidence.csv', infer_schema_length=0)
+    reviewed = (pl.read_csv(review, infer_schema_length=0)
                 .filter(pl.col('plant_evidence').is_not_null() | pl.col('doi').is_not_null())
                 .join(measured.drop('name'), on='full_key', validate='m:1'))
-    reports = pl.read_csv(oral / 'A_observations.csv', infer_schema_length=0).filter(pl.col('status') == 'exact')
-    reports = reports.with_columns(pl.col('value_mg_kg').cast(pl.Float64))
     measured_ranges = (reports.group_by('full_key').agg(
         pl.col('value_mg_kg').min().alias('ice_exact_min_mg_kg'),
         pl.col('value_mg_kg').max().alias('ice_exact_max_mg_kg'), pl.len().alias('ice_exact_reports'),
@@ -96,6 +106,9 @@ def run(root, training, output):
     pl.DataFrame(profile).write_csv(output / 'endpoint_coverage.csv')
     counts = {
         'catalog_structures': joint.height, 'measured_high_oral': measured.height,
+        'reviewed_oral_lower_bounds': matched_bounds.height,
+        'measured_high_oral_with_report_at_or_below_cutoff': measured.filter(
+            pl.col('ice_exact_reports_at_or_below_high_cutoff') > 0).height,
         'measured_high_oral_high_pooled_plant': measured_model.height,
         'measured_high_oral_high_root_prediction': measured.filter('root_inhibition_ge_40_at_100um').height,
         'measured_high_oral_quantitative_plant_high_structures': observed['full_key'].n_unique(),
@@ -112,7 +125,7 @@ def run(root, training, output):
             (pl.col('observed_positive_binary_endpoints') + pl.col('unmeasured_binary_model_flags')) > 0).height,
     }
     products = {p.name: sha256(p) for p in output.iterdir()}
-    inputs = [f / 'manifest.json' for f in (tox, plant, local, oral)] + [training, training_manifest]
+    inputs = [f / 'manifest.json' for f in (tox, plant, oral)] + [training, training_manifest, review, review_path]
     (output / 'manifest.json').write_text(json.dumps({'counts': counts, 'inputs': {str(p): sha256(p) for p in inputs},
                                                     'products': products}, indent=2) + '\n')
     print(json.dumps(counts, indent=2))
@@ -122,4 +135,5 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ('root', 'training', 'output'):
         parser.add_argument('--' + arg, type=Path, required=True)
+    parser.add_argument('--review', type=Path, default=RESOURCES / 'reviewed-plant-context.csv')
     run(**vars(parser.parse_args()))
