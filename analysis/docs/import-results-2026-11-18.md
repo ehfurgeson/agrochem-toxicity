@@ -82,13 +82,11 @@ unresolved identity. The model panel uses literal source-name leads. Tested form
 still requires review, and exploratory scores for outside-cohort rows use full-fit
 models. Per-row outputs are in `public-panel-v4/`.
 
-The original reviewed panel remains a separate input. The [previous run](research-followup-2026-11-17.md)
-documents scores for all 116 natural-product rows and 58 of 60 herbicide rows.
-Two multi-component herbicide records were held. The goal mentions 120
-allelopathic compounds, and no source file accounting for that count was
-available in this checkout or the connected Drive search. The exact rerun needs
-the original reviewed list or `structural_features.parquet`. The panel accepts
-that file with `--selection`.
+The [original reviewed panel rerun](reviewed-selection-results.md) uses the
+supplied `data_imports/structural_features.parquet`. Both forests scored all
+116 natural-product rows and 58 of 60 herbicide rows, matching the coverage
+reported in the [previous run](research-followup-2026-11-17.md). Two
+multicomponent herbicide identities remain on hold.
 
 ## Plant evidence and analogue results
 

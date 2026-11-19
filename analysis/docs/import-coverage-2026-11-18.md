@@ -1,5 +1,9 @@
 # Local NICE and NPASS import audit
 
+The subsequently supplied `data_imports/structural_features.parquet` adds a
+28th file. The [original panel rerun](reviewed-selection-results.md) records
+its fingerprint, row coverage, both model scores and analogue search.
+
 The inventory covers 27 files, including two source descriptions, 12 NICE
 workbooks, two NICE archives and 11 NPASS tables. File hashes, workbook tab
 counts, and nested archive member names and row counts are in the generated
