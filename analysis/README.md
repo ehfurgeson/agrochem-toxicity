@@ -18,12 +18,17 @@ Requires Python 3.12+ and `uv`. All commands here run from the repository root:
 
 ```bash
 uv sync --project analysis --locked
-uv run --project analysis pytest analysis/tests -q
+uv run --directory analysis --locked python -X utf8 -m pytest tests -q
 uv run --project analysis ruff check analysis
 ```
 
 The locked environment installs sibling `pipeline/` as an editable dependency.
 Setup may download dependencies; tests use synthetic inputs without research caches.
+
+For the current catalog-wide plant and toxicity results, start with the
+[joint-screen notebook](docs/joint-catalog-notebook.md). Its rebuild driver
+downloads pinned public releases and reads the supplied local imports. The
+commands below cover the earlier curated-panel workflows.
 
 For a local research bundle (absent from a fresh clone):
 

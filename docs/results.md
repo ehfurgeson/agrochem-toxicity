@@ -1,5 +1,12 @@
 # Frozen result and export inventory
 
+The current full catalog release joins 768,439 structures. The reviewed joint
+screen has 415 exact high-oral aggregates, including 166 with a high pooled
+plant score. The original count included a known lower bound. Use
+`catalog-joint-screen-v2` and `catalog-joint-diagnostics-v2` for the current
+notebook. [Joint results](../analysis/docs/joint-catalog-screen.md) ·
+[Clean rebuild](../analysis/docs/joint-catalog-notebook.md)
+
 The [plant evidence feasibility pass](../analysis/docs/plant-evidence-experiments-2026-11-17.md)
 owns the complete-series recovery, context/continuous-response experiments and
 diagnostic selection queue under `experiments/plant-evidence-2026-11-17/`

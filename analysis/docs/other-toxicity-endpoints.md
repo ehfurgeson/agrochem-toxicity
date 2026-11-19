@@ -95,6 +95,12 @@ uv run --project analysis --locked python -X utf8 analysis/nice_endpoint_models.
 The run exports per-endpoint coverage, observations, derived targets,
 held-out predictions and metrics. The full and reviewed-only panel screens
 are included alongside the manifest.
+
+The [catalog rebuild](joint-catalog-notebook.md) fits the same targets with
+the tracked dermal observations and the NICE imports. It omits `--panel`
+because catalog scoring uses the fitted endpoint cohorts and held-out
+predictions directly. The commands above preserve the original raw-workbook
+audit and named-panel outputs.
 The [natural-product rescreen](natural-product-rescreen.md) extends the
 same endpoint models to the previously toxicity-linked catalog structures
 and adds the oral-model and plant-evidence overlays.

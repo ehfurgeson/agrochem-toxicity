@@ -56,15 +56,16 @@ different species, doses, and durations. [Pooled model release](candidate-audit-
 
 ## Reproduction
 
-The recovered source XML and PubChem records are in
-`experiments/import-expansion/plant-screen-inputs/`.
+The tracked table XML and PubChem structures are in
+`analysis/resources/joint-reproduction/`. The full catalog workflow also
+runs this step through the [rebuild driver](joint-catalog-notebook.md).
 
 ```powershell
 $run = 'experiments/import-expansion'
 uv run --project analysis --locked python -X utf8 analysis/plant_catalog_screen.py `
   --catalog "$run/catalog-bulk-public-v1/catalog_scores.parquet" `
-  --xml "$run/plant-screen-inputs/de-martino-2012.xml" `
-  --compounds "$run/plant-screen-inputs/pubchem-compounds.json" `
+  --xml analysis/resources/joint-reproduction/de-martino-2012-tables.xml `
+  --compounds analysis/resources/joint-reproduction/flavonoid-pubchem.json `
   --pooled data_imports/plant-v5/plant_training_observations.csv `
   --output "$run/catalog-plant-activity-v3"
 ```

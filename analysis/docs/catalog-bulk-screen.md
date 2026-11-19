@@ -58,8 +58,9 @@ growth inhibition unresolved. [Per-study ICE audit](catalog-hazard-review.md) ·
 
 ## Reproduction
 
-Run from the repository root. The commands use the earlier toxicity model
-bundles and the locally saved provider releases. Each stage writes to a fresh
+Run from the repository root. The commands below retain the original staged
+scoring method. The [catalog rebuild](joint-catalog-notebook.md) downloads the
+same pinned public inputs and fits and scores the catalog directly. Each stage writes to a fresh
 directory with a fingerprint manifest. The second scoring stage verifies
 and reuses COCONUT scores, then evaluates the additional exact keys.
 

@@ -13,24 +13,35 @@ the controls using the local input files.
 
 ## Rebuild the data and diagnostics
 
-The notebook reads the catalog, plant scores, and toxicity scores from the
-existing exports. The catalog methods cover source acquisition, structure
-validation, deduplication, and model application. The joint screen guide covers
-the exact-structure join, measured evidence and screening thresholds.
-[Toxicity catalog](catalog-bulk-screen.md) · [Plant catalog](catalog-plant-screen.md) · [Joint screen](joint-catalog-screen.md)
+From a fresh checkout, place the supplied data in `data_imports/`. The driver
+uses the following source files.
 
-After restoring `data_imports/plant-v5/` and building the joint screen, run the
-diagnostics into a fresh folder. The notebook defaults to the paths below. Set
-`AGROTOX_JOINT_ROOT` to the parent run directory when opening a copy of the results.
+- `NICE/acute_oral.xlsx`, `acute_inhalation.xlsx`, `cancer.xlsx`, `dart.xlsx`,
+  `endocrine.xlsx`, `eye_irritation.xlsx`, `skin_irritation.xlsx`, and
+  `skin_sensitization.xlsx`.
+- `NPASS/NPASS3.0_naturalproducts_structure.txt` and `NPASS/NPASS3.0_toxicity.txt`.
+- `plant-v5/plant_training_observations.csv` and `plant-v5/manifest.json`.
+
+The driver downloads checksum-pinned OPERA, COCONUT and both LOTUS releases.
+Use `--public-cache <previous-run>` to reuse a complete public download cache
+with the same layout and hashes. The repository tracks compact exports for the
+assay-specific plant tables, exact structure mappings, dermal observations, and
+reviewed context. Older notebook and panel analyses may use separate historical
+research archives. [Tracked inputs](../resources/joint-reproduction/README.md)
 
 ```powershell
 $run = 'experiments/import-expansion'
-uv run --project analysis --locked python -X utf8 analysis/joint_catalog_diagnostics.py `
-  --root $run --training data_imports/plant-v5/plant_training_observations.csv `
-  --nice data_imports/NICE --output "$run/catalog-joint-diagnostics-v1"
+uv run --project analysis --locked python -X utf8 analysis/rebuild_joint_catalog.py --root $run
 uv run --project analysis --locked marimo export html analysis/joint_catalog_notebook.py `
   --no-include-code -o "$run/joint_catalog_review.html"
 ```
+
+Use a fresh `--root` for independent rebuilds. Finished stages are verified
+if the command is run again. Set `AGROTOX_JOINT_ROOT` to the output root when
+using a nondefault directory. The catalog feature inventories and scoring
+stages require several minutes and can run longer on slower hardware. The
+historical source and processing choices remain in the individual guides.
+[Toxicity catalog](catalog-bulk-screen.md) · [Plant catalog](catalog-plant-screen.md) · [Joint screen](joint-catalog-screen.md)
 
 ## Diagnostic details
 
@@ -40,8 +51,8 @@ uv run --project analysis --locked marimo export html analysis/joint_catalog_not
   errors. Assay-band F1 is secondary and omitted for panels with zero high labels.
 - **Logistic coefficients.** Oral weights come from the saved standardized
   A and B benchmark fits. Plant weights come from the reconstructed standardized
-  logistic benchmark. Raw fold values are retained. Benchmark models have no
-  role in the catalog score calculation.
+  logistic benchmark. The export retains the raw fold values. These models
+  serve as comparisons to the screening forests.
 - **Out-of-bag permutation.** The diagnostic refits all 20 screening forests
   with their original task, features and training settings. Within each tree's
   unsampled rows, it shuffles one descriptor, the dose, or the whole Morgan
@@ -52,6 +63,6 @@ uv run --project analysis --locked marimo export html analysis/joint_catalog_not
   the three shuffles. Chemical-group and publication holdouts are the separate
   validation results shown in the notebook.
 
-The generated CSVs and manifest live in `catalog-joint-diagnostics-v1`.
+The generated CSVs and manifest live in `catalog-joint-diagnostics-v2`.
 The full joined Parquet is read lazily for the cutoff control. All artifact inputs
 stay local.
