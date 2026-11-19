@@ -55,7 +55,7 @@ def displayed_ld50_qualifier(exact_row):
         return ''
     text = ' '.join(str(exact_row.get(name) or '') for name in (
         'source_record_ids', 'source_record_json', 'reference'))
-    if re.search(r'\b(?:no deaths|no mortality|all (?:rats|animals) survived|limit test)\b', text, re.I):
+    if re.search(r'\b(?:no deaths|no mortality|all (?:rats|animals) survived|limit test)\b', text, re.IGNORECASE):
         return '>'
     # ICE/HSDB acute_oral_1852 stores 32,000 mg/kg with qualifier '='.
     # PPDB records >32,000 and the HSDB narrative is survival at 32 g/kg.

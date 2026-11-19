@@ -11,7 +11,6 @@ import altair as alt
 from data_sprint import read_csv, sha256, write_csv
 from sprint_report import verify_bundle
 
-
 # Corrected release. plant-v1 / integrated-screen-v2 / the 120-structure count are retracted.
 # Counts below are filled from the regenerated manifests and checked by require_corrected_release.
 BUNDLES = ('toxicity-v1', 'toxicity-v2', 'toxicity-models-v2', 'plant-v5', 'plant-models-v5',
