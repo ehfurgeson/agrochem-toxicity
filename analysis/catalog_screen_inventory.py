@@ -49,11 +49,17 @@ def input_records(source, path):
     else:
         with gzip.open(path, 'rt', encoding='utf-8', newline='') as stream:
             for row in csv.DictReader(stream):
-                yield (row['source_compound_id'], row['provider_full_inchikey'], row['original_structure'], '')
+                record = (row['source_compound_id'], row['provider_full_inchikey'], row['original_structure'], '')
+                if row['identity_status'] == 'source_id_structure_conflict':
+                    yield (*record, 'source_id_structure_conflict')
+                else:
+                    yield record
 
 
 def featured(record):
-    native, provider_key, smiles, name = record
+    native, provider_key, smiles, name, *holds = record
+    if holds:
+        return None, holds[0]
     mol = Chem.MolFromSmiles(smiles or '')
     if mol is None or not mol.GetNumAtoms():
         return None, 'invalid_or_missing_structure'
@@ -101,7 +107,7 @@ def run(source, path, output, workers=6):
                 for record, (row, status) in zip(batch, results, strict=True):
                     checks[status] += 1
                     if row is None:
-                        native, key, smiles, _ = record
+                        native, key, smiles, _ = record[:4]
                         holds.append({'native_id': native, 'provider_full_key': key,
                                       'source_smiles': smiles, 'reason': status})
                     elif row['full_key'] not in seen:
