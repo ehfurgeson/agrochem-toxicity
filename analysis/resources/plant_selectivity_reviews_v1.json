@@ -1,0 +1,38 @@
+[
+  {
+    "comparison_id": "eugenol-weedy-rice",
+    "study": "10.3390/plants11233384",
+    "assay_id": "section-4.5-paper-plate",
+    "weed": {"species": "Oryza sativa", "context": "paper-plate:Weedy rice"},
+    "crop": {"species": "Oryza sativa", "context": "paper-plate:Rice"},
+    "protocol_review": "comparable",
+    "review_locator": "Methods 4.1, 4.2 and 4.5; supplement S4–S5. Comparing cultivated Phitsanulok 2 and field-collected weedy rice f. spontanea using their published diluent controls."
+  },
+  {
+    "comparison_id": "eugenol-barnyardgrass",
+    "study": "10.3390/plants11233384",
+    "assay_id": "section-4.5-paper-plate",
+    "weed": {"species": "Echinochloa crus-galli", "context": "paper-plate:Barnyard grass"},
+    "crop": {"species": "Oryza sativa", "context": "paper-plate:Rice"},
+    "protocol_review": "different_seed_pretreatment",
+    "review_locator": "Methods 4.1, 4.2 and 4.5; supplement S4–S5. Barnyardgrass received an acid and nitrate dormancy treatment."
+  },
+  {
+    "comparison_id": "eugenol-false-daisy",
+    "study": "10.3390/plants11233384",
+    "assay_id": "section-4.5-paper-plate",
+    "weed": {"species": "Eclipta prostrata", "context": "paper-plate:False daisy"},
+    "crop": {"species": "Oryza sativa", "context": "paper-plate:Rice"},
+    "protocol_review": "different_seed_pretreatment",
+    "review_locator": "Methods 4.1, 4.2 and 4.5; supplement S4–S5. False daisy received a heat dormancy treatment."
+  },
+  {
+    "comparison_id": "eugenol-swollen-fingergrass",
+    "study": "10.3390/plants11233384",
+    "assay_id": "section-4.5-paper-plate",
+    "weed": {"species": "Chloris barbata", "context": "paper-plate:Swollen finger grass"},
+    "crop": {"species": "Oryza sativa", "context": "paper-plate:Rice"},
+    "protocol_review": "different_seed_pretreatment",
+    "review_locator": "Methods 4.1, 4.2 and 4.5; supplement S4–S5. Swollen fingergrass received a heat dormancy treatment."
+  }
+]
