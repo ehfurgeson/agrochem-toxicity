@@ -351,3 +351,14 @@ predictions. Predictions carry nearest development fingerprint similarity
 and dose-range flags. An unfavorable or inconclusive comparison remains an
 exploratory result. Even a conditional gain on both baselines requires
 further review before relying on the score for any candidate decision.
+
+## Plant inactivity confidence
+
+Use a development-frozen threshold and an untouched assay-specific test.
+The false omission denominator counts proposed inactivity decisions.
+The false negative denominator counts actual active test cases in the
+specified assay. The exact one-sided 95% omission bound requires verified
+labels, an independence attestation and distinct chemistry and study groups.
+Missing support or a bound at or above the target leaves inactivity proposals
+uncertain. Cluster summaries remain descriptive. The policy concerns measured
+plant response within the declared assay.

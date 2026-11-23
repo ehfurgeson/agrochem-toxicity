@@ -117,6 +117,16 @@ folds. It reports paired outer-test MAE, group intervals and applicability
 diagnostics for one compatible exposure context. Run the focused checks with
 `uv run --directory analysis --locked python -X utf8 -m pytest tests/test_plant_benchmark.py -q`.
 
+## Plant inactivity validation
+
+`plant_abstention.py POLICY PREDICTIONS OUTPUT` writes a validation report
+from a frozen rule and separately reviewed held-out labels. The report
+distinguishes false omission from false negatives, quantifies abstention
+and withholds high-confidence inactivity when support is inadequate.
+See the [validation contract](docs/plant-abstention.md). Run the focused
+checks with
+`uv run --directory analysis --locked python -X utf8 -m pytest tests/test_plant_abstention.py -q`.
+
 ## Detailed guide links
 
 Former section anchors are retained below for existing bookmarks.
