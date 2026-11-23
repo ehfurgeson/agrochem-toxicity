@@ -6,6 +6,7 @@ import json
 import subprocess
 import sys
 from collections import Counter
+from decimal import Decimal
 from pathlib import Path
 
 import polars as pl
@@ -23,7 +24,9 @@ RECORD_FIELDS = (
     'duration', 'duration_unit', 'dose', 'dose_unit', 'dose_basis', 'native_substance',
     'tested_form', 'full_key', 'connectivity', 'scaffold', 'canonical_structure',
     'identity_status', 'identity_locator', 'origin_status', 'response_availability',
-    'native_value', 'native_qualifier', 'native_unit', 'response_basis', 'direction',
+    'native_value', 'native_qualifier', 'native_unit', 'native_result_text',
+    'native_control_value', 'native_control_qualifier', 'native_control_unit',
+    'native_control_text', 'control_locator', 'response_basis', 'direction',
     'replicate_count', 'reported_variance', 'variance_kind', 'reviewer', 'reviewed_at',
     'duplicate_of',
 )
@@ -90,9 +93,24 @@ def _normalize(row):
     qualifier = row['native_qualifier']
     if value is None:
         return 'missing_or_nonnumeric_response', None, '', ''
-    if qualifier not in REVERSE or row['native_unit'] != '%':
+    if qualifier not in REVERSE:
         return 'unsupported_qualifier_or_response_unit', None, '', ''
     basis, direction = row['response_basis'], row['direction']
+    if basis == 'treated_control_ratio':
+        control = finite(row['native_control_value'])
+        if (row['endpoint'] != 'root_length' or row['native_unit'] not in {'cm', 'mm'}
+                or row['native_unit'] != row['native_control_unit']
+                or row['native_control_qualifier'] != '=' or not row['control_locator'].strip()
+                or value < 0 or control is None or control <= 0):
+            return 'missing_or_incompatible_native_control', None, '', ''
+        tested = Decimal(row['native_value'])
+        reference = Decimal(row['native_control_value'])
+        inhibition = finite(100 * (reference - tested) / reference)
+        if inhibition is None:
+            return 'unsupported_native_ratio', None, '', ''
+        return '', inhibition, REVERSE[qualifier], 'root_length_ratio_of_reported_means'
+    if row['native_unit'] != '%':
+        return 'unsupported_qualifier_or_response_unit', None, '', ''
     if basis == 'percent_control' and value >= 0:
         expected = 'decrease' if value < 100 else 'increase' if value > 100 else 'unchanged'
         if direction == expected:

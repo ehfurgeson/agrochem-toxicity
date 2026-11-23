@@ -22,7 +22,13 @@ The review file has two arrays, `sources` and `candidates`.
   endpoint. Two accepted claims on a slot require explicit resolution.
 
 The run verifies snapshot hashes and computes normalized percent inhibition
-only from a supported recorded percentage scale. It keeps the native value,
+from supported percentage scales or documented root-length means. For
+`treated_control_ratio`, use the source's exact positive control mean in the
+same length unit, an exact control qualifier and `control_locator`. Both native
+means and original source text can be kept alongside the derived percentage.
+The transform is 100 times the difference divided by the control mean. It
+preserves stimulation and does not propagate replicate-level uncertainty.
+For every supported scale, the release keeps the native value,
 preserves censoring direction through a decreasing transform, and leaves
 missing, unsupported or contradictory results in the audit. Exact identity
 requires review evidence and agreement with the structure-derived InChIKey,

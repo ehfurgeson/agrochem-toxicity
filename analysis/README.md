@@ -97,6 +97,7 @@ Run the focused checks with
 
 `plant_evidence_release.py` verifies local source snapshots and publishes a
 versioned observation table with a row-level audit and disposition ledger.
+Reported root lengths can use an explicitly located, same-unit control mean.
 See the [plant evidence contract](docs/plant-evidence-contract.md) for the
 review JSON requirements and pilot decision. Run the focused checks with
 `uv run --directory analysis --locked python -X utf8 -m pytest tests/test_plant_evidence_release.py -q`.

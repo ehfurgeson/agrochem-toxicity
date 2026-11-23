@@ -108,3 +108,31 @@ def test_invalid_provenance_fails_before_writing_products(tmp_path, reviewed, pr
     with pytest.raises(ValueError, match = match):
         run(review, tmp_path, output)
     assert not output.exists()
+
+
+def test_native_root_lengths_require_explicit_comparable_control_means(tmp_path, reviewed):
+    review, draft = reviewed
+    base = next(row for row in draft['candidates'] if row['raw_record_id'] == 'high')
+    base.update(response_basis = 'treated_control_ratio', native_unit = 'cm',
+                native_control_value = '2.0', native_control_unit = 'cm',
+                native_control_qualifier = '=', control_locator = 'Table 2; control row')
+    specimens = {
+        'stimulated': {'native_value': '2.4'},
+        'bounded': {'native_value': '1.6', 'native_qualifier': '>='},
+        'no-control-locator': {'native_value': '1.4', 'control_locator': ''},
+        'zero-control': {'native_value': '1.4', 'native_control_value': '0'},
+        'mismatched-unit': {'native_value': '1.4', 'native_control_unit': 'mm'},
+    }
+    draft['candidates'] = [{**base, 'raw_record_id': name, 'result_slot': name,
+                            'source_locator': f'Table 2; {name}', **fields}
+                           for name, fields in specimens.items()]
+    review.write_text(json.dumps(draft), encoding = 'utf-8')
+    output = tmp_path / 'root-length-release'
+    result = run(review, tmp_path, output)
+    assert result['dispositions'] == {'accepted': 2, 'quarantined': 3}
+    rows = {r['raw_record_id']: r for r in pl.read_parquet(output / 'plant_measurements.parquet').to_dicts()}
+    assert rows['stimulated']['normalized_inhibition_percent'] == pytest.approx(-20)
+    assert rows['stimulated']['native_control_value'] == '2.0'
+    assert rows['bounded']['normalized_inhibition_percent'] == pytest.approx(20)
+    assert rows['bounded']['normalized_qualifier'] == '<='
+    assert rows['bounded']['derived_band'] == 'low'

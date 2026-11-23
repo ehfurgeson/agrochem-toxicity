@@ -322,6 +322,11 @@ contribute zero independent observations. Unlinked eligible duplicates
 fail publication pending review. The existing adopted plant releases and
 their historical inclusion policies remain available for reference.
 
+Native root-length means can be normalized against an explicitly cited
+positive control mean in the same unit. This ratio preserves the native
+means and uses the reversed bound when the treatment response is censored.
+Unmatched, zero or inexact controls keep the record in quarantine.
+
 ## Protected plant split membership
 
 Order rows by observation ID before grouped partitioning. Freeze separate
