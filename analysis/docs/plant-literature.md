@@ -4,6 +4,10 @@ The [23 November allelopathy follow-up](plant-allelopathy-review-2026-11-23.md)
 compares named compounds across measured root-growth assays and reports
 source holds for figures, fitted endpoints, and conflicting dose headers.
 
+The [radish and garden cress pilot review](plant-pilot-literature-2026-11-23.md)
+records the expanded evidence release and evaluates protected split support
+for the two target species.
+
 Run the acquisition command from the repository root. A run selects from
 bounded PubMed E-utilities and Europe PMC searches. Each profile can set
 provider-specific search syntax. The run uses ESearch, batched ESummary and
