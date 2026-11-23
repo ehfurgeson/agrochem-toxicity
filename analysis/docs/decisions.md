@@ -339,6 +339,17 @@ other tested forms on hold and leave occurrence unknown, including for
 mapped compounds. Closely related assay conditions do not establish
 independent validation across laboratories.
 
+## Literature discovery and open text
+
+Use bounded provider-specific searches followed by transitive DOI, PMID
+and PMCID reconciliation. Conflicting identifiers enter review. Similar
+titles across different identifiers flag possible shared study lineage.
+The archive version, license and checksum govern full text eligibility.
+Approved data links are limited to version-matched PMC archive assets.
+Preserve JATS table cells, methods, supplementary file locators, and
+reported blanks. Search relevance, native values, and visual figures
+remain unverified evidence until source review.
+
 ## Protected plant split membership
 
 Order rows by observation ID before grouped partitioning. Freeze separate

@@ -111,6 +111,15 @@ in both treatment tables, including control references. See the
 Run the focused checks with
 `uv run --directory analysis --locked python -X utf8 -m pytest tests/test_plant_primary_tables.py -q`.
 
+## Scientific literature acquisition
+
+`plant_literature.py` discovers publications with PubMed and Europe PMC,
+reconciles identifiers, and retrieves versioned open-access full text.
+It preserves native tables and methods in a separate review bundle.
+See the [literature workflow](docs/plant-literature.md) for cache replay,
+source licensing and evidence outputs. Run the focused checks with
+`uv run --directory analysis --locked python -X utf8 -m pytest tests/test_plant_literature.py -q`.
+
 ## Protected plant evaluation splits
 
 `plant_splits.py RELEASE OUTPUT --species SPECIES --endpoint ENDPOINT`

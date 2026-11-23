@@ -1,0 +1,17 @@
+﻿[
+  {
+    "id": "known_complete_reference",
+    "pubmed": "20877249[pmid]",
+    "europe_pmc": "EXT_ID:20877249 AND SRC:MED"
+  },
+  {
+    "id": "radish_cress_root_growth",
+    "pubmed": "(\"Raphanus sativus\"[tiab] OR \"Lepidium sativum\"[tiab] OR radish[tiab] OR \"garden cress\"[tiab]) AND (radicle[tiab] OR \"root length\"[tiab] OR \"root growth\"[tiab]) AND (phytotoxic*[tiab] OR allelopath*[tiab] OR antigerminative[tiab])",
+    "europe_pmc": "(TITLE_ABS:\"Raphanus sativus\" OR TITLE_ABS:\"Lepidium sativum\" OR TITLE_ABS:radish OR TITLE_ABS:\"garden cress\") AND (TITLE_ABS:radicle OR TITLE_ABS:\"root length\" OR TITLE_ABS:\"root growth\") AND (TITLE_ABS:phytotoxic* OR TITLE_ABS:allelopath* OR TITLE_ABS:antigerminative) AND OPEN_ACCESS:Y"
+  },
+  {
+    "id": "matched_control_dose_series",
+    "pubmed": "(\"radicle elongation\"[tiab] OR \"root elongation\"[tiab] OR \"seed germination\"[tiab]) AND (allelopathy[tiab] OR phytotoxicity[tiab]) AND (monoterpene*[tiab] OR phenolic*[tiab] OR flavonoid*[tiab])",
+    "europe_pmc": "(TITLE_ABS:\"radicle elongation\" OR TITLE_ABS:\"root elongation\" OR TITLE_ABS:\"seed germination\") AND (TITLE_ABS:allelopathy OR TITLE_ABS:phytotoxicity) AND (TITLE_ABS:monoterpene* OR TITLE_ABS:phenolic* OR TITLE_ABS:flavonoid*) AND OPEN_ACCESS:Y"
+  }
+]
