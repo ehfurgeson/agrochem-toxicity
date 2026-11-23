@@ -334,3 +334,20 @@ selection uses group sizes and ignores response values. Record class and
 exact-response support after assignment. Fewer groups than requested
 folds makes that protocol infeasible. An assigned split can still lack
 support for a specific metric or scientific claim.
+
+## Quantitative plant benchmark
+
+Use finite exact response percentages within one species, endpoint, tissue,
+control, vehicle, dose axis and time. Keep bounds in the upstream release.
+Report incompatible contexts and insufficient group support without scores.
+In grouped development folds, compare descriptor ridge, fingerprint ridge
+and descriptor ExtraTrees with train-fitted ridge scaling. Select one
+chemistry profile on development MAE. Compare its frozen outer predictions
+with median and dose-only ridge on identical cases.
+
+The manifest includes independent holdout group counts, MAE in percentage
+points and paired group resampling intervals conditional on the fitted
+predictions. Predictions carry nearest development fingerprint similarity
+and dose-range flags. An unfavorable or inconclusive comparison remains an
+exploratory result. Even a conditional gain on both baselines requires
+further review before relying on the score for any candidate decision.

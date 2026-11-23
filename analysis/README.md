@@ -109,6 +109,14 @@ memberships in `split_manifest.csv`. The manifest records support,
 cross-axis overlap and infeasible protocols. Run the focused checks with
 `uv run --directory analysis --locked python -X utf8 -m pytest tests/test_plant_splits.py -q`.
 
+## Frozen quantitative plant benchmarks
+
+`plant_benchmark.py RELEASE SPLITS OUTPUT --protocol PROTOCOL` compares
+median, dose-only ridge and a chemistry model chosen on grouped development
+folds. It reports paired outer-test MAE, group intervals and applicability
+diagnostics for one compatible exposure context. Run the focused checks with
+`uv run --directory analysis --locked python -X utf8 -m pytest tests/test_plant_benchmark.py -q`.
+
 ## Detailed guide links
 
 Former section anchors are retained below for existing bookmarks.
