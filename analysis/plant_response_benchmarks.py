@@ -30,6 +30,7 @@ DOSE_AXES = {
 CONTEXT = ('plant_species', 'cultivar', 'endpoint', 'medium', 'tissue')
 VEHICLE_TERMS = ('water', 'acetone', 'methanol', 'ethanol', 'tween-80')
 ALPHA = 10.0
+SPECIES_POLICY = Path(__file__).with_name('resources') / 'plant_species_holdout_v1.json'
 
 
 def panel(rows, policy, medium, family, dose_axis='molar'):
@@ -54,20 +55,27 @@ def task(row):
     return row['plant_species'], row['endpoint']
 
 
-def membership(rows, folds):
+def membership(rows, folds, species_policy):
     rows = sorted(rows, key=lambda row: row['observation_id'])
     protected = freeze_splits(rows, folds=folds)
     names = {r['observation_id']: task(r) for r in rows}
     assignments = [{**m, 'plant_species': species, 'endpoint': endpoint, 'role': 'heldout_diagnostic'}
                    for m in protected['assignments'] if m['protocol'] in PROTOCOLS
                    for species, endpoint in [names[m['observation_id']]]]
-    species = sorted({row['plant_species'] for row in rows})
+    aliases = {}
+    for rule in species_policy['rules']:
+        for name in rule['names']:
+            if name in aliases:
+                raise ValueError(f'Duplicate species holdout alias: {name}')
+            aliases[name] = rule['holdout_taxon']
+    holdout_taxa = {r['plant_species']: aliases.get(r['plant_species'], r['plant_species']) for r in rows}
+    species = sorted(set(holdout_taxa.values()))
     statuses = {p: protected['status'][p] for p in PROTOCOLS[:-1]}
     statuses['leave_species_out'] = 'assigned' if len(species) >= 2 else 'INFEASIBLE_SPLIT'
     if statuses['leave_species_out'] == 'assigned':
         fold_by_species = {name: i for i, name in enumerate(species)}
         for row in rows:
-            name = row['plant_species']
+            name = holdout_taxa[row['plant_species']]
             assignments.append({
                 **{k: row[k] for k in ('observation_id', 'full_key', 'connectivity', 'scaffold',
                                        'source_lineage_id', 'plant_species', 'endpoint')},
@@ -189,16 +197,17 @@ def metrics(predictions):
 def run(releases, output, *, medium, family, dose_axis='molar', folds=5):
     rows, inputs = reviewed_rows(releases)
     policy = json.loads(POLICY.read_text(encoding='utf-8'))
+    species_policy = json.loads(SPECIES_POLICY.read_text(encoding='utf-8'))
     if family not in policy['quantitative_families']:
         raise ValueError('Select a reviewed quantitative endpoint family')
-    for path in (POLICY, *[Path(__file__).with_name(n) for n in
+    for path in (POLICY, SPECIES_POLICY, *[Path(__file__).with_name(n) for n in
                          ('plant_response_benchmarks.py', 'plant_task_inventory.py', 'plant_splits.py',
                           'plant_assay_regression.py', 'evidence_models.py', 'evidence_release.py', 'uv.lock')]):
         inputs[str(path.resolve())] = sha256(path)
     rows = panel(rows, policy, medium, family, dose_axis)
     if not rows:
         raise ValueError('No comparable exact responses in the requested medium and endpoint family')
-    assignments, statuses, counts = membership(rows, folds)
+    assignments, statuses, counts = membership(rows, folds, species_policy)
     predictions = evaluate(rows, assignments)
     scores, deltas = metrics(predictions)
     if any(sha256(path) != digest for path, digest in inputs.items()):
@@ -219,7 +228,7 @@ def run(releases, output, *, medium, family, dose_axis='molar', folds=5):
         products[name] = sha256(path)
     config = {'medium': medium, 'family': family, 'dose_axis': dose_axis,
               'normalized_dose_unit': DOSE_AXES[dose_axis][0], 'fixed_ridge_alpha': ALPHA,
-              'folds': folds, 'models': MODELS}
+              'folds': folds, 'species_holdout_policy': species_policy['version'], 'models': MODELS}
     config_path = output / 'run_config.json'
     config_path.write_text(json.dumps(config, indent=2) + '\n', encoding='utf8')
     products[config_path.name] = sha256(config_path)

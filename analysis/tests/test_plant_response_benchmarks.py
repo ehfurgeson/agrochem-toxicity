@@ -1,7 +1,7 @@
 import json
 
 from evidence_release import structure
-from plant_response_benchmarks import evaluate, membership, metrics, panel
+from plant_response_benchmarks import SPECIES_POLICY, evaluate, membership, metrics, panel
 from plant_task_inventory import POLICY
 
 
@@ -23,8 +23,9 @@ def test_cross_task_comparison_preserves_protected_axes_and_unsupported_speciali
     rows = panel(rows, policy, 'filter paper', 'growth')
     assert {(r['axis_dose'], r['hours']) for r in rows} == {(10, 120), (100, 120)}
     assert panel(rows, policy, 'filter paper', 'growth', 'mass_per_volume') == []
-    assignments, statuses, counts = membership(rows, 2)
-    assert membership(list(reversed(rows)), 2) == (assignments, statuses, counts)
+    species_policy = json.loads(SPECIES_POLICY.read_text())
+    assignments, statuses, counts = membership(rows, 2, species_policy)
+    assert membership(list(reversed(rows)), 2, species_policy) == (assignments, statuses, counts)
     assert set(statuses.values()) == {'assigned'}
     for protocol, axes in {'joint': ('source_lineage_id', 'chemical_group'),
                            'leave_species_out': ('plant_species',)}.items():
@@ -41,3 +42,9 @@ def test_cross_task_comparison_preserves_protected_axes_and_unsupported_speciali
     _, deltas = metrics(predictions)
     assert all(r['inference'] == 'specialist_unsupported' for r in deltas
                if r['protocol'] == 'leave_species_out')
+    alias = dict(rows[0], observation_id='cultivated-alias',
+                 plant_species='Raphanus raphanistrum subsp. sativus')
+    reassigned, _, _ = membership([*rows, alias], 2, species_policy)
+    held_radishes = [r for r in reassigned if r['protocol'] == 'leave_species_out'
+                     and r['plant_species'].startswith('Raphanus')]
+    assert len({r['fold'] for r in held_radishes}) == 1

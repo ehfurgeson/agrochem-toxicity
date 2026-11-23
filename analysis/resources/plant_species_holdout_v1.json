@@ -1,0 +1,15 @@
+{
+  "version": "plant-species-holdout-v1",
+  "rules": [
+    {
+      "holdout_taxon": "Raphanus raphanistrum",
+      "names": ["Raphanus sativus", "Raphanus raphanistrum", "Raphanus raphanistrum subsp. sativus"],
+      "source": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A77159305-1"
+    },
+    {
+      "holdout_taxon": "Oryza sativa",
+      "names": ["Oryza sativa", "Oryza sativa f. spontanea"],
+      "source": "https://doi.org/10.1093/aob/mcl210"
+    }
+  ]
+}
