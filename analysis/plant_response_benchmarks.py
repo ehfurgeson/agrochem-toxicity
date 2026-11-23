@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -21,25 +22,31 @@ from plant_task_inventory import POLICY, duration_hours, quantitative, reviewed_
 
 MODELS = ('median', 'dose_only', 'context_only', 'pooled_chemistry', 'specialist', 'shared_context')
 PROTOCOLS = ('scaffold_connectivity', 'study_lineage', 'joint', 'leave_species_out')
-MOLAR = {'M': 1_000_000, 'mM': 1000, 'uM': 1, 'nM': 0.001}
-CONTEXT = ('plant_species', 'endpoint', 'medium', 'tissue', 'vehicle', 'control_basis')
+DOSE_AXES = {
+    'molar': ('uM', {'M': 1_000_000, 'mM': 1000, 'uM': 1, 'nM': 0.001}),
+    'mass_per_volume': ('mg/L', {'g/L': 1000, 'mg/L': 1, 'ug/L': 0.001,
+                                 'ug/mL': 1, 'mg/mL': 1000}),
+}
+CONTEXT = ('plant_species', 'cultivar', 'endpoint', 'medium', 'tissue')
+VEHICLE_TERMS = ('water', 'acetone', 'methanol', 'ethanol', 'tween-80')
 ALPHA = 10.0
 
 
-def panel(rows, policy, medium, family):
+def panel(rows, policy, medium, family, dose_axis='molar'):
+    _, factors = DOSE_AXES[dose_axis]
     selected = []
     for row in rows:
         if (row['disposition'] != 'accepted' or row['evidence_class'] not in {
             'measured', 'derived_from_measured',
         } or policy['endpoints'].get(row['endpoint']) != family or not quantitative(row)):
             continue
-        factor = MOLAR.get(row.get('dose_unit'))
-        if row.get('medium') != medium or row.get('dose_basis') != 'molar' or factor is None:
+        factor = factors.get(row.get('dose_unit'))
+        if row.get('medium') != medium or row.get('dose_basis') != dose_axis or factor is None:
             continue
         dose, hours = float(row['dose']) * factor, duration_hours(row)
         if hours is None or not (math.isfinite(hours) and hours > 0 and math.isfinite(dose) and dose > 0):
             continue
-        selected.append({**row, 'dose_um': dose, 'hours': hours})
+        selected.append({**row, 'axis_dose': dose, 'hours': hours})
     return sorted(selected, key=lambda row: row['observation_id'])
 
 
@@ -48,6 +55,7 @@ def task(row):
 
 
 def membership(rows, folds):
+    rows = sorted(rows, key=lambda row: row['observation_id'])
     protected = freeze_splits(rows, folds=folds)
     names = {r['observation_id']: task(r) for r in rows}
     assignments = [{**m, 'plant_species': species, 'endpoint': endpoint, 'role': 'heldout_diagnostic'}
@@ -70,9 +78,13 @@ def membership(rows, folds):
 
 
 def features(row, descriptors):
-    dose = {'log_dose_um': math.log10(row['dose_um'])}
+    dose = {'log_dose': math.log10(row['axis_dose'])}
     chemistry = descriptors[row['canonical_structure']]
     context = {k: row.get(k) or '<unknown>' for k in CONTEXT}
+    vehicle = (row.get('vehicle') or '').lower().replace('tween80', 'tween-80')
+    context['vehicle_components'] = '+'.join(
+        term for term in VEHICLE_TERMS if re.search(rf'\b{term}\b', vehicle)
+    ) or '<unknown>'
     context = {**dose, **context, 'log_hours': math.log10(row['hours'])}
     return {
         'dose_only': dose,
@@ -174,7 +186,7 @@ def metrics(predictions):
     return scores, deltas
 
 
-def run(releases, output, *, medium, family, folds=5):
+def run(releases, output, *, medium, family, dose_axis='molar', folds=5):
     rows, inputs = reviewed_rows(releases)
     policy = json.loads(POLICY.read_text(encoding='utf-8'))
     if family not in policy['quantitative_families']:
@@ -183,7 +195,7 @@ def run(releases, output, *, medium, family, folds=5):
                          ('plant_response_benchmarks.py', 'plant_task_inventory.py', 'plant_splits.py',
                           'plant_assay_regression.py', 'evidence_models.py', 'evidence_release.py', 'uv.lock')]):
         inputs[str(path.resolve())] = sha256(path)
-    rows = panel(rows, policy, medium, family)
+    rows = panel(rows, policy, medium, family, dose_axis)
     if not rows:
         raise ValueError('No comparable exact responses in the requested medium and endpoint family')
     assignments, statuses, counts = membership(rows, folds)
@@ -205,10 +217,15 @@ def run(releases, output, *, medium, family, folds=5):
         else:
             frame.write_csv(path)
         products[name] = sha256(path)
+    config = {'medium': medium, 'family': family, 'dose_axis': dose_axis,
+              'normalized_dose_unit': DOSE_AXES[dose_axis][0], 'fixed_ridge_alpha': ALPHA,
+              'folds': folds, 'models': MODELS}
+    config_path = output / 'run_config.json'
+    config_path.write_text(json.dumps(config, indent=2) + '\n', encoding='utf8')
+    products[config_path.name] = sha256(config_path)
     manifest = {
         'status': 'exploratory_only', 'promotion': 'insufficient_validation',
-        'medium': medium, 'family': family, 'dose_axis': 'molar', 'fixed_ridge_alpha': ALPHA,
-        'folds': folds, 'panel_rows': len(rows), 'protocol_status': statuses, 'group_counts': counts,
+        **config, 'panel_rows': len(rows), 'protocol_status': statuses, 'group_counts': counts,
         'predictions': len(predictions),
         'limits': 'Fixed all-fold diagnostics; no untouched test, uncertainty calibration, or promotion.',
         'inputs': inputs, 'products': products,
@@ -223,5 +240,7 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--medium', required=True)
     parser.add_argument('--family', required=True)
+    parser.add_argument('--dose-axis', choices=DOSE_AXES, default='molar')
     args = parser.parse_args()
-    print(json.dumps(run(args.release, args.output, medium=args.medium, family=args.family), indent=2))
+    print(json.dumps(run(args.release, args.output, medium=args.medium, family=args.family,
+                         dose_axis=args.dose_axis), indent=2))

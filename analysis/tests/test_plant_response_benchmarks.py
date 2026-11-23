@@ -21,9 +21,10 @@ def test_cross_task_comparison_preserves_protected_axes_and_unsupported_speciali
                 })
     policy = json.loads(POLICY.read_text())
     rows = panel(rows, policy, 'filter paper', 'growth')
-    assert {(r['dose_um'], r['hours']) for r in rows} == {(10, 120), (100, 120)}
-    assignments, statuses, _ = membership(rows, 2)
-    assert membership(list(reversed(rows)), 2)[1:] == (statuses, membership(rows, 2)[2])
+    assert {(r['axis_dose'], r['hours']) for r in rows} == {(10, 120), (100, 120)}
+    assert panel(rows, policy, 'filter paper', 'growth', 'mass_per_volume') == []
+    assignments, statuses, counts = membership(rows, 2)
+    assert membership(list(reversed(rows)), 2) == (assignments, statuses, counts)
     assert set(statuses.values()) == {'assigned'}
     for protocol, axes in {'joint': ('source_lineage_id', 'chemical_group'),
                            'leave_species_out': ('plant_species',)}.items():
