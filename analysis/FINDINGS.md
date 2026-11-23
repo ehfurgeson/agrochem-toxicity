@@ -1,5 +1,15 @@
 # Seven-endpoint analysis checkpoint
 
+## Literature recovery, 23 November 2026
+
+Two search passes screened 66 distinct publications and retrieved 23
+open full texts. The biochar supplements yielded a separate reviewed
+release with 212 dish-level root-length observations on four additional
+exact structures. The admission rule required complete measured
+radicles and matched water controls within the same experiment, batch,
+species and chemical series. The release records 1,621 held dishes.
+See the [literature review](docs/plant-literature.md).
+
 ## Reviewed radicle-length evidence, 22 November 2026
 
 The primary monoterpene table review reconciled 448 source cells and admitted

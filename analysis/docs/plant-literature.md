@@ -80,3 +80,55 @@ cache root. The resulting decision file is the input to the review bridge.
 ```text
 uv run --project analysis --locked python -X utf8 analysis/plant_literature_biochar.py ACQUISITION IDENTITY_JSON IDENTITY_METADATA DECISIONS --reviewed-at YYYY-MM-DD
 ```
+
+## Verified acquisition and review, 23 November 2026
+
+The general profiles retrieved 74 provider records and screened 61
+unique publications. The 18-paper full-text budget yielded 18 verified
+open texts. A follow-up prioritized sources with complete numeric
+experimental series. It retrieved six texts, five outside the general
+run. Across both runs, **66 distinct publications were screened and
+23 full texts were retrieved**. The final replay used the verified
+local cache without network calls. The credentialed E-utilities check
+returned the expected PubMed record. The ignored bundles are in
+`experiments/plant-literature-2026-11-22/`, with `discovery-v3` and
+`targeted-v3` discovery manifests. Of the remaining 43 publications,
+31 exceeded the full-text budget and 12 lacked a reconciled PMCID.
+
+The follow-up recovered three checksum-matched text supplements from
+the biochar study. They include a codebook and two complete dish-level
+tables. The reviewed bundle `biochar-evidence-v2` accounts for **2,049
+records**, with 212 admitted, 216 control references excluded, and
+1,621 quarantined. The admitted cohort has four full InChIKeys absent
+from the imported plant-v5 and monoterpene cohorts. The descriptive
+counts are 147 low, 44 intermediate, and 21 high. Seventy-two of the
+low responses show stimulation. These are dish-level measurements
+from one publication, with common controls in each admitted group.
+[Primary biochar study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11111554/)
+
+The review uses three positive, exactly measured water-control dish
+means from the same batch, species and chemical series. A treated dish
+needs three measured radicles consistent with the reported dish mean.
+Zero-germination dishes retain the recorded zero but cannot establish
+measured root length. The source's radish species is recorded as
+*Raphanus raphanistrum* after correcting the genus spelling. The
+first experiment reports three days for radish and seven for the other
+species. The second experiment remains on hold for duration and seed
+denominator review. Chemistry is restricted to the audited commercial
+standard records. An additional check against archived Supplementary
+Table S1 confirmed the reported concentrations for all 212 admitted
+dishes. [Taxonomic reference](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:217826-2)
+
+The follow-up preserved 27 signed Rehmannia responses in quarantine.
+Table 5 repeats a single dose header for all three columns, while the
+methods give three distinct doses. No column assignment was inferred.
+The targeted batch also preserved figure-only or endpoint-incompatible
+evidence and the existing flavonoid reference. The known monoterpene
+replay reproduced 64 eligible observations as a reference check.
+The literature outputs and reviewed releases remain separate from
+the frozen training cohorts. [Primary Rehmannia study](https://pmc.ncbi.nlm.nih.gov/articles/PMC3250401/)
+
+The full locked suites passed 1,078 pipeline tests and 436 analysis tests.
+The focused acquisition and review checks passed 22 tests. Both Ruff
+checks passed. The final discovery manifests reproduced from cache, and
+the reviewed release verified against its source and product checksums.

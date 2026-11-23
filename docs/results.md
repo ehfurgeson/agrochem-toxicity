@@ -1,5 +1,12 @@
 # Frozen result and export inventory
 
+The local `experiments/plant-literature-2026-11-22/` directory contains
+verified literature search and extraction manifests and the separate
+`biochar-evidence-v2` release. Its 212 reviewed root-length observations
+come from one publication and four audited structures. The source
+review records controls, provenance and quarantined results. See the
+[literature review](../analysis/docs/plant-literature.md).
+
 The local `experiments/plant-evidence-monoterpenes-v2/` bundle is a
 separate, reviewed measurement release dated 22 November 2026. Its
 manifest pins the primary source, identity snapshot, and observation
