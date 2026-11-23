@@ -321,3 +321,16 @@ quarantine ledger. Explicitly linked mirrors add audit lineage and
 contribute zero independent observations. Unlinked eligible duplicates
 fail publication pending review. The existing adopted plant releases and
 their historical inclusion policies remain available for reference.
+
+## Protected plant split membership
+
+Order rows by observation ID before grouped partitioning. Freeze separate
+exact-structure, scaffold/connectivity, primary study-lineage and joint
+protocols. Joint groups are connected components linking chemistry and
+studies, so a bridge through repeated chemistry stays inside one fold.
+Fold zero is the predeclared outer test. Fit or tune on development groups
+only and establish any inner folds from development data alone. Membership
+selection uses group sizes and ignores response values. Record class and
+exact-response support after assignment. Fewer groups than requested
+folds makes that protocol infeasible. An assigned split can still lack
+support for a specific metric or scientific claim.

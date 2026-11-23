@@ -101,6 +101,14 @@ See the [plant evidence contract](docs/plant-evidence-contract.md) for the
 review JSON requirements and pilot decision. Run the focused checks with
 `uv run --directory analysis --locked python -X utf8 -m pytest tests/test_plant_evidence_release.py -q`.
 
+## Protected plant evaluation splits
+
+`plant_splits.py RELEASE OUTPUT --species SPECIES --endpoint ENDPOINT`
+verifies the reviewed evidence release and freezes deterministic fold
+memberships in `split_manifest.csv`. The manifest records support,
+cross-axis overlap and infeasible protocols. Run the focused checks with
+`uv run --directory analysis --locked python -X utf8 -m pytest tests/test_plant_splits.py -q`.
+
 ## Detailed guide links
 
 Former section anchors are retained below for existing bookmarks.
