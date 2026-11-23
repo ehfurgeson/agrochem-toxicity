@@ -4,7 +4,8 @@
 
 The expansion branch starts at `4e979d8` in the private checkout
 `ehfurgeson/agrochem-toxicity`. That commit is 18 commits ahead of the
-locally recorded `origin/main` at `dcbfc6f`. The public comparator
+private remote's `main` at `dcbfc6f`, verified by a read-only remote
+lookup. The public comparator
 referenced in the plan is a separate checkout. The local
 [checkout comparison](../../docs/PRIVATE_REPO_DELTA.md) explains the
 absent joint-catalog scripts and the available screening helpers.
@@ -52,3 +53,138 @@ licence and provenance recorded by each acquisition. PubMed and
 Europe PMC provide discovery; permitted primary PDFs and JATS provide
 reviewable evidence. Catalog and legacy evidence remain available for
 exact-identity joins and historical comparison.
+
+## Acquisition and review results
+
+The new bounded PubMed run screened 17 publications and recovered five
+versioned open full texts with four candidate numeric tables. The
+offline replay used zero network requests and reproduced the extracted
+evidence byte for byte. Cache status changed in the publication ledger.
+The eugenol paper was independently recovered from the PMC Open Access
+archive with its checksum-verified CC BY supplement. Tables S4 and S5
+cover the complete published paper-plate concentration series for five
+plant panels and three endpoints. The crop and weedy rice panels
+retain separate assay contexts under one species for holdouts.
+[Eugenol study and supplement](https://www.mdpi.com/2223-7747/11/23/3384#supplementary)
+
+The published evidence release accounts for 69 cells, including
+15 control references, 10 held root or shoot zeros and 44 admitted
+measurements. The held zeros were from failed or nearly failed
+germination cohorts. Germination itself retains the measured zeros.
+The admitted evidence adds one exact structure absent from plant-v5
+and the two previously reviewed releases. It includes four crop and
+weed species, 18 germination fractions and 13 means each for root
+and shoot length. Twenty-two admitted observations are low response.
+The release records the original values and source spread. For
+shoot and germination, the companion cell transcription records
+native units and the publisher consumes a reviewed percent-of-control
+scalar. The paper reports dilution-specific ethanol/Tween-80 controls
+in Methods and publishes one comparator per species and endpoint.
+The individual dilution-control means remain unavailable.
+
+Across all three reviewed releases, 419 admitted observations describe
+17 species–endpoint tasks and 23 source-specific assay contexts.
+All tasks are exploratory under the inventory's joint-holdout gate.
+Other acquisition leads illustrate the remaining gap. The rice
+metabolite study provides comparable weed and crop assay designs but
+restricts access to the underlying observations. The lettuce
+eugenol-derived coumarins remain a source identity and matrix review
+lead. Their synthetic provenance does not support natural occurrence.
+[Rice metabolite data availability](https://pmc.ncbi.nlm.nih.gov/articles/PMC13205853/)
+[Lettuce coumarin study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7238165/)
+
+## Protected quantitative model comparison
+
+The model comparison uses fixed ridge profiles and a median baseline.
+The chemistry-only model sees descriptors but no assay context.
+Specialists see chemistry, dose and duration within species and
+endpoint. Shared models also see the species, cultivar, tissue,
+endpoint and controlled vehicle categories. Encoders and scalers fit
+inside each training fold. The benchmark excludes publication IDs,
+source locators and observed-control values from predictor features.
+It keeps molar and mass-per-volume dose axes separate.
+
+The molar growth benchmark used 375 root-length observations, 29
+exact structures, five studies and five reported plant names. The
+species holdout has four taxonomic groups. It holds cultivated and
+wild radish out together at species rank while retaining their
+separate assay tasks. [Kew cultivated radish treatment](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A77159305-1)
+
+Scaffold, study, and leave-species diagnostics provided 1,125 out-of-fold
+observations across the three protocols. Study holdouts can share
+chemistry. Leave-species holdouts can share chemistry and studies.
+The combined study-and-scaffold split had only three components, so
+the five-fold joint run was infeasible.
+
+| Held-out study task | Median MAE | Dose-only MAE | Pooled chemistry MAE | Specialist MAE | Shared MAE |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cultivated radish root length | 21.69 | 21.89 | 26.67 | 42.25 | 21.90 |
+| Garden cress root length | 24.14 | 22.60 | 31.32 | 44.16 | 28.29 |
+
+All errors are in percentage points. Shared models improved on
+specialists in these study diagnostics but failed to beat the best
+trivial baseline. Each anchor task has only three contributing
+study lineages, so the matched study differences lack a cluster
+interval. Scaffold holdouts have conditional intervals over fixed
+predictions and do not quantify retraining uncertainty. The
+leave-species-out shared errors were 23.50 points in radish and
+23.30 in cress, above the best simple baselines of 21.99 and 22.71.
+
+The separate mass-per-volume runs evaluated 26 eugenol growth
+responses and 18 germination responses by holding out species.
+This source supplies one chemical and one study, so every
+chemical or study holdout is infeasible. For held-out rice, the
+shared model equaled the context-only model across both lengths
+and germination. In the two-endpoint growth comparison it yielded
+30.66 points of root-length MAE and 24.10 points of shoot-length
+MAE. Dose-only was better for root length at 25.52. These are
+one-study species-transfer diagnostics. The result gives no basis
+for a hierarchical fit, new model promotion, or an inactivity
+threshold. Coverage and FOR remain `insufficient_validation`.
+The frozen legacy model and its binary policy retain their scope.
+
+## Weed and crop contrast
+
+Of four reviewed eugenol comparisons, the cultivated versus weedy
+rice panel produced ten matched descriptive contrasts. The
+comparisons with barnyardgrass, swollen fingergrass and false
+daisy preserve 39 endpoint-dose records as unmatched because the
+seeds received different dormancy pretreatments. At 0.16 mg/mL,
+weedy rice root inhibition exceeded cultivated rice by 21.87
+percentage points, while shoot inhibition was 28.73 points lower.
+At 0.32 mg/mL the root contrast reversed to 31.79 points lower
+in weedy rice. Separate matched controls support these point
+differences. Joint replicate uncertainty and an exact-form hazard
+review were unavailable, so the evidence supplies no ranked
+candidate or field efficacy conclusion.
+[Primary comparisons and methods](https://www.mdpi.com/2223-7747/11/23/3384#sec4-plants-11-03384)
+
+## Reproducing the phase
+
+The ignored `experiments/plant-response-2026-11-23-expansion/` directory
+holds the query, verified supplement, checked source-cell
+transcription, review draft, and versioned evidence, inventory,
+benchmark and selectivity bundles. Each manifest binds the local
+inputs and products. The first locked verification passed 1,078
+pipeline tests and 436 analysis tests. Both Ruff checks passed.
+The final focused analysis check passed 26 tests. A separate audit
+verified eight bundle manifests, independently recalculated all
+admitted eugenol responses and checked assigned split disjointness.
+
+Use a fresh output directory for each command. Repeat `--release`
+once per distinct reviewed release.
+
+```text
+uv run --project analysis --locked python analysis/plant_task_inventory.py --release RELEASE --output INVENTORY
+uv run --project analysis --locked python analysis/plant_response_benchmarks.py --release RELEASE --medium "filter paper" --family growth --output BENCHMARK
+uv run --project analysis --locked python analysis/plant_response_benchmarks.py --release EUGENOL_RELEASE --medium "filter paper" --family germination_emergence --dose-axis mass_per_volume --output GERMINATION_BENCHMARK
+uv run --project analysis --locked python analysis/plant_selectivity.py --release EUGENOL_RELEASE --reviews analysis/resources/plant_selectivity_reviews_v1.json --output SELECTIVITY
+```
+
+The acquisition priority is to add studies that contribute new joint
+study–chemistry components, measured low responses and repeatable
+crop/weed protocols. A new paper can still attach to an existing
+component through one shared scaffold. Check its prospective
+split contribution before recovering all doses. Taxonomy-based
+predictor validation, ordinal calibration, quantitative selectivity
+intervals and toxicity-linked dossiers remain open.

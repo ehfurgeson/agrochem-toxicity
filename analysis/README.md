@@ -153,6 +153,8 @@ checks with
 
 ## Detailed guide links
 
+- [Plant response expansion and protected comparisons](docs/plant-response-modeling.md)
+
 Former section anchors are retained below for existing bookmarks.
 
 ## Structural evaluation ordering

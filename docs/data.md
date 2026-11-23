@@ -1,5 +1,8 @@
 # Data, provenance and reproduction
 
+The [plant response expansion](../analysis/docs/plant-response-modeling.md)
+records the local reviewed releases, source supplements and access status.
+
 A clone supplies code, environments, policies, synthetic tests and reference
 exports. It does **not** supply the research input bundle. `notes/`,
 `experiments/`, `analysis/data/`, `analysis/outputs/` and pipeline live-check

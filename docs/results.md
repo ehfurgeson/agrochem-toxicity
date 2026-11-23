@@ -1,5 +1,9 @@
 # Frozen result and export inventory
 
+The [plant response expansion report](../analysis/docs/plant-response-modeling.md)
+records the exploratory multi-species benchmarks and matched weed–crop
+contrasts in their separate versioned bundles.
+
 The local `experiments/plant-literature-2026-11-22/` directory contains
 verified literature search and extraction manifests and the separate
 `biochar-evidence-v2` release. Its 212 reviewed root-length observations
