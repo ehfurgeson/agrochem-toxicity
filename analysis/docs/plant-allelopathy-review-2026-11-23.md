@@ -94,3 +94,7 @@ control cells into `root-length-audit-v1.json`. The audit retains raw
 cell text, source digests, reported percentages and any calculations
 from rounded means. Its status is descriptive. The frozen training
 cohorts and published reviewed releases retain their original scope.
+
+The [context follow-up](plant-allelopathy-context-2026-11-23.md) examines
+root shape, a matched mixture comparison, exposure and soil feedbacks
+using the archived tables and additional primary sources.
