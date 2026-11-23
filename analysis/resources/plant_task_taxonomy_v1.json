@@ -1,0 +1,25 @@
+{
+  "version": "plant-task-taxonomy-v1",
+  "endpoints": {
+    "root_length": "growth",
+    "shoot_length": "growth",
+    "seedling_height": "growth",
+    "fresh_biomass": "growth",
+    "dry_biomass": "growth",
+    "leaf_area": "growth",
+    "germination_count": "germination_emergence",
+    "germination_fraction": "germination_emergence",
+    "emergence_fraction": "germination_emergence",
+    "mortality": "survival_injury",
+    "visible_injury": "survival_injury",
+    "chlorophyll": "physiology",
+    "enzyme_activity": "physiology",
+    "gene_expression": "molecular",
+    "crop_yield": "complex_phenotype"
+  },
+  "quantitative_families": ["growth", "germination_emergence"],
+  "response_bands": {"low_max": 20, "high_min": 40},
+  "protected_folds": 5,
+  "minimum_development_groups": 3,
+  "minimum_outer_groups": 2
+}
