@@ -34,12 +34,18 @@ to an input bundle. All commands run from the repository root.
 | Presentation | Rebuild products in `analysis/data/` or `AGROTOX_ANALYSIS_DATA` | None |
 | Structural screen | Unique `compound_id`, SMILES CSV/Parquet; optional independently reviewed labels/candidates | None; RDKit computes chemical features locally |
 | Assay review export | Frozen `raw/chembl/*.json` snapshot bundle | None |
+| Reviewed plant measurements | Local native and primary snapshots, source registry, and reviewed candidate JSON | None for publication from verified snapshots |
 | Live acquisition | Curated queries; EPA identity decisions; selected ChEMBL assay IDs | PubChem/ChEMBL network; CompTox network plus `COMPTOX_API_KEY` |
 
 The maintained [cached guide](../analysis/docs/cached-analysis.md) defines trait
 flags, null semantics and output contracts. Coverage zero is not absence of hazard;
 missing source assessment is not zero. TEST predictions, model-derived BMD/BMDL,
 measured observations, evidence availability and reviewed activity remain distinct.
+
+The [plant evidence readiness inventory](DATA_READINESS.md) records the
+local `data_imports/` snapshot and remaining upstream gaps. The
+[reviewed plant evidence contract](../analysis/docs/plant-evidence-contract.md)
+defines the curation and publication inputs.
 
 ## Obtain a collaborator bundle
 
