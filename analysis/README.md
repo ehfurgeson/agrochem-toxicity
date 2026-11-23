@@ -120,6 +120,11 @@ See the [literature workflow](docs/plant-literature.md) for cache replay,
 source licensing and evidence outputs. Run the focused checks with
 `uv run --directory analysis --locked python -X utf8 -m pytest tests/test_plant_literature.py -q`.
 
+`plant_literature_review.py` converts explicit source-cell decisions into
+reviewed release inputs. The biochar study adapter demonstrates complete
+dish-level accounting and matched water controls. Run the focused checks
+with `uv run --directory analysis --locked python -X utf8 -m pytest tests/test_plant_literature_review.py tests/test_plant_literature_biochar.py -q`.
+
 ## Protected plant evaluation splits
 
 `plant_splits.py RELEASE OUTPUT --species SPECIES --endpoint ENDPOINT`

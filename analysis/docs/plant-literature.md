@@ -43,6 +43,40 @@ Each output has `searches.jsonl`, `requests.jsonl`, `publications.jsonl`,
 their native text, positions, spans and footnotes. No fitted dose,
 missing value or figure height is used as a measured result. The known
 monoterpene adapter can be exercised with
-`--reference-identities CACHE_RELATIVE_SNAPSHOT --reviewed-at YYYY-MM-DD`
+`--reference-identities REFERENCE_SNAPSHOT_PATH --reviewed-at YYYY-MM-DD`
 using the cached PubChem response under the cache root. Its separate
 `review_draft.json` and preview dispositions reproduce known evidence.
+
+## Source-cell review
+
+Pass a decision JSON file to `plant_literature_review.py`. Its top level
+provides `reviewer`, `reviewed_at` and `observations`. Each decision
+names the `publication_id`, `table`, `response_cell`, a `decision`
+of `accept`, `reject` or `quarantine`, a `reason` and reviewed
+assay metadata under `fields`. Acceptance requires a located methods
+section. A possible shared lineage also needs a documented resolution.
+An optional `control_cell` or `control_cells` specifies source-local
+control observations. The arithmetic mean of multiple exact controls
+retains the list of source cells and their original reported values.
+
+The bridge reads values and qualifiers from the source cells, preserves
+the original text, and runs the existing identity, context and response
+gates. A requested acceptance can still enter quarantine. Ranges, blanks,
+and unquantified response codes stay unresolved. A separate publisher
+can turn the reviewed draft into a versioned evidence bundle.
+
+```text
+uv run --project analysis --locked python -X utf8 analysis/plant_literature_review.py ACQUISITION DECISIONS REVIEW
+uv run --project analysis --locked python -X utf8 analysis/plant_evidence_release.py REVIEW SNAPSHOT_ROOT RELEASE
+```
+
+`plant_literature_biochar.py` prepares all dish-level decisions for the
+2024 biochar assay. It uses the two delimited experiment supplements from
+`plant_literature_followup_v1.json`, a separately saved PubChem property
+response for CIDs 241, 1140, 4133 and 6569, and its checksum metadata
+with `url`, `sha256` and `retrieved_at`. Keep the response under the
+cache root. The resulting decision file is the input to the review bridge.
+
+```text
+uv run --project analysis --locked python -X utf8 analysis/plant_literature_biochar.py ACQUISITION IDENTITY_JSON IDENTITY_METADATA DECISIONS --reviewed-at YYYY-MM-DD
+```

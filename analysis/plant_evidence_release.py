@@ -29,7 +29,7 @@ RECORD_FIELDS = (
     'native_control_value', 'native_control_qualifier', 'native_control_unit',
     'native_control_text', 'control_locator', 'response_basis', 'direction',
     'replicate_count', 'reported_variance', 'variance_kind', 'reviewer', 'reviewed_at',
-    'duplicate_of',
+    'duplicate_of', 'review_decision', 'review_decision_reason',
 )
 REVIEW_FIELDS = (
     'source_study_id', 'source_lineage_id', 'assay_id', 'assay_context_id', 'result_slot',
@@ -125,6 +125,8 @@ def _normalize(row):
 
 
 def _eligible(row, source, primary):
+    if row['review_decision'] in {'reject', 'quarantine'}:
+        return {'reject': 'rejected', 'quarantine': 'quarantined'}[row['review_decision']], 'scientific_review_hold'
     if source['status'] == 'failed':
         return 'quarantined', 'source_unavailable'
     if row['evidence_class'] in {'nonplant', 'predicted', 'inferred'}:
@@ -167,6 +169,9 @@ def curate(candidates, sources, *, high, low):
             raise ValueError(f'Unknown snapshot for {rid}')
         if row['primary_snapshot_id'] and row['primary_snapshot_id'] not in sources:
             raise ValueError(f'Unknown primary snapshot for {rid}')
+        if (row['review_decision'] not in {'', 'accept', 'reject', 'quarantine'}
+                or row['review_decision'] and not row['review_decision_reason'].strip()):
+            raise ValueError(f'Invalid explicit review decision for {rid}')
         records[rid] = row
 
     audit = []
@@ -239,7 +244,8 @@ def run(review, snapshot_root, output):
     studies.write_csv(output / 'plant_studies.csv')
     table.select('raw_record_id', 'observation_id', 'snapshot_id', 'source_locator', 'disposition',
                  'reason', 'duplicate_of', 'identity_status', 'identity_locator',
-                 'reviewer', 'reviewed_at').write_csv(output / 'plant_evidence_decisions.csv')
+                 'reviewer', 'reviewed_at', 'review_decision',
+                 'review_decision_reason').write_csv(output / 'plant_evidence_decisions.csv')
     if any(sha256(path) != digest for path, digest in inputs.items()):
         raise ValueError('An input changed during plant evidence publication')
     git_sha = subprocess.run(['git', '-C', str(analysis_dir), 'rev-parse', 'HEAD'],

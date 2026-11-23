@@ -350,6 +350,17 @@ Preserve JATS table cells, methods, supplementary file locators, and
 reported blanks. Search relevance, native values, and visual figures
 remain unverified evidence until source review.
 
+## Literature source-cell decisions
+
+Explicit acceptance requests pass the same response, tested-form and
+context requirements as other reviewed observations. Native result
+values and qualifiers come from cited source cells. Require an extracted
+methods locator and a resolution of flagged lineage conflicts for
+acceptance. Preserve rejected and quarantined records with the
+scientific reason. A measured dish is a within-study unit. Several
+treatments can share the same explicitly matched control dishes, and
+the release records those control cells for grouping and review.
+
 ## Protected plant split membership
 
 Order rows by observation ID before grouped partitioning. Freeze separate
