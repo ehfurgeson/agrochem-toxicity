@@ -68,12 +68,14 @@ def expand(features, output, client = None):
     prediction_table(predictions).write_parquet(output / 'B_TEST_predictions.parquet')
     write_csv(output / 'B_TEST_predictions.csv', predictions)
     (output / 'reproduction').mkdir()
-    code = [Path(__file__), Path('pipeline/src/agrotox/epa_identity.py'),
+    root = Path(__file__).resolve().parents[1]
+    code = [Path(__file__).resolve().relative_to(root), Path('pipeline/src/agrotox/epa_identity.py'),
             Path('pipeline/src/agrotox/epa_test.py'), Path('pipeline/src/agrotox/sources/comptox.py')]
     for p in code:
-        (output / 'reproduction' / str(p).replace('/', '__')).write_bytes(p.read_bytes())
+        archived = output / 'reproduction' / p.as_posix().replace('/', '__')
+        archived.write_bytes((root / p).read_bytes())
     manifest = {'status': 'stored_external_predictions_not_new_structure_inference',
-                'input': {str(features): sha(features)}, 'code': {str(p): sha(p) for p in code},
+                'input': {str(features): sha(features)}, 'code': {p.as_posix(): sha(root / p) for p in code},
                 'states': dict(Counter(r['state'] for r in ledger)),
                 'attempted': len(rows), 'prediction_rows': len(predictions),
                 'prediction_compounds': len({r['compound_id'] for r in predictions}),
