@@ -327,6 +327,18 @@ positive control mean in the same unit. This ratio preserves the native
 means and uses the reversed bound when the treatment response is censored.
 Unmatched, zero or inexact controls keep the record in quarantine.
 
+## Primary monoterpene table recovery
+
+Recover all doses and both species from the versioned 2010 tables. The
+published water control values are the reported denominator. The methods
+describe a separate acetone-vehicle comparison. Repeated control cells
+are audit references with zero independent weight. Use a limited
+name-to-structure review for eight unambiguously named achiral commercial
+standards, with matching PubChem titles and recomputed full keys. Keep
+other tested forms on hold and leave occurrence unknown, including for
+mapped compounds. Closely related assay conditions do not establish
+independent validation across laboratories.
+
 ## Protected plant split membership
 
 Order rows by observation ID before grouped partitioning. Freeze separate

@@ -20,7 +20,8 @@ RECORD_FIELDS = (
     'raw_record_id', 'snapshot_id', 'source_locator', 'source_study_id', 'source_lineage_id',
     'assay_id', 'assay_context_id', 'result_slot', 'primary_snapshot_id', 'primary_citation',
     'primary_locator',
-    'evidence_class', 'plant_species', 'endpoint', 'tissue', 'control_basis', 'vehicle',
+    'evidence_class', 'plant_species', 'cultivar', 'endpoint', 'tissue', 'medium',
+    'control_basis', 'vehicle',
     'duration', 'duration_unit', 'dose', 'dose_unit', 'dose_basis', 'native_substance',
     'tested_form', 'full_key', 'connectivity', 'scaffold', 'canonical_structure',
     'identity_status', 'identity_locator', 'origin_status', 'response_availability',
@@ -33,8 +34,7 @@ RECORD_FIELDS = (
 REVIEW_FIELDS = (
     'source_study_id', 'source_lineage_id', 'assay_id', 'assay_context_id', 'result_slot',
     'primary_citation', 'primary_locator', 'plant_species', 'endpoint', 'tissue',
-    'control_basis', 'dose_unit', 'dose_basis', 'duration_unit', 'tested_form',
-    'identity_locator', 'canonical_structure', 'scaffold', 'reviewer', 'reviewed_at',
+    'control_basis', 'dose_unit', 'dose_basis', 'duration_unit', 'reviewer', 'reviewed_at',
 )
 SOURCE_FIELDS = (
     'snapshot_id', 'source_database', 'release', 'retrieved_at', 'status',
@@ -64,7 +64,7 @@ def _text_record(row, keys):
     return {key: row.get(key, '') for key in keys}
 
 
-def _source_registry(source_rows, root):
+def verify_sources(source_rows, root):
     sources, hashes = {}, {}
     for raw in source_rows:
         source = _text_record(raw, SOURCE_FIELDS)
@@ -129,6 +129,8 @@ def _eligible(row, source, primary):
         return 'quarantined', 'source_unavailable'
     if row['evidence_class'] in {'nonplant', 'predicted', 'inferred'}:
         return 'rejected', 'outside_measured_plant_scope'
+    if row['response_availability'] == 'control_reference':
+        return 'rejected', 'native_control_reference'
     if row['response_availability'] in {'not_tested', 'not_reported'}:
         return 'quarantined', row['response_availability']
     if primary.get('status') != 'retrieved':
@@ -136,11 +138,13 @@ def _eligible(row, source, primary):
     if (row['evidence_class'] != 'measured' or row['response_availability'] != 'observed'
             or not all(row[field].strip() for field in REVIEW_FIELDS)):
         return 'quarantined', 'incomplete_primary_review_or_context'
-    key = row['full_key']
+    if row['identity_status'] != 'exact_tested_form' or not all(
+        row[field].strip() for field in ('tested_form', 'identity_locator', 'canonical_structure', 'scaffold')
+    ):
+        return 'quarantined', 'unresolved_exact_tested_form'
     identity = structure(row['canonical_structure'])
-    if (row['identity_status'] != 'exact_tested_form'
-            or identity['identity_status'] != 'valid'
-            or (key, row['connectivity'], row['scaffold']) !=
+    if (identity['identity_status'] != 'valid'
+            or (row['full_key'], row['connectivity'], row['scaffold']) !=
             (identity['full_key'], identity['connectivity'], identity['scaffold'])):
         return 'quarantined', 'unresolved_exact_tested_form'
     dose, duration = finite(row['dose']), finite(row['duration'])
@@ -207,7 +211,7 @@ def run(review, snapshot_root, output):
     review, snapshot_root, output = (Path(p).resolve() for p in (review, snapshot_root, output))
     review_bytes, policy_bytes = review.read_bytes(), POLICY.read_bytes()
     draft, policy = json.loads(review_bytes), json.loads(policy_bytes)
-    sources, inputs = _source_registry(draft['sources'], snapshot_root)
+    sources, inputs = verify_sources(draft['sources'], snapshot_root)
     audit = curate(draft['candidates'], sources, **policy['descriptive_bands'])
     analysis_dir = Path(__file__).resolve().parent
     inputs.update({p.as_posix(): sha256(p) for p in [

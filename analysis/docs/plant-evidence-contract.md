@@ -66,6 +66,6 @@ and dose-only baselines is unsupported. Inactivity validation requires an
 independent cohort and a one-sided upper false omission bound below 5%, with
 1% as an aspiration.
 
-This implementation has been exercised with synthetic source material. The
-imported plant-v5 bundle lacks its upstream primary and adjudication inputs,
-so no new plant evidence release or model fit is reported here.
+The imported plant-v5 bundle lacks its upstream adjudication inputs. The
+[primary table review](plant-primary-table-review.md) describes a separate
+curation release built from archived source bytes.

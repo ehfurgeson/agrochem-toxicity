@@ -102,6 +102,15 @@ See the [plant evidence contract](docs/plant-evidence-contract.md) for the
 review JSON requirements and pilot decision. Run the focused checks with
 `uv run --directory analysis --locked python -X utf8 -m pytest tests/test_plant_evidence_release.py -q`.
 
+## Primary monoterpene tables
+
+`plant_primary_tables.py` prepares a reviewed draft from a versioned primary
+paper snapshot and cached chemical identities. It accounts for every cell
+in both treatment tables, including control references. See the
+[source review](docs/plant-primary-table-review.md).
+Run the focused checks with
+`uv run --directory analysis --locked python -X utf8 -m pytest tests/test_plant_primary_tables.py -q`.
+
 ## Protected plant evaluation splits
 
 `plant_splits.py RELEASE OUTPUT --species SPECIES --endpoint ENDPOINT`
