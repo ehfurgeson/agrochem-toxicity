@@ -1,0 +1,16 @@
+{
+  "version": "plant-evidence-v1",
+  "descriptive_bands": {
+    "high": 40,
+    "low": 20
+  },
+  "pilot": {
+    "species": ["Raphanus sativus", "Lepidium sativum"],
+    "endpoint": "root_length",
+    "separate_species": true,
+    "primary_metric": "MAE percentage points",
+    "protected_axes": ["scaffold_connectivity", "study_lineage"],
+    "inactive_upper_for_target": 0.05,
+    "inactive_upper_for_aspiration": 0.01
+  }
+}

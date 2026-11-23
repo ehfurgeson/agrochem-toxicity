@@ -310,3 +310,14 @@ distinct activity IDs. All native rows contribute to the audit, including
 excluded endpoints and missing outcomes. A page digest and row pointer
 identify the provider assertion for source review. Confirmation against the
 original experiment and its exact tested form remains a separate decision.
+
+## Reviewed plant evidence eligibility
+
+The versioned quantitative release requires reviewed native and primary
+locators, experimental control context, supported scalar dose semantics,
+and exact tested-form identity. Missing numeric responses, incompatible
+or contradictory scales, and incomplete identity evidence remain in the
+quarantine ledger. Explicitly linked mirrors add audit lineage and
+contribute zero independent observations. Unlinked eligible duplicates
+fail publication pending review. The existing adopted plant releases and
+their historical inclusion policies remain available for reference.

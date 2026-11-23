@@ -93,6 +93,14 @@ and JSON row index and records the SHA-256 of those page bytes.
 Run the focused checks with
 `uv run --directory analysis --locked python -X utf8 -m pytest tests/test_plant_evidence_experiments.py -q`.
 
+## Reviewed plant evidence releases
+
+`plant_evidence_release.py` verifies local source snapshots and publishes a
+versioned observation table with a row-level audit and disposition ledger.
+See the [plant evidence contract](docs/plant-evidence-contract.md) for the
+review JSON requirements and pilot decision. Run the focused checks with
+`uv run --directory analysis --locked python -X utf8 -m pytest tests/test_plant_evidence_release.py -q`.
+
 ## Detailed guide links
 
 Former section anchors are retained below for existing bookmarks.

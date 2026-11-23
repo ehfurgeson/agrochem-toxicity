@@ -1,0 +1,65 @@
+# Reviewed plant evidence release
+
+`plant_evidence_release.py REVIEW SNAPSHOT_ROOT OUTPUT` publishes a new local
+bundle from a UTF-8 JSON review file and previously acquired source snapshots.
+The review file has two arrays, `sources` and `candidates`.
+
+- A source entry declares `snapshot_id`, `source_database`, `retrieved_at`
+  and `status`. A retrieved entry includes a root-relative `path`,
+  `sha256`, provider `release`, and `access_status`. A failed entry
+  includes `failure_reason` and can link to saved failure bytes.
+- A candidate declares a unique `raw_record_id`, `snapshot_id` and
+  `source_locator`. To be eligible it needs a separately referenced
+  `primary_snapshot_id`, citation and exact primary locator, explicit
+  experimental context, tested form and identity locator, and reviewer and
+  date. A primary source can serve as both snapshots when it directly
+  supplies the observation. Native and curation fields use strings, so raw
+  values and qualifiers survive serialization. The complete field list is
+  defined in `RECORD_FIELDS`. See the synthetic test for a complete example.
+- Reviewers assign a canonical `source_lineage_id`, `assay_context_id` and
+  `result_slot` across providers. A mirror must name its canonical native
+  record in `duplicate_of` and match its slot, structure, species and
+  endpoint. Two accepted claims on a slot require explicit resolution.
+
+The run verifies snapshot hashes and computes normalized percent inhibition
+only from a supported recorded percentage scale. It keeps the native value,
+preserves censoring direction through a decreasing transform, and leaves
+missing, unsupported or contradictory results in the audit. Exact identity
+requires review evidence and agreement with the structure-derived InChIKey,
+connectivity and scaffold. Mixtures and ambiguous dose units enter quarantine.
+An origin assertion has its own field and never changes response eligibility.
+Original table and assay locators are reviewer assertions, with source bytes
+available for independent checking.
+
+The bundle contains `source_registry.jsonl`, `plant_studies.csv`,
+`plant_evidence_decisions.csv`, `plant_measurements.audit.csv`,
+`plant_measurements.parquet` and a completion `manifest.json`.
+The audit and decision ledger each contain one row per candidate. The
+Parquet table contains eligible measurements and explicit bounds. A
+failed write or an input hash change before completion leaves the destination
+without a completion manifest. Use a fresh output directory for every run.
+
+## Pilot decision
+
+The starting quantitative endpoint is root length in radish and cress,
+evaluated separately by species with matched control and exposure context.
+The archived 120-hour panel gives comparisons for that endpoint, with only
+eight radish and five cress high observations across repeated doses. The
+cress scaffold-held-out forest improvement interval included zero and the
+panel has no independent study transfer. These limits favor protected
+evaluation of a continuous response before considering a classification
+filter.
+
+Use at least 40% and at most 20% inhibition as descriptive high and low
+bands, respectively. Intermediate and stimulatory measurements are retained.
+Require protected scaffold/connectivity and study-lineage results with
+mean absolute error in percentage points, trial counts, and paired
+group-level uncertainty. Stop at source recovery if independent support is
+inadequate. Stop at an exploratory finding if improvement over the median
+and dose-only baselines is unsupported. Inactivity validation requires an
+independent cohort and a one-sided upper false omission bound below 5%, with
+1% as an aspiration.
+
+This implementation has been exercised with synthetic source material. The
+imported plant-v5 bundle lacks its upstream primary and adjudication inputs,
+so no new plant evidence release or model fit is reported here.
