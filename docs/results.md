@@ -1,5 +1,11 @@
 # Frozen result and export inventory
 
+The local `experiments/plant-evidence-monoterpenes-v2/` bundle is a
+separate, reviewed measurement release dated 22 November 2026. Its
+manifest pins the primary source, identity snapshot, and observation
+audit. The paired split manifests record an infeasible publication and
+joint holdout in each species. See the [primary table review](../analysis/docs/plant-primary-table-review.md).
+
 The [plant evidence feasibility pass](../analysis/docs/plant-evidence-experiments-2026-11-17.md)
 owns the complete-series recovery, context/continuous-response experiments and
 diagnostic selection queue under `experiments/plant-evidence-2026-11-17/`

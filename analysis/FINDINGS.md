@@ -1,5 +1,14 @@
 # Seven-endpoint analysis checkpoint
 
+## Reviewed radicle-length evidence, 22 November 2026
+
+The primary monoterpene table review reconciled 448 source cells and admitted
+64 root-length observations from eight exact structures and one publication.
+The 46 low, 14 intermediate, and four high measurements use descriptive
+response bands. Joint chemistry and publication holdouts were infeasible
+for both radish and cress. The benchmark recorded this result without
+generating predictions. See the [primary table review](docs/plant-primary-table-review.md).
+
 The [plant evidence experiments](docs/plant-evidence-experiments-2026-11-17.md)
 recover complete primary series, evaluate context and assay-specific models,
 reconstruct dose responses and stress-test experimental selection. Read their

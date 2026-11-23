@@ -39,3 +39,31 @@ following commands from the repository root.
 uv run --project analysis --locked python -X utf8 analysis/plant_primary_tables.py REGISTRY SNAPSHOTS REVIEW --reviewed-at 2026-11-22
 uv run --project analysis --locked python -X utf8 analysis/plant_evidence_release.py REVIEW SNAPSHOTS RELEASE
 ```
+
+## Verified result on 22 November 2026
+
+The verified local bundle is `experiments/plant-evidence-monoterpenes-v2/`,
+built at `e7e3d8b`. It accounts for 448 native cells. Of these, 64
+root-length observations were accepted, 16 control references were
+excluded from the measurement cohort, and 368 were quarantined. Holds
+include 304 cells with an unresolved tested form and 64 mapped germination
+cells whose response unit falls outside the root-length policy.
+
+| Species | Accepted | High | Intermediate | Low | Stimulation within low |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Radish | 32 | 2 | 8 | 22 | 12 |
+| Garden cress | 32 | 2 | 6 | 24 | 9 |
+
+There are eight exact structures and one publication lineage. None of the
+eight full keys or the 2010 DOI occur in the frozen plant-v5 training CSV.
+The 2012 flavonoid DOI accounts for 294 rows in that CSV. This comparison
+uses exact keys and DOI strings. The separate release uses root-length means,
+while plant-v5 combines distinct endpoints and accepted policies.
+
+For each species, five-fold exact-structure and scaffold/connectivity
+memberships were assignable with eight and five groups, respectively.
+Publication and joint memberships returned `INFEASIBLE_SPLIT` with one
+group. The joint benchmark command recorded that status and produced no
+predictions. The source supports a within-study evidence release. Study
+transfer, calibrated inactivity, and candidate prioritization require
+additional compatible, independent evidence.
