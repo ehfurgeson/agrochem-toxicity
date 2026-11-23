@@ -1,5 +1,6 @@
 import json
 import sys
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -69,9 +70,51 @@ def test_complete_series_does_not_turn_unknown_scale_or_missing_values_into_nega
     path.write_text(json.dumps(page))
     observations, audit, _, _ = chembl_rows(tmp_path)
     assert len(observations) == 1 and observations[0]['label'] == 0
+    assert observations[0]['source_locator'] == f'{path.name}#/activities/0'
+    assert [r['source_locator'] for r in audit] == [f'{path.name}#/activities/{i}' for i in range(3)]
+    assert {r['raw_sha256'] for r in [*observations, *audit]} == {sha256(path.read_bytes()).hexdigest()}
     assert {r['status'] for r in audit} == {'experimental_database_response',
         'missing_numeric_response', 'response_basis_or_endpoint_unresolved'}
     page['page_meta']['total_count'] = 4
     path.write_text(json.dumps(page))
     with pytest.raises(ValueError, match = 'Incomplete'):
         chembl_rows(tmp_path)
+
+
+@pytest.mark.parametrize('second_offset,second_total,second_document,second_id', [
+    (2, 2, 'CHEMBL1', 1), (1, 3, 'CHEMBL1', 1), (1, 2, 'CHEMBL99', 1), (1, 2, 'CHEMBL1', 0),
+])
+def test_complete_series_rejects_inconsistent_page_metadata(
+    tmp_path, second_offset, second_total, second_document, second_id,
+):
+    doc = {'document_chembl_id': 'CHEMBL1', 'title': 'Example'}
+    (tmp_path / 'CHEMBL1-document.json').write_text(json.dumps(doc))
+    for index, offset, total, document in [
+        (0, 0, 2, 'CHEMBL1'), (1, second_offset, second_total, second_document),
+    ]:
+        row = {'activity_id': second_id if index else 0, 'document_chembl_id': document,
+               'assay_description': '', 'standard_type': None, 'standard_units': None,
+               'standard_value': None, 'standard_relation': None, 'assay_chembl_id': 'CHEMBL2'}
+        page = {'page_meta': {'total_count': total, 'offset': offset}, 'activities': [row]}
+        (tmp_path / f'CHEMBL1-activities-{index}.json').write_text(json.dumps(page))
+
+    with pytest.raises(ValueError, match = 'Incomplete publication series'):
+        chembl_rows(tmp_path)
+
+
+def test_complete_series_walks_pages_in_numeric_offset_order(tmp_path):
+    doc = {'document_chembl_id': 'CHEMBL1', 'title': 'Example'}
+    (tmp_path / 'CHEMBL1-document.json').write_text(json.dumps(doc))
+    for offset, end in [(0, 2), (2, 10), (10, 11)]:
+        rows = [{'activity_id': index, 'document_chembl_id': 'CHEMBL1',
+                 'assay_description': None, 'standard_type': None, 'standard_units': None,
+                 'standard_value': None, 'standard_relation': None, 'assay_chembl_id': 'CHEMBL2'}
+                for index in range(offset, end)]
+        page = {'page_meta': {'total_count': 11, 'offset': offset}, 'activities': rows}
+        (tmp_path / f'CHEMBL1-activities-{offset}.json').write_text(json.dumps(page))
+
+    observations, audit, registry, _ = chembl_rows(tmp_path)
+    assert not observations
+    assert [row['activity_id'] for row in audit] == list(range(11))
+    assert audit[10]['source_locator'] == 'CHEMBL1-activities-10.json#/activities/0'
+    assert registry[0]['complete_source_records'] == 11

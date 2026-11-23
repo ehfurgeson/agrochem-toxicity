@@ -82,6 +82,17 @@ leads; it does not assign safety or plant-inactivity labels.
 The [weekly research pilots](docs/weekly-pilots.md) add a conservative cached EPA
 rat oral LD50 comparison alongside literature review and model-readiness work.
 
+## ChEMBL publication page provenance
+
+`plant_evidence_experiments.chembl_rows` reads complete publication series in
+numeric offset order. Inconsistent offsets or totals, duplicate activity IDs,
+and rows assigned to another publication fail the import. Each audit record,
+experimental response and separate potency record identifies its activity page
+and JSON row index and records the SHA-256 of those page bytes.
+
+Run the focused checks with
+`uv run --directory analysis --locked python -X utf8 -m pytest tests/test_plant_evidence_experiments.py -q`.
+
 ## Detailed guide links
 
 Former section anchors are retained below for existing bookmarks.

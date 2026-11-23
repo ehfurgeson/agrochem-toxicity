@@ -301,3 +301,12 @@ validation. The first release uses structure-derived features; a both-X-and-y
 measured cohort remains unsupported. Combined pathway C requires a later design
 decision after separate evaluation, and no combined fit is authorized by this
 workflow.
+
+## ChEMBL publication completeness
+
+Count and check native records before determining response eligibility.
+Acquired pages must give a consistent total with contiguous offsets and
+distinct activity IDs. All native rows contribute to the audit, including
+excluded endpoints and missing outcomes. A page digest and row pointer
+identify the provider assertion for source review. Confirmation against the
+original experiment and its exact tested form remains a separate decision.

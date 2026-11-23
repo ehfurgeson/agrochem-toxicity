@@ -5,6 +5,7 @@ modified. Complete publications include missing outcomes in a separate audit.
 """
 
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -93,21 +94,49 @@ def endpoint_family(value):
     return text
 
 
+def _publication_activities(sources, docid):
+    prefix = docid + '-activities-'
+    files = {p.name: p for p in sources.glob(prefix + '*.json')}
+    raw, activity_ids = [], set()
+    total = None
+    while total is None or len(raw) < total:
+        offset = len(raw)
+        path = files.pop(f'{prefix}{offset}.json', None)
+        if path is None:
+            raise ValueError(f'Incomplete publication series for {docid} at offset {offset}')
+        contents = path.read_bytes()
+        page = json.loads(contents)
+        meta, activities = page['page_meta'], page['activities']
+        if total is None:
+            total = meta['total_count']
+        if (meta['total_count'] != total or meta.get('offset', 0) != offset
+                or offset + len(activities) > total or (not activities and offset < total)):
+            raise ValueError(f'Incomplete publication series for {docid} at offset {offset}')
+        digest = hashlib.sha256(contents).hexdigest()
+        for index, row in enumerate(activities):
+            activity = row.get('activity_id')
+            if (activity is None or activity in activity_ids
+                    or row.get('document_chembl_id', docid) != docid):
+                raise ValueError(f'Incomplete publication series for {docid} at offset {offset}')
+            activity_ids.add(activity)
+            raw.append((row, {'source_locator': f'{path.name}#/activities/{index}',
+                              'raw_sha256': digest}))
+    if files:
+        raise ValueError(f'Incomplete publication series for {docid}: unexpected activity pages')
+    return raw
+
+
 def chembl_rows(sources):
     audit, observations, registry, potency = [], [], [], []
     for docfile in sorted(sources.glob('*-document.json')):
         doc = json.loads(docfile.read_text())
         docid, doi = doc['document_chembl_id'], doc.get('doi') or doc['document_chembl_id']
-        files = sorted(sources.glob(docid + '-activities-*.json'))
-        pages = [json.loads(p.read_text()) for p in files]
-        raw = [r for page in pages for r in page['activities']]
-        if not pages or len(raw) != pages[0]['page_meta']['total_count'] or len({r['activity_id'] for r in raw}) != len(raw):
-            raise ValueError('Incomplete publication series')
+        raw = _publication_activities(sources, docid)
         statuses = Counter()
-        for r in raw:
+        for r, provenance in raw:
             plant = r.get('target_organism') in PLANTS
             value = finite(r.get('standard_value'))
-            description = r['assay_description']
+            description = r.get('assay_description') or ''
             dose, unit = dose_in_description(description)
             parsed = structure(r.get('canonical_smiles') or '')
             explicit = r['standard_type'] == 'Inhibition' and r['standard_units'] == '%' and 'inhibit' in description.lower()
@@ -117,7 +146,7 @@ def chembl_rows(sources):
                     'species': r['target_organism'], 'endpoint': r['standard_type'],
                     'value': value, 'unit': r['standard_units'], 'qualifier': r['standard_relation'],
                     'full_key': parsed.get('full_key', ''), 'assay_description': description,
-                    'status': 'separate_plant_potency_not_response_percent'})
+                    'status': 'separate_plant_potency_not_response_percent', **provenance})
             if plant and explicit and value is not None:
                 if r['standard_relation'] != '=':
                     status = 'censored_not_continuous_target'
@@ -141,17 +170,17 @@ def chembl_rows(sources):
                         'duration': duration[1] if duration else days,
                         'duration_unit': duration[2] if duration else 'd' if days else '',
                         'signed_inhibition_percent': value, 'qualifier': '=',
-                        'label': inhibition_label(value), 'source_locator': str(docfile),
+                        'label': inhibition_label(value), **provenance,
                         'assumptions': 'database_asserted_response; primary_review_not_general_adoption',
                         **{k: parsed[k] for k in ['full_key', 'connectivity', 'smiles', 'scaffold', *FEATURES]}})
             audit.append({'document': docid, 'doi': doi, 'activity_id': r['activity_id'],
                 'assay_id': r['assay_chembl_id'], 'target_organism': r.get('target_organism'),
                 'raw_type': r['standard_type'], 'raw_unit': r['standard_units'],
                 'raw_value': r['standard_value'], 'raw_qualifier': r['standard_relation'],
-                'status': status, 'assay_description': description})
+                'status': status, 'assay_description': description, **provenance})
             statuses[status] += 1
         registry.append({'document': docid, 'doi': doi, 'title': doc['title'],
-            'complete_source_records': len(raw), 'plant_records': sum(r.get('target_organism') in PLANTS for r in raw),
+            'complete_source_records': len(raw), 'plant_records': sum(r.get('target_organism') in PLANTS for r, _ in raw),
             'usable_experimental_responses': statuses['experimental_database_response'],
             'status_counts': json.dumps(statuses)})
     return observations, audit, registry, potency
