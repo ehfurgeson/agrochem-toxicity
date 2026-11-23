@@ -105,7 +105,7 @@ def test_keys_are_stable_across_processes(tmp_path):
 )
 def test_load_queries(tmp_path, suffix, content, expected):
     path = tmp_path / f"queries{suffix}"
-    path.write_text(content, encoding = "utf-8")
+    path.write_text(content, encoding = "utf-8", newline = "")
     assert load_queries(path) == expected
 
 
