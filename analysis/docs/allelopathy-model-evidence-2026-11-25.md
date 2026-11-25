@@ -88,3 +88,59 @@ uv run --project analysis --locked python -X utf8 analysis/allelopathy_plant_rev
 uv run --project analysis --locked python analysis/plant_task_inventory.py \
   --release "$work/plant-release-v1" --output "$work/plant-inventory-v1"
 ```
+
+## Transfer follow-up
+
+The [second keyed query profile](../resources/allelopathy_transfer_queries_v1.json)
+screened 59 distinct publications, retrieved 29 open full texts and surfaced
+34 candidate tables. Offline replay used no network requests and reproduced
+the extract SHA-256
+`88389e1f873601c5dbe5d1798443d79c3be77dbeaf19c9ff60d7be92e8a176a5`.
+The [source decisions](../resources/allelopathy_transfer_source_review_v1.csv)
+retain holds as well as a new evaluation source.
+
+- [Khang et al., Table 3](https://www.academicoa.com/ILNS.58.1.pdf) reports
+  barnyardgrass root inhibition and rice root stimulation for vanillic acid,
+  but Methods give the three doses in mM and Table 3 in ppm. Those units imply
+  very different exposures. Preserve the direction as a lead, not a dose or
+  a ranked selectivity result. In another
+  [weed seedling study](https://doi.org/10.3390/toxins14080561) the preparation
+  example disagrees with the quoted nominal concentration; do not repair it by
+  silently choosing a value. Request original treatment records before admission.
+- [Hossen et al.](https://doi.org/10.3390/foods9111591) and
+  [Rob et al.](https://doi.org/10.3390/plants9010102) offer garden-cress and
+  Italian-ryegrass phenolic acid assays. Their tables supply fitted I50
+  readouts, not exact per-dose growth means. Keep them separate from the root
+  response model.
+- The local EPA record for vanillic acid links to
+  [Kamaya et al.](https://pubmed.ncbi.nlm.nih.gov/15722097/), not an independent
+  confirmation. An available [syringic acid study](https://doi.org/10.3390/w11020236)
+  uses *D. pulex* mortality and reports a 48 h LC50 outside the tested range;
+  it does not fill the *D. magna* immobilization endpoint. The conventional
+  arm of [Küster et al.](https://doi.org/10.14324/111.444/ucloe.3037) is a
+  primary-source candidate for aquatic transfer testing: preserve it outside
+  training and exclude its miniaturised arm and secondary database aggregates.
+  The local September 2026 EPA bulk archive contains 5,118 native *D. magna*
+  EC50/ITX/IMBL results before any duration, identity, concentration, or quality
+  filters. The 3,511 results with a native duration of 48 h or 2 d are a
+  preflight count, not an eligible training cohort.
+
+**Plant transfer baseline.** Applied the existing fixed ridge/median comparison
+to all 34 accepted callus rows (four compounds, one shared scaffold, one study).
+Only leave-species-out ran. In *Chenopodium album*, shared and dose-only MAE
+were 17.05 and 17.03 percentage points; in *Pinellia ternata*, shared and
+context-only were 14.59 and 14.62; in *Portulaca oleracea*, shared trailed the
+median, 20.39 vs 11.57. The benchmark supplies no evidence for adopting a
+shared model. Its species holdout sees the same chemistry and same study during
+training; it is not a scaffold or publication test. This argues for new
+independent comparable data rather than more doses from the callus paper.
+
+```bash
+work=experiments/allelopathy-model-evidence-2026-11-25
+uv run --project analysis --locked python -X utf8 analysis/plant_literature.py \
+  --queries analysis/resources/allelopathy_transfer_queries_v1.json \
+  --cache "$work/cache" --output "$work/transfer-acquisition-v1" --limit 25 --fulltext-limit 45
+uv run --project analysis --locked python -X utf8 analysis/plant_response_benchmarks.py \
+  --release "$work/plant-release-v1" --medium murashige_skoog_agar --family growth \
+  --output "$work/transfer-callus-baseline-v1"
+```

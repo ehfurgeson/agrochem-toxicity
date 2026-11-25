@@ -8,6 +8,11 @@ plant tasks remain exploratory; neither frozen model inputs nor candidate rankin
 changed. See the [allelopathy checkpoint](docs/allelopathy-model-evidence-2026-11-25.md)
 for study context, applicability and reproduction.
 
+The [transfer follow-up](docs/allelopathy-model-evidence-2026-11-25.md#transfer-follow-up)
+found unresolved dose reporting in two seedling papers. A leave-species-out
+callus comparison did not support adopting the shared model, and the study and
+scaffold holdouts were infeasible for that panel.
+
 ## Literature recovery, 23 November 2026
 
 Two search passes screened 66 distinct publications and retrieved 23

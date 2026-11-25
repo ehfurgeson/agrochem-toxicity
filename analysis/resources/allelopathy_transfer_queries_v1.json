@@ -1,0 +1,14 @@
+[
+  {
+    "id": "anchor_root_transfer",
+    "pubmed": "33147830[PMID] OR 31667308[PMID] OR ((\"Lepidium sativum\"[Title/Abstract] OR \"Raphanus sativus\"[Title/Abstract]) AND (radicle[Title/Abstract] OR \"root growth\"[Title/Abstract]) AND (allelochemical*[Title/Abstract] OR (phytotox*[Title/Abstract] AND isolated[Title/Abstract])) NOT review[Publication Type])"
+  },
+  {
+    "id": "phenolic_crop_weed",
+    "pubmed": "((\"vanillic acid\"[Title/Abstract] OR \"syringic acid\"[Title/Abstract] OR vanillin[Title/Abstract]) AND (allelopath*[Title/Abstract] OR phytotox*[Title/Abstract]) AND (seedling*[Title/Abstract] OR weed*[Title/Abstract])) NOT review[Publication Type]"
+  },
+  {
+    "id": "daphnia_transfer",
+    "pubmed": "15722097[PMID] OR 39925409[PMID] OR 17970515[PMID] OR ((\"Daphnia magna\"[Title/Abstract] OR \"Daphnia pulex\"[Title/Abstract]) AND (\"vanillic acid\"[Title/Abstract] OR vanillin[Title/Abstract] OR \"syringic acid\"[Title/Abstract] OR \"benzoic acids\"[Title/Abstract] OR salicylic[Title/Abstract] OR gallic[Title/Abstract]) AND (toxicity[Title/Abstract] OR immobilization[Title/Abstract] OR immobilisation[Title/Abstract]) NOT review[Publication Type])"
+  }
+]
