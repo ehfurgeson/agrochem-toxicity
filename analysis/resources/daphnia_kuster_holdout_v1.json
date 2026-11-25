@@ -1,0 +1,12 @@
+{
+  "doi": "10.14324/111.444/ucloe.3037",
+  "publication_year": 2025,
+  "sha256": "625a55ea05331e39d9bbe42623e259e5956dc4408a688e953f975cfd5e22c056",
+  "structures": [
+    {"cas": "60-51-5", "name": "Dimethoate", "smiles": "CNC(=O)CSP(=S)(OC)OC"},
+    {"cas": "1129-41-5", "name": "Metolcarb", "smiles": "CNC(=O)Oc1cccc(C)c1"},
+    {"cas": "6969-90-0", "name": "Phenyl N,N-dimethylcarbamate", "smiles": "CN(C)C(=O)Oc1ccccc1"},
+    {"cas": "23103-98-2", "name": "Pirimicarb", "smiles": "Cc1nc(N(C)C)nc(OC(=O)N(C)C)c1C"},
+    {"cas": "5915-41-3", "name": "Terbuthylazine", "smiles": "CCNc1nc(Cl)nc(NC(C)(C)C)n1"}
+  ]
+}

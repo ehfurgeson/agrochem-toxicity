@@ -144,3 +144,62 @@ uv run --project analysis --locked python -X utf8 analysis/plant_response_benchm
   --release "$work/plant-release-v1" --medium murashige_skoog_agar --family growth \
   --output "$work/transfer-callus-baseline-v1"
 ```
+
+## Protected Daphnia benchmark
+
+`analysis/daphnia_transfer.py` compares fixed median, seven-descriptor ridge,
+ridge with calculated logP, and forest with logP for 48 h *D. magna*
+immobilization EC50 in log10(mg/L). It never treats a modeled toxicity value
+as an observation. The matching key is ECOTOX CAS plus DTXSID to original
+CATMoS structure, not its desalted QSAR structure. Ambiguous structures,
+mixtures, inorganic-only molecules and undefined stereochemistry are held.
+These are programmatic identity joins, not manual identity approvals.
+
+The pilot selects pre-2025 DOI-linked static freshwater/aqueous studies with
+one usable exact 48 h active-ingredient measurement slot in mg/L or µg/L.
+An explicit conflicting exposure duration is held; absent exposure time
+remains absent even with a reported 48 h observation. Nominal/unmeasured
+and measured test concentrations are never combined. Distinct values in
+one study/compound/exposure basis contribute one log-median target; folds
+give each training structure the same total fit weight. Scores are pooled
+over held-out study/structure targets. Reported DOI is a lineage proxy;
+republication with a new DOI is not resolved by this pilot.
+
+Of 5,118 native endpoint records, 54 nominal and three measured observations
+entered the pilot. These give 45 nominal study–compound series (44 structures,
+14 DOIs, seven joint groups) and three measured series (two DOIs, no
+supported five-fold split). In the independent [Küster et al. conventional
+arm](https://pmc.ncbi.nlm.nih.gov/articles/PMC11804477/#tb002), the frozen
+holdout consists of five scalar, organic, form-resolved results. The study
+never enters training, nor do the holdout connectivity/scaffold groups.
+Only nine training series remain after this chemical exclusion. The
+miniaturised arm, secondary ECOTOX aggregates, non-scalar reported values
+and unresolved forms are not external test labels.
+
+| Nominal MAE in log10(mg/L) | Median | Ridge | Ridge + logP | Forest + logP |
+| --- | ---: | ---: | ---: | ---: |
+| Study holdout | 1.562 | 1.328 | 1.285 | 1.020 |
+| Scaffold/connectivity holdout | 1.476 | 1.414 | 1.379 | 1.150 |
+| Joint study and scaffold holdout | 1.476 | 1.311 | 1.273 | 1.069 |
+| External paper and scaffold holdout | 1.007 | 1.191 | 1.132 | 1.114 |
+
+The internal improvement did not transfer to the reserved study. One mostly
+synthetic-chemical validation study cannot establish performance on natural
+products; none of these fits is adopted for screening or risk inference.
+The main acquisition priority is now original, endpoint-matched literature
+on additional chemical families, especially measured concentrations, and
+DOI/source recovery for held records. Do not loosen the exposure-gate or
+choose a profile by reusing the external results.
+
+```bash
+work=experiments/allelopathy-model-evidence-2026-11-25
+uv run --project analysis --locked python -X utf8 analysis/daphnia_transfer.py \
+  experiments/data/raw/ecotox/2026-09-15/source.zip \
+  analysis/outputs/separate-evidence-2026-11-12-v2/B_predictions.csv \
+  "$work/cache/blobs/625a55ea05331e39d9bbe42623e259e5956dc4408a688e953f975cfd5e22c056.bin" \
+  "$work/daphnia-transfer-v2"
+```
+
+The local bundle contains source-slot locators, compound/study targets,
+fold memberships and support, held-out predictions, scores, and a manifest
+with input and output hashes. Use a new output directory on replay.

@@ -127,6 +127,8 @@ with `uv run --directory analysis --locked python -X utf8 -m pytest tests/test_p
 
 The [November 25 allelopathy pass](docs/allelopathy-model-evidence-2026-11-25.md) adds a reviewed
 plant release and a separate endpoint-specific toxicity ledger for exact-structure joins.
+The [Daphnia benchmark](docs/allelopathy-model-evidence-2026-11-25.md#protected-daphnia-benchmark)
+uses the cached EPA bulk archive and a reserved primary study.
 
 ## Protected plant evaluation splits
 

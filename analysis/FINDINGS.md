@@ -13,6 +13,11 @@ found unresolved dose reporting in two seedling papers. A leave-species-out
 callus comparison did not support adopting the shared model, and the study and
 scaffold holdouts were infeasible for that panel.
 
+The [aquatic benchmark](docs/allelopathy-model-evidence-2026-11-25.md#protected-daphnia-benchmark)
+found that the forest reduced nominal immobilization EC50 error on internal
+joint holdouts but failed to beat the median on a separate publication with
+its scaffolds removed from training. The measured lane was too sparse to fit.
+
 ## Literature recovery, 23 November 2026
 
 Two search passes screened 66 distinct publications and retrieved 23
