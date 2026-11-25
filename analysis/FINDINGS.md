@@ -33,6 +33,13 @@ added source-verified thymol and carvacrol observations. The fixed fingerprint
 model did not beat the median on this two-compound external study; a regulatory
 summary added separate chronic, algae and earthworm context.
 
+The [rice-husk isolate assays](docs/allelopathy-model-evidence-2026-11-25.md#rice-husk-isolate-plant-assays)
+added 24 plant contrasts. At 80 µg/disc momilactone A suppressed barnyardgrass
+germination by 78.57%, while momilactone B fully suppressed germination in all
+three species, including lettuce. Germination predictions improved over a
+median in the small same-study weed species holdout. Protected chemistry and
+study holdouts remain infeasible for that panel.
+
 ## Literature recovery, 23 November 2026
 
 Two search passes screened 66 distinct publications and retrieved 23

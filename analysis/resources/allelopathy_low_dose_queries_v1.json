@@ -1,0 +1,10 @@
+[
+  {
+    "id": "low_dose_plant_references",
+    "pubmed": "17940026[PMID] OR 19924485[PMID] OR 32210982[PMID] OR 41741009[PMID] OR 31181671[PMID] OR 16569039[PMID]"
+  },
+  {
+    "id": "low_dose_non_target_references",
+    "pubmed": "16363993[PMID] OR 31043480[PMID] OR 36705822[PMID] OR 30366071[PMID] OR 42685884[PMID] OR ((\"momilactone b\"[Title/Abstract] OR \"meta-tyrosine\"[Title/Abstract]) AND (cytotoxicity OR fish OR Daphnia OR invertebrate OR rodent) NOT review[Publication Type])"
+  }
+]

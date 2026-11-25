@@ -352,3 +352,59 @@ uv run --project analysis --locked python -X utf8 analysis/daphnia_natural_probe
 The probe verifies the original cohort and PDF hashes and writes train/test
 membership, point predictions, the fingerprint-similarity diagnostic and scores.
 The PDF URL and digest are in the [probe review](../resources/daphnia_monoterpene_probe_v1.json).
+
+## Rice-husk isolate plant assays
+
+The keyed targeted search screened 30 publications, retrieved six open full
+texts, and found two candidate response tables. Offline replay reproduced the
+extracted-evidence SHA-256 `33fbce979054dd7f9e81fd6024b53e4b8e0b34967cf757fbd98db07bee15fec1`.
+The pinned [Quan et al. JATS](https://pmc.ncbi.nlm.nih.gov/articles/PMC6631820/)
+Table 3 supplied 24 exact contrasts across momilactone A, momilactone B,
+7-ketostigmasterol, and the 4-hydroxybenzoic acid comparator. The release
+holds seven momilactone E contrasts pending full stereochemical mapping.
+The mixtures, four unreported 7-ketostigmasterol cells and fitted IC50s in
+Tables 1–2 stay outside the measurement release. Momilactone B uses the
+fully specified [LIPID MAPS structure](https://lipidmaps.org/databases/lmsd/LMPR0104080013).
+
+The 8-day assay reports inhibition against a matched methanol control and
+marks stimulation with a plus sign. The release preserves the source text
+and represents stimulation as negative inhibition. The 0.2 mL application
+at 400 or 1,000 µg/mL gives 80 or 200 µg of nominal dry-disc load. Dissolved
+concentration after rewetting was unmeasured. Lettuce grew on filter paper
+without the agar backing used for barnyardgrass and tall goldenrod. At
+80 µg/disc, momilactone A suppressed barnyardgrass germination by 78.57%
+and its roots by 95.96%. Lettuce germination was unaffected in its own
+assay, but lettuce root growth was suppressed by 52.38% under its separate
+medium. Momilactone B fully suppressed germination in all three species at
+that load. Table 3 reports no uncertainty on these individual contrasts.
+
+On the same agar-backed medium, the six germination rows supported a
+leave-species-out diagnostic. Shared-context MAE was 24.75 versus 36.06
+percentage points for the median on barnyardgrass and 17.61 versus 21.17
+on tall goldenrod. Only three compounds were tested in each fold and each
+appeared in training on the other species. Growth only had one species in
+that medium, and the protected chemistry and study splits for both endpoints
+were infeasible. These scores leave model adoption unresolved.
+
+In a separate dose-ranging experiment, [Kato-Noguchi and Ota](https://doi.org/10.4172/jrr.1000108)
+reported fitted root I25 values in barnyardgrass and four rice cultivars
+(Tables 2–3). Those fitted estimates inform source follow-up for pimarane
+diterpenes. Their dose basis and effect level differ from the fixed-dose
+Quan contrasts, and the rice arms began from different plant preparations.
+The [rice and barnyardgrass amino-acid study](https://doi.org/10.1111/pbi.70611)
+offers additional matched low-micromolar seedling assays, but the plant
+means are presented in figures and some treatment-form names need checking.
+
+```bash
+work=experiments/allelopathy-model-evidence-2026-11-25
+uv run --project analysis --locked python -X utf8 analysis/plant_literature.py \
+  --queries analysis/resources/allelopathy_low_dose_queries_v1.json \
+  --cache "$work/cache" --output "$work/low-dose-acquisition-v1" --limit 24 --fulltext-limit 30
+uv run --project analysis --locked python -X utf8 analysis/momilactone_plant_review.py \
+  "$work/low-dose-acquisition-v1" "$work/momilactone-review-v2.json" "$work/momilactone-plant-v2"
+uv run --project analysis --locked python -X utf8 analysis/plant_response_benchmarks.py \
+  --release "$work/momilactone-plant-v2" --medium 'filter paper on agar' \
+  --family germination_emergence --dose-axis mass_per_disc --output "$work/momilactone-germination-v1"
+```
+
+For the growth check, select `--family growth` with a fresh output directory.

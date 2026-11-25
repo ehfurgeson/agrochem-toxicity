@@ -40,6 +40,10 @@ An origin assertion has its own field and never changes response eligibility.
 Nominal neat-liquid application in `uL/mL` uses the explicit
 `volume_per_volume` axis. It does not imply either a measured dissolved dose
 or a headspace concentration and is not converted to a mass or molar axis.
+Dry filter-paper loads use `mass_per_disc` (`ug/disc`). A known stock
+aliquot and concentration give the nominal mass applied before evaporation.
+The release and quantitative benchmark keep this axis distinct from dissolved
+concentration and from area-normalized field application.
 Original table and assay locators are reviewer assertions, with source bytes
 available for independent checking.
 

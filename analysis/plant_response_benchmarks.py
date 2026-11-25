@@ -27,6 +27,7 @@ DOSE_AXES = {
     'mass_per_volume': ('mg/L', {'g/L': 1000, 'mg/L': 1, 'ug/L': 0.001,
                                  'ug/mL': 1, 'mg/mL': 1000}),
     'volume_per_volume': ('uL/mL', {'uL/mL': 1}),
+    'mass_per_disc': ('ug/disc', {'ug/disc': 1}),
 }
 CONTEXT = ('plant_species', 'cultivar', 'endpoint', 'medium', 'tissue')
 VEHICLE_TERMS = ('water', 'acetone', 'methanol', 'ethanol', 'tween-80')
