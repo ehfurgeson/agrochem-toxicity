@@ -125,6 +125,9 @@ reviewed release inputs. The biochar study adapter demonstrates complete
 dish-level accounting and matched water controls. Run the focused checks
 with `uv run --directory analysis --locked python -X utf8 -m pytest tests/test_plant_literature_review.py tests/test_plant_literature_biochar.py -q`.
 
+The [November 25 allelopathy pass](docs/allelopathy-model-evidence-2026-11-25.md) adds a reviewed
+plant release and a separate endpoint-specific toxicity ledger for exact-structure joins.
+
 ## Protected plant evaluation splits
 
 `plant_splits.py RELEASE OUTPUT --species SPECIES --endpoint ENDPOINT`

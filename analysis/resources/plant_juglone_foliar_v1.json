@@ -1,0 +1,15 @@
+{
+  "citation": "Topal et al. (2007), Herbicidal effects of juglone as an allelochemical, Phyton 46(2):259–269",
+  "source_url": "https://avesis.yildiz.edu.tr/yayin/40433dc0-d1a2-42fe-a445-085f503860c4/herbicidal-effects-of-juglone-as-an-allelochemical/document.pdf",
+  "sha256": "d4046b1f4265441994260e8448c1e443b419845e74010a440fd5f30a0afd9474",
+  "reviewed_at": "2026-11-25",
+  "doses_mm": ["1.15", "2.30", "5.74"],
+  "root_increment_cm": [
+    {"label": "Wheat", "species": "Triticum vulgare", "cultivar": "Gerek 79", "control": "22.6 ± 0.5", "treatments": ["21.9 ± 1.1", "20.8 ± 0.7", "19.8 ± 0.8"]},
+    {"label": "Barley", "species": "Hordeum vulgare", "cultivar": "Kislik", "control": "27.4 ± 0.5", "treatments": ["27.9 ± 0.6", "26.3 ± 0.8", "25.8 ± 0.7"]},
+    {"label": "Wild mustard", "species": "Sinapis arvensis", "control": "7.2 ± 0.5", "treatments": ["6.8 ± 0.6", "5.5 ± 0.4**", "4.2 ± 0.5**"]},
+    {"label": "Creeping thistle", "species": "Cirsium arvense", "control": "16.0 ± 1.1", "treatments": ["12.9 ± 0.4**", "10.6 ± 0.4**", "3.9 ± 0.7**"]},
+    {"label": "Field poppy", "species": "Papaver rhoeas", "control": "4.1 ± 0.2", "treatments": ["3.0 ± 0.3**", "1.2 ± 0.2**", "0.0**"], "mortality_dose_mm": "5.74"},
+    {"label": "Henbit", "species": "Lamium amplexicaule", "control": "2.4 ± 0.1", "treatments": ["2.5 ± 0.1", "2.4 ± 0.1", "1.1 ± 0.2**"]}
+  ]
+}

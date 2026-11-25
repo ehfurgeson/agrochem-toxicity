@@ -1,0 +1,22 @@
+[
+  {
+    "id": "anchor_plant_response",
+    "pubmed": "(allelopath*[Title/Abstract] OR phytotox*[Title/Abstract]) AND (\"Lepidium sativum\"[Title/Abstract] OR \"Raphanus sativus\"[Title/Abstract]) AND (radicle[Title/Abstract] OR \"root length\"[Title/Abstract] OR \"root growth\"[Title/Abstract]) NOT review[Publication Type]"
+  },
+  {
+    "id": "paired_plant_sources",
+    "pubmed": "24312480[PMID] OR 31323838[PMID] OR 36986966[PMID] OR 38498556[PMID] OR 41012052[PMID] OR 36500500[PMID] OR 31667308[PMID] OR 36501422[PMID] OR 38956780[PMID]"
+  },
+  {
+    "id": "aquatic_hazard",
+    "pubmed": "39000177[PMID] OR 36681694[PMID] OR 17970515[PMID] OR 20803362[PMID] OR 35414893[PMID] OR 40736029[PMID] OR 40934089[PMID] OR ((eugenol[Title/Abstract] OR juglone[Title/Abstract] OR thymol[Title/Abstract] OR carvacrol[Title/Abstract]) AND (Daphnia[Title/Abstract] OR zebrafish[Title/Abstract]) AND (ecotoxicity[Title/Abstract] OR LC50[Title/Abstract] OR EC50[Title/Abstract]) NOT review[Publication Type])"
+  },
+  {
+    "id": "oral_hazard_known_primary",
+    "pubmed": "27133199[PMID] OR 31463381[PMID] OR 32939140[PMID]"
+  },
+  {
+    "id": "oral_hazard",
+    "pubmed": "(scopoletin[Title/Abstract] OR esculetin[Title/Abstract] OR umbelliferone[Title/Abstract] OR ferulic[Title/Abstract] OR eugenol[Title/Abstract]) AND (\"acute oral toxicity\"[Title/Abstract] OR LD50[Title/Abstract]) AND (rat[Title/Abstract] OR rats[Title/Abstract] OR mice[Title/Abstract]) NOT review[Publication Type]"
+  }
+]

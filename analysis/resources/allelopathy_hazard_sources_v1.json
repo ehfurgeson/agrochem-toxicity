@@ -1,0 +1,53 @@
+{
+  "ferrando-2024": {
+    "pmid": "39000177",
+    "publication": "10.3390/ijms25137069",
+    "source_type": "primary_article",
+    "path": "cache/blobs/e379d0945f4793f7d7622b63852bf3d7fac378d02537c0675279e33f15c1c7f3.bin",
+    "sha256": "e379d0945f4793f7d7622b63852bf3d7fac378d02537c0675279e33f15c1c7f3"
+  },
+  "brinkmann-2025": {
+    "pmid": "40736029",
+    "publication": "10.1021/acs.est.5c03624",
+    "source_type": "primary_article",
+    "path": "cache/blobs/fc8049509937e0150e524ff021d47f0f1863274b9e9205af20d746b3a05d5640.bin",
+    "sha256": "fc8049509937e0150e524ff021d47f0f1863274b9e9205af20d746b3a05d5640",
+    "related_sources": ["brinkmann-2025-erratum"]
+  },
+  "brinkmann-2025-erratum": {
+    "pmid": "40934089",
+    "publication": "10.1021/acs.est.5c11991",
+    "source_type": "erratum",
+    "path": "cache/blobs/38fb9068b71d630e94faa7b0774139afb917b0932c84c0a0c9570fda3ed3c703.bin",
+    "sha256": "38fb9068b71d630e94faa7b0774139afb917b0932c84c0a0c9570fda3ed3c703"
+  },
+  "diller-2022": {
+    "pmid": "35414893",
+    "publication": "10.1002/ece3.8781",
+    "source_type": "primary_article",
+    "path": "cache/blobs/9d964642afcd6108ffab2ed7cd5f28105c94aa1fb14e6df72756263fab1c802d.bin",
+    "sha256": "9d964642afcd6108ffab2ed7cd5f28105c94aa1fb14e6df72756263fab1c802d"
+  },
+  "mirza-syringic-2019": {
+    "pmid": "31463381",
+    "publication": "10.1016/j.heliyon.2019.e02129",
+    "source_type": "primary_article",
+    "path": "cache/blobs/29b35e9f8d63c3abc1f6d7292d56775efe693b7540a388690cd0aec763d4553d.bin",
+    "sha256": "29b35e9f8d63c3abc1f6d7292d56775efe693b7540a388690cd0aec763d4553d"
+  },
+  "mirza-vanillic-2020": {
+    "pmid": "32939140",
+    "publication": "10.4274/tjps.galenos.2019.92678",
+    "source_type": "primary_article",
+    "path": "vanillic-rat.pdf",
+    "url": "https://turkjps.org/pdf/68f48462-babf-415b-b878-1e392d1c83af/articles/tjps.galenos.2019.92678/TJPS-17-432-En.pdf",
+    "sha256": "65deba30339c3e64aa47dd4edaac9321bf0b9a687df02cf62f65c24965743817"
+  },
+  "fda-eugenol-ea": {
+    "publication": "FDA environmental assessment N 141630-A-0000, eugenol for finfish sedation",
+    "source_type": "regulatory_study_summary",
+    "path": "fda-eugenol-ea.pdf",
+    "url": "https://animaldrugsatfda.fda.gov/adafda/app/search/public/document/downloadEA/5728",
+    "sha256": "899fc48d5e2bea47a5360847eaa757ad7c3670b1d4e66fab8db4b43702c82654"
+  }
+}

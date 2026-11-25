@@ -1,5 +1,13 @@
 # Seven-endpoint analysis checkpoint
 
+## Allelopathy evidence, 25 November 2026
+
+Keyed PubMed screening and primary-source review added 51 plant response
+measurements and a separate 18-record non-target hazard ledger. All nine new
+plant tasks remain exploratory; neither frozen model inputs nor candidate rankings
+changed. See the [allelopathy checkpoint](docs/allelopathy-model-evidence-2026-11-25.md)
+for study context, applicability and reproduction.
+
 ## Literature recovery, 23 November 2026
 
 Two search passes screened 66 distinct publications and retrieved 23
