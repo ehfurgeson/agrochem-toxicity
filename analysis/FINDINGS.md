@@ -18,6 +18,11 @@ found that the forest reduced nominal immobilization EC50 error on internal
 joint holdouts but failed to beat the median on a separate publication with
 its scaffolds removed from training. The measured lane was too sparse to fit.
 
+The [plant–aquatic comparator follow-up](docs/allelopathy-model-evidence-2026-11-25.md#plantaquatic-comparator-follow-up)
+added 18 fixed-window germination measurements. In one matched assay,
+thymol spared radish germination but not pepper, ruling out a crop-wide
+selectivity claim. Comparable non-target evidence remains incomplete.
+
 ## Literature recovery, 23 November 2026
 
 Two search passes screened 66 distinct publications and retrieved 23

@@ -22,10 +22,13 @@ The review file has two arrays, `sources` and `candidates`.
   endpoint. Two accepted claims on a slot require explicit resolution.
 
 The run verifies snapshot hashes and computes normalized percent inhibition
-from supported percentage scales or documented root-length means. For
-`treated_control_ratio`, use the source's exact positive control mean in the
-same length unit, an exact control qualifier and `control_locator`. Both native
-means and original source text can be kept alongside the derived percentage.
+from supported percentage scales or documented paired means. For
+`treated_control_ratio`, use an exact positive control mean in the same unit
+and a `control_locator`. The allowed endpoints are root length (mm or cm) and
+germination fraction (treated and control percentages both within 0–100).
+The pairs must measure the same endpoint at comparable exposure times;
+first-germination-day root length is not a fixed-time growth observation.
+Both native means and original source text can be kept alongside the derived percentage.
 The transform is 100 times the difference divided by the control mean. It
 preserves stimulation and does not propagate replicate-level uncertainty.
 For every supported scale, the release keeps the native value,

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "plant_comparators",
+    "pubmed": "14518938[PMID] OR 35164249[PMID] OR 34211492[PMID] OR 32549240[PMID] OR ((carvacrol[Title/Abstract] OR thymol[Title/Abstract] OR geraniol[Title/Abstract]) AND (phytotoxic*[Title/Abstract] OR allelopath*[Title/Abstract]) AND (radicle[Title/Abstract] OR germination[Title/Abstract]) NOT review[Publication Type])"
+  },
+  {
+    "id": "aquatic_comparators",
+    "pubmed": "39491687[PMID] OR 40879972[PMID] OR 25234414[PMID] OR 37276712[PMID] OR (\"Daphnia magna\"[Title/Abstract] AND (carvacrol[Title/Abstract] OR thymol[Title/Abstract] OR camphor[Title/Abstract] OR eugenol[Title/Abstract] OR caffeine[Title/Abstract]) AND (immobilization[Title/Abstract] OR immobilisation[Title/Abstract] OR ecotoxic*[Title/Abstract]) NOT review[Publication Type])"
+  }
+]

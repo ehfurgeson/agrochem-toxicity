@@ -1,0 +1,20 @@
+[
+  {
+    "comparison_id": "angelini-barnyardgrass-radish",
+    "study": "10.1021/jf0210728",
+    "assay_id": "angelini-pure-monoterpene-germination",
+    "protocol_review": "comparable",
+    "review_locator": "pp. 6159, 6162 (Tables 5 and 6); same incubation and vehicle, distinct seed lots",
+    "weed": {"species": "Echinochloa crus-galli", "context": "alternating-20-30C"},
+    "crop": {"species": "Raphanus sativus", "context": "alternating-20-30C"}
+  },
+  {
+    "comparison_id": "angelini-barnyardgrass-pepper",
+    "study": "10.1021/jf0210728",
+    "assay_id": "angelini-pure-monoterpene-germination",
+    "protocol_review": "comparable",
+    "review_locator": "pp. 6159, 6162 (Tables 5 and 6); same incubation and vehicle, distinct seed lots",
+    "weed": {"species": "Echinochloa crus-galli", "context": "alternating-20-30C"},
+    "crop": {"species": "Capsicum annuum", "context": "alternating-20-30C"}
+  }
+]

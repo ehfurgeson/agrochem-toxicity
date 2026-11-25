@@ -98,7 +98,11 @@ def _normalize(row):
     basis, direction = row['response_basis'], row['direction']
     if basis == 'treated_control_ratio':
         control = finite(row['native_control_value'])
-        if (row['endpoint'] != 'root_length' or row['native_unit'] not in {'cm', 'mm'}
+        endpoint = row['endpoint']
+        is_length = endpoint == 'root_length' and row['native_unit'] in {'cm', 'mm'}
+        is_germination = (endpoint == 'germination_fraction' and row['native_unit'] == '%'
+                          and value <= 100 and control is not None and control <= 100)
+        if (not (is_length or is_germination)
                 or row['native_unit'] != row['native_control_unit']
                 or row['native_control_qualifier'] != '=' or not row['control_locator'].strip()
                 or value < 0 or control is None or control <= 0):
@@ -108,7 +112,9 @@ def _normalize(row):
         inhibition = finite(100 * (reference - tested) / reference)
         if inhibition is None:
             return 'unsupported_native_ratio', None, '', ''
-        return '', inhibition, REVERSE[qualifier], 'root_length_ratio_of_reported_means'
+        transform = ('root_length_ratio_of_reported_means' if is_length
+                     else 'germination_ratio_of_reported_percentages')
+        return '', inhibition, REVERSE[qualifier], transform
     if row['native_unit'] != '%':
         return 'unsupported_qualifier_or_response_unit', None, '', ''
     if basis == 'percent_control' and value >= 0:

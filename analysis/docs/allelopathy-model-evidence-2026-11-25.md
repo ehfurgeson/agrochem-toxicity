@@ -203,3 +203,60 @@ uv run --project analysis --locked python -X utf8 analysis/daphnia_transfer.py \
 The local bundle contains source-slot locators, compound/study targets,
 fold memberships and support, held-out predictions, scores, and a manifest
 with input and output hashes. Use a new output directory on replay.
+
+## Plant–aquatic comparator follow-up
+
+The next [keyed PubMed profile](../resources/allelopathy_bridge_queries_v1.json)
+screened 43 distinct publications, recovered 22 full texts and surfaced 28
+candidate tables. Offline replay made zero network requests and reproduced
+the extract
+`b1e6008597aca092a467ebbe1c415895013626e9d5bca696beaed2f8905a4a45`.
+
+[Angelini et al.](https://pubmed.ncbi.nlm.nih.gov/14518938/) supplied 18
+normal-germination measurements across six species for thymol, carvacrol
+and 1,8-cineole. These are final 15-day counts reported as percentages,
+not root growth or a fitted dose response. They were normalized against the
+same-species Tween vehicle controls using the published means. The study
+tested one nominal dose (250 mg/L). Six borneol cells are held for unresolved
+stereochemistry; the first-germination-day growth table was not imported
+because it does not define a common elapsed time.
+
+Under the same incubation and vehicle, thymol inhibited barnyardgrass
+normal germination by 89.0% relative to control and did not inhibit radish
+(−6.4% inhibition), but it fully suppressed pepper germination. Carvacrol
+fully suppressed barnyardgrass and pepper and inhibited radish by 40.5%.
+These are descriptive contrasts for the tested seed lots, not paired
+uncertainty estimates, crop-wide claims or field efficacy. Lettuce used a
+different temperature regime. The single-study leave-species-out diagnostic
+gave 23.94 percentage-point macro MAE for both chemistry-only and shared
+ridge versus 45.64 for median; the chemistry and study were not held out
+and all protected scaffold/study folds were infeasible.
+
+The next aquatic review should target the exact thymol/carvacrol standards
+in [Ferrando et al.](https://pubmed.ncbi.nlm.nih.gov/39491687/). PubMed indexed
+the paper, but the pipeline did not recover a PMC full text. Do not infer
+a 48 h result or its exposure basis from an abstract. The caffeine paper's
+[reported acute EC50](https://pmc.ncbi.nlm.nih.gov/articles/PMC12553598/) pools
+irregular swimming, immobility and death; raw categories are available but
+the summary value is not a pure immobilization label. The
+[camphor study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4168729/) does not
+identify the camphor stereochemical form in its materials section. Keep
+these holds separate from the plant results; no compound was promoted.
+
+```bash
+work=experiments/allelopathy-model-evidence-2026-11-25
+uv run --project analysis --locked python -X utf8 analysis/plant_literature.py \
+  --queries analysis/resources/allelopathy_bridge_queries_v1.json \
+  --cache "$work/cache" --output "$work/bridge-acquisition-v1" --limit 24 --fulltext-limit 40
+uv run --project analysis --locked python -X utf8 analysis/angelini_plant_review.py \
+  "$work/angelini-monoterpene.pdf" "$work/angelini-review-v1.json" "$work/angelini-release-v1"
+uv run --project analysis --locked python -X utf8 analysis/plant_selectivity.py \
+  --release "$work/angelini-release-v1" --reviews analysis/resources/plant_angelini_selectivity_v1.json \
+  --output "$work/angelini-selectivity-v1"
+uv run --project analysis --locked python -X utf8 analysis/plant_response_benchmarks.py \
+  --release "$work/angelini-release-v1" --medium 'filter paper' --family germination_emergence \
+  --dose-axis mass_per_volume --output "$work/angelini-benchmark-v1"
+```
+
+Use the public PDF URL and digest recorded in the
+[germination transcription](../resources/plant_angelini_germination_v1.json).

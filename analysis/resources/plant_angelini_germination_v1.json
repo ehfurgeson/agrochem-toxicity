@@ -1,0 +1,20 @@
+{
+  "doi": "10.1021/jf0210728",
+  "sha256": "44db6c0db359ede7814c5a045b6edf956ca1272b2e8830d277d96ca2d6cb5d1b",
+  "url": "https://sites.biu.ac.il/sites/default/files/inline-files/Essential%20Oils%20from%20Mediterranean%20Lamiaceae%20as%20Weed.pdf",
+  "reviewed_at": "2026-11-25",
+  "compounds": {
+    "thymol": "Cc1ccc(C(C)C)c(O)c1",
+    "carvacrol": "Cc1ccc(C(C)C)cc1O",
+    "borneol": "",
+    "1,8-cineole": "CC12CCC(CC1)C(C)(C)O2"
+  },
+  "panels": [
+    {"species": "Raphanus sativus", "table": "5", "control": "62.7 (4.8)", "germination": ["66.7 (4.8)", "37.3 (10.9)", "66.7 (15.4)", "60.0 (6.1)"]},
+    {"species": "Capsicum annuum", "table": "5", "control": "61.3 a (1.3)", "germination": ["0 (0.0)", "0 (0.0)", "38.7 b (5.3)", "53.3 a (5.3)"]},
+    {"species": "Lactuca sativa", "table": "5", "control": "46.7 (2.7)", "germination": ["0 (0.0)", "0 (0.0)", "0 (0.0)", "49.3 (6.7)"]},
+    {"species": "Echinochloa crus-galli", "table": "6", "control": "48.0 a (6.1)", "germination": ["5.3 b (2.7)", "0 (0.0)", "0 (0.0)", "64.0 a (8.0)"]},
+    {"species": "Chenopodium album", "table": "6", "control": "84.0 a (2.3)", "germination": ["0 (0.0)", "0 (0.0)", "0 (0.0)", "70.7 b (2.7)"]},
+    {"species": "Portulaca oleracea", "table": "6", "control": "74.7 (5.3)", "germination": ["0 (0.0)", "0 (0.0)", "0 (0.0)", "70.7 (8.1)"]}
+  ]
+}
