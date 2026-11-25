@@ -44,6 +44,7 @@ REVERSE = {'<': '>', '<=': '>=', '>': '<', '>=': '<=', '=': '='}
 DOSE_AXES = {
     'molar': {'M', 'mM', 'uM', 'nM'},
     'mass_per_volume': {'g/L', 'mg/L', 'ug/L', 'ug/mL', 'mg/mL'},
+    'volume_per_volume': {'uL/mL'},
     'mass_per_area': {'g/ha', 'kg/ha', 'mg/m2'},
     'mass_per_mass': {'mg/kg', 'ug/g'},
 }

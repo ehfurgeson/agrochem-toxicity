@@ -1,0 +1,14 @@
+[
+  {
+    "id": "plant_dose_sources",
+    "pubmed": "38557606[PMID] OR 31315175[PMID] OR 14682512[PMID] OR 14518938[PMID]"
+  },
+  {
+    "id": "aquatic_dose_sources",
+    "pubmed": "32874282[PMID] OR 39491687[PMID] OR (thymol[Title/Abstract] AND Daphnia[Title/Abstract] AND (acute OR immobilization OR ecotoxicity))"
+  },
+  {
+    "id": "plant_dose_discovery",
+    "pubmed": "(thymol[Title/Abstract] OR carvacrol[Title/Abstract]) AND (radish OR Raphanus OR Lepidium OR lettuce OR crop OR weed) AND (germination OR radicle) NOT review[Publication Type]"
+  }
+]

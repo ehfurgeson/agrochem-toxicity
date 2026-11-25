@@ -23,6 +23,11 @@ added 18 fixed-window germination measurements. In one matched assay,
 thymol spared radish germination but not pepper, ruling out a crop-wide
 selectivity claim. Comparable non-target evidence remains incomplete.
 
+An [independent carvacrol series](docs/allelopathy-model-evidence-2026-11-25.md#independent-carvacrol-dose-series)
+added eight weed germination observations on a separate volume-application
+axis. All four doses fully suppressed germination in both species, leaving
+the effective part of the curve and crop selectivity unresolved.
+
 ## Literature recovery, 23 November 2026
 
 Two search passes screened 66 distinct publications and retrieved 23

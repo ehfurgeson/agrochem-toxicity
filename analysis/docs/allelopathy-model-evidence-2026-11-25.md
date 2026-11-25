@@ -260,3 +260,43 @@ uv run --project analysis --locked python -X utf8 analysis/plant_response_benchm
 
 Use the public PDF URL and digest recorded in the
 [germination transcription](../resources/plant_angelini_germination_v1.json).
+
+## Independent carvacrol dose series
+
+The [dose-series PubMed profile](../resources/allelopathy_dose_queries_v1.json)
+screened 31 publications, recovered 16 open full texts and surfaced 32 tables.
+The extract SHA-256 is
+`97f1bae09791b874d7699e511935dfea2fed7509181a22ef68fba30106fb412e`.
+In [Jouini et al.](https://doi.org/10.3390/molecules25122832), Table 2 and
+Methods §3.2.2, the neat carvacrol arm reports eight 14-day germination
+means across purslane and horseweed (table header uses *Conyza canadensis*;
+Methods and the caption use *Erigeron canadensis*). Separate water controls
+were positive. No seeds germinated at any of the four tested application
+volumes. This confirms inhibition in that protocol but puts the entire
+treated series on a plateau; it neither resolves an effective dose nor
+shows crop selectivity.
+
+The release uses `volume_per_volume` (µL applied per mL of water in a sealed
+dish), not an inferred measured concentration. Oil arms and the greenhouse
+carvacrol arm with an unmatched carrier control do not enter this release.
+On this axis, all protected folds were infeasible (one chemical and study).
+Leave-species-out reproduces the 100% inhibition plateau with a constant,
+so it cannot validate a dose-response prediction. Lower doses and a
+matched crop arm are more informative than additional saturated rows.
+The [carrot seed treatment](https://doi.org/10.1371/journal.pone.0299105)
+contains several doses, but its percent dose basis and vehicle match for
+the phenolic seed treatments are not established; do not append its
+Table 4 to the plant model. The [oregano study](https://doi.org/10.3390/molecules24142576)
+reports relevant radish/cress assays in figures rather than numeric tables.
+
+```bash
+work=experiments/allelopathy-model-evidence-2026-11-25
+uv run --project analysis --locked python -X utf8 analysis/plant_literature.py \
+  --queries analysis/resources/allelopathy_dose_queries_v1.json \
+  --cache "$work/cache" --output "$work/dose-acquisition-v1" --limit 24 --fulltext-limit 36
+uv run --project analysis --locked python -X utf8 analysis/carvacrol_plant_review.py \
+  "$work/dose-acquisition-v1" "$work/carvacrol-review-v2.json" "$work/carvacrol-release-v2"
+uv run --project analysis --locked python -X utf8 analysis/plant_response_benchmarks.py \
+  --release "$work/carvacrol-release-v2" --medium 'filter paper' --family germination_emergence \
+  --dose-axis volume_per_volume --output "$work/carvacrol-benchmark-v2"
+```
