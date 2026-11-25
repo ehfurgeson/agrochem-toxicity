@@ -28,6 +28,11 @@ added eight weed germination observations on a separate volume-application
 axis. All four doses fully suppressed germination in both species, leaving
 the effective part of the curve and crop selectivity unresolved.
 
+The [natural monoterpene aquatic probe](docs/allelopathy-model-evidence-2026-11-25.md#natural-monoterpene-aquatic-probe)
+added source-verified thymol and carvacrol observations. The fixed fingerprint
+model did not beat the median on this two-compound external study; a regulatory
+summary added separate chronic, algae and earthworm context.
+
 ## Literature recovery, 23 November 2026
 
 Two search passes screened 66 distinct publications and retrieved 23

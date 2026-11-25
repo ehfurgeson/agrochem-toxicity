@@ -233,7 +233,7 @@ ridge versus 45.64 for median; the chemistry and study were not held out
 and all protected scaffold/study folds were infeasible.
 
 The next aquatic review should target the exact thymol/carvacrol standards
-in [Ferrando et al.](https://pubmed.ncbi.nlm.nih.gov/39491687/). PubMed indexed
+in [Gan et al.](https://pubmed.ncbi.nlm.nih.gov/39491687/). PubMed indexed
 the paper, but the pipeline did not recover a PMC full text. Do not infer
 a 48 h result or its exposure basis from an abstract. The caffeine paper's
 [reported acute EC50](https://pmc.ncbi.nlm.nih.gov/articles/PMC12553598/) pools
@@ -300,3 +300,55 @@ uv run --project analysis --locked python -X utf8 analysis/plant_response_benchm
   --release "$work/carvacrol-release-v2" --medium 'filter paper' --family germination_emergence \
   --dose-axis volume_per_volume --output "$work/carvacrol-benchmark-v2"
 ```
+
+## Natural monoterpene aquatic probe
+
+[Yammine et al.](https://doi.org/10.1016/j.foodcont.2022.109317) report
+nominal 48-hour *D. magna* immobilization EC50s of 19.81 mg/L for free
+carvacrol and 19.18 mg/L for free thymol (§2.9 defines the non-swimming
+readout; §3.7/Figure 7 identifies the free-compound arms). The abstract's
+safety wording does not negate the observed effects. The source registry
+uses the checksum-bound university PDF, not the capsule arms or a related
+paper served by the alternate repository.
+
+The [non-target ledger](../resources/carvacrol_non_target_review_v1.csv)
+also separates [EFSA docket summaries](https://doi.org/10.2903/j.efsa.2020.6070)
+from the primary probe. EFSA's 8.99 mg/L acute carvacrol result is on a
+nominal scale checked by analytical measurements; it is not a measured-
+concentration result. Its chronic Daphnia reproduction, algal growth
+and earthworm mortality are distinct endpoints. The fish result remains
+held because the narrative and summary table identify different species.
+Do not derive a cross-species safety margin from any of these results or
+from the sealed-dish plant application volumes.
+
+The fixed probe kept both test compounds, their entire scaffold/connectivity
+group, and their study out of the frozen nominal training cohort. This left
+22 study–compound series for 21 structures. In addition to the old profiles,
+it tests a fixed centered Tanimoto kernel ridge (2048-bit Morgan radius 2,
+alpha 1) as a way to represent positional isomers. Nearest-training similarities
+were 0.182 and 0.174. Held-study MAE in log10(mg/L) was 0.213 for seven-descriptor
+ridge, 0.303 for median, 0.417 for ridge + logP, 0.682 for Morgan kernel ridge,
+and 1.048 for forest + logP. All predictions were below the reported nominal
+EC50s (they overstated acute potency on these two rows). The small single-study
+probe does not support model selection, calibration, ranking or a new safety
+claim; the Küster holdout remains separate and unchanged.
+
+Follow-up discovery recovered an [OECD linalool dossier](https://hpvchemicals.oecd.org/ui/handler.axd?id=906FB255-E07E-4AEB-8023-C4955C362EFF)
+(SHA-256 `1f726ba758801e8f54100a509b1ec96fe187a2776816b868597bc6af2cbf4829`).
+Its 59 mg/L result is measured-concentration static immobilization but the
+tested enantiomeric form is unresolved. The [EPA terpenoid assessment](https://chemview.epa.gov/chemview/proxy?filename=HC106252.pdf)
+(SHA-256 `3f87450679e189c4ec32ca90a77b7d2941e7de91141b31966e793fe805e29976`)
+reports 7.75 mg/L for geraniol on measured concentrations with renewal; this
+is not the static training regime. These leads stay out of this probe.
+Favor multiple independent publications within and outside the phenolic
+family over tuning on either existing external study.
+
+```bash
+work=experiments/allelopathy-model-evidence-2026-11-25
+uv run --project analysis --locked python -X utf8 analysis/daphnia_natural_probe.py \
+  "$work/daphnia-transfer-v2/study_series.csv" "$work/yammine-2023.pdf" "$work/daphnia-probe-v2"
+```
+
+The probe verifies the original cohort and PDF hashes and writes train/test
+membership, point predictions, the fingerprint-similarity diagnostic and scores.
+The PDF URL and digest are in the [probe review](../resources/daphnia_monoterpene_probe_v1.json).

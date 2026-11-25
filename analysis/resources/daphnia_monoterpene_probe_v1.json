@@ -1,0 +1,14 @@
+{
+  "source": {
+    "doi": "10.1016/j.foodcont.2022.109317",
+    "url": "https://qspace.qu.edu.qa/server/api/core/bitstreams/b62ce67c-fc1d-4a01-b938-af88b6951aa5/content",
+    "sha256": "4a1c34e45e62161aa4264b1a82dc880d2f4badffde75e920706673aa0258a021",
+    "locator": "§2.9 and §3.7/Fig. 7, printed pp. 4, 7–9",
+    "exposure": "Nominal static freshwater, 48 h; non-swimming after 15 s is immobilization despite mortality wording."
+  },
+  "results": [
+    {"compound": "Carvacrol", "smiles": "Cc1ccc(C(C)C)cc1O", "full_key": "RECUKUPTGUEGMW-UHFFFAOYSA-N", "ec50_mg_l": 19.81},
+    {"compound": "Thymol", "smiles": "Cc1ccc(C(C)C)c(O)c1", "full_key": "MGSRCZKZVOBKFT-UHFFFAOYSA-N", "ec50_mg_l": 19.18}
+  ],
+  "scope": "Pure free compounds only. Nanoencapsulated values and safety claims in the abstract are not labels."
+}
