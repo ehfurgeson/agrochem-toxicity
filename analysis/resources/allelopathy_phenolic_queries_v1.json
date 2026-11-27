@@ -1,0 +1,14 @@
+[
+  {
+    "id": "plant_pure_phenolics",
+    "pubmed": "(ferulic acid[Title/Abstract] OR vanillin[Title/Abstract] OR coumarin[Title/Abstract] OR benzoic acid[Title/Abstract] OR caffeic acid[Title/Abstract]) AND (allelopath*[Title/Abstract] OR phytotoxic*[Title/Abstract]) AND (germination OR radicle OR barnyardgrass) NOT review[Publication Type]"
+  },
+  {
+    "id": "aquatic_pure_phenolics",
+    "pubmed": "(caffeic acid[Title/Abstract] OR ferulic acid[Title/Abstract] OR vanillin[Title/Abstract] OR coumarin[Title/Abstract] OR hydroxytyrosol[Title/Abstract]) AND (Daphnia[Title/Abstract] OR ecotoxic*[Title/Abstract] OR Pseudokirchneriella[Title/Abstract] OR Raphidocelis[Title/Abstract]) NOT review[Publication Type]"
+  },
+  {
+    "id": "aquatic_archive_citations",
+    "pubmed": "12691712[PMID] OR (\"acute and chronic effects\"[Title] AND (propanil[Title/Abstract] OR \"corresponding active ingredients\"[Title])) OR \"short-cut chronic toxicity estimates\"[Title] OR \"acute toxicity of six forest insecticides\"[Title] OR \"3,5-dinitroaniline\"[Title] OR \"environmental toxicological research with dimethoate\"[Title]"
+  }
+]

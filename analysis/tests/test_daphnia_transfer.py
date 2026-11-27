@@ -13,6 +13,7 @@ from daphnia_transfer import (
     _identity_catalog,
     external_rows,
     external_split,
+    link_citations,
     study_points,
 )
 
@@ -51,6 +52,8 @@ def test_study_aggregation_keeps_bases_and_lineages_separate():
     assert nominal['target'] == 1
     assert nominal['source_observation_ids'] == 'duplicate|first|third'
     assert len(points) == 3
+    with pytest.raises(ValueError, match='verified study lineage'):
+        study_points([{**point, 'source_lineage_id': ''}])
 
 
 def test_kuster_reads_conventional_not_miniature_or_secondary_results(tmp_path):
@@ -71,3 +74,14 @@ def test_kuster_reads_conventional_not_miniature_or_secondary_results(tmp_path):
     path.write_text('wrong version', encoding = 'utf8')
     with pytest.raises(ValueError, match = 'snapshot'):
         external_rows(path, review)
+
+
+def test_citation_link_is_bound_to_exact_archive_result_and_basis():
+    fields = {'observation_id': 'ecotox:1', 'reference_number': '2', 'basis': 'nominal', 'value_mg_l': 0.43}
+    candidate = {**fields, 'source_lineage_id': ''}
+    review = {'archive_sha256': 'archive', 'links': [{**fields, 'doi': '10.1234/Abc', 'locator': 'table 1'}]}
+    assert link_citations([candidate], review, 'archive') == [{**fields, 'source_lineage_id': '10.1234/abc'}]
+    with pytest.raises(ValueError, match='different archive'):
+        link_citations([candidate], review, 'other')
+    with pytest.raises(ValueError, match='reviewed archive result'):
+        link_citations([{**candidate, 'basis': 'measured'}], review, 'archive')

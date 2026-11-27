@@ -71,7 +71,7 @@ def _identity_catalog(catalog, wanted):
     return accepted
 
 
-def bulk_rows(archive, catalog, holdout):
+def bulk_rows(archive, catalog, holdout, *, citation_audit=False):
     rule = policies_from(POLICIES)[POLICY]
     audit, admitted = Counter(), []
     with ZipFile(archive) as source:
@@ -102,7 +102,7 @@ def bulk_rows(archive, catalog, holdout):
             test_line, test = tests[result['test_id']]
             ref = references[test['reference_number']]
             doi, year = ref['doi'].strip().casefold(), ref['publication_year'].strip()
-            if (not doi.startswith('10.') or not year.isdecimal()
+            if ((bool(doi) if citation_audit else not doi.startswith('10.')) or not year.isdecimal()
                     or int(year) >= holdout['publication_year']):
                 audit['held_study_identity_or_time'] += 1
                 continue
@@ -129,6 +129,10 @@ def bulk_rows(archive, catalog, holdout):
                 audit['held_endpoint_context_or_multiple_slots'] += 1
                 continue
             slot = usable[0]
+            citation = {
+                'citation_title': ref['title'], 'citation_author': ref['author'],
+                'citation_source': ref['source'],
+            } if citation_audit else {}
             admitted.append({
                 **identity, 'observation_id': observation_id, 'source_lineage_id': doi,
                 'reference_number': test['reference_number'], 'year': year,
@@ -137,8 +141,10 @@ def bulk_rows(archive, catalog, holdout):
                 'cas': identity_key[1], 'dtxsid': identity_key[0],
                 'basis': BASES[slot['chemical_analysis']], 'value_mg_l': slot['value'],
                 'native_unit': slot['unit_raw'], 'exposure_hours_reported': slot['exposure_hours'],
+                **citation,
             })
-            audit['admitted_' + BASES[slot['chemical_analysis']]] += 1
+            status = 'needs_citation_' if citation_audit else 'admitted_'
+            audit[status + BASES[slot['chemical_analysis']]] += 1
     return admitted, dict(audit)
 
 
@@ -180,6 +186,8 @@ def study_points(records):
     """Collapse duplicate numerical values only within a study–structure series."""
     buckets = defaultdict(list)
     for row in records:
+        if not row['source_lineage_id']:
+            raise ValueError('A verified study lineage is required for aggregation')
         buckets[row['source_lineage_id'], row['full_key'], row['basis']].append(row)
     output = []
     for _, group in sorted(buckets.items()):
@@ -191,6 +199,25 @@ def study_points(records):
             'source_observation_ids': '|'.join(sorted(row['observation_id'] for row in group)),
         })
     return output
+
+
+def link_citations(rows, review, archive_digest):
+    if review['archive_sha256'] != archive_digest:
+        raise ValueError('Citation review is bound to a different archive snapshot')
+    by_result = {row['observation_id']: row for row in rows}
+    linked = []
+    seen = set()
+    for decision in review['links']:
+        result = decision['observation_id']
+        row = by_result.get(result)
+        if (not row or result in seen or row['source_lineage_id']
+                or row['reference_number'] != decision['reference_number']
+                or row['basis'] != decision['basis'] or row['value_mg_l'] != decision['value_mg_l']
+                or not decision['doi'].startswith('10.') or not decision['locator']):
+            raise ValueError(f'Recovered citation does not match the reviewed archive result: {result}')
+        seen.add(result)
+        linked.append({**row, 'source_lineage_id': decision['doi'].casefold()})
+    return linked
 
 
 def external_split(cohort, holdout):
@@ -277,16 +304,25 @@ def scores(predictions):
     } for (basis, protocol, profile), group in sorted(groups.items())]
 
 
-def run(archive, catalog, external_jats, output):
+def run(archive, catalog, external_jats, output, *, citation_review=None):
     paths = (archive, catalog, external_jats, POLICIES, EXTERNAL, Path(__file__),
              ROOT / 'analysis/plant_splits.py', ROOT / 'analysis/evidence_models.py',
              ROOT / 'analysis/evidence_release.py', ROOT / 'analysis/uv.lock',
              ROOT / 'pipeline/src/agrotox/ecotox_selected.py',
              ROOT / 'pipeline/src/agrotox/ecotox_inventory.py')
+    if citation_review is not None:
+        paths = (*paths, citation_review)
     inputs = {str(path.resolve()): digest(path) for path in paths}
     review = json.loads(EXTERNAL.read_bytes())
     literature = study_points(external_rows(external_jats, review))
-    admitted, audit = bulk_rows(archive, read(catalog), review)
+    catalog_rows = read(catalog)
+    admitted, audit = bulk_rows(archive, catalog_rows, review)
+    recovered = []
+    if citation_review is not None:
+        missing, _ = bulk_rows(archive, catalog_rows, review, citation_audit=True)
+        recovered = link_citations(missing, json.loads(citation_review.read_bytes()), inputs[str(archive.resolve())])
+        admitted.extend({key: value for key, value in row.items() if not key.startswith('citation_')}
+                        for row in recovered)
     study_series = study_points(admitted)
     assignments, predictions, support, groups = evaluate(study_series, literature)
     if any(digest(path) != expected for path, expected in inputs.items()):
@@ -309,6 +345,8 @@ def run(archive, catalog, external_jats, output):
         'groups': groups, 'external_studies': 1, 'external_observations': len(literature),
         'inputs': inputs, 'products': products,
     }
+    if citation_review is not None:
+        manifest['recovered_citation_rows'] = len(recovered)
     (output / 'manifest.json').write_text(json.dumps(manifest, indent = 2) + '\n', encoding = 'utf-8')
     return manifest
 
@@ -317,5 +355,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description = __doc__)
     for arg in ('archive', 'catalog', 'external_jats', 'output'):
         parser.add_argument(arg, type = Path)
+    parser.add_argument('--citation-review', type=Path)
     args = parser.parse_args()
-    print(json.dumps(run(args.archive, args.catalog, args.external_jats, args.output), indent = 2))
+    print(json.dumps(run(args.archive, args.catalog, args.external_jats, args.output,
+                         citation_review=args.citation_review), indent = 2))

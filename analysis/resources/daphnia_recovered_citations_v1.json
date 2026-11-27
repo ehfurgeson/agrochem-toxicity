@@ -1,0 +1,15 @@
+{
+  "archive_sha256": "6aba4def7d6e405e8f9f44173e4fe132013f3657bb4b5491f1fcc660fd1454b1",
+  "links": [
+    {
+      "observation_id": "ecotox:110037",
+      "reference_number": "9512",
+      "basis": "nominal",
+      "value_mg_l": 0.43,
+      "doi": "10.1520/stp35258s",
+      "locator": "ASTM STP 865 pp. 120–133, publisher synopsis of original static Daphnia magna 48-h test",
+      "url": "https://store.astm.org/stp35258s.html",
+      "review_reason": "Title contains a publisher typo. All five authors, year, pages, chemical, species, exposure design, time and exact result match the archive. The archive supplies the immobilization and nominal flags."
+    }
+  ]
+}

@@ -408,3 +408,65 @@ uv run --project analysis --locked python -X utf8 analysis/plant_response_benchm
 ```
 
 For the growth check, select `--family growth` with a fresh output directory.
+
+## Daphnia citation recovery and non-target evidence
+
+The keyed phenolics and archive citation search screened 49 publications,
+retrieved 22 open full texts, and flagged 13 candidate response tables.
+Offline replay reproduced extracted-evidence SHA-256
+`ba5816047fdedfd344a6fd17b4b75718174e7812dc09cae534d2a21e0de709b8`.
+
+The archive citation audit used the same exact active-ingredient, structure,
+duration, endpoint and static-exposure filters as the original benchmark.
+Of the 5,118 native endpoint rows, 14 pre-2025 results from ten references
+passed all other gates and lacked a DOI. Ten use measured concentrations and
+four use nominal concentrations. The CSV carries the archive titles,
+authors and publication details next to stable observation identifiers.
+Rows lack a verified study-lineage ID and cannot enter study aggregation.
+The 2007 and 2009 propanil records report the same 2.109 mg/L value with
+different concentration-basis codes, so both need lineage and protocol
+verification. The keyed search found a related Cleuvers publication, but
+matching a chapter to a journal article would not resolve the missing
+formulation metadata on the archived rows.
+
+One [recovered citation](../resources/daphnia_recovered_citations_v1.json)
+matches the [original ASTM fluorene study](https://doi.org/10.1520/STP35258S)
+by authors, year, page range, static exposure, test species, 48-hour endpoint
+and exact result. Its archive row retains the nominal basis. The optional
+expansion verifies the archive hash and matches the result ID, reference
+number, basis and value before applying the DOI. It adds one study–structure
+series. On the identical five-row Küster holdout, ten training series
+replaced nine. MAE in log10(mg/L) was 0.996 for the median, 1.103 for the
+forest with logP, 1.120 for ridge with logP and 1.192 for ridge. Both the median and
+forest improved by about 0.01 log units, and the median retained the lowest
+error. The measured lane still has three series. This sensitivity check
+offers no basis for model promotion.
+
+The [non-target evidence ledger](../resources/low_dose_non_target_review_v1.csv)
+records six context-only findings tied to their keyed PubMed snapshots. A
+[mouse reproductive study](https://pubmed.ncbi.nlm.nih.gov/30366071/)
+reported an implantation effect with caffeic acid and a protocol-specific
+NOAEL. The [zebrafish embryo study](https://pubmed.ncbi.nlm.nih.gov/42685884/)
+reports a mortality LC50 of 134.3 µg/mL at 120 hours post-fertilization.
+The abstract gives embryo age there, while the exposure interval and
+concentration basis need full-text review. The [cyanobacterial study](https://pubmed.ncbi.nlm.nih.gov/36705822/)
+reports a 96-hour growth EC50 of 5.8 mg/L for caffeic acid. The
+[momilactone B](https://pubmed.ncbi.nlm.nih.gov/17326606/) and
+[meta-tyrosine](https://pubmed.ncbi.nlm.nih.gov/16363993/) cell studies
+support in vitro hazard flags. These findings leave the acute mammalian
+and aquatic training endpoints unresolved for those compounds.
+
+```bash
+work=experiments/allelopathy-model-evidence-2026-11-25
+archive=experiments/data/raw/ecotox/2026-09-15/source.zip
+catalog=analysis/outputs/separate-evidence-2026-11-12-v2/B_predictions.csv
+kuster="$work/cache/blobs/625a55ea05331e39d9bbe42623e259e5956dc4408a688e953f975cfd5e22c056.bin"
+uv run --project analysis --locked python -X utf8 analysis/plant_literature.py \
+  --queries analysis/resources/allelopathy_phenolic_queries_v1.json \
+  --cache "$work/cache" --output "$work/phenolic-acquisition-v1" --limit 24 --fulltext-limit 36
+uv run --project analysis --locked python -X utf8 analysis/daphnia_citation_audit.py \
+  "$archive" "$catalog" "$work/daphnia-citation-audit-v1"
+uv run --project analysis --locked python -X utf8 analysis/daphnia_transfer.py \
+  "$archive" "$catalog" "$kuster" "$work/daphnia-transfer-citations-v1" \
+  --citation-review analysis/resources/daphnia_recovered_citations_v1.json
+```

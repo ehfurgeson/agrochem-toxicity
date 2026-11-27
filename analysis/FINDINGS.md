@@ -40,6 +40,12 @@ three species, including lettuce. Germination predictions improved over a
 median in the small same-study weed species holdout. Protected chemistry and
 study holdouts remain infeasible for that panel.
 
+The [Daphnia citation audit and non-target follow-up](docs/allelopathy-model-evidence-2026-11-25.md#daphnia-citation-recovery-and-non-target-evidence)
+found 14 archive results awaiting citation review. One verified addition
+made little difference on the same external aquatic holdout. Separate
+caffeic acid reproductive and developmental assays supply hazard context
+for mouse and zebrafish endpoints.
+
 ## Literature recovery, 23 November 2026
 
 Two search passes screened 66 distinct publications and retrieved 23
