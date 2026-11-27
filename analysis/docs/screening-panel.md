@@ -73,3 +73,49 @@ observations concern species outside this pair. New same-protocol independent
 studies and chemistry groups, including weak and intermediate responses, are
 required before fitting or validating model agreement. Hazard and occurrence
 review remain separate dependencies.
+
+## Export held research cards
+
+```bash
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline python analysis/screening_cards.py \
+  --panel experiments/screening-panel-2026-11-27/panel-v2 \
+  --hazard-ledger analysis/resources/carvacrol_non_target_review_v1.csv \
+  --output experiments/screening-panel-2026-11-27/cards-v1
+```
+
+`candidate_cards.json` exports every exact key with a matched descriptive contrast.
+It preserves every dose/context contrast, source observation ID, primary locator
+and source digest. Development response tags distinguish plant-effect follow-up,
+crop-injury comparators and weak-weed-response comparators. Conflicting contrasts
+retain all applicable tags; there is no score aggregation, nomination or ranking.
+All matched forms are exported, so this held inventory is not a budget-selected
+validation queue. The protocol's review budget applies to a future selection rule.
+
+The optional repeatable `--hazard-ledger` accepts the explicit schema used by
+[`carvacrol_non_target_review_v1.csv`](../resources/carvacrol_non_target_review_v1.csv).
+Each record keeps its publication, snapshot digest, locator, native value, exposure
+basis, evidence class, disposition and ledger line. The adapter identifies only
+Daphnia 48 h immobilization EC50 in mg/L as the corresponding required axis;
+other durations, species, statistics and endpoints remain contextual records.
+Nominal, analytically verified nominal and measured concentrations remain separate
+records. Matching keys do not resolve tested-form or source-review requirements.
+No primary hazard snapshot is reopened by this export and no ledger entry becomes
+an admitted training target. Unrepresented required axes remain `unknown`.
+
+The local export has three held cards: thymol is a plant-effect follow-up,
+carvacrol is a crop-injury comparator, and 1,8-cineole is a weak-response comparator.
+The two phenols have linked aquatic records; all three lack admitted oral and
+exact-form occurrence evidence in these inputs. Hazard thresholds remain
+unresolved and qualified model agreement remains unevaluated. Candidate cards
+show these limits even when the measured plant comparison meets the draft bands.
+The manifest verifies the panel, ledger, dependencies and card product.
+
+## Roadmap execution status
+
+| Phase | Implemented boundary | Requirement to proceed |
+| --- | --- | --- |
+| 1 | Versioned laboratory development protocol | Field scenario, numerical error costs and hazard thresholds need review before a frozen nomination protocol |
+| 2 | Verified plant panel, per-arm support and joint split audit | Acquire independent same-protocol studies and new joint chemical groups; the current one-study panel is insufficient |
+| 3 | Existing benchmark families remain available | Do not fit new screening models until the matched tasks have protected support and applicable baseline comparisons |
+| 4 | No agreement rule qualified | Need development predictions from qualified families, then a separately acquired untouched test |
+| 5 | Three held, source-linked research cards | Complete exact-form occurrence, endpoint evidence and exposure review; budgeted diverse validation selection remains pending |

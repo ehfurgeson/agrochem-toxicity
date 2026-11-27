@@ -9,6 +9,11 @@ All belong to one joint study–chemistry component; independent five-fold model
 comparison is infeasible. No models were refit and no candidate advanced. Frozen
 source/product bytes verified; historical release-generator drift is recorded.
 The local bundle is `experiments/screening-panel-2026-11-27/panel-v2/`.
+The companion `cards-v1/` export preserves three held forms: thymol as a
+plant-effect follow-up, carvacrol as a crop-injury comparator and 1,8-cineole
+as a weak-response comparator. Reviewed aquatic ledger records are linked
+separately; oral evidence, exact-form occurrence and hazard cutoffs remain
+unresolved in this panel. No model agreement or nomination is inferred.
 
 ## Allelopathy evidence, 25 November 2026
 

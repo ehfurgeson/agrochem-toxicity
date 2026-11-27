@@ -399,3 +399,9 @@ memberships and hash manifest. The [panel contract](../analysis/docs/screening-p
 records the run: six matched observations, three compound contrasts, one joint
 study–chemistry component and insufficient independent validation support. All
 candidates remain held. This reuses reviewed evidence and adds no measurements.
+
+The companion `experiments/screening-panel-2026-11-27/cards-v1/` contains three
+held research cards with plant provenance, separate endpoint records, unknowns
+and explicit follow-up requirements. The reviewed aquatic ledger is hashed;
+its primary snapshots are not reopened by the card exporter. There are zero
+nominations and zero qualified prediction-only hypotheses.
