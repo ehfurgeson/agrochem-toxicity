@@ -9,6 +9,7 @@ their test counts and results are historical observations.
 | Pipeline developer | [Setup and minimal example](../pipeline/README.md), [inputs/identity](../pipeline/docs/inputs-identity.md), [retrieval/cache](../pipeline/docs/retrieval-cache.md) |
 | Evidence analyst | [Normalization](../pipeline/docs/normalization.md), [endpoint comparisons](../pipeline/docs/endpoints-comparisons.md), [EPA/ChEMBL](../pipeline/docs/epa-chembl.md) |
 | Research analyst / presenter | [Analysis quickstart](../analysis/README.md), [cached analysis](../analysis/docs/cached-analysis.md) |
+| Model screening and research status | [Plant activity and toxicity model inventory](../analysis/docs/model-screening-status-2026-11-27.md) |
 | Separate measured / modeled toxicity | [A/B protocol and release workflow](../analysis/docs/modeled-evidence.md) |
 | New source evidence and natural-product overlap | [Data-first sprint](../analysis/docs/data-sprint.md) |
 | Accepted-data experimental continuation | [Accepted sprint cohorts and experiments](../analysis/docs/accepted-sprint.md) |
