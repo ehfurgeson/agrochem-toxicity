@@ -1,5 +1,15 @@
 # Seven-endpoint analysis checkpoint
 
+## Screening-panel support, 27 November 2026
+
+The [context-specific development panel](docs/screening-panel.md) reuses the
+reviewed Angelini germination release without adding labels. Of 18 observations,
+six form three matched barnyardgrass–radish contrasts at 250 mg/L and 15 days.
+All belong to one joint study–chemistry component; independent five-fold model
+comparison is infeasible. No models were refit and no candidate advanced. Frozen
+source/product bytes verified; historical release-generator drift is recorded.
+The local bundle is `experiments/screening-panel-2026-11-27/panel-v2/`.
+
 ## Allelopathy evidence, 25 November 2026
 
 Keyed PubMed screening and primary-source review added 51 plant response

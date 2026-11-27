@@ -390,3 +390,12 @@ exact natural-catalog overlays for frozen A/B, bounded NPASS/ToxValDB eligibilit
 audits, non-algal ECOTOX plant leads and the distinct occurrence/plant/LD50 overlap
 tiers. COCONUT matches 1,478/4,234 A structures; 445 candidate new exact-value
 ToxValDB structures retain form/lineage holds. Zero new labels are admitted.
+
+## Context-specific screening support, 27 November 2026
+
+`experiments/screening-panel-2026-11-27/panel-v2/` contains the versioned protocol,
+observation audit, matched contrasts, per-arm response support, frozen diagnostic
+memberships and hash manifest. The [panel contract](../analysis/docs/screening-panel.md)
+records the run: six matched observations, three compound contrasts, one joint
+study–chemistry component and insufficient independent validation support. All
+candidates remain held. This reuses reviewed evidence and adds no measurements.

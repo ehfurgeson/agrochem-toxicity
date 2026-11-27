@@ -412,3 +412,12 @@ opening independent final tests. Oral and aquatic thresholds remain unresolved
 until exposure-specific review; an acute oral class cannot substitute for that
 review. Commercial-standard plant evidence does not verify exact-form natural
 occurrence. No candidate can advance under the draft protocol.
+
+The development panel requires reviewed comparable weed/crop arms at the same
+exact form, dose and elapsed time. Group splitting includes both arms and closes
+study–chemistry bridges before assignment. Support is reported per arm and
+partition, with no fallback from an infeasible joint split. Previously inspected
+data remain development evidence regardless of assigned fold names. Reusing a
+frozen evidence product permits an explicitly recorded change to its historical
+release generator only; all scientific source bytes and product hashes must still
+match. This separates evidence integrity from historical code reproducibility.
