@@ -122,6 +122,10 @@ Selection-membership, evidence-availability, and ligand–protein analyses serve
 
 ## Roadmap to a multi-model screening panel
 
+Implementation starts with a [versioned laboratory development protocol](screening-panel.md)
+for barnyardgrass–radish germination. Field-use criteria and hazard thresholds
+remain unresolved; the existing reviewed study is development evidence.
+
 Start with one weed–crop pair and one application scenario. Use that first screen to establish what counts as useful agreement before expanding to other crops, weeds, and exposure routes. The phases below describe proposed work and the evidence needed to proceed.
 
 | Phase | Work and prerequisites | Deliverable and decision to proceed |

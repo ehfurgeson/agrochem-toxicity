@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "protocol_id": "barnyardgrass-radish-germination-development-v1",
+  "status": "development_draft",
+  "application_scenario": "Laboratory filter-paper germination screen; nominal aqueous exposure. Field use and application rates remain unresolved.",
+  "life_stage": "Seed germination; normal seedlings at 15 days",
+  "formulation": "Single pure compounds in Tween 20 100 mg/L in water",
+  "plant": {
+    "weed": {"species": "Echinochloa crus-galli", "context": "alternating-20-30C"},
+    "crop": {"species": "Raphanus sativus", "context": "alternating-20-30C"},
+    "endpoint": "germination_fraction",
+    "tissue": "seed",
+    "medium": "filter paper",
+    "dose_basis": "mass_per_volume",
+    "dose_unit": "mg/L",
+    "vehicle": "Tween 20 100 mg/L in water",
+    "control_basis": "same_species_vehicle_control",
+    "duration_h": 360,
+    "dose_min": 250,
+    "dose_max": 250,
+    "weed_min_inhibition_pp": 40,
+    "crop_max_inhibition_pp": 20
+  },
+  "threshold_rationale": "Reuse the existing descriptive 40/20 inhibition bands as development comparisons only. The available source has already been inspected; these are neither optimized nomination thresholds nor a prospective test. The 250 mg/L dose is an assay anchor, not a field application range.",
+  "required_hazards": [
+    {"endpoint_id": "rat_acute_oral_ld50", "species": "Rattus norvegicus", "route_or_medium": "oral", "duration": "acute; source-specific observation window required", "unit": "mg/kg", "exposure_basis": "exact tested form and source dose basis", "effect_direction": "higher_is_lower_potency", "threshold": null, "threshold_status": "unresolved"},
+    {"endpoint_id": "daphnia_48h_immobilization_ec50", "species": "Daphnia magna", "route_or_medium": "freshwater", "duration": "48 h", "unit": "mg/L", "exposure_basis": "measured and nominal concentrations must remain separate", "effect_direction": "higher_is_lower_potency", "threshold": null, "threshold_status": "unresolved"}
+  ],
+  "support": {"folds": 5, "minimum_development_groups": 3, "minimum_outer_groups": 2},
+  "review_budget": 12,
+  "loss_priority": "Review crop injury and relevant hazard concerns before advancing a plant-response hypothesis; retain weak-response and hazard-positive controls. Numerical loss weights need development evidence.",
+  "additional_exposure_review": "Dermal, inhalation, sensitization, irritation, mutagenicity, reproductive and developmental requirements depend on a future field formulation and exposure scenario. Unknown endpoints cannot be interpreted as low hazard.",
+  "occurrence_requirement": "Primary-source natural occurrence for the exact compound form; commercial-standard provenance alone is insufficient."
+}

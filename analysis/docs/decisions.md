@@ -401,3 +401,14 @@ labels, an independence attestation and distinct chemistry and study groups.
 Missing support or a bound at or above the target leaves inactivity proposals
 uncertain. Cluster summaries remain descriptive. The policy concerns measured
 plant response within the declared assay.
+
+## Context-specific screening development protocol
+
+The first [screening panel](screening-panel.md) uses the available reviewed
+barnyardgrass–radish germination assay as a laboratory development context.
+Existing 40/20 inhibition bands are descriptive comparisons, not validated
+nomination cutoffs. Freeze a later protocol using development evidence before
+opening independent final tests. Oral and aquatic thresholds remain unresolved
+until exposure-specific review; an acute oral class cannot substitute for that
+review. Commercial-standard plant evidence does not verify exact-form natural
+occurrence. No candidate can advance under the draft protocol.
