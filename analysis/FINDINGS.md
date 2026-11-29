@@ -1,5 +1,17 @@
 # Seven-endpoint analysis checkpoint
 
+## Oral original-study lineage audit, 28 November 2026
+
+The [source audit](docs/screening-panel.md#audit-original-study-lineage-before-a-study-holdout)
+verified 5,935 ICE cells behind 4,234 frozen structures (5,921 exact; 14 censored).
+Eight provider-reference labels and 488 structures with multiple labels do not
+establish original-study independence. The independent-study count is unknown,
+and a study holdout remains unsupported. Five prediction-error cases form a
+source-review queue; no source target is corrected or added. The dual-high but
+observed-low case has a charged source structure and a reported 245 mg/kg value,
+requiring original-report and test-form review. The bundle is
+`experiments/screening-panel-2026-11-28/oral-lineage-v2/`.
+
 ## Oral agreement and review-budget diagnostic, 28 November 2026
 
 The [oral agreement diagnostic](docs/screening-panel.md#diagnose-oral-agreement-at-a-fixed-review-budget)

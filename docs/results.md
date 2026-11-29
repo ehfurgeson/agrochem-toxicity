@@ -433,3 +433,12 @@ all-case hazard recall, a fixed 12-form review comparison and descriptive error
 dependence. The [contract](../analysis/docs/screening-panel.md#diagnose-oral-agreement-at-a-fixed-review-budget)
 records the missed-hazard and coverage tradeoffs. No fitting, threshold tuning,
 independent validation or candidate advancement occurs.
+
+## Oral original-study lineage audit, 28 November 2026
+
+`experiments/screening-panel-2026-11-28/oral-lineage-v2/` contains verified native
+source-cell metadata, per-compound lineage support, provider-label counts and a
+five-compound source-review queue. There are 5,935 source cells and eight provider
+reference labels; the independent-study count remains unknown. The
+[contract](../analysis/docs/screening-panel.md#audit-original-study-lineage-before-a-study-holdout)
+explains why no study split or target correction is produced.

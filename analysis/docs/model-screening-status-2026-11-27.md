@@ -56,6 +56,11 @@ A-only descriptor forest. Its conditional paired difference interval crosses zer
 two folds hold a single large chemical component each. This remains an exploratory
 chemical-holdout result, without new-study qualification or a screening vote.
 
+The [original-study lineage audit](screening-panel.md#audit-original-study-lineage-before-a-study-holdout)
+verifies 5,935 provider cells behind A but finds only eight catalog-reference
+labels in that field. Those labels do not establish independent study membership;
+primary-report recovery and lineage adjudication remain required.
+
 The A-only forest appears in two evaluations with different fold assignments. Compare source expansions using the shared-fold experiment. The forest’s apparent gain from the broad expansion is small in dose terms (MAE **0.634 to 0.625**). Its paired interval excludes zero conditional on those predictions. Source assumptions and new-publication validity remain separate questions. The measured A and augmented models reuse data, and the teacher can overlap A. Count them as linked views of oral LD50. [Frozen measured and teacher results](modeled-evidence-2026-11-12.md#separate-fixed-model-evaluation), [matched expansion](accepted-sprint-2026-11-17.md#fixed-comparative-models), [aquatic audit](allelopathy-model-evidence-2026-11-25.md#protected-daphnia-benchmark)
 
 ### Additional endpoint models from the import-coverage workflow

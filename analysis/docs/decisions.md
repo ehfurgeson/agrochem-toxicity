@@ -421,3 +421,19 @@ data remain development evidence regardless of assigned fold names. Reusing a
 frozen evidence product permits an explicitly recorded change to its historical
 release generator only; all scientific source bytes and product hashes must still
 match. This separates evidence integrity from historical code reproducibility.
+
+## Oral agreement and original-study support
+
+Derived regressor bins use the historical LD50 boundaries for retrospective
+comparison only. Report all-case hazard recall beside scored-only F1 whenever
+agreement abstains; disagreements remain review cases, not negative outcomes.
+A fixed-budget high-bin review list is not a natural-product or multi-endpoint
+nomination. Shared labels and correlated errors prevent counting agreement as
+independent hazard evidence.
+
+Provider-reference labels and URL hosts cannot stand in for verified original
+studies. Count verified primary links explicitly and retain an unknown independent
+study count when original lineage is unresolved. Error-directed source review
+may examine charged forms and apparent false reassurance, but does not silently
+correct frozen targets or create an untouched test. See the
+[oral lineage audit](screening-panel.md#audit-original-study-lineage-before-a-study-holdout).

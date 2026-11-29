@@ -263,3 +263,50 @@ Outputs preserve all common cases, confusion matrices, coverage denominators,
 fixed-budget selections and unused-budget counts. There is no domain qualification,
 new-study validation, matched plant test, natural-occurrence filter or evidence-first
 comparison. This is an oral-only diagnostic; zero compounds are advanced.
+
+## Audit original-study lineage before a study holdout
+
+```bash
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline python analysis/oral_lineage_audit.py \
+  --cohort-release experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2 \
+  --source-release analysis/outputs/separate-evidence-2026-11-12-v2 \
+  --agreement experiments/screening-panel-2026-11-28/oral-agreement-v2 \
+  --output experiments/screening-panel-2026-11-28/oral-lineage-v2
+```
+
+This reuses the oral adapter to verify every consumed native ICE source cell,
+including its exact key, units, value, qualifier, reference and assay metadata.
+The frozen cohort's source record IDs must occur among verified exact records;
+the agreement cases must match the entire frozen cohort and its unchanged targets.
+`source_cells.csv` keeps worksheet locators, source digests, provider references,
+URLs and source-structure formal charge. `compound_lineage.csv` keeps exact and
+censored counts separately and the minimum/maximum of exact provider values.
+Those ranges are source summaries, not newly fitted or corrected targets.
+
+The 28 November audit verifies **5,935 source cells**: **5,921 exact** and **14
+censored**, covering all **4,234** frozen structures. There are **eight provider
+reference labels**. The exact rows are dominated by undated ChemIDplus TEST
+(3,216), HSDB (1,734), OECD eChemPortal (374) and ECHA ChemProp (347) labels.
+These fields describe secondary sources rather than reviewed original study IDs.
+**488 structures** have multiple provider labels, which cannot be counted as
+independent confirmations. No verified primary-study linkage is supplied to this
+audit, so verified primary studies are zero and the actual independent-study count
+remains **unknown**. No study split is created from catalog labels or URL hosts.
+
+`source_review.csv` retains five compounds flagged by the agreement diagnostic:
+the observed low-LD50 case with two high predictions, and observed low cases in
+the single-model top-12 review selections. This is an error-directed data-quality
+queue, not a screening nomination. Each entry names the source records and asks
+for original-report, test-form/counterion, sex, formulation and mirror reconciliation.
+The dual-high/observed-low case is `GFBDYLUWSMRLAC-UHFFFAOYSA-O`, whose source cell
+`acute_oral_11093` reports an exact **245 mg/kg**. Its supplied source structure
+is charged. Nine cohort structures have charged source representations; this
+flag neither establishes the tested salt nor excludes or relabels the compound.
+
+Source-record verification is a prerequisite for review, not a substitute for
+primary-study recovery. The output explicitly marks study holdout unsupported.
+Recover original reports and adjudicate shared lineage before declaring a
+new-publication test. Preserve old targets, benchmark memberships and manifests;
+any source correction belongs in a separately versioned future release.
+Error-directed review already uses known outcomes and cannot become an untouched
+validation panel by assigning new fold names.
