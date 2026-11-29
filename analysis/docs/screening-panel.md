@@ -119,3 +119,35 @@ The manifest verifies the panel, ledger, dependencies and card product.
 | 3 | Existing benchmark families remain available | Do not fit new screening models until the matched tasks have protected support and applicable baseline comparisons |
 | 4 | No agreement rule qualified | Need development predictions from qualified families, then a separately acquired untouched test |
 | 5 | Three held, source-linked research cards | Complete exact-form occurrence, endpoint evidence and exposure review; budgeted diverse validation selection remains pending |
+
+## Link frozen rat oral records
+
+Add `--oral-release analysis/outputs/separate-evidence-2026-11-12-v2` to the
+card command and choose a fresh output directory. The optional adapter reads
+only the frozen release's `A_observations.csv`, `sources.csv` and named
+`ice-acute-oral.xlsx` input. It verifies those consumed products and the workbook
+against their recorded hashes; it does not claim to verify unrelated CATMoS/TEST
+products or replay the historical generator. The workbook path is resolved from
+the original manifest relative to the repository root.
+
+For each exact-key candidate record, the adapter reopens the cited workbook row,
+compares its native cells with the preserved JSON, recomputes the structure key,
+and reapplies the explicit in-vivo rat acute oral LD50/mg/kg/single-chemical
+checks. Exact values and inequalities survive separately; no bound becomes an
+exact value or a median. Predicted records, mixtures, different species/routes
+and daily-dose endpoints cannot fill this axis. Formula cells fail source review.
+
+The adapter records the provider reference, sex, source record ID, worksheet
+locator, workbook digest, native values and official source URL. A verified
+provider cell does not verify the original experiment, test-material purity,
+observation window or independent study lineage. All linked records therefore
+remain `review_required`; absent records remain `unknown`. There is no new model
+vote, threshold decision, primary-study admission or change to frozen labels.
+
+The 28 November bundle `experiments/screening-panel-2026-11-28/cards-oral-v1/`
+links thymol's **980 mg/kg** and carvacrol's **810 mg/kg** exact provider-reported
+rat oral LD50 entries. These are lower than the historical 1,080 mg/kg low-LD50
+bin boundary, which is a descriptive cohort cutoff rather than this protocol's
+hazard threshold. Their aquatic records remain separate concerns. No qualifying
+1,8-cineole oral record occurs in these consumed A inputs; that absence is not
+a claim that the broader literature lacks oral data. All three cards stay held.

@@ -128,6 +128,9 @@ remain unresolved; the existing reviewed study is development evidence.
 The [support audit and held cards](screening-panel.md#roadmap-execution-status)
 now retain three matched compound contrasts in one joint study–chemistry group.
 Independent model comparison and agreement validation await additional support.
+A [28 November follow-up](screening-panel.md#link-frozen-rat-oral-records) now links
+source-cell-verified provider oral records for thymol and carvacrol, with primary
+study lineage unresolved; the cards remain held.
 
 Start with one weed–crop pair and one application scenario. Use that first screen to establish what counts as useful agreement before expanding to other crops, weeds, and exposure routes. The phases below describe proposed work and the evidence needed to proceed.
 

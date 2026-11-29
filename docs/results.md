@@ -405,3 +405,12 @@ held research cards with plant provenance, separate endpoint records, unknowns
 and explicit follow-up requirements. The reviewed aquatic ledger is hashed;
 its primary snapshots are not reopened by the card exporter. There are zero
 nominations and zero qualified prediction-only hypotheses.
+
+## Screening oral-evidence linkage, 28 November 2026
+
+`experiments/screening-panel-2026-11-28/cards-oral-v1/` exports three held cards,
+now including two source-cell-verified ICE oral records. Thymol's 980 mg/kg and
+carvacrol's 810 mg/kg entries remain provider-reported, with unresolved original
+study lineage. See the [adapter contract](../analysis/docs/screening-panel.md#link-frozen-rat-oral-records).
+The manifest binds the consumed legacy products, workbook, plant panel and code;
+no frozen scientific release is modified and no candidate advances.

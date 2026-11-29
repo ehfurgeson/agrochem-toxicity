@@ -1,5 +1,15 @@
 # Seven-endpoint analysis checkpoint
 
+## Screening oral-evidence linkage, 28 November 2026
+
+The [oral card adapter](docs/screening-panel.md#link-frozen-rat-oral-records)
+verified frozen ICE source cells for thymol (980 mg/kg) and carvacrol (810 mg/kg).
+Both are exact provider-reported rat oral LD50 values, not new experiments or
+independent primary-study validation. The unchanged plant cards remain held;
+1,8-cineole has no qualifying oral entry in the consumed A records. The new
+`experiments/screening-panel-2026-11-28/cards-oral-v1/` bundle preserves separate
+oral and aquatic axes, original qualifiers and unresolved study lineage.
+
 ## Screening-panel support, 27 November 2026
 
 The [context-specific development panel](docs/screening-panel.md) reuses the
