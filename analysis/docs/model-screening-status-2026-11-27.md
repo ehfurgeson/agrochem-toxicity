@@ -49,6 +49,13 @@ For a matched route, species, duration, and formulation, a higher LD50 or LC50 i
 | **Static nominal 48 h *D. magna* immobilization** | Aquatic acute effect triage. Target is the within-study, within-structure median log10 EC50 in mg/L. | Median, seven-descriptor ridge, ridge with computed logP, and forest with logP. A separate probe evaluated Morgan kernel ridge. | Original nominal panel **45** series. Joint study-and-scaffold MAE **1.069** forest vs **1.476** median. On the five-compound Küster holdout, **1.114 vs 1.007**. One citation-backed addition yielded **1.103 vs 0.996** on the same holdout. On two external monoterpenes, seven-descriptor ridge **0.213**, median **0.303**, Morgan **0.682**. The probe covers one study with low chemical similarity to training. |
 | **Measured aquatic, fish, algae, and chronic aquatic endpoints** | Preserve measured exposure EC50, fish mortality LC50, algal growth inhibition, and aquatic reproduction as separate tasks. | Matching species, effect, time, concentration basis, formulation, and source linkage are prerequisites. | Measured 48 h *D. magna* has only three archive series in the frozen benchmark. No supported model fit for that lane. Fish, algae and chronic measurements provide endpoint-specific evidence and review leads. |
 
+A [28 November continuous fingerprint follow-up](screening-panel.md#compare-continuous-oral-representations)
+uses the same frozen-A training and shared-fold targets as the expansion comparison.
+Fixed Morgan ridge reached log10 MAE **0.5960**, versus **0.6336** for the stored
+A-only descriptor forest. Its conditional paired difference interval crosses zero;
+two folds hold a single large chemical component each. This remains an exploratory
+chemical-holdout result, without new-study qualification or a screening vote.
+
 The A-only forest appears in two evaluations with different fold assignments. Compare source expansions using the shared-fold experiment. The forest’s apparent gain from the broad expansion is small in dose terms (MAE **0.634 to 0.625**). Its paired interval excludes zero conditional on those predictions. Source assumptions and new-publication validity remain separate questions. The measured A and augmented models reuse data, and the teacher can overlap A. Count them as linked views of oral LD50. [Frozen measured and teacher results](modeled-evidence-2026-11-12.md#separate-fixed-model-evaluation), [matched expansion](accepted-sprint-2026-11-17.md#fixed-comparative-models), [aquatic audit](allelopathy-model-evidence-2026-11-25.md#protected-daphnia-benchmark)
 
 ### Additional endpoint models from the import-coverage workflow

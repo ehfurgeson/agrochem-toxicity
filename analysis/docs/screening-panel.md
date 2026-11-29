@@ -116,7 +116,7 @@ The manifest verifies the panel, ledger, dependencies and card product.
 | --- | --- | --- |
 | 1 | Versioned laboratory development protocol | Field scenario, numerical error costs and hazard thresholds need review before a frozen nomination protocol |
 | 2 | Verified plant panel, per-arm support and joint split audit | Acquire independent same-protocol studies and new joint chemical groups; the current one-study panel is insufficient |
-| 3 | Existing benchmark families remain available | Do not fit new screening models until the matched tasks have protected support and applicable baseline comparisons |
+| 3 | Plant benchmark families remain available; a fixed continuous oral fingerprint comparison is implemented | Do not fit new screening models until the matched tasks have protected support and applicable baseline comparisons |
 | 4 | No agreement rule qualified | Need development predictions from qualified families, then a separately acquired untouched test |
 | 5 | Three held, source-linked research cards | Complete exact-form occurrence, endpoint evidence and exposure review; budgeted diverse validation selection remains pending |
 
@@ -151,3 +151,62 @@ bin boundary, which is a descriptive cohort cutoff rather than this protocol's
 hazard threshold. Their aquatic records remain separate concerns. No qualifying
 1,8-cineole oral record occurs in these consumed A inputs; that absence is not
 a claim that the broader literature lacks oral data. All three cards stay held.
+
+## Compare continuous oral representations
+
+The oral endpoint has enough frozen measured-target structures for another
+chemical-holdout diagnostic even though the matched plant panel lacks independent
+support. The fixed experiment uses frozen-A training only and the unchanged
+shared folds from `accepted_toxicity_models.py`; it does not refit the stored
+median, descriptor ridge (alpha 1) or descriptor forest reference predictions.
+
+```bash
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline python analysis/oral_fingerprint_regression.py \
+  --release experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2 \
+  --reference experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-models-v2 \
+  --output experiments/screening-panel-2026-11-28/oral-fingerprint-v2
+```
+
+Both newly fitted ridge profiles use fixed alpha 10 without tuning. Descriptor
+scaling fits on training rows only. Fingerprints use binary chiral radius-2
+Morgan bits (2,048); sparse ridge uses LSQR with tolerance 1e-6, without bit
+scaling. The target is log10 rat oral LD50 in mg/kg. Only exact frozen-A targets
+enter training; censored expansion rows cannot become numeric targets.
+The full wider chemical universe is used solely to verify the original split's
+transitive scaffold/connectivity protection. The loader checks unique/common
+case membership, exact targets and saved folds for every reference model and
+recomputes chemical groups to reject leakage through structures outside A.
+
+The 28 November run has 4,234 held-out predictions per profile:
+
+| Profile | MAE log10(mg/kg) | RMSE log10(mg/kg) | Spearman |
+| --- | ---: | ---: | ---: |
+| Stored training median | 0.6494 | 0.8782 | −0.093 |
+| Stored descriptor ridge, alpha 1 | 0.6478 | 0.8593 | 0.208 |
+| Stored descriptor forest | 0.6336 | 0.8312 | 0.267 |
+| New descriptor ridge, alpha 10 | 0.6477 | 0.8583 | 0.207 |
+| New Morgan ridge, alpha 10 | 0.5960 | 0.7878 | 0.422 |
+
+Morgan minus forest MAE is −0.0376, with a paired conditional 95% chemical-group
+interval of **−0.0606 to +0.0132**. The interval against the median also crosses
+zero (−0.0933 to +0.0048). Against the new descriptor ridge, the interval is
+−0.0758 to −0.0182. These intervals use 2,000 resamples of 1,096 chemical groups,
+condition on the fitted predictions, and have no multiplicity adjustment.
+Two folds each contain just one large chemical group (1,130 and 932 test
+structures), so pooled structure counts overstate the breadth of independent
+holdout support. The remaining folds contain 369, 361 and 364 groups. Morgan improves over the
+forest in three folds and has higher MAE in two.
+
+The bundle writes pooled and fold-level metrics, common-case predictions,
+per-fold support, paired intervals and ridge weights. Every prediction carries
+nearest-training Morgan similarity as a descriptive applicability diagnostic,
+without a fitted domain gate. Descriptor weights use standardized features;
+Morgan weights describe hashed bits, with collisions and correlated features.
+Neither provides causal interpretation or feature-level significance.
+
+This improves the observed pooled ranking/error diagnostic but does not establish
+superiority to the forest under group uncertainty, independent publication
+transfer, calibration or a screening threshold. The folds were evaluated before
+this experiment and are not an untouched test. Descriptor and fingerprint ridge
+fits share labels and model family; they do not supply independent safety votes.
+No candidate scores, agreement gate or promoted model are produced.

@@ -1,5 +1,16 @@
 # Seven-endpoint analysis checkpoint
 
+## Continuous oral fingerprint comparison, 28 November 2026
+
+The [fixed oral representation comparison](docs/screening-panel.md#compare-continuous-oral-representations)
+uses the same 4,234 A targets and saved chemical folds as the stored baseline
+models. Morgan ridge MAE was 0.5960 log10(mg/kg), versus 0.6336 for the stored
+descriptor forest and 0.6494 for the median. The Morgan-minus-forest conditional
+chemical-group interval (−0.0606 to +0.0132) crosses zero. Two folds hold only one
+large chemical component each. This is an exploratory representation result,
+not model promotion or independent study validation. The versioned products are
+`experiments/screening-panel-2026-11-28/oral-fingerprint-v2/`.
+
 ## Screening oral-evidence linkage, 28 November 2026
 
 The [oral card adapter](docs/screening-panel.md#link-frozen-rat-oral-records)

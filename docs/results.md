@@ -414,3 +414,13 @@ carvacrol's 810 mg/kg entries remain provider-reported, with unresolved original
 study lineage. See the [adapter contract](../analysis/docs/screening-panel.md#link-frozen-rat-oral-records).
 The manifest binds the consumed legacy products, workbook, plant panel and code;
 no frozen scientific release is modified and no candidate advances.
+
+## Continuous oral fingerprint comparison, 28 November 2026
+
+`experiments/screening-panel-2026-11-28/oral-fingerprint-v2/` records common-case
+continuous predictions on 4,234 frozen-A targets, pooled/fold metrics, conditional
+paired chemical-group intervals, ridge weights and per-fold support. The fixed
+Morgan ridge reaches MAE 0.5960 log10(mg/kg); superiority to the stored forest is
+not established by its paired interval. The [contract and limits](../analysis/docs/screening-panel.md#compare-continuous-oral-representations)
+explain shared labels, large chemical components and absent study validation.
+No prior benchmark or source release is overwritten.
