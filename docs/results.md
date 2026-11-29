@@ -424,3 +424,12 @@ Morgan ridge reaches MAE 0.5960 log10(mg/kg); superiority to the stored forest i
 not established by its paired interval. The [contract and limits](../analysis/docs/screening-panel.md#compare-continuous-oral-representations)
 explain shared labels, large chemical components and absent study validation.
 No prior benchmark or source release is overwritten.
+
+## Oral agreement diagnostic, 28 November 2026
+
+`experiments/screening-panel-2026-11-28/oral-agreement-v2/` retains all 4,234
+common-case predictions, derived-bin confusion matrices, selective coverage,
+all-case hazard recall, a fixed 12-form review comparison and descriptive error
+dependence. The [contract](../analysis/docs/screening-panel.md#diagnose-oral-agreement-at-a-fixed-review-budget)
+records the missed-hazard and coverage tradeoffs. No fitting, threshold tuning,
+independent validation or candidate advancement occurs.

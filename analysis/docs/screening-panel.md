@@ -117,7 +117,7 @@ The manifest verifies the panel, ledger, dependencies and card product.
 | 1 | Versioned laboratory development protocol | Field scenario, numerical error costs and hazard thresholds need review before a frozen nomination protocol |
 | 2 | Verified plant panel, per-arm support and joint split audit | Acquire independent same-protocol studies and new joint chemical groups; the current one-study panel is insufficient |
 | 3 | Plant benchmark families remain available; a fixed continuous oral fingerprint comparison is implemented | Do not fit new screening models until the matched tasks have protected support and applicable baseline comparisons |
-| 4 | No agreement rule qualified | Need development predictions from qualified families, then a separately acquired untouched test |
+| 4 | Fixed-budget oral agreement diagnostic implemented; no rule qualified | Need development predictions from qualified families, then a separately acquired untouched test |
 | 5 | Three held, source-linked research cards | Complete exact-form occurrence, endpoint evidence and exposure review; budgeted diverse validation selection remains pending |
 
 ## Link frozen rat oral records
@@ -210,3 +210,56 @@ transfer, calibration or a screening threshold. The folds were evaluated before
 this experiment and are not an untouched test. Descriptor and fingerprint ridge
 fits share labels and model family; they do not supply independent safety votes.
 No candidate scores, agreement gate or promoted model are produced.
+
+## Diagnose oral agreement at a fixed review budget
+
+```bash
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline python analysis/oral_agreement.py \
+  --models experiments/screening-panel-2026-11-28/oral-fingerprint-v2 \
+  --output experiments/screening-panel-2026-11-28/oral-agreement-v2
+```
+
+The diagnostic uses the same 4,234 saved predictions and the protocol's fixed
+12-form review budget, with no fitting or threshold optimization. It converts
+continuous predictions to the historical LD50 bins: low ≤1,080, medium >1,080
+to 3,400, high >3,400 mg/kg. These are derived regressor classes, distinct from
+the dedicated classification forests' probabilities and published F1 scores.
+A strict three-class rule scores only cases where both regressors assign the
+same bin. Disagreements stay unscored and require review; they are never negatives.
+
+| Rule | Scored coverage | Macro-F1 on scored cases | Low-LD50 recall over all actual low cases | Observed low cases in predicted high bin |
+| --- | ---: | ---: | ---: | ---: |
+| Descriptor forest regressor | 100% | 0.345 | 78.2% | 5 |
+| Morgan ridge regressor | 100% | 0.431 | 69.2% | 116 |
+| Strict bin agreement | 56.0% | 0.385 | 56.9% | 1 |
+
+Strict agreement leaves 763 actual low-LD50 cases unscored. Its low-bin recall
+among scored low cases is 87.7%, which must not replace the 56.9% all-case recall.
+Flagging a low-bin call from either model instead captures 90.6% of actual low
+cases but flags 3,529/4,234 compounds, with 55.6% precision. This is a broad review
+signal, not an efficient 12-compound filter or an established hazard threshold.
+
+For a separate high-bin review comparison, each single model ranks its high-bin
+predictions by decreasing predicted LD50. The strict rule requires both predictions
+above the high-bin boundary and ranks by their minimum. Exact keys resolve ties;
+observed labels never enter ranking. All policies use the same budget:
+
+| Rule | High-bin pool | Observed high bin among top 12 | Observed low bin among top 12 | Chemical groups among top 12 |
+| --- | ---: | ---: | ---: | ---: |
+| Forest | 51 | 8/12 | 1 | 8 |
+| Morgan | 411 | 6/12 | 4 | 7 |
+| Strict agreement | 23 | 10/12 | 0 | 6 |
+
+The zero low-bin count in the strict top 12 is a small, retrospective observation,
+not a reliability bound: its complete 23-compound pool still has one observed
+low-LD50 case. Budget counts lack an independent uncertainty estimate. Signed
+prediction-error Pearson correlation is 0.785 and absolute-error Spearman
+correlation is 0.451; these are descriptive diagnostics with shared labels, not
+independence tests. Improved regression MAE does not establish better hazard
+screening at a class boundary.
+
+The manifest binds the model bundle, consumed predictions, protocol and code.
+Outputs preserve all common cases, confusion matrices, coverage denominators,
+fixed-budget selections and unused-budget counts. There is no domain qualification,
+new-study validation, matched plant test, natural-occurrence filter or evidence-first
+comparison. This is an oral-only diagnostic; zero compounds are advanced.

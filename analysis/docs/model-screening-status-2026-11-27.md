@@ -108,6 +108,13 @@ Use model agreement to **choose what to investigate**, then use experimental evi
 | **4. Check endpoint-specific liabilities** | Consult aquatic, dermal, inhalation, irritation, sensitization, mutagenicity, reproductive, and developmental evidence as relevant to the scenario. Prioritize confirmed findings and credible model flags for review. Retain unmeasured and out-of-domain endpoints as **unknown**. Keep a low hazard signal in one assay from compensating for a concern in another. |
 | **5. Rank for validation** | First review candidates with an exact-form natural-occurrence source, matched weed and crop evidence, and usable non-target evidence. Put in-domain prediction-only agreement in a separate hypothesis queue. Preserve disagreements, chemically diverse alternatives, and controls to test the screening rule. |
 
+The [28 November oral-only diagnostic](screening-panel.md#diagnose-oral-agreement-at-a-fixed-review-budget)
+now compares forest, fingerprint ridge and strict agreement at a fixed 12-form
+budget. Agreement's high-bin pool is smaller and its top 12 have higher observed
+high-bin precision, but 44% of compounds are unscored and the full agreement pool
+still includes a measured low-LD50 case. This is retrospective linked-label
+agreement, without plant/occurrence requirements or new-study validation.
+
 Before making agreement a hard gate, compare single models, consensus, and the measured-evidence rule on the **same untouched studies and chemical groups**. Report high-weed-response precision and recall, missed crop injury, low-LD50 hazard recall, precision among nominated compounds, and the fraction scored or held. Where sample size permits, quantify uncertainty and calibration and report the dependence of the underlying models. A strict consensus can increase precision while losing useful compounds, so also report how many strong observed weed responses the gate would discard. Current pooled scores and the catalog’s 0.50 cutoffs are exploratory starting points.
 
 ## Remaining work

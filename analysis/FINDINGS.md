@@ -1,5 +1,17 @@
 # Seven-endpoint analysis checkpoint
 
+## Oral agreement and review-budget diagnostic, 28 November 2026
+
+The [oral agreement diagnostic](docs/screening-panel.md#diagnose-oral-agreement-at-a-fixed-review-budget)
+shows that better pooled regression error does not establish better hazard screening.
+The Morgan regressor assigns 116 actual low-LD50 cases to the predicted high bin,
+versus five for the descriptor forest. Strict agreement covers 56.0% of compounds
+and retrieves 56.9% of all actual low-bin cases. Its fixed-budget top 12 include
+10 observed high-bin compounds and no low-bin compounds, but the full 23-compound
+agreement pool still has one low-bin case. These retrospective counts have no
+independent uncertainty bound and advance zero candidates. Products are in
+`experiments/screening-panel-2026-11-28/oral-agreement-v2/`.
+
 ## Continuous oral fingerprint comparison, 28 November 2026
 
 The [fixed oral representation comparison](docs/screening-panel.md#compare-continuous-oral-representations)
