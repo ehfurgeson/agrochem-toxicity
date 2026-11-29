@@ -141,6 +141,10 @@ Selection-membership, evidence-availability, and ligand–protein analyses serve
 
 ## Roadmap to a multi-model screening panel
 
+For the repository-wide goals, binding work and a bounded **20-hour solo week**,
+use the [one-week execution roadmap](../../docs/one-week-goal-roadmap-2026-11-28.md).
+The five phases below remain the longer-term screening requirements.
+
 Implementation starts with a [versioned laboratory development protocol](screening-panel.md)
 for barnyardgrass–radish germination. Field-use criteria and hazard thresholds
 remain unresolved; the existing reviewed study is development evidence.
