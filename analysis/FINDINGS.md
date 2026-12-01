@@ -1,5 +1,16 @@
 # Seven-endpoint analysis checkpoint
 
+## Eugenol native-series reconstruction, 1 December 2026
+
+The [new source reconstruction](docs/plant-response-modeling.md#eugenol-source-reconstruction--1-december-2026)
+accounts for 69 native response cells: 18 experimental germination ratios,
+36 held growth cells and 15 controls. It preserves four species, five panels
+and all weak/intermediate/zero outcomes. Published-comparator assumptions and
+unresolved growth exposure timing prevent a strict matched-protocol claim.
+One structure and one source lineage leave joint transfer unsupported; no
+model was fitted. This reconstructs part of an already reported source family,
+and does not add its historical counts as independent new evidence.
+
 ## Thymol regulatory source lineage, 1 December 2026
 
 The [regulatory follow-up](docs/rat-source-review-2026-11-12.md#thymol-regulatory-lineage-follow-up--1-december-2026)

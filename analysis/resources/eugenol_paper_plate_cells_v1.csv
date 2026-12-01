@@ -1,0 +1,24 @@
+panel,dose_mg_ml,germination_text,root_text,shoot_text,root_shoot_ratio,relative_root_shoot_percent
+Rice,0,99 ± 2.3 a,3.8 ± 0.5 a,1.6 ± 0.3 a,2.4,100
+Rice,0.08,95 ± 2.3 a,4.3 ± 0.7 b,1.9 ± 0.6 b,2.2,92
+Rice,0.16,96 ± 0.0 a,2.7 ± 0.7 c,1.0 ± 0.3 c,2.7,112
+Rice,0.32,77 ± 4.2 b,0.1 ± 0.1 d,0.3 ± 0.1 d,0.4,17
+Rice,0.64,0 ± 0.0 c,0.0 ± 0.0 d,0.0 ± 0.0 e,0.0,0
+Swollen finger grass,0,93 ± 5.8 a,2.1 ± 0.2 a,1.2 ± 0.0 a,1.8,100
+Swollen finger grass,0.02,80 ± 10.6 ab,2.2 ± 0.2 a,1.2 ± 0.0 a,1.8,104
+Swollen finger grass,0.04,68 ± 6.9 b,0.6 ± 0.1 b,0.4 ± 0.1 b,1.5,86
+Swollen finger grass,0.08,0 ± 0.0 c,0.0 ± 0.0 c,0.0 ± 0.0 c,0.0,0
+False daisy,0,95 ± 2.3 a,2.3 ± 0.4 a,0.7 ± 0.2 a,3.3,100
+False daisy,0.04,91 ± 7.6 ab,1.6 ± 0.5 b,0.6 ± 0.2 a,2.6,79
+False daisy,0.08,86 ± 5.3 ab,0.6 ± 0.2 c,0.7 ± 0.3 a,0.9,26
+False daisy,0.16,91 ± 1.2 b,0.1 ± 0.0 d,0.3 ± 0.1 b,0.4,12
+False daisy,0.32,0 ± 0.0 c,0.0 ± 0.0 d,0.0 ± 0.0 c,0.0,0
+Barnyard grass,0,97 ± 4.6 a,2.8 ± 1.7 a,3.0 ± 0.1 a,0.9,100
+Barnyard grass,0.08,95 ± 2.3 a,2.9 ± 0.1 a,2.8 ± 0.0 a,1.0,111
+Barnyard grass,0.16,92 ± 4.0 a,0.8 ± 0.2 b,1.4 ± 0.1 b,0.6,61
+Barnyard grass,0.32,2 ± 2.0 b,0.0 ± 0.0 c,0.0 ± 0.0 c,0.0,0
+Weedy rice,0,100 ± 0.0 a,6.1 ± 0.2 a,5.7 ± 0.0 a,1.1,100
+Weedy rice,0.08,100 ± 0.0 a,5.8 ± 0.3 a,5.0 ± 0.2 b,1.1,108
+Weedy rice,0.16,100 ± 0.0 a,3.0 ± 0.4 b,5.2 ± 0.3 b,0.6,53
+Weedy rice,0.32,100 ± 0.0 a,2.1 ± 0.1 c,2.6 ± 0.1 c,0.8,76
+Weedy rice,0.64,0 ± 0.0 b,0.0 ± 0.0 d,0.0 ± 0.0 d,0.0,0

@@ -1,5 +1,12 @@
 # Frozen result and export inventory
 
+The [1 December eugenol reconstruction](../analysis/docs/plant-response-modeling.md#eugenol-source-reconstruction--1-december-2026)
+at `experiments/data_acquisition/2026-12-01-evidence-expansion/eugenol-evidence-v3/`
+retains 18 experimental germination ratios, 36 growth holds and 15 controls.
+Its companion task inventory preserves all five source panels and reports
+infeasible joint transfer. This is a new reconstruction of historical source
+evidence with explicit assumptions, rather than historical-release replay.
+
 The [1 December thymol source audit](../analysis/docs/rat-source-review-2026-11-12.md#thymol-regulatory-lineage-follow-up--1-december-2026)
 retains a recovered regulatory PDF and complete eight-row summary review at
 `experiments/data_acquisition/2026-12-01-evidence-expansion/thymol-oral-recovery-v1/`.

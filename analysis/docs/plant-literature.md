@@ -1,5 +1,10 @@
 # Plant literature acquisition
 
+The [1 December eugenol reconstruction](plant-response-modeling.md#eugenol-source-reconstruction--1-december-2026)
+recovers the complete S4–S5 paper-plate series with explicit timing and
+published-comparator assumptions. It preserves the distinct cultivated and
+weedy-rice panels and leaves the inaccessible Ailanthus lead queued.
+
 ## Pulegone potency recovery, 1 December 2026
 
 The bounded profile `analysis/resources/plant_literature_pulegone_v1.json`

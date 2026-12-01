@@ -15,6 +15,7 @@ from sprint_report import verify_bundle
 POLICY = Path(__file__).with_name('resources') / 'plant_task_taxonomy_v1.json'
 RELEASE_PRODUCT = 'plant_measurements.parquet'
 CONTEXT = ('medium', 'dose_basis', 'dose_unit', 'tissue', 'vehicle', 'control_basis')
+SOURCE_CONTEXT = ('assay_id', 'assay_context_id')
 MISSINGNESS = (*CONTEXT, 'cultivar', 'duration', 'duration_unit', 'replicate_count')
 HOURS = {'min': 1 / 60, 'h': 1, 'd': 24}
 MISSING = '<unknown>'
@@ -56,7 +57,9 @@ def describe(rows, policy):
         key = family, row['endpoint'], row['plant_species']
         by_task[key].append(row)
         context = tuple(row.get(field) or MISSING for field in CONTEXT)
-        by_context[(*key, *context, duration_band(row), row['source_lineage_id'])].append(row)
+        source_context = tuple(row.get(field) or MISSING for field in SOURCE_CONTEXT)
+        by_context[(*key, *source_context, *context,
+                    duration_band(row), row['source_lineage_id'])].append(row)
 
     def summarize(members):
         exact = [row for row in members if quantitative(row)]
@@ -107,7 +110,8 @@ def describe(rows, policy):
             'joint_outer_studies': joint.get('test_study_lineages', 0),
             'joint_outer_groups': roles['outer_test'],
         })
-    fields = ('endpoint_family', 'endpoint', 'species', *CONTEXT, 'duration_band', 'source_lineage_id')
+    fields = ('endpoint_family', 'endpoint', 'species', *SOURCE_CONTEXT, *CONTEXT,
+              'duration_band', 'source_lineage_id')
     for key, members in sorted(by_context.items()):
         summary, _ = summarize(members)
         contexts.append({**dict(zip(fields, key, strict=True)), **summary})

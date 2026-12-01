@@ -1,7 +1,10 @@
 import json
+import sys
+from pathlib import Path
 
 import pytest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from plant_task_inventory import POLICY, describe
 
 
@@ -46,3 +49,15 @@ def test_inventory_rejects_overlapping_release_observation_ids():
     rows = observations()
     with pytest.raises(ValueError, match='Overlapping review releases'):
         describe([*rows, rows[0]], policy)
+
+
+def test_source_panels_remain_distinct_with_identical_species_and_physical_context():
+    policy = json.loads(POLICY.read_text())
+    crop = observations()[0] | {'assay_context_id': 'crop'}
+    weed = crop | {'observation_id': 'weed', 'assay_context_id': 'weedy_population'}
+    [task], contexts = describe([crop, weed], policy)
+    assert task['rows'] == 2 and task['source_lineages'] == 1
+    assert task['dose_series'] == 2
+    assert {c['assay_context_id'] for c in contexts} == {'crop', 'weedy_population'}
+    assert all(c['rows'] == 1 for c in contexts)
+    assert task['joint_split_status'] == 'INFEASIBLE_SPLIT'

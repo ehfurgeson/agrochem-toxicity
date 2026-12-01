@@ -1,5 +1,70 @@
 # Plant response expansion
 
+## Eugenol source reconstruction — 1 December 2026
+
+The historical expansion directory described below is absent in this checkout.
+A **new reconstruction**, rather than a replay of its reported 44-row release,
+now resides under `experiments/data_acquisition/2026-12-01-evidence-expansion/`.
+The bounded two-family profile `plant_literature_matched_recovery_v1.json`
+screened eugenol and the Ailanthus PMID 12590453 lead. It recovered one open
+full text (`PMC9738586.1`, CC BY); the Ailanthus record has no reconciled PMCID
+and remains a full-text recovery lead. The eugenol archive ZIP has SHA-256
+`7ff4e6c1590b8cb29d90328a5f910afda51554756569abcf945ab950d3e0f5e2`;
+its seven-page PDF has SHA-256
+`bf7cf5d51cdcdb3a0a115089352fcf1685c770b92adb246f1b440289a4515947`.
+[Primary paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC9738586/)
+
+The tracked `analysis/resources/eugenol_paper_plate_cells_v1.csv` preserves
+all 23 panel–dose rows of Tables S4–S5, including germination/root/shoot means,
+reported SD and significance letters, and the two reported root/shoot-ratio
+columns. Those ratio columns are auxiliary derived source assertions, not
+additional independent measurements. Five control rows and 18 treatment rows
+yield **69 native response cells** across five plant panels. Extract/mixed arms
+and the separate in-gel series are outside this bounded reconstruction.
+
+`plant_eugenol_review.py` validates the complete panel/dose grid, positive
+published comparators, numeric cells, pinned publication/supplement and exact
+named achiral eugenol identity (PubChem CID 3314, full key
+`RRAFCDWBNXTKKO-UHFFFAOYSA-N`). It emits a review for the existing publisher.
+The source registry uses IDs `PMC9738586.1`, `PMC9738586.1-supplement`,
+`eugenol-cell-transcription-v1` and `pubchem-eugenol`; the CSV entry must be
+an exact copy of the tracked transcription. Entries bind actual source bytes,
+retrieval dates, access scope and hashes under the declared snapshot root.
+The draft also records its adapter and transcription hashes.
+
+```text
+uv run --project analysis --locked --offline python analysis/plant_eugenol_review.py REGISTRY SNAPSHOT_ROOT REVIEW --reviewed-at 2026-12-01
+uv run --project analysis --locked --offline python analysis/plant_evidence_release.py REVIEW SNAPSHOT_ROOT RELEASE
+uv run --project analysis --locked --offline python analysis/plant_task_inventory.py --release RELEASE --output INVENTORY
+```
+
+The local `eugenol-evidence-v3/` release accounts for all 69 cells:
+**18 experimental germination ratios**, 36 held growth cells and 15 excluded
+control references. Germination retains measured zeros and comprises 11 low,
+two intermediate and five high responses. Its ratios explicitly assume the
+single published comparator for each plant panel. The methods describe
+dilution-specific ethanol/Tween controls, whose individual means are unavailable;
+this view supplies no strict dose-matched-control claim. The reported table
+triplicates and methods' “more than three” replication statement remain distinct.
+
+All growth treatment cells are held because the `7DAG` table label does not
+establish a common fixed exposure duration; ten zeros additionally occur with
+absent or nearly absent germination. Native means and SD remain intact. This
+scope is narrower than the historical report's 44 admitted measurements and
+does not change that frozen report or silently reproduce its assumptions.
+No strict matched contrast, prospective evaluation or canonical label is added.
+
+The companion `eugenol-task-inventory-v3/` has four species–endpoint tasks and
+five source assay contexts. Source context reports now retain declared assay
+and context IDs, so cultivated and weedy rice panels remain separate even when
+species and physical fields agree. This changes neither the study count nor
+chemical group membership. Each task has one structure, one lineage and one
+joint group; five-fold joint transfer is infeasible. No new model was fitted.
+
+The same preflight rechecked all **449 product declarations in the handbook's
+50-manifest register**: all hashes match. This verifies products, not complete
+upstream availability, historical code replay or restored missing releases.
+
 ## Starting point and reuse
 
 The expansion branch starts at `4e979d8` in the private checkout
