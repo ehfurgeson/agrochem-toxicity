@@ -1,10 +1,11 @@
+import json
 import sys
 from pathlib import Path
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from accepted_plant import ecotox_basis, ecotox_response, inhibition_label
+from accepted_plant import ecotox_basis, ecotox_continuous_rows, ecotox_response, inhibition_label
 from accepted_plant_models import chemical_weights, partitions
 
 
@@ -38,6 +39,66 @@ def test_percent_control_is_converted_before_response_classification():
     assert ecotox_response(row | {'observed_response': '80', 'qualifier': '>='}) == (20, 0)
     assert ecotox_response(row | {'observed_response': '60', 'qualifier': '<='}) == (40, 1)
     assert ecotox_response(row | {'response_basis': 'unknown'}) == (None, None)
+
+
+@pytest.fixture
+def continuous_source():
+    fields = ['source_record_id', 'source_assay_id', 'plant_species', 'endpoint', 'measurement',
+              'response_site', 'concentration', 'concentration_unit', 'duration', 'duration_unit',
+              'exposure_duration', 'exposure_duration_unit', 'control_context', 'organism_habitat',
+              'media_type', 'chemical_name', 'dtxsid', 'source_locator', 'observed_response',
+              'qualifier', 'doi', 'effect_direction']
+    row = dict.fromkeys(fields, '') | {
+        'source_record_id': 'one', 'observed_response': '70', 'effect_direction': 'DEC',
+        'dtxsid': 'D1', 'endpoint': 'NOEC', 'source_record_json': json.dumps({
+            'test': {'reference_number': 'R1'},
+            'result': {'effect_pct_comments': 'PERCENT OF CONTROL'},
+        }),
+    }
+    identity = {'K1': {'identity_status': 'valid', 'connectivity': 'C1',
+                       'scaffold': 'S1', 'smiles': 'CCO'}}
+    return row, {'D1': {'K1'}}, identity
+
+
+def test_continuous_recovers_intermediates_without_binary_or_primary_admission(continuous_source):
+    row, mapping, identities = continuous_source
+    retained, audit = ecotox_continuous_rows([row], mapping, identities, set())
+    assert retained[0]['signed_inhibition_percent'] == 30
+    assert retained[0]['binary_label'] == ''
+    assert retained[0]['reference_id'] == 'ecotox_ref:r1'
+    assert retained[0]['baseline_overlap'] == 'false'
+    assert retained[0]['identity_scope'] == 'unique_DTXSID_crosswalk_not_primary_tested_form_review'
+    assert audit[0]['status'] == 'retained_provider_continuous'
+    missing = row | {'observed_response': 'NR'}
+    assert ecotox_continuous_rows([missing], mapping, identities, set())[0] == []
+
+
+@pytest.mark.parametrize('comment,direction,value,expected', [
+    ('PERCENT OF CONTROL', 'DEC', '70', 30),
+    ('PERCENT INCREASE', 'INC', '20', -20),
+    ('OF CONTROL, SIGNIFICANT INCREASE', 'INC', '20', -20),
+])
+def test_continuous_bounds_reverse_for_decreasing_transforms(
+        continuous_source, comment, direction, value, expected):
+    row, mapping, identities = continuous_source
+    row = row | {'qualifier': '<', 'effect_direction': direction, 'observed_response': value,
+                 'source_record_json': json.dumps({'test': {'reference_number': 'R1'},
+                     'result': {'effect_pct_comments': comment}})}
+    retained, _ = ecotox_continuous_rows([row], mapping, identities, {'ECOTOX:one'})
+    assert retained[0]['signed_inhibition_percent'] == expected
+    assert retained[0]['normalized_qualifier'] == '>'
+    assert retained[0]['baseline_overlap'] == 'true'
+
+
+def test_continuous_identity_ambiguity_and_duplicate_results_fail_closed(continuous_source):
+    row, mapping, identities = continuous_source
+    retained, audit = ecotox_continuous_rows([row], {'D1': {'K1', 'K2'}}, identities, set())
+    assert not retained
+    assert audit[0]['status'] == 'missing_or_ambiguous_structure'
+    with pytest.raises(ValueError, match='Duplicate native'):
+        ecotox_continuous_rows([row, row], mapping, identities, set())
+    assert not ecotox_continuous_rows([row | {'qualifier': 'unparsed'}],
+                                     mapping, identities, set())[0]
 
 
 @pytest.mark.parametrize('comment,basis', [

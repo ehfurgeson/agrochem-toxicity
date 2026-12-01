@@ -123,6 +123,48 @@ podolactone holds, are usable under the user's assumption. Original fields persi
 The prior flavonoid mean-ratio responses and original accepted categorical policies
 are included, with the latter retaining their own thresholds.
 
+### Separate continuous ECOTOX view
+
+`accepted_plant.py --ecotox-continuous` retains intermediate numerical values
+under the existing accepted ECOTOX response assumptions. It requires `--sprint`,
+`--frozen`, `--baseline` (the immutable binary release) and a fresh `--output`;
+`--adoption` and `--flavonoids` apply only to the original binary command.
+
+```bash
+uv run --project analysis --locked --offline python analysis/accepted_plant.py \
+  --ecotox-continuous \
+  --sprint experiments/data_acquisition/2026-11-17-data-sprint \
+  --frozen analysis/outputs/separate-evidence-2026-11-12-v2 \
+  --baseline experiments/data_acquisition/2026-11-17-accepted-experiments/plant-v5 \
+  --output experiments/data_acquisition/NEW_RUN/ecotox-continuous
+```
+
+The command verifies the inventory and baseline bundles, preserves one native
+result ID per record and writes `ecotox_continuous.csv`, `native_record_audit.csv`
+and a completion manifest. Every native record receives a disposition; overlapping
+baseline rows are explicitly marked. Source response text/comments, qualifiers,
+effect direction, measurement, statistical endpoint code, media, habitat, dose,
+time, control code and source locators remain available. Decreasing transforms
+reverse inequality direction, including documented percent increases converted
+to negative inhibition. Unsupported qualifiers and ambiguous identifiers are held.
+
+The **1 December 2026** local `ecotox-continuous-v2/` release under
+`experiments/data_acquisition/2026-12-01-evidence-expansion/` accounts for all
+73,317 native records. It retains 413 continuous observations: 335 overlap
+plant-v5 and **78 intermediate responses** are newly retained in this view.
+The view covers 94 structures and 74 provider reference IDs. Relative to the
+entire binary pool, the added rows introduce six structures and six reference
+IDs. These are recovered provider assertions from an existing snapshot, not
+newly performed experiments or six verified independent studies.
+
+The unique DTXSID crosswalk is the existing experimental identity assumption,
+not primary tested-form review. Aquatic, terrestrial and tissue contexts are
+not pooled into a new task. NOEC/NOEL alone never supplies a zero response.
+Original methods, protocol-specific task definitions and protected joint-group
+support still need review before fitting this continuous view. No model was
+fitted, prospective test inspected or strict primary measurement admitted;
+the frozen binary release and human labels are unchanged.
+
 `plant-v5` has 733 observations, 211 full structures and 76 references:
 335 ECOTOX, 24 ChEMBL, 294 flavonoid and 80 accepted categorical responses.
 There are 207 high and 526 low responses; 32 structures have both outcomes in

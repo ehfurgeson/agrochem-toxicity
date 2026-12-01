@@ -1,5 +1,15 @@
 # Seven-endpoint analysis checkpoint
 
+## ECOTOX intermediate-response recovery, 1 December 2026
+
+The [continuous provider view](docs/accepted-sprint.md#separate-continuous-ecotox-view)
+accounts for 73,317 native records and retains 413 numerical observations,
+including 78 intermediates absent from the binary pool. Those added rows
+introduce six structures and six provider reference IDs relative to plant-v5.
+They remain provider-reported, context-specific experimental assertions under
+the existing accepted identity/response assumptions. No strict primary admission,
+verified independent-study gain or new fitted model is claimed.
+
 ## Pulegone source potency recovery, 1 December 2026
 
 The [complete Table 2 recovery](docs/plant-literature.md#pulegone-potency-recovery-1-december-2026)

@@ -124,6 +124,126 @@ def ecotox_response(row):
     return None, None
 
 
+def ecotox_continuous_rows(native_rows, mapping, identities, baseline_ids):
+    """Recover continuous provider assertions under the existing accepted policy.
+
+    Intermediate responses are retained; no primary-source or exact tested-form
+    review is inferred from a unique identifier crosswalk.
+    """
+    observations, audit, seen = [], [], set()
+    for row in native_rows:
+        observation_id = 'ECOTOX:' + row['source_record_id']
+        if observation_id in seen:
+            raise ValueError('Duplicate native ECOTOX result ID')
+        seen.add(observation_id)
+        raw = json.loads(row['source_record_json'])
+        result = raw['result']
+        reviewed = {**row, 'response_basis': ecotox_basis(result),
+                    'effect_pct_comments': result.get('effect_pct_comments', ''),
+                    'additional_comments': result.get('additional_comments', '')}
+        value, label = ecotox_response(reviewed)
+        keys = mapping.get(row['dtxsid'], set())
+        key = next(iter(keys)) if len(keys) == 1 else ''
+        identity = identities.get(key)
+        reasons = []
+        if not identity or identity.get('identity_status') != 'valid':
+            reasons.append('missing_or_ambiguous_structure')
+        if value is None:
+            reasons.append('missing_or_ambiguous_response')
+        if row['qualifier'] not in {'', '=', '~', '<', '<=', '>', '>='}:
+            reasons.append('unsupported_response_qualifier')
+        status = ';'.join(reasons) if reasons else 'retained_provider_continuous'
+        audit.append({'observation_id': observation_id, 'status': status,
+                      'response_basis': reviewed['response_basis'],
+                      'baseline_overlap': str(observation_id in baseline_ids).lower(),
+                      'source_locator': row['source_locator']})
+        if reasons:
+            continue
+        qualifier = row['qualifier'] or '='
+        decreasing = (reviewed['response_basis'] == 'percent_control'
+                      or (reviewed['response_basis'] == 'percent_change'
+                          and row['effect_direction'] == 'INC'))
+        if decreasing:
+            qualifier = {'<': '>', '<=': '>=', '>': '<', '>=': '<='}.get(qualifier, qualifier)
+        observations.append({
+            **{k: row[k] for k in ('source_record_id', 'source_assay_id', 'plant_species',
+                'endpoint', 'measurement', 'response_site', 'concentration', 'concentration_unit',
+                'duration', 'duration_unit', 'exposure_duration', 'exposure_duration_unit',
+                'control_context', 'organism_habitat', 'media_type', 'chemical_name',
+                'dtxsid', 'source_locator', 'observed_response', 'qualifier')},
+            'observation_id': observation_id,
+            'reference_id': (row['doi'] or 'ECOTOX_REF:' + raw['test']['reference_number']).lower(),
+            'full_key': key, 'connectivity': identity['connectivity'],
+            'scaffold': identity['scaffold'], 'smiles': identity['smiles'],
+            'response_basis': reviewed['response_basis'],
+            'effect_direction': row['effect_direction'],
+            'effect_pct_comments': reviewed['effect_pct_comments'],
+            'additional_comments': reviewed['additional_comments'],
+            'signed_inhibition_percent': value, 'normalized_qualifier': qualifier,
+            'binary_label': label if label is not None else '',
+            'baseline_overlap': str(observation_id in baseline_ids).lower(),
+            'evidence_class': 'provider_reported_experimental',
+            'identity_scope': 'unique_DTXSID_crosswalk_not_primary_tested_form_review',
+            'policy': 'existing_accepted_ecotox_response_v5_continuous_view',
+            'limits': 'heterogeneous_context; original_methods_unverified; not_matched_protocol',
+        })
+    return observations, audit
+
+
+def run_ecotox_continuous(sprint, frozen, baseline, output):
+    """Publish a separate continuous view; never change the frozen binary pool."""
+    sprint, frozen, baseline, output = map(Path, (sprint, frozen, baseline, output))
+    inventory = sprint / 'plant-inventory-v2'
+    verify_bundle(inventory)
+    verify_bundle(baseline)
+    paths = [inventory / 'manifest.json', inventory / 'plant_activity_observations.csv.gz',
+             baseline / 'manifest.json', baseline / 'plant_training_observations.csv',
+             *[frozen / name for name in ('chemical_identity.csv', 'A_observations.csv',
+                                          'B_predictions.csv')]]
+    before = {str(p): sha256(p) for p in paths}
+    identities = {r['full_key']: r for r in rows(frozen / 'chemical_identity.csv')
+                  if r['identity_status'] == 'valid'}
+    base = read_csv(baseline / 'plant_training_observations.csv')
+    observations, audit = ecotox_continuous_rows(
+        rows(inventory / 'plant_activity_observations.csv.gz'), identifier_crosswalk(frozen),
+        identities, {r['observation_id'] for r in base})
+    output.mkdir(parents=True, exist_ok=False)
+    write_csv(output / 'ecotox_continuous.csv', observations, list(observations[0]))
+    write_csv(output / 'native_record_audit.csv', audit, list(audit[0]))
+    novel = [r for r in observations if r['baseline_overlap'] == 'false']
+    result = {
+        'schema_version': 1, 'inputs': before, 'native_records': len(audit),
+        'dispositions': dict(Counter(r['status'] for r in audit)),
+        'continuous_observations': len(observations),
+        'baseline_overlap': len(observations) - len(novel),
+        'newly_retained_continuous_observations': len(novel),
+        'new_structures_vs_binary_pool': len({r['full_key'] for r in novel}
+                                             - {r['full_key'] for r in base}),
+        'new_reference_ids_vs_binary_pool': len({r['reference_id'] for r in novel}
+                                                - {r['reference_id'] for r in base}),
+        'structures': len({r['full_key'] for r in observations}),
+        'reference_ids': len({r['reference_id'] for r in observations}),
+        'models_fitted': 0,
+        'model_support': 'not_assessed: protocol-specific task views and protected groups required',
+        'policy': 'Existing v5 accepted response semantics; intermediate values retained. '
+                  'Bounds remain bounds; primary tested forms/methods unverified. No human adoption.',
+        'limits': 'Recovery from existing inventory, not newly acquired experiments. '
+                  'Reference IDs are not verified independent studies; chemistry may bridge groups. '
+                  'Aquatic, terrestrial and tissue assays remain distinct native contexts. '
+                  'NOEC/NOEL codes alone never imply zero response. No strict primary admission.',
+        'code_hashes': {str(Path(__file__)): sha256(Path(__file__)),
+                        str(Path(__file__).with_name('sprint_toxval.py')):
+                            sha256(Path(__file__).with_name('sprint_toxval.py'))},
+        'lock_hashes': {str(Path(__file__).with_name('uv.lock')):
+                            sha256(Path(__file__).with_name('uv.lock'))},
+        'products': {p.name: sha256(p) for p in output.iterdir()},
+    }
+    if before != {str(p): sha256(Path(p)) for p in before}:
+        raise ValueError('Continuous ECOTOX inputs changed')
+    (output / 'manifest.json').write_text(json.dumps(result, indent=2) + '\n')
+    return result
+
+
 def run(sprint, frozen, adoption, flavonoids, output):
     sprint, frozen, adoption, flavonoids, output = map(Path, [sprint, frozen, adoption, flavonoids, output])
     for name in ['plant-inventory-v2', 'chembl-review-v1']:
@@ -281,7 +401,18 @@ def run(sprint, frozen, adoption, flavonoids, output):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description = __doc__)
-    for name in ['sprint', 'frozen', 'adoption', 'flavonoids', 'output']:
+    for name in ['sprint', 'frozen', 'output']:
         parser.add_argument('--' + name, type = Path, required = True)
+    for name in ['adoption', 'flavonoids', 'baseline']:
+        parser.add_argument('--' + name, type=Path)
+    parser.add_argument('--ecotox-continuous', action='store_true')
     args = parser.parse_args()
-    print(json.dumps(run(args.sprint, args.frozen, args.adoption, args.flavonoids, args.output), indent = 2))
+    if args.ecotox_continuous:
+        if args.baseline is None:
+            parser.error('--ecotox-continuous requires --baseline')
+        result = run_ecotox_continuous(args.sprint, args.frozen, args.baseline, args.output)
+    else:
+        if args.adoption is None or args.flavonoids is None:
+            parser.error('binary release requires --adoption and --flavonoids')
+        result = run(args.sprint, args.frozen, args.adoption, args.flavonoids, args.output)
+    print(json.dumps(result, indent=2))

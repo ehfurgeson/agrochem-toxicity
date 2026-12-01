@@ -1,5 +1,11 @@
 # Frozen result and export inventory
 
+The [1 December continuous ECOTOX view](../analysis/docs/accepted-sprint.md#separate-continuous-ecotox-view)
+at `experiments/data_acquisition/2026-12-01-evidence-expansion/ecotox-continuous-v2/`
+accounts for 73,317 native records and retains 413 continuous provider assertions,
+including 78 intermediate responses absent from plant-v5. It is a separate
+experimental view with explicit overlap, identity assumptions and context holds.
+
 The [1 December pulegone recovery](../analysis/docs/plant-literature.md#pulegone-potency-recovery-1-december-2026)
 is a separate source-reported potency release at
 `experiments/data_acquisition/2026-12-01-evidence-expansion/pulegone-potency-v2/`.
