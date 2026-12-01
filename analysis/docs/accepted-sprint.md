@@ -231,6 +231,21 @@ joint transfer. The second batch changes no code, eligibility policy, frozen
 target or human label; its source hashes and row-preservation checks are recorded
 alongside the local release.
 
+The completed initial frame uses **`ecotox_identity_review_v3.json`** and
+**`ecotox-continuous-identity-v7/`**. All 69 candidate details were retrieved;
+22 provider structures pass and 47 remain held (23 invalid/multiple-component,
+17 mixture/Markush, six representation disagreements and one CAS disagreement).
+The last 29 groups add 13 observations across ten structures and two provider
+reference IDs: six stimulatory, four other low, two intermediate and one high.
+All prior 474 rows are preserved exactly. The complete view contains **487
+observations, 116 structures and 81 provider reference IDs**, with 335 binary
+overlaps, 78 recovered intermediates and 74 observations recovered by identities.
+All 225 context-support checks remain infeasible for five-fold joint transfer.
+This closes the 69-group numerical-response identity frame, not the full ECOTOX
+inventory: missing response bases, other endpoint lanes and original-source
+verification remain open. The next source lane is fitted concentration endpoints,
+which must remain separate from these percent-response observations.
+
 `plant-v5` has 733 observations, 211 full structures and 76 references:
 335 ECOTOX, 24 ChEMBL, 294 flavonoid and 80 accepted categorical responses.
 There are 207 high and 526 low responses; 32 structures have both outcomes in

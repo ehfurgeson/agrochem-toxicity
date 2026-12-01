@@ -3,13 +3,13 @@
 ## ECOTOX provider-identity recovery, 1 December 2026
 
 The [bounded identity batch](docs/accepted-sprint.md#bounded-recovery-of-provider-chemical-identities)
-reviews 40 of 69 unresolved source-chemical groups and reconciles 12 provider
-structures, recovering 61 observations beyond the earlier 413-row continuous view.
+reviews all 69 source-chemical groups in the initial numerical-response identity
+frame and reconciles 22 provider structures, recovering 74 observations beyond
+the earlier 413-row continuous view. Forty-seven groups remain explicitly held.
 Four ambiguities are resolved by the source's own DTXSID/CAS pair without changing
-the borrowed frozen crosswalk. The 474-row successor retains 335 binary overlaps
-and 139 additional continuous responses. The second batch adds ten low responses
-(six stimulatory), five structures and zero provider reference IDs. All 222 native
-contexts have one or fewer
+the borrowed frozen crosswalk. The 487-row successor retains 335 binary overlaps
+and 152 additional continuous responses. The final batch adds 13 observations,
+ten structures and two provider reference IDs. All 225 native contexts have one or fewer
 conditional joint groups, leaving five-fold transfer unsupported. Primary tested
 forms and original studies remain unverified; no strict admission or model fit occurs.
 
