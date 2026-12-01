@@ -1,0 +1,288 @@
+{
+  "reviewer_type": "AI",
+  "reviewed_at": "2026-12-01",
+  "records": [
+    {
+      "rank": 1,
+      "dtxsid": "DTXSID6034479",
+      "source_cas_digits": [
+        "7758987"
+      ],
+      "native_name": "Sulfuric acid copper(2+) salt (1:1)",
+      "normalizable_rows": 9,
+      "provider_reference_ids": 4,
+      "weak_or_intermediate_rows": 5,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID6034479.json",
+      "sha256": "3abbbd7d778cdcd3afa460181078bd124b035674c17e55194cc64bf986791791"
+    },
+    {
+      "rank": 2,
+      "dtxsid": "DTXSID3024108",
+      "source_cas_digits": [
+        "56425913"
+      ],
+      "native_name": "alpha-(1-Methylethyl)-alpha-[4-(trifluoromethoxy)phenyl]-5-pyrimidinemethanol",
+      "normalizable_rows": 17,
+      "provider_reference_ids": 3,
+      "weak_or_intermediate_rows": 9,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID3024108.json",
+      "sha256": "ae06053d641dacbc6bcc884d62dafb896206c9b56600b44e4c5822eb67889f5d"
+    },
+    {
+      "rank": 3,
+      "dtxsid": "DTXSID0034649",
+      "source_cas_digits": [
+        "38641940"
+      ],
+      "native_name": "N-(Phosphonomethyl)glycine compd. with 2-propanamine (1:1)",
+      "normalizable_rows": 4,
+      "provider_reference_ids": 3,
+      "weak_or_intermediate_rows": 4,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID0034649.json",
+      "sha256": "5819d099f130d096654288ab79c40dd216b25f263bac0b310894fa24cda088aa"
+    },
+    {
+      "rank": 4,
+      "dtxsid": "DTXSID0024896",
+      "source_cas_digits": [
+        "2008391"
+      ],
+      "native_name": "2-(2,4-Dichlorophenoxy)acetic acid compd. with N-methylmethanamine (1:1)",
+      "normalizable_rows": 6,
+      "provider_reference_ids": 3,
+      "weak_or_intermediate_rows": 1,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID0024896.json",
+      "sha256": "3e5f4c943b78c8604f0e9fde459a5f5178a17c1d9448a3ba384cd00d9720cb1f"
+    },
+    {
+      "rank": 5,
+      "dtxsid": "DTXSID6020226",
+      "source_cas_digits": [
+        "10108642"
+      ],
+      "native_name": "Cadmium chloride (CdCl2)",
+      "normalizable_rows": 13,
+      "provider_reference_ids": 2,
+      "weak_or_intermediate_rows": 9,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID6020226.json",
+      "sha256": "9019fd61a07e3d71b99c253d4c29501892e84a042281454e8687c24df82ba3e4"
+    },
+    {
+      "rank": 6,
+      "dtxsid": "DTXSID9032535",
+      "source_cas_digits": [
+        "95266403"
+      ],
+      "native_name": "4-(Cyclopropylhydroxymethylene)-3,5-dioxocyclohexanecarboxylic acid ethyl ester",
+      "normalizable_rows": 7,
+      "provider_reference_ids": 2,
+      "weak_or_intermediate_rows": 3,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID9032535.json",
+      "sha256": "80eb3b03f159fdbb786e62eef48ae1087995d5e5ef5c8ff7f4b307e3881fdf00"
+    },
+    {
+      "rank": 7,
+      "dtxsid": "DTXSID8024317",
+      "source_cas_digits": [
+        "5902512"
+      ],
+      "native_name": "5-Chloro-3-(1,1-dimethylethyl)-6-methyl-2,4(1H,3H)-pyrimidinedione",
+      "normalizable_rows": 3,
+      "provider_reference_ids": 2,
+      "weak_or_intermediate_rows": 3,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID8024317.json",
+      "sha256": "ca3f0d390e2ed56b43ed4badea6748f2c1316a0e2bada56e12612abdfc9c9ae9"
+    },
+    {
+      "rank": 8,
+      "dtxsid": "DTXSID40150270",
+      "source_cas_digits": [
+        "113036876"
+      ],
+      "native_name": "2-[[[[[4,6-Bis(difluoromethoxy)-2-pyrimidinyl]amino]carbonyl]amino]sulfonyl]benzoic acid",
+      "normalizable_rows": 7,
+      "provider_reference_ids": 1,
+      "weak_or_intermediate_rows": 7,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID40150270.json",
+      "sha256": "ce386220201dfe1e468a512119cecaa60c49c618c7a3f4e8fac5528f006597ab"
+    },
+    {
+      "rank": 9,
+      "dtxsid": "DTXSID0020573",
+      "source_cas_digits": [
+        "50282"
+      ],
+      "native_name": "(17beta)Estra-1,3,5(10)triene-3,17-diol",
+      "normalizable_rows": 6,
+      "provider_reference_ids": 1,
+      "weak_or_intermediate_rows": 6,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID0020573.json",
+      "sha256": "b1e1cf25118b1be8f6f5cf168e30def01b46e5f5410f6a7104f7aa5604a5e4e8"
+    },
+    {
+      "rank": 10,
+      "dtxsid": "DTXSID4022367",
+      "source_cas_digits": [
+        "53167"
+      ],
+      "native_name": "3-Hydroxyestra-1,3,5(10)trien-17-one",
+      "normalizable_rows": 6,
+      "provider_reference_ids": 1,
+      "weak_or_intermediate_rows": 6,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID4022367.json",
+      "sha256": "3e4ec87b0c7b180236cc2dfbd51daf60c4db0a30bd95346ba7ec685dce993e32"
+    },
+    {
+      "rank": 11,
+      "dtxsid": "DTXSID9022366",
+      "source_cas_digits": [
+        "50271"
+      ],
+      "native_name": "(16 alpha, 17 beta)-Estra-1,3,5(10)-triene-3,16,17-triol",
+      "normalizable_rows": 6,
+      "provider_reference_ids": 1,
+      "weak_or_intermediate_rows": 6,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID9022366.json",
+      "sha256": "fdc8f2451b39ed010b78b71911498ff0139c79301452a77f93c3a34826364146"
+    },
+    {
+      "rank": 12,
+      "dtxsid": "DTXSID8021274",
+      "source_cas_digits": [
+        "10588019"
+      ],
+      "native_name": "Chromic acid (H2Cr2O7) disodium salt",
+      "normalizable_rows": 9,
+      "provider_reference_ids": 1,
+      "weak_or_intermediate_rows": 5,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID8021274.json",
+      "sha256": "adaeec8558d0e20d985eb72c3197340b15d6d65636048da62a905298ab8e74de"
+    },
+    {
+      "rank": 13,
+      "dtxsid": "DTXSID3058163",
+      "source_cas_digits": [
+        "69335917"
+      ],
+      "native_name": "2-[4-[[5-(Trifluoromethyl)-2-pyridinyl]oxy]phenoxy]propanoic acid",
+      "normalizable_rows": 5,
+      "provider_reference_ids": 1,
+      "weak_or_intermediate_rows": 5,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID3058163.json",
+      "sha256": "2ac60eb9a441ce252c55847afb55fdb8dd0a05dd4f84e52831944747abdadf69"
+    },
+    {
+      "rank": 14,
+      "dtxsid": "DTXSID4093770",
+      "source_cas_digits": [
+        "8075749"
+      ],
+      "native_name": "Lignosulfonic acid, Chromium iron salt",
+      "normalizable_rows": 7,
+      "provider_reference_ids": 1,
+      "weak_or_intermediate_rows": 4,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID4093770.json",
+      "sha256": "89f4444b9f4da3f2ae03e7c3480d3390a130eaaee9f235804ca54d8fda96ae8c"
+    },
+    {
+      "rank": 15,
+      "dtxsid": "DTXSID40108993",
+      "source_cas_digits": [
+        "70226027"
+      ],
+      "native_name": "Kwik-Seal",
+      "normalizable_rows": 6,
+      "provider_reference_ids": 1,
+      "weak_or_intermediate_rows": 4,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID40108993.json",
+      "sha256": "0240f6fdc2a4ea5380f9fdf35896559e5a8e80ad652c1d83f4a11ee69684b193"
+    },
+    {
+      "rank": 16,
+      "dtxsid": "DTXSID3020675",
+      "source_cas_digits": [
+        "9000300"
+      ],
+      "native_name": "Guar gum",
+      "normalizable_rows": 5,
+      "provider_reference_ids": 1,
+      "weak_or_intermediate_rows": 4,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID3020675.json",
+      "sha256": "80048b6921f5a3a6430595c87e0cdcbc8162555715442c2bce21aeb6fa4f8971"
+    },
+    {
+      "rank": 17,
+      "dtxsid": "DTXSID10109290",
+      "source_cas_digits": [
+        "72027044"
+      ],
+      "native_name": "Torq-trim",
+      "normalizable_rows": 4,
+      "provider_reference_ids": 1,
+      "weak_or_intermediate_rows": 4,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID10109290.json",
+      "sha256": "ca439035ac2a33d1d296368ca192a0c9ff018c4a8c46a7659cb27ce51fde5a6b"
+    },
+    {
+      "rank": 18,
+      "dtxsid": "DTXSID2032552",
+      "source_cas_digits": [
+        "142459583"
+      ],
+      "native_name": "N-(4-Fluorophenyl)-N-(1-methylethyl)-2-[[5-(trifluoromethyl)-1,3,4-thiadiazol-2-yl]oxy]acetamide",
+      "normalizable_rows": 4,
+      "provider_reference_ids": 1,
+      "weak_or_intermediate_rows": 3,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID2032552.json",
+      "sha256": "6a1143bc075e7afc53254a196239419d3d985655863bc15ca2c51a237eb2b4a5"
+    },
+    {
+      "rank": 19,
+      "dtxsid": "DTXSID601033852",
+      "source_cas_digits": [
+        "78413464"
+      ],
+      "native_name": "Drillaid 405",
+      "normalizable_rows": 4,
+      "provider_reference_ids": 1,
+      "weak_or_intermediate_rows": 3,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID601033852.json",
+      "sha256": "07912704e8ccb4fc3cd214eca74e5e93d1621ec42d21653ccdf974e2263aefba"
+    },
+    {
+      "rank": 20,
+      "dtxsid": "DTXSID4044169",
+      "source_cas_digits": [
+        "11138662"
+      ],
+      "native_name": "Xanthan gum",
+      "normalizable_rows": 3,
+      "provider_reference_ids": 1,
+      "weak_or_intermediate_rows": 3,
+      "status": "retrieved",
+      "path": "raw/comptox/chemical/detail/DTXSID4044169.json",
+      "sha256": "8bf14412577873fa2b1d375249209491acabab1dab10f9b6f250c13ec5fe451e"
+    }
+  ],
+  "identity_policy": "ecotox_provider_structure_recovery_v1",
+  "scope": "Experimental provider identity only. Exact native DTXSID and CAS must match; both provider molecular representations must agree. Frozen oral/teacher crosswalk and human labels remain unchanged."
+}

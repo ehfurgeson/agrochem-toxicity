@@ -1,5 +1,16 @@
 # Seven-endpoint analysis checkpoint
 
+## ECOTOX provider-identity recovery, 1 December 2026
+
+The [bounded identity batch](docs/accepted-sprint.md#bounded-recovery-of-provider-chemical-identities)
+reviews 20 of 69 unresolved source-chemical groups and reconciles seven provider
+structures, recovering 51 observations beyond the earlier 413-row continuous view.
+Four ambiguities are resolved by the source's own DTXSID/CAS pair without changing
+the borrowed frozen crosswalk. The 464-row successor retains 335 binary overlaps
+and 129 additional continuous responses. All 218 native contexts have one or fewer
+conditional joint groups, leaving five-fold transfer unsupported. Primary tested
+forms and original studies remain unverified; no strict admission or model fit occurs.
+
 ## Eugenol native-series reconstruction, 1 December 2026
 
 The [new source reconstruction](docs/plant-response-modeling.md#eugenol-source-reconstruction--1-december-2026)

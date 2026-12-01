@@ -1,5 +1,11 @@
 # Frozen result and export inventory
 
+The [1 December ECOTOX identity batch](../analysis/docs/accepted-sprint.md#bounded-recovery-of-provider-chemical-identities)
+at `experiments/data_acquisition/2026-12-01-evidence-expansion/ecotox-continuous-identity-v5/`
+retains 464 provider observations, including 51 recovered through seven verified
+provider structures. Source identities, held records, overlap and 218 context
+support checks remain explicit; no new strict primary cohort or model is claimed.
+
 The [1 December eugenol reconstruction](../analysis/docs/plant-response-modeling.md#eugenol-source-reconstruction--1-december-2026)
 at `experiments/data_acquisition/2026-12-01-evidence-expansion/eugenol-evidence-v3/`
 retains 18 experimental germination ratios, 36 growth holds and 15 controls.

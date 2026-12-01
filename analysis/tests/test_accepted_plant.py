@@ -1,12 +1,27 @@
+import csv
+import gzip
+import hashlib
 import json
 import sys
 from pathlib import Path
 
 import pytest
+from rdkit import Chem
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from accepted_plant import ecotox_basis, ecotox_continuous_rows, ecotox_response, inhibition_label
+from accepted_plant import (
+    ECOTOX_IDENTITY_POLICY,
+    ecotox_basis,
+    ecotox_context_support,
+    ecotox_continuous_rows,
+    ecotox_detail_identity,
+    ecotox_response,
+    inhibition_label,
+    run_ecotox_continuous,
+)
 from accepted_plant_models import chemical_weights, partitions
+from evidence_release import structure
+from sprint_toxval import identifier_crosswalk
 
 
 def test_accepted_missing_and_cross_threshold_responses_remain_unknown():
@@ -47,7 +62,7 @@ def continuous_source():
               'response_site', 'concentration', 'concentration_unit', 'duration', 'duration_unit',
               'exposure_duration', 'exposure_duration_unit', 'control_context', 'organism_habitat',
               'media_type', 'chemical_name', 'dtxsid', 'source_locator', 'observed_response',
-              'qualifier', 'doi', 'effect_direction']
+              'qualifier', 'doi', 'effect_direction', 'source_chemical_id']
     row = dict.fromkeys(fields, '') | {
         'source_record_id': 'one', 'observed_response': '70', 'effect_direction': 'DEC',
         'dtxsid': 'D1', 'endpoint': 'NOEC', 'source_record_json': json.dumps({
@@ -99,6 +114,111 @@ def test_continuous_identity_ambiguity_and_duplicate_results_fail_closed(continu
         ecotox_continuous_rows([row, row], mapping, identities, set())
     assert not ecotox_continuous_rows([row | {'qualifier': 'unparsed'}],
                                      mapping, identities, set())[0]
+
+
+@pytest.fixture
+def provider_detail():
+    inchi = Chem.MolToInchi(Chem.MolFromSmiles('CCO')).replace('InChI=1S/', 'InChI=1/')
+    return {'dtxsid': 'D1', 'casrn': '64-17-5', 'smiles': 'CCO',
+            'inchiString': inchi, 'inchikey': Chem.InchiToInchiKey(inchi),
+            'multicomponent': 0, 'isMarkush': False}
+
+
+def test_provider_nonstandard_key_is_preserved_and_graphs_must_agree(provider_detail):
+    identity, audit = ecotox_detail_identity(provider_detail, 'D1', '64175')
+    assert identity['full_key'] == 'LFQSCWFLJHTTHZ-UHFFFAOYSA-N'
+    assert audit['provider_inchikey'] == provider_detail['inchikey']
+    assert audit['provider_inchikey'] != identity['full_key']
+    assert audit['identity_standardization'] == 'standard_key_derived_from_agreeing_provider_InChI_and_SMILES'
+    assert audit['status'] == 'verified_provider_structure_not_primary_tested_form'
+    # Matching connectivity alone cannot override an inconsistent molecular graph.
+    provider_detail['smiles'] = 'CCN'
+    assert ecotox_detail_identity(provider_detail, 'D1', '64175')[0] is None
+
+
+@pytest.mark.parametrize('field,value', [
+    ('casrn', '00-00-0'), ('dtxsid', 'D2'), ('inchikey', 'wrong'),
+    ('multicomponent', 1), ('isMarkush', True), ('smiles', 'CCO.[Na+]'),
+])
+def test_identity_recovery_never_repairs_identifier_or_form_conflicts(provider_detail, field, value):
+    assert ecotox_detail_identity(provider_detail | {field: value}, 'D1', '64175')[0] is None
+
+
+def test_new_crosswalk_applies_only_to_the_reviewed_native_CAS(continuous_source):
+    row, mapping, identities = continuous_source
+    retained, audit = ecotox_continuous_rows([row], mapping, identities, set(),
+        {'D1': {'source_cas_digits': '64175', 'source_sha256': 'a' * 64}})
+    assert not retained
+    assert audit[0]['status'] == 'missing_or_ambiguous_structure'
+
+
+def test_context_support_closes_chemical_bridges_between_provider_references(continuous_source):
+    row, mapping, identities = continuous_source
+    native = [row | {'doi': '10.1234/a'},
+              row | {'source_record_id': 'two', 'doi': '10.1234/b'}]
+    retained, _ = ecotox_continuous_rows(native, mapping, identities, set())
+    [support] = ecotox_context_support(retained)
+    assert support['provider_reference_ids'] == 2 and support['proxy_joint_groups'] == 1
+    assert support['five_fold_proxy_status'] == 'INFEASIBLE_SPLIT'
+    assert support['strict_task_status'].startswith('held_primary')
+    retained[1]['media_type'] = 'different medium'
+    assert len(ecotox_context_support(retained)) == 2
+
+
+def test_provider_pair_resolves_ambiguity_in_new_view_without_changing_frozen_inputs(
+        tmp_path, continuous_source, provider_detail):
+    def save_csv(path, records, fields):
+        with path.open('w', newline='') as handle:
+            writer = csv.DictWriter(handle, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(records)
+
+    def bundle(path, name):
+        (path / 'manifest.json').write_text(json.dumps({
+            'products': {name: hashlib.sha256((path / name).read_bytes()).hexdigest()}, 'inputs': {},
+        }))
+
+    sprint, frozen, baseline, snapshots = [tmp_path / n for n in ('sprint', 'frozen', 'baseline', 'snapshots')]
+    inventory = sprint / 'plant-inventory-v2'
+    for path in (inventory, frozen, baseline, snapshots):
+        path.mkdir(parents=True)
+    native = continuous_source[0] | {'source_chemical_id': '64175'}
+    with gzip.open(inventory / 'plant_activity_observations.csv.gz', 'wt', newline='') as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(native))
+        writer.writeheader()
+        writer.writerow(native)
+    bundle(inventory, 'plant_activity_observations.csv.gz')
+    a, b = structure('CCO'), structure('CCN')
+    identities = [{**{k: identity[k] for k in ('full_key', 'identity_status', 'connectivity', 'scaffold', 'smiles')},
+                   'native_id': f'ICE{i}', 'source_cohort': 'ICE'}
+                  for i, identity in enumerate((a, b), 1)]
+    save_csv(frozen / 'chemical_identity.csv', identities, list(identities[0]))
+    save_csv(frozen / 'A_observations.csv', [{'source_record_id': 'ICE1', 'dtxsid': 'D1'}],
+             ['source_record_id', 'dtxsid'])
+    save_csv(frozen / 'B_predictions.csv', [{'status': 'eligible', 'dtxsid': 'D1', 'full_key': b['full_key']}],
+             ['status', 'dtxsid', 'full_key'])
+    save_csv(baseline / 'plant_training_observations.csv', [], ['observation_id', 'full_key', 'reference_id'])
+    bundle(baseline, 'plant_training_observations.csv')
+    payload = json.dumps({'response': provider_detail}).encode()
+    (snapshots / 'detail.json').write_bytes(payload)
+    review = tmp_path / 'review.json'
+    review.write_text(json.dumps({'reviewer_type': 'AI', 'identity_policy': ECOTOX_IDENTITY_POLICY,
+        'records': [{'dtxsid': 'D1', 'source_cas_digits': ['64175'], 'status': 'retrieved',
+                     'path': 'detail.json', 'sha256': hashlib.sha256(payload).hexdigest()}]}))
+    original = {p: p.read_bytes() for folder in (frozen, baseline) for p in folder.iterdir()}
+    output = tmp_path / 'release'
+    result = run_ecotox_continuous(sprint, frozen, baseline, output,
+                                   identity_review=review, identity_snapshots=snapshots)
+    assert result['continuous_observations'] == result['observations_with_detail_identity'] == 1
+    audit = list(csv.DictReader((output / 'identity_source_audit.csv').open()))
+    assert audit[0]['crosswalk_resolution'] == 'provider_pair_resolves_prior_ambiguous_crosswalk'
+    assert identifier_crosswalk(frozen)['D1'] == {a['full_key'], b['full_key']}
+    assert all(p.read_bytes() == data for p, data in original.items())
+    (snapshots / 'detail.json').write_text('corrupt')
+    with pytest.raises(ValueError, match='snapshot hash mismatch'):
+        run_ecotox_continuous(sprint, frozen, baseline, tmp_path / 'failed',
+                              identity_review=review, identity_snapshots=snapshots)
+    assert not (tmp_path / 'failed/manifest.json').exists()
 
 
 @pytest.mark.parametrize('comment,basis', [

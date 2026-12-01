@@ -165,6 +165,58 @@ support still need review before fitting this continuous view. No model was
 fitted, prospective test inspected or strict primary measurement admitted;
 the frozen binary release and human labels are unchanged.
 
+### Bounded recovery of provider chemical identities
+
+The continuous command additionally accepts `--identity-review REVIEW_JSON`
+and `--identity-snapshots SNAPSHOT_ROOT`, supplied together. Acquisition remains
+separate: the existing CompTox client and `candidate_detail` cache chemical
+details under `raw/comptox/chemical/detail/`. The release command is offline.
+The tracked `analysis/resources/ecotox_identity_review_v1.json` records the
+first 20 ranked candidates and their snapshot hashes. Its top level declares
+`reviewer_type: AI`, `identity_policy: ecotox_provider_structure_recovery_v1`
+and `records`; each retrieved entry supplies a DTXSID, one native CAS digit
+string in `source_cas_digits`, relative cache `path` and `sha256`.
+
+This identity policy requires the detail's own DTXSID and CAS to match the
+ECOTOX record. It verifies the supplied InChIKey against the supplied InChI,
+then requires the stereochemical molecular graph from InChI to agree with
+the graph from SMILES. A standard key is recomputed and retained alongside
+the original provider key and the derivation method. A nonstandard provider
+key is never silently overwritten. Unknown stereocenters remain unknown;
+no salt stripping, tautomer merging or stereochemical assignment occurs.
+Mixtures, Markush records, multiple components, structures without carbon
+and representation disagreements remain held for this molecular view.
+
+A matching provider pair may select a key already among an ambiguous borrowed
+oral/teacher crosswalk's alternatives, with the original alternatives retained
+in `identity_source_audit.csv`. A contradictory unique crosswalk or a key absent
+from its alternatives remains held. This affects only the new provider view;
+it does not repair, overwrite or human-adopt the frozen oral/teacher mappings.
+Every observation using a new detail also retains its source checksum,
+provider key, standardization, ambiguity resolution and unassigned-center count.
+
+The local **`ecotox-continuous-identity-v5/`** release under the 1 December
+expansion root retains **464** observations: all prior 413 plus **51** recovered
+rows across seven provider structures. Of these 51, 22 show stimulation, six
+other low inhibition, ten intermediate response and 13 high response. There
+are 335 binary-baseline overlaps and 129 newly retained continuous rows in
+total; the earlier 78 intermediates must not be added again. The full view has
+101 structures and 79 provider reference IDs. Seven details pass the identity
+contract; 13 of the 20 remain held. The ranked discovery denominator is 69
+unresolved source-chemical groups covering 226 normalizable native records,
+with 49 groups still queued after this batch. Ranking uses provider-reference
+coverage, weak/intermediate coverage and numerical yield, not model scores.
+
+`source_context_support.csv` groups native species, measurement, statistical
+endpoint code, response site, medium, habitat, control code, dose unit and
+observation/exposure times. It closes scaffold/connectivity bridges between
+provider reference IDs. All 218 contexts have at most one such joint group,
+so all five-fold proxy checks are infeasible. These are conditional provider
+groups, not verified original studies. Primary methods, tested form and original
+lineage remain unresolved; no strict primary measurement, new model, natural
+occurrence label or prospective evaluation is claimed. The ledger is a targeted
+identity-recovery sample and does not estimate population prevalence.
+
 `plant-v5` has 733 observations, 211 full structures and 76 references:
 335 ECOTOX, 24 ChEMBL, 294 flavonoid and 80 accepted categorical responses.
 There are 207 high and 526 low responses; 32 structures have both outcomes in

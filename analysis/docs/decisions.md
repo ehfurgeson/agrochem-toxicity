@@ -2,6 +2,17 @@
 
 ## Accepted-data experiments
 
+The separate [ECOTOX identity-recovery view](accepted-sprint.md#bounded-recovery-of-provider-chemical-identities)
+uses policy `ecotox_provider_structure_recovery_v1`. Native DTXSID and CAS matched
+to the substance's own EPA record can resolve a borrowed crosswalk ambiguity
+for this provider view when the derived key is already an alternative. This is
+stronger evidence for the source identity than selecting an arbitrary oral or
+teacher match. Both molecular representations and the provider's original key
+must verify; contrary unique mappings and molecular-form differences remain held.
+The standard-key derivation, original alternatives and uncertainty are retained.
+This adds provider-level identity support, not primary tested-form review, human
+adoption, changes to frozen labels or authorization to merge salts/tautomers/stereo.
+
 The user's 17 November 2026 continuation explicitly accepts all acquired data and
 authorizes full experimental freedom. The [accepted-sprint workflow](accepted-sprint.md)
 implements a separate experimental scope rather than rewriting prior evidence.
