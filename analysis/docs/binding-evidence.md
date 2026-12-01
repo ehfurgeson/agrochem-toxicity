@@ -71,6 +71,52 @@ Natural-origin labels remain unknown: a paper's natural-product background is
 retained for curation, not promoted to independently reviewed occurrence truth.
 Rejected wrong-form/cofactor mappings are not negative-binding examples.
 
+## Optional source-reviewed residue mapping
+
+A record may include `residue_reviews`, a list of explicit author-contact
+assertions. Each needs `residue_literal`, three-letter `residue_name`,
+`author_residue_id` (including any insertion code), `protein_role`, `entity_id`,
+`label_asym_id`, `author_chain_id`, matching `source_doi` and `source_locator`.
+The chain assignment is a source-review assertion; paper monomer labels must
+not be interpreted as deposited chains by default. The checked tentoxin review
+is `analysis/resources/tentoxin_residue_review_v1.json`.
+
+For each referenced chain, supply `PDB_instance_LABEL.json`, the saved RCSB
+polymer-entity-instance response, alongside the existing entity snapshots.
+The command validates entry/entity/chain identifiers and the protein-role
+description, then uses the provider's author-to-entity residue mapping. Its array
+indices are one-based deposited construct positions; its values are author
+residue IDs, including insertion codes. A `?` denotes an unmodeled residue.
+Missing, nonunique or residue-identity mismatches remain held. Mapping length
+and source-identifier contradictions fail validation before product creation.
+[Provider schema](https://data.rcsb.org/rest/v1/schema/polymer_entity_instance)
+
+`residue_mapping.csv` retains every reviewed contact, its mapping status,
+construct position/residue and sequence hash. It is produced only when reviews
+are supplied. The manifest counts reviews and mapped contact rows and hashes
+the loaded instance snapshots. This validates numbering and sequence agreement;
+it does not calculate contacts, validate electron density, assign distances,
+map to current UniProt/full-length proteins or infer weed/crop selectivity.
+
+### Tentoxin mapping checkpoint — 1 December 2026
+
+The local `experiments/data_acquisition/2026-12-01-evidence-expansion/binding-residue-review-v1/`
+release preserves the existing two complexes and three constructs and maps
+seven retained tentoxin author-contact residues: alpha entity 1 / author chain A
+Ile63, Leu65, Val75, Tyr237, Leu238 and Met274; beta entity 2 / author chain B
+Asp83. In this entry, author and construct indices agree at these positions.
+The new instance snapshots and original pilot source bytes are retained in
+the `tentoxin-residue-sources-v1/` sibling directory. Merge the tracked review's
+`residue_reviews` into the 1KMH record in a new resource, then run the existing
+offline command above against those snapshots and a fresh destination.
+
+The paper's Abstract and detailed binding-site paragraph identify Tyr237,
+matching the deposited alpha sequence; an earlier Results paragraph instead
+says Leu237. The review records both statements without rewriting the paper.
+All contacts remain author-reported and AI-reviewed. The eight cornexistin
+contact descriptions remain unmapped; the paper's monomer labels do not establish
+PDB author-chain assignments. No new interaction, Kd/Ki label or model is added.
+
 Focused checks:
 `uv run --project analysis --locked pytest analysis/tests/test_binding_catalog.py -q`.
 

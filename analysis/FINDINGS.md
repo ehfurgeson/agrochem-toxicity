@@ -1,5 +1,15 @@
 # Seven-endpoint analysis checkpoint
 
+## Tentoxin contact-numbering review, 1 December 2026
+
+The [residue-mapping checkpoint](docs/binding-evidence.md#tentoxin-mapping-checkpoint--1-december-2026)
+maps seven source-reported tentoxin contacts to the 1KMH alpha/beta constructs
+and author chains. Deposited sequences agree at all seven residues. The primary
+paper's conflicting Leu237/Tyr237 statements remain explicit; the deposited alpha
+sequence supports Tyr237. These are numbering/sequence checks, not new geometric
+contact, density, affinity or organism-selectivity validation. Both existing
+complexes, three constructs and all historical source records remain preserved.
+
 ## ECOTOX intermediate-response recovery, 1 December 2026
 
 The [continuous provider view](docs/accepted-sprint.md#separate-continuous-ecotox-view)

@@ -13,6 +13,54 @@ from screen import HERE, hashes, write_csv
 from structure import structure_features
 
 
+def map_author_contact(pdb, contact, polymer, instance):
+    """Map an explicitly reviewed author residue to a deposited construct.
+
+    This validates numbering and residue identity, not geometric contact or
+    electron density. Paper monomer labels must never be inferred as chains.
+    """
+    names = dict(zip(
+        ('Ala', 'Arg', 'Asn', 'Asp', 'Cys', 'Gln', 'Glu', 'Gly', 'His', 'Ile',
+         'Leu', 'Lys', 'Met', 'Phe', 'Pro', 'Ser', 'Thr', 'Trp', 'Tyr', 'Val'),
+        'ARNDCQEGHILKMFPSTWYV', strict=True))
+    for field in ('residue_literal', 'author_residue_id', 'residue_name', 'protein_role',
+                  'author_chain_id', 'label_asym_id', 'entity_id', 'source_locator'):
+        if not isinstance(contact.get(field), str) or not contact[field].strip():
+            raise ValueError(f'Residue review requires explicit {field}')
+    if contact['residue_name'] not in names:
+        raise ValueError('Expected a standard amino-acid residue name')
+    entity = polymer['rcsb_polymer_entity_container_identifiers']
+    chain = instance['rcsb_polymer_entity_instance_container_identifiers']
+    if (entity['entry_id'] != pdb or chain['entry_id'] != pdb
+            or entity['entity_id'] != contact['entity_id'] or chain['entity_id'] != contact['entity_id']
+            or chain['asym_id'] != contact['label_asym_id']
+            or chain['auth_asym_id'] != contact['author_chain_id']
+            or chain['asym_id'] not in entity['asym_ids']
+            or chain['auth_asym_id'] not in entity['auth_asym_ids']
+            or contact['protein_role'].casefold() not in
+                polymer['rcsb_polymer_entity']['pdbx_description'].casefold()):
+        raise ValueError('Residue review disagrees with entry/entity/chain/protein role')
+    sequence = ''.join(polymer['entity_poly']['pdbx_seq_one_letter_code_can'].split())
+    mapping = chain['auth_to_entity_poly_seq_mapping']
+    if len(mapping) != len(sequence):
+        raise ValueError('Author mapping does not span the deposited construct')
+    matches = [i for i, value in enumerate(mapping, 1)
+               if value not in {'?', '.'} and value == contact['author_residue_id']]
+    position = matches[0] if len(matches) == 1 else None
+    observed = sequence[position - 1] if position else ''
+    status = ('mapped_construct_residue' if observed == names[contact['residue_name']] else
+              'held_residue_identity_mismatch' if position else 'held_nonunique_or_unmodeled_author_residue')
+    return {
+        'pdb_id': pdb, **contact, 'construct_position': position,
+        'construct_residue': observed, 'expected_residue': names[contact['residue_name']],
+        'construct_sequence_sha256': hashlib.sha256(sequence.encode()).hexdigest(),
+        'mapping_status': status, 'evidence_class': 'author_contact_with_deposited_sequence_mapping',
+        'contact_validation': 'author_reported_not_independently_geometrically_validated',
+        'uniprot_position': None, 'distance_angstrom': None,
+        'limits': 'No current UniProt/full-length/ortholog mapping, density validation or affinity inference',
+    }
+
+
 def hydrolysis_connectivity(parent_smiles, bound_smiles):
     """Check one anhydride opening without claiming stereo or protonation equivalence."""
     parent, bound = Chem.MolFromSmiles(parent_smiles), Chem.MolFromSmiles(bound_smiles)
@@ -164,7 +212,7 @@ def run(resource, snapshots, output):
         body = path.read_bytes()
         remember(path, body)
         return json.loads(body)
-    interactions, targets, sequences = [], [], []
+    interactions, targets, sequences, residue_mappings = [], [], [], []
     for record in records:
         pdb, ligand = record['pdb_id'], record['ligand_component_id']
         if not re.fullmatch(r'[1-9][A-Z0-9]{3}', pdb) or not re.fullmatch('[A-Z0-9]{1,5}', ligand):
@@ -186,6 +234,14 @@ def run(resource, snapshots, output):
         interactions.append(interaction)
         targets.extend(proteins)
         sequences.extend(fasta)
+        for contact in record.get('residue_reviews', []):
+            entity = contact.get('entity_id')
+            asym = contact.get('label_asym_id', '')
+            if (entity not in polymers or not re.fullmatch('[A-Za-z0-9]+', asym)
+                    or contact.get('source_doi') != record['primary_doi']):
+                raise ValueError('Residue review must name a declared target and label chain')
+            residue_mappings.append(map_author_contact(
+                pdb, contact, polymers[entity], read(f'{pdb}_instance_{asym}.json')))
     # The same target entity may occur in multiple ligand records; keep its one sequence.
     protein_map = {(r['pdb_id'], r['entity_id']): r for r in targets}
     sequence_map = dict(sequences)
@@ -196,11 +252,16 @@ def run(resource, snapshots, output):
     write_csv(output / 'protein_entities.csv', list(protein_map.values()), list(targets[0]))
     (output / 'protein_sequences.fasta').write_text(''.join(
         f'>{key}\n{sequence}\n' for key, sequence in sorted(sequence_map.items())))
+    if residue_mappings:
+        write_csv(output / 'residue_mapping.csv', residue_mappings, list(residue_mappings[0]))
     manifest = {'input_hashes': before, 'output_hashes': hashes(list(output.iterdir())),
         'code_hashes': hashes([Path(__file__), HERE / 'structure.py', HERE / 'formula.py', HERE / 'screen.py']),
         'lock_hashes': hashes([HERE / 'uv.lock', HERE / 'pyproject.toml']),
         'versions': {name: version(name) for name in ('rdkit', 'polars')},
         'interactions': len(interactions), 'protein_entities': len(protein_map), 'models_fitted': 0,
+        'residue_reviews': len(residue_mappings),
+        'mapped_construct_residues': sum(r['mapping_status'] == 'mapped_construct_residue'
+                                         for r in residue_mappings),
         'scope': 'Declared experimental structural-evidence pilot, not a validated affinity model, '
                  'natural-origin label set or safety claim. No docking scores or crystal incubation '
                  'concentrations become Kd/Ki. Protein construct sequences and parent/bound forms remain distinct.'}

@@ -1,5 +1,10 @@
 # Frozen result and export inventory
 
+The [1 December tentoxin residue review](../analysis/docs/binding-evidence.md#tentoxin-mapping-checkpoint--1-december-2026)
+at `experiments/data_acquisition/2026-12-01-evidence-expansion/binding-residue-review-v1/`
+maps seven author-contact residues to deposited constructs and author chains,
+with explicit source discrepancies and no new affinity labels or interactions.
+
 The [1 December continuous ECOTOX view](../analysis/docs/accepted-sprint.md#separate-continuous-ecotox-view)
 at `experiments/data_acquisition/2026-12-01-evidence-expansion/ecotox-continuous-v2/`
 accounts for 73,317 native records and retains 413 continuous provider assertions,
