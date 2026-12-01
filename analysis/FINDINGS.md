@@ -1,5 +1,15 @@
 # Seven-endpoint analysis checkpoint
 
+## Pulegone source potency recovery, 1 December 2026
+
+The [complete Table 2 recovery](docs/plant-literature.md#pulegone-potency-recovery-1-december-2026)
+preserves 16 fitted IC50s with reported errors and two missing cells across two
+named enantiomers, three species and one primary study. Exact structures remain
+held; potency summaries add zero dose-response training rows. Study transfer,
+matched weed–crop inference and safety clearance remain unsupported. Primary
+bytes, all native cells and hashes are retained in the separate local
+`experiments/data_acquisition/2026-12-01-evidence-expansion/` releases.
+
 ## Oral original-study lineage audit, 28 November 2026
 
 The [source audit](docs/screening-panel.md#audit-original-study-lineage-before-a-study-holdout)

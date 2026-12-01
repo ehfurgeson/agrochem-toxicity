@@ -1,5 +1,45 @@
 # Plant literature acquisition
 
+## Pulegone potency recovery, 1 December 2026
+
+The bounded profile `analysis/resources/plant_literature_pulegone_v1.json`
+retrieves DOI `10.3390/plants11101296`. The new local acquisition at
+`experiments/data_acquisition/2026-12-01-evidence-expansion/pulegone-acquisition-v1/`
+contains four logged network requests and the CC BY primary snapshot
+`PMC9143748.1` (SHA-256
+`3c26edb30056c3c1e0809addf903d231098b86dafdeb0f9636114908d4b9d1a6`).
+[Primary source](https://pmc.ncbi.nlm.nih.gov/articles/PMC9143748/)
+
+`plant_pulegone.py` recovers the complete Table 2 grid offline, checking the
+pinned DOI/version, species, endpoint/enantiomer headers, units, spans and
+source methods. It writes `potency_audit.csv` and a completion `manifest.json`
+with source/input/product hashes. Use fresh destinations; existing releases
+are never overwritten. Acquisition products and source bytes are verified
+before extraction, and inputs are checked again before completion.
+
+```text
+uv run --project analysis --locked python analysis/plant_literature.py --cache experiments/data_acquisition/2026-12-01-evidence-expansion/cache --output ACQUISITION --queries analysis/resources/plant_literature_pulegone_v1.json --limit 3 --fulltext-limit 1
+uv run --project analysis --locked --offline python analysis/plant_pulegone.py ACQUISITION CACHE OUTPUT --reviewed-at 2026-12-01
+```
+
+The local `pulegone-potency-v2/` sibling release contains **18 native slots**:
+16 author-fitted IC50 values in mg/L with source-reported errors, and two
+explicitly missing *Eruca sativa* root IC50s. It covers two named enantiomers,
+three species and one paper. The experiments use water, sealed filter-paper
+Petri dishes, triplicate dishes and five days of exposure. The paper describes
+standard errors but not the computation of the tabulated fit errors; these
+are not reconstructed dish-level uncertainties. Values are fitted summaries
+of experimental curves, never percent inhibition at an administered dose.
+
+This AI-reviewed source inventory adds **zero dose-response training rows**.
+Full exact structures remain held for a separate identity review; occurrence
+is unknown. One study cannot support a study-transfer model. The paper reports
+*Eruca* root stimulation near 100 mg/L; the missing IC50 cells are neither zero
+nor evidence of inactivity. Supplemental curves and soil arms remain separate,
+unextracted evidence. The DOI is absent from the hash-verified plant-v5 training
+table, but novelty against all native provider holdings remains unverified.
+No prospective test was examined and no model was refitted.
+
 The [23 November allelopathy follow-up](plant-allelopathy-review-2026-11-23.md)
 compares named compounds across measured root-growth assays and reports
 source holds for figures, fitted endpoints, and conflicting dose headers.
