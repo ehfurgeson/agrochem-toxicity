@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-30",
+  "reviewer": "Codex AI experimental source review; no human adoption",
+  "scope": "One-week preliminary research delivery, not a safety screen",
+  "occurrence": [
+    {
+      "name": "thymol",
+      "full_key": "MGSRCZKZVOBKFT-UHFFFAOYSA-N",
+      "organism": "Thymus vulgaris",
+      "value": 44.1,
+      "unit": "FID peak area percent",
+      "source_path": "experiments/allelopathy-model-evidence-2026-11-25/angelini-monoterpene.pdf",
+      "doi": "10.1021/jf0210728",
+      "locator": "p. 6160 Table 1 / thymol / Thymus vulgaris; methods p. 6159 Essential Oil Analyses",
+      "identification": "GC retention times against authentic standards, retention indices, GC-EIMS library comparison and GC-CIMS molecular weight",
+      "status": "primary_source_supported_AI_experimental",
+      "manufacturing_origin": "unknown",
+      "tested_material": "commercial standard per existing plant release; manufacture route not established",
+      "limits": "Named achiral constitutional identity mapped to reviewed full key. Oil peak area is not isolate purity, absolute concentration or proof that the assay standard was plant-derived. Historical human labels unchanged."
+    },
+    {
+      "name": "carvacrol",
+      "full_key": "RECUKUPTGUEGMW-UHFFFAOYSA-N",
+      "organism": "Satureja montana",
+      "value": 56.8,
+      "unit": "FID peak area percent",
+      "source_path": "experiments/allelopathy-model-evidence-2026-11-25/angelini-monoterpene.pdf",
+      "doi": "10.1021/jf0210728",
+      "locator": "p. 6160 Table 1 / carvacrol / Satureja montana; methods p. 6159 Essential Oil Analyses",
+      "identification": "GC retention times against authentic standards, retention indices, GC-EIMS library comparison and GC-CIMS molecular weight",
+      "status": "primary_source_supported_AI_experimental",
+      "manufacturing_origin": "unknown",
+      "tested_material": "commercial standard per existing plant release; manufacture route not established",
+      "limits": "Named achiral constitutional identity mapped to reviewed full key. Oil peak area is not isolate purity, absolute concentration or proof that the assay standard was plant-derived. Historical human labels unchanged."
+    },
+    {
+      "name": "1,8-cineole",
+      "full_key": "WEEGYLXZBRQIMU-UHFFFAOYSA-N",
+      "organism": "Rosmarinus officinalis B",
+      "value": 46.8,
+      "unit": "FID peak area percent",
+      "source_path": "experiments/allelopathy-model-evidence-2026-11-25/angelini-monoterpene.pdf",
+      "doi": "10.1021/jf0210728",
+      "locator": "p. 6160 Table 1 / 1,8-cineole / Rosmarinus officinalis B; methods p. 6159 Essential Oil Analyses",
+      "identification": "GC retention times against authentic standards, retention indices, GC-EIMS library comparison and GC-CIMS molecular weight",
+      "status": "primary_source_supported_AI_experimental",
+      "manufacturing_origin": "unknown",
+      "tested_material": "commercial standard per existing plant release; manufacture route not established",
+      "limits": "Named achiral constitutional identity mapped to reviewed full key. Oil peak area is not isolate purity, absolute concentration or proof that the assay standard was plant-derived. Historical human labels unchanged."
+    }
+  ],
+  "plant_search": [
+    {
+      "doi": "10.1021/jf0210728",
+      "source_path": "experiments/allelopathy-model-evidence-2026-11-25/angelini-monoterpene.pdf",
+      "locator": "pp. 6159-6162 Tables 1, 5, 6",
+      "disposition": "reuse_matched",
+      "reason": "Same primary laboratory task. Occurrence measurements separately support all three named forms. Three compounds remain one study and one joint group."
+    },
+    {
+      "doi": "10.3390/molecules15096630",
+      "source_path": "experiments/goal-week-2026-11-30/sources/de-martino-2010.html",
+      "locator": "section 3.2; Table 1",
+      "disposition": "incompatible_context",
+      "reason": "Radish and garden cress, 120 h, radicle protrusion, water-acetone 99.5:0.5 and molar dose series. No barnyardgrass. Same monoterpene chemistry adds no independent joint chemistry group. No new matched observation admitted."
+    },
+    {
+      "doi": "10.1590/1983-40632020v5064792",
+      "source_path": "experiments/allelopathy-model-evidence-2026-11-25/andriana-radish.pdf",
+      "locator": "Methods and response table",
+      "disposition": "outside_matched_pair",
+      "reason": "Radish-only phenolic/dimethyl sulfone assay. Missing paired barnyardgrass arm and different context. Retained as separate lead."
+    },
+    {
+      "doi": "10.56431/p-61d2tq",
+      "source_path": "experiments/allelopathy-model-evidence-2026-11-25/rice-phenolics.pdf",
+      "locator": "Methods p. 3; Table 3 pp. 6-7",
+      "disposition": "dose_conflict_hold",
+      "reason": "Existing mM versus ppm discrepancy persists. Do not infer actual stock dose or admit from apparently compatible species."
+    },
+    {
+      "doi": "10.3390/foods9111591",
+      "source_path": "analysis/resources/allelopathy_transfer_source_review_v1.csv",
+      "locator": "existing source review / Table 2 and Figs. 5-6",
+      "disposition": "fitted_summary_only",
+      "reason": "Inventory-level rescreen only. Garden cress/Italian ryegrass fitted I50, different task. No exact per-dose means transcribed."
+    },
+    {
+      "doi": "10.3390/plants9010102",
+      "source_path": "analysis/resources/allelopathy_transfer_source_review_v1.csv",
+      "locator": "existing source review / Table 2 and Fig. 4",
+      "disposition": "fitted_summary_only",
+      "reason": "Inventory-level rescreen only. Garden cress/Italian ryegrass and fitted I50, different task. No exact per-dose means transcribed."
+    }
+  ],
+  "source_reviews": [
+    {
+      "subject": "thymol/carvacrol oral lineage",
+      "url": "https://doi.org/10.1016/S0015-6264(64)80192-9",
+      "source_path": "experiments/goal-week-2026-11-30/sources/jenner-hero.html",
+      "locator": "EPA HERO 672951; DOI landing request",
+      "status": "original_report_not_recovered",
+      "finding": "HERO confirms citation and general intubation/usually two-week design. Compound-specific original table and methods unavailable. Local DOI response is a redirect page, despite HTTP 200. Do not fill sex, window, tested purity or original study linkage from general metadata.",
+      "next_access": "Institutional library or interlibrary loan for Jenner et al. 1964 Food Cosmet Toxicol 2:327-343, exact thymol and carvacrol rows and vehicle/sex/observation methods. Reconcile ICE 980/810 mg/kg and duplicate provider mirrors."
+    },
+    {
+      "subject": "dual-high observed-low charged source",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/3071420",
+      "source_path": "experiments/goal-week-2026-11-30/sources/charged-pubchem.json",
+      "locator": "PubChem CID 3071420 identity; ICE acute_oral_11093 Data!row7181",
+      "status": "identity_supported_original_report_unresolved",
+      "finding": "PubChem full key agrees with the charged supplied dication. Original 245 mg/kg tested salt/counterions, purity, sex, vehicle and observation window remain unresolved. No benchmark correction or nominal neutral-form substitution.",
+      "next_access": "Request original source behind ChemIDplus TEST/RTECS TA1865000 for the 245 mg/kg rat oral row, including test material and counterions. Reconcile CompTox DTXSID40236725 and ICE native record before any new release."
+    },
+    {
+      "subject": "thymol rat oral regulatory trail",
+      "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20000TGL.TXT",
+      "source_path": "experiments/goal-week-2026-11-30/sources/epa-thymol-red.html",
+      "locator": "EPA 1993 RED toxicology, indexed text; local redirect only",
+      "status": "secondary_trail_only",
+      "finding": "Indexed EPA RED cites 980 mg/kg through Sax 1984. Saved HTTP 200 body is JavaScript redirect, not the report. A repeated value is not an independent experiment. No new oral record admitted.",
+      "next_access": "Recover full RED and cited Sax 1984 reference, then follow the original experiment. Keep separate from any Jenner attribution until original rows match."
+    },
+    {
+      "subject": "free carvacrol and thymol aquatic",
+      "url": "https://doi.org/10.1016/j.foodcont.2022.109317",
+      "source_path": "experiments/allelopathy-model-evidence-2026-11-25/yammine-2023.pdf",
+      "locator": "printed pp. 4, 8-9 / section 2.9, section 3.7, Figure 7",
+      "status": "primary_snapshot_reopened_AI_experimental",
+      "finding": "Free-compound 48 h D. magna immobilization EC50: carvacrol 19.81 and thymol 19.18 mg/L. Four replicate wells per dose with five neonates, 4.8-78 mg/L nominal range, standard freshwater control, 20 +/-2 C, dark. No analytical exposure verification recovered. Nanoencapsulated arms remain separate. Exact EC50 confidence limits not transcribed from plotted figure. General triplicate statement in 2.10 differs from aquatic-specific four replicates in 2.9.",
+      "next_access": "Recover raw concentration/immobility data, fitted 95% limits, solvent carryover/control and measured time-course concentrations. Reconcile original EFSA III_30 nominal verified result separately, no averaging."
+    }
+  ],
+  "search_boundary": {
+    "max_plant_leads": 6,
+    "screened_plant_leads": 6,
+    "deep_plant_sources": [
+      "10.1021/jf0210728",
+      "10.3390/molecules15096630"
+    ],
+    "primary_aquatic_reopened": [
+      "10.1016/j.foodcont.2022.109317"
+    ],
+    "new_matched_observations": 0,
+    "new_studies_admitted": 0,
+    "rule": "No question, endpoint, vehicle, dose or split relaxation. Original reports not recovered within bounded public-access attempts remain explicit requests. No emails sent."
+  },
+  "source_sha256": {
+    "analysis/resources/allelopathy_transfer_source_review_v1.csv": "7d325b4d760bbadb0f47f81a12de40d17d440d77c013ac6ef663fd821bd3e229",
+    "experiments/allelopathy-model-evidence-2026-11-25/andriana-radish.pdf": "055300ff1f108dcec93066be6336b8764ba1db2278a6c1712cc6750db174ddcc",
+    "experiments/allelopathy-model-evidence-2026-11-25/angelini-monoterpene.pdf": "44db6c0db359ede7814c5a045b6edf956ca1272b2e8830d277d96ca2d6cb5d1b",
+    "experiments/allelopathy-model-evidence-2026-11-25/rice-phenolics.pdf": "82e04e0e0f16f5cc703d9ea8645b349c18252f4d65360c9ea5622bd492033bba",
+    "experiments/allelopathy-model-evidence-2026-11-25/yammine-2023.pdf": "4a1c34e45e62161aa4264b1a82dc880d2f4badffde75e920706673aa0258a021",
+    "experiments/goal-week-2026-11-30/sources/charged-pubchem.json": "36b1d3da3215af0da3952fc1b3016a7060551976e2d64e55f73eee21b95269c0",
+    "experiments/goal-week-2026-11-30/sources/de-martino-2010.html": "8dda17786b3ca6ea2489542f60987dcb2569ccc04f3434066ae4f8306811f5d9",
+    "experiments/goal-week-2026-11-30/sources/epa-thymol-red.html": "9b0d7a7ec9bc6516907799220af61f110050182ab81df7074eae584464e09e3e",
+    "experiments/goal-week-2026-11-30/sources/jenner-doi.html": "3dfaeae11f49b990e05abeb4a2b4bf041aa6b10105d81ed9429bde915ffc51dd",
+    "experiments/goal-week-2026-11-30/sources/jenner-hero.html": "21e422af6f80476ffc4fcfcd318e99c7753c61035b02cbebe5d5b49451234cc3",
+    "experiments/goal-week-2026-11-30/sources/retrieval_log.json": "cc2892e4b9b7dd83db66c8fc60a25a254c42c727124f00e14329a6efeb097da2"
+  },
+  "frozen_manifest_sha256": {
+    "analysis/outputs/human-reviewed-progress-2026-11-11-verified/manifest.json": "909304c4e162a412936250faa41aea06931723c212f153ee5b350ecaa1883a4d",
+    "analysis/outputs/reviewed-cohort-models-2026-11-11-final/manifest.json": "f4a7a5058a6f2ee0ae266cb46aab36cad4bb83376abc5718d0027f300816d553",
+    "analysis/outputs/weekly-toxicity-2026-11-10/manifest.json": "fd2248e11af947fd90ed0f39bf8b459d4b75bb10afc0938f3066fd23189cb2ac",
+    "experiments/screening-panel-2026-11-27/panel-v2/manifest.json": "ec63c4fefc8ec0229baaf1e9e57b801f6b8ca111971d837ebe00e77f57f019ed",
+    "experiments/screening-panel-2026-11-28/cards-oral-v1/manifest.json": "6a1e4c4a725549d7094e69ddda636a30d27837261447c285230ee29315ffaaa1",
+    "experiments/screening-panel-2026-11-28/oral-fingerprint-v2/manifest.json": "33fb4c6504159f89dc3342a3a6b42947a950ba79ae157832f6629a3da7c50f11",
+    "experiments/screening-panel-2026-11-28/oral-agreement-v2/manifest.json": "d6ce5ea3655774c44c653d9fbba8e3026c72ec6e52dcf8e39061144025471503",
+    "experiments/screening-panel-2026-11-28/oral-lineage-v2/manifest.json": "d29da31977a811bdf60b568f5cf6ac95fa09b5c9dd579899bdb4f4cae44cf78e",
+    "analysis/outputs/binding-structural-pilot-2026-11-12-final/manifest.json": "dfe48b4daca80f9832545e0f3a75be2feade3b7f1dbf320be867a90bfd4b845e",
+    "experiments/binding-pilot-2026-11-12/curation-v1/manifest.json": "c33540b0a3bc5ad46b8cfbb1cc10f81b59ade396b6b9499c3ef7dd85c76fc0d0",
+    "experiments/binding-pilot-2026-11-12/figures-v1/manifest.json": "9c507b4074e01b96a6efe71a2aa7aac0426a88504f549ac02e2a42e158d5c0fd"
+  }
+}
