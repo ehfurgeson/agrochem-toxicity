@@ -8,9 +8,10 @@ experimental view with explicit overlap, identity assumptions and context holds.
 
 The [1 December pulegone recovery](../analysis/docs/plant-literature.md#pulegone-potency-recovery-1-december-2026)
 is a separate source-reported potency release at
-`experiments/data_acquisition/2026-12-01-evidence-expansion/pulegone-potency-v2/`.
-It preserves 16 fitted IC50s and two missing cells, with unresolved exact
-structures and no new dose-response training rows or model fit.
+`experiments/data_acquisition/2026-12-01-evidence-expansion/pulegone-potency-v3/`.
+It preserves 16 fitted IC50s and two missing cells with verified source-named
+R/S structures, and no new dose-response training rows or model fit. The separate
+supplement review retains plotted dose curves and a soil-treatment discrepancy.
 
 The [plant response expansion report](../analysis/docs/plant-response-modeling.md)
 records the exploratory multi-species benchmarks and matched weed–crop

@@ -9,7 +9,7 @@ from xml.etree import ElementTree as ET
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from plant_pulegone import DOI, PAPER, SPECIES, TABLE, potency_rows, run
+from plant_pulegone import DOI, PAPER, SPECIES, TABLE, enantiomer_identity, potency_rows, run
 
 
 @pytest.fixture
@@ -72,6 +72,28 @@ def test_changed_source_contract_fails_closed(article, change):
         article.find(".//article-id[@pub-id-type='pmcid-ver']").text = 'PMC9143748.2'
     with pytest.raises(ValueError):
         potency_rows(ET.tostring(article), reviewed_at='2026-12-01')
+
+
+def test_identity_checks_absolute_stereochemistry_and_source_name():
+    payload = {'PropertyTable': {'Properties': [{
+        'CID': 442495, 'SMILES': 'C[C@@H]1CCC(=C(C)C)C(=O)C1',
+        'InChIKey': 'NZGWDASTMWDZIW-MRVPVSSYSA-N',
+        'IUPACName': '(5R)-5-methyl-2-propan-2-ylidenecyclohexan-1-one',
+    }]}}
+    result = enantiomer_identity(payload, 'R')
+    assert result['full_key'] == 'NZGWDASTMWDZIW-MRVPVSSYSA-N'
+    with pytest.raises(ValueError, match='name does not match'):
+        enantiomer_identity(payload, 'S')
+    record = payload['PropertyTable']['Properties'][0]
+    record['SMILES'] = 'C[C@H]1CCC(=C(C)C)C(=O)C1'
+    record['InChIKey'] = 'NZGWDASTMWDZIW-QMMMGPOBSA-N'
+    # A valid S key/structure does not establish the source's R form.
+    with pytest.raises(ValueError, match='stereochemistry'):
+        enantiomer_identity(payload, 'R')
+    record['SMILES'] = 'CC1CCC(=C(C)C)C(=O)C1'
+    record['InChIKey'] = 'NZGWDASTMWDZIW-UHFFFAOYSA-N'
+    with pytest.raises(ValueError, match='stereochemistry'):
+        enantiomer_identity(payload, 'R')
 
 
 def test_release_checks_hashes_and_preserves_existing_destination(tmp_path, article):

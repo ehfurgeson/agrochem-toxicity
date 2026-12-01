@@ -1,7 +1,7 @@
 """Recover the complete source-reported pulegone Table 2 potency family offline.
 
-Fitted IC50s stay separate from measured dose-level percent responses. Named
-enantiomers remain unresolved exact structures until a separate identity review.
+Fitted IC50s stay separate from measured dose-level percent responses. Optional
+PubChem snapshots resolve source-named enantiomers with explicit stereo checks.
 """
 
 import argparse
@@ -11,7 +11,10 @@ from datetime import date
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from rdkit import Chem
+
 from data_sprint import sha256, write_csv
+from evidence_release import structure
 from literature_jats import extract
 from plant_evidence_release import verify_sources
 
@@ -21,6 +24,32 @@ TABLE = 'plants-11-01296-t002'
 SPECIES = ('Lactuca sativa', 'Hordeum vulgare', 'Eruca sativa')
 ENDPOINTS = ('germination', 'root_length', 'shoot_biomass')
 CELL = re.compile(r'(\d+(?:\.\d+)?) ± (\d+(?:\.\d+)?)')
+
+
+def enantiomer_identity(payload, configuration):
+    """Verify a named source enantiomer against PubChem and recomputed stereo."""
+    records = payload['PropertyTable']['Properties']
+    if len(records) != 1 or configuration not in {'R', 'S'}:
+        raise ValueError('Expected one named enantiomer identity')
+    row = records[0]
+    if row['IUPACName'] != f'(5{configuration})-5-methyl-2-propan-2-ylidenecyclohexan-1-one':
+        raise ValueError('PubChem name does not match source enantiomer')
+    smiles = row.get('SMILES') or row.get('IsomericSMILES')
+    parsed = structure(smiles)
+    mol = Chem.MolFromSmiles(smiles or '')
+    if (parsed['identity_status'] != 'valid'
+            or parsed['full_key'] != row['InChIKey']
+            or parsed['connectivity'] != 'NZGWDASTMWDZIW'
+            or [label for _, label in Chem.FindMolChiralCenters(
+                mol, includeUnassigned=True)] != [configuration]):
+        raise ValueError('Structure/key/stereochemistry does not match named pulegone')
+    return {
+        'full_key': parsed['full_key'], 'canonical_structure': parsed['smiles'],
+        'connectivity': parsed['connectivity'], 'scaffold': parsed['scaffold'],
+        'identity_status': 'source_named_enantiomer_structure_verified',
+        'identity_locator': f'Primary section 3.1 named {configuration}-pulegone; PubChem CID {row["CID"]}',
+        'identity_limit': 'Source name/purity resolution; no vendor lot or independent analytical verification',
+    }
 
 
 def potency_rows(xml, *, reviewed_at):
@@ -93,7 +122,7 @@ def potency_rows(xml, *, reviewed_at):
     return result
 
 
-def run(acquisition, snapshot_root, output, *, reviewed_at):
+def run(acquisition, snapshot_root, output, *, reviewed_at, identities=None):
     acquisition, snapshot_root, output = map(Path, (acquisition, snapshot_root, output))
     inputs = {}
 
@@ -115,6 +144,21 @@ def run(acquisition, snapshot_root, output, *, reviewed_at):
     source = papers[0]
     xml = read(snapshot_root / source['path'], source['sha256'])
     rows = potency_rows(xml, reviewed_at=reviewed_at)
+    if identities is not None:
+        folder = Path(identities)
+        registry = json.loads(read(folder / 'sources.json'))
+        if (len(registry) != 2 or {r['source_name'] for r in registry}
+                != {'(R)-pulegone', '(S)-pulegone'}):
+            raise ValueError('Expected complete R/S identity registry')
+        for record in registry:
+            path = Path(record['path'])
+            if path.is_absolute() or '..' in path.parts or record['status_code'] != 200:
+                raise ValueError('Invalid identity snapshot metadata')
+            identity = enantiomer_identity(
+                json.loads(read(folder / path, record['sha256'])), record['source_name'][1])
+            for row in rows:
+                if row['native_substance'] == record['source_name'][1] + '-pulegone':
+                    row.update(identity, identity_snapshot_sha256=record['sha256'])
     output.mkdir(parents=True, exist_ok=False)
     write_csv(output / 'potency_audit.csv', rows, list(rows[0]))
     result = {
@@ -123,16 +167,19 @@ def run(acquisition, snapshot_root, output, *, reviewed_at):
         'reported_potencies': sum(r['status'] != 'not_reported' for r in rows),
         'missing_slots': sum(r['status'] == 'not_reported' for r in rows),
         'independent_studies': 1, 'named_enantiomers': 2, 'species': 3,
+        'exact_structures': len({r['full_key'] for r in rows if r['full_key']}),
         'accepted_response_training_rows_added': 0,
-        'model_support': 'unsupported: one study; exact identities unresolved; distinct endpoint tasks',
+        'model_support': 'unsupported: one study; distinct endpoint tasks; '
+                         + ('source-named stereochemistry verified' if identities else 'exact identities unresolved'),
         'limits': 'No reconstructed dose responses, zero imputation, monotone fit, occurrence '
                   'adoption, matched weed-crop claim or safety inference. Eruca root hormesis '
                   'is reported in section 2.3; supplemental dose curves remain unextracted. '
                   'Soil arms are separate. Novelty against all provider holdings is unverified.',
         'inputs': inputs,
-        'code_hashes': {str(Path(__file__).resolve()): sha256(Path(__file__)),
-                        str(Path(__file__).with_name('literature_jats.py').resolve()):
-                            sha256(Path(__file__).with_name('literature_jats.py'))},
+        'code_hashes': {str(Path(__file__).with_name(name).resolve()):
+                            sha256(Path(__file__).with_name(name))
+                        for name in ('plant_pulegone.py', 'literature_jats.py',
+                                     'evidence_release.py', 'plant_evidence_release.py', 'data_sprint.py')},
         'lock_hashes': {str(Path(__file__).with_name('uv.lock').resolve()):
                             sha256(Path(__file__).with_name('uv.lock'))},
         'products': {'potency_audit.csv': sha256(output / 'potency_audit.csv')},
@@ -148,5 +195,6 @@ if __name__ == '__main__':
     for name in ('acquisition', 'snapshot_root', 'output'):
         parser.add_argument(name, type=Path)
     parser.add_argument('--reviewed-at', required=True)
+    parser.add_argument('--identities', type=Path)
     args = parser.parse_args()
     print(json.dumps(run(**vars(args)), indent=2))

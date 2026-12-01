@@ -14,8 +14,10 @@ verified independent-study gain or new fitted model is claimed.
 
 The [complete Table 2 recovery](docs/plant-literature.md#pulegone-potency-recovery-1-december-2026)
 preserves 16 fitted IC50s with reported errors and two missing cells across two
-named enantiomers, three species and one primary study. Exact structures remain
-held; potency summaries add zero dose-response training rows. Study transfer,
+named enantiomers, three species and one primary study. The v3 successor verifies
+source-named R/S structures against PubChem and absolute stereochemistry; potency
+summaries add zero dose-response training rows. Supplemental curves remain plotted
+evidence, with no exact rows reconstructed. Study transfer,
 matched weed–crop inference and safety clearance remain unsupported. Primary
 bytes, all native cells and hashes are retained in the separate local
 `experiments/data_acquisition/2026-12-01-evidence-expansion/` releases.

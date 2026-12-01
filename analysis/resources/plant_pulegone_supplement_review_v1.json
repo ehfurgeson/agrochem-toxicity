@@ -1,0 +1,39 @@
+{
+  "reviewer_type": "AI",
+  "reviewed_at": "2026-12-01",
+  "study": "10.3390/plants11101296",
+  "primary_release": "PMC9143748.1",
+  "archive_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9143748.1/plants-11-01296-s001.zip",
+  "archive_sha256": "f1c4db4ea9e3f93e5fbc9ec62f9574ff83364c3eceea88c400f2bbd537fb539a",
+  "archive_member": "Supporting Information_Plants_12_05_2022.pdf",
+  "pdf_sha256": "022070166863368ac5f9520bf25015666811c8e1f9fb6f6bb031086ac160d611",
+  "inventory": [
+    {"locator": "S2 / Text S1", "content": "Soil dissipation treatment methods", "lane": "environmental_fate_not_plant_response"},
+    {"locator": "S3 / Table S1", "content": "Soil property correlations", "lane": "environmental_fate_not_plant_response"},
+    {"locator": "S4 / Table S2", "content": "Fitted dissipation parameters including DT50", "lane": "environmental_fate_not_plant_response"},
+    {"locator": "S5 / Figure S1", "content": "Soil dissipation time series", "lane": "environmental_fate_not_plant_response"},
+    {"locator": "S6 / Figure S2", "content": "Nine panels: three species by germination, root length and shoot biomass, each with R and S series", "lane": "plotted_dose_response_pending_digitization"},
+    {"locator": "S7 / Figure S3", "content": "Organoclay distribution coefficients", "lane": "environmental_fate_not_plant_response"},
+    {"locator": "S8 / Figure S4", "content": "Organoclay preparation schematic", "lane": "material_methods"},
+    {"locator": "S9 / Figure S5", "content": "Chromatogram of racemic standard", "lane": "analytical_methods_not_plant_response"}
+  ],
+  "figure_S2_review": {
+    "method": "PDF text inventory plus rendered visual inspection of complete page S6",
+    "response_basis": "percent of matched control",
+    "x_axis": "nominal pulegone concentration mg/L on a log axis",
+    "symbols": "experimental aggregate responses",
+    "lines": "author log-logistic three-parameter fits; not additional experimental points",
+    "hormesis": "Eruca sativa root panel shows stimulation in both enantiomer series; no monotone root curve supplied",
+    "exact_numeric_table_present": false,
+    "exact_response_rows_admitted": 0,
+    "next_action": "Recover numeric author data or separately calibrated approximate digitization; retain approximation and error tier. Do not read exact responses or doses from tick labels."
+  },
+  "context_conflict": {
+    "primary_locator": "section 3.3",
+    "primary_soil_application_rates_mg_kg": "2, 9, 40",
+    "supplement_locator": "S2 / Text S1(i)",
+    "supplement_soil_application_rates_mg_kg": "2, 9, 45",
+    "status": "unresolved soil-treatment discrepancy; outside Petri potency table scope"
+  },
+  "adoption_status": "AI source review only; no human label adoption or model promotion"
+}

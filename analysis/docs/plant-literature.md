@@ -22,7 +22,17 @@ uv run --project analysis --locked python analysis/plant_literature.py --cache e
 uv run --project analysis --locked --offline python analysis/plant_pulegone.py ACQUISITION CACHE OUTPUT --reviewed-at 2026-12-01
 ```
 
-The local `pulegone-potency-v2/` sibling release contains **18 native slots**:
+To resolve the source-named enantiomers, add `--identities IDENTITY_SNAPSHOTS`.
+That directory contains `sources.json` with exactly two entries naming
+`(R)-pulegone` and `(S)-pulegone`, each with its relative `path`, `sha256`,
+`status_code` (200), source URL and acquisition time. Each snapshot is the
+PubChem PUG REST `PropertyTable` response for IUPAC name, InChIKey and
+isomeric SMILES. The adapter requires a single result, the matching `(5R)` or
+`(5S)` IUPAC name, pulegone connectivity, a matching recomputed full key and
+one correctly assigned absolute stereocenter. Missing stereo, the opposite
+enantiomer and a mismatched key fail closed.
+
+The initial `pulegone-potency-v2/` sibling release contains **18 native slots**:
 16 author-fitted IC50 values in mg/L with source-reported errors, and two
 explicitly missing *Eruca sativa* root IC50s. It covers two named enantiomers,
 three species and one paper. The experiments use water, sealed filter-paper
@@ -39,6 +49,35 @@ nor evidence of inactivity. Supplemental curves and soil arms remain separate,
 unextracted evidence. The DOI is absent from the hash-verified plant-v5 training
 table, but novelty against all native provider holdings remains unverified.
 No prospective test was examined and no model was refitted.
+
+The successor **`pulegone-potency-v3/`** resolves both source-named enantiomers
+using the hash-pinned responses in `pulegone-identities-v1/`: PubChem CID 442495,
+R-pulegone `NZGWDASTMWDZIW-MRVPVSSYSA-N`, and CID 638012, S-pulegone
+`NZGWDASTMWDZIW-QMMMGPOBSA-N`. This is identity at the primary source's named
+commercial-standard resolution (>98% purity), without a vendor-lot or independent
+analytical check. All 18 slots retain their original values, errors and
+missingness; the 16 fitted potencies remain separate from dose-response training.
+Neither full key occurs in plant-v5 or the 740-row `experiments-v3` combined
+response table. This bounded overlap check does not establish novelty across
+all native provider holdings. [R identity](https://pubchem.ncbi.nlm.nih.gov/compound/442495)
+[S identity](https://pubchem.ncbi.nlm.nih.gov/compound/638012)
+
+The versioned PMC ZIP was recovered separately in `pulegone-supplement-v1/`.
+Its single PDF contains Text S1, Tables S1–S2 and Figures S1–S5. The tracked
+`analysis/resources/plant_pulegone_supplement_review_v1.json` pins both ZIP and
+PDF hashes and records the complete inventory. Visual inspection of page S6
+confirms that Figure S2 consists of nine plotted panels (three species by three
+endpoints), each with R/S symbols and separate fitted lines. It supplies no
+exact numeric dose-response table. The *Eruca* root panel preserves stimulation;
+no monotone root fit or exact points were reconstructed. Recovery of author
+numeric data or separately calibrated approximate digitization remains pending.
+The initial PMC article-bin request returned HTML despite HTTP 200; the successful
+versioned archive request and both response metadata are retained.
+
+The supplement also exposes an unresolved soil-treatment discrepancy: main
+section 3.3 lists 2/9/40 mg/kg, whereas Text S1(i), page S2, lists 2/9/45 mg/kg.
+Both source statements are preserved. This concerns a separate environmental-fate
+arm and does not change Table 2 Petri potency values.
 
 The [23 November allelopathy follow-up](plant-allelopathy-review-2026-11-23.md)
 compares named compounds across measured root-growth assays and reports
