@@ -10,6 +10,7 @@ their test counts and results are historical observations.
 | Evidence analyst | [Normalization](../pipeline/docs/normalization.md), [endpoint comparisons](../pipeline/docs/endpoints-comparisons.md), [EPA/ChEMBL](../pipeline/docs/epa-chembl.md) |
 | Research analyst / presenter | [Analysis quickstart](../analysis/README.md), [cached analysis](../analysis/docs/cached-analysis.md) |
 | One-week research priorities | [20-hour goal roadmap and repository review](one-week-goal-roadmap-2026-11-28.md) |
+| Completed research-week delivery | [30 November results, presentation and reproduction](../analysis/docs/goal-week-results-2026-11-30.md) |
 | Model screening and research status | [Plant activity and toxicity model inventory](../analysis/docs/model-screening-status-2026-11-27.md) |
 | Context-specific screening protocol | [Development panel and evidence requirements](../analysis/docs/screening-panel.md) |
 | Separate measured / modeled toxicity | [A/B protocol and release workflow](../analysis/docs/modeled-evidence.md) |

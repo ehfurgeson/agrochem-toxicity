@@ -7,8 +7,11 @@ datasets, reproducible computational workflows and a semester presentation.
 
 The maintained workflows currently cover evidence retrieval, toxicity-profile
 exploration, structural selection classification and assay-review preparation.
-Protein-binding characterization remains a research goal; these workflows do not
-establish it. Evidence availability measures coverage, measured toxicity needs
+Two source-linked experimental binding case studies and the bounded preliminary
+research package are documented in the
+[30 November delivery](analysis/docs/goal-week-results-2026-11-30.md).
+Affinity, weed selectivity and independent screening validation remain open.
+Evidence availability measures coverage, measured toxicity needs
 comparable study context, structural selection labels describe curation, and
 herbicidal activity requires independent review. Natural origin alone does not
 establish safety.

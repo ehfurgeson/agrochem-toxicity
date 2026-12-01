@@ -4,8 +4,14 @@ Prepared **28 November 2026** against local branch `feat/plant-response-expansio
 through **`250794a`**. Capacity: **one researcher, 20 focused hours over seven days**,
 as specified by the user. Day 1 is the chosen execution start; the schedule does
 not assume seven full working days. Continue with local incremental commits and
-no pushes. This document is a review and execution plan; the proposed work below
-has not yet been performed.
+no pushes. This document preserves the original review and execution plan.
+
+**Execution status, 30 November 2026:** the bounded preliminary package is
+complete, including the roadmap's explicit evidence holds: three held dossiers,
+two binding case studies and a ten-slide rendered presentation. No compound was
+nominated and no new human labels were adopted. See the
+[execution report and reproduction commands](../analysis/docs/goal-week-results-2026-11-30.md)
+for deliverables, acceptance outcomes and remaining source/validation gaps.
 
 **Recommended outcome:** finish a reproducible preliminary research package that
 compares the available biological groups and toxicity evidence, characterizes two
