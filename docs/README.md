@@ -6,6 +6,7 @@ their test counts and results are historical observations.
 | Audience / task | Current guide |
 | --- | --- |
 | New collaborator | [Project overview](../README.md), [component architecture](architecture.md) |
+| Scientific reviewer | [Comprehensive project review against the goals, 1 December 2026](comprehensive-project-review-2026-12-01.md) |
 | Pipeline developer | [Setup and minimal example](../pipeline/README.md), [inputs/identity](../pipeline/docs/inputs-identity.md), [retrieval/cache](../pipeline/docs/retrieval-cache.md) |
 | Evidence analyst | [Normalization](../pipeline/docs/normalization.md), [endpoint comparisons](../pipeline/docs/endpoints-comparisons.md), [EPA/ChEMBL](../pipeline/docs/epa-chembl.md) |
 | Research analyst / presenter | [Analysis quickstart](../analysis/README.md), [cached analysis](../analysis/docs/cached-analysis.md) |

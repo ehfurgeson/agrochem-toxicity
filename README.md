@@ -19,6 +19,7 @@ establish safety.
 | Task | Start here |
 | --- | --- |
 | Understand the project and code | [Documentation index](docs/README.md), [architecture](docs/architecture.md) |
+| Review goals, data, models and scientific readiness | [Comprehensive project review](docs/comprehensive-project-review-2026-12-01.md) |
 | Use retrieval/normalization APIs | [Pipeline quickstart](pipeline/README.md) |
 | Rebuild cached analysis or open the notebook | [Analysis quickstart](analysis/README.md) |
 | Read current research checkpoints | [Dated findings](analysis/FINDINGS.md), [result inventory](docs/results.md) |
