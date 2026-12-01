@@ -217,6 +217,20 @@ lineage remain unresolved; no strict primary measurement, new model, natural
 occurrence label or prospective evaluation is claimed. The ledger is a targeted
 identity-recovery sample and does not estimate population prevalence.
 
+The second immutable batch uses `ecotox_identity_review_v2.json` and publishes
+**`ecotox-continuous-identity-v6/`**. Its 40 cumulative source declarations
+preserve the first 20 unchanged. Twelve provider identities pass and 28 remain
+held; 29 of the original 69 groups have not yet been reviewed. The successor
+has **474 observations**, 106 structures and 79 provider reference IDs. It
+preserves every prior 464 row and adds ten observations across five structures:
+six stimulatory and four other low responses. These add zero provider reference
+IDs relative to the first batch. There are 335 binary overlaps and 139 additional
+continuous rows overall, including the earlier 78 intermediates and 61 recovered
+through provider details. All 222 context checks remain infeasible for five-fold
+joint transfer. The second batch changes no code, eligibility policy, frozen
+target or human label; its source hashes and row-preservation checks are recorded
+alongside the local release.
+
 `plant-v5` has 733 observations, 211 full structures and 76 references:
 335 ECOTOX, 24 ChEMBL, 294 flavonoid and 80 accepted categorical responses.
 There are 207 high and 526 low responses; 32 structures have both outcomes in
