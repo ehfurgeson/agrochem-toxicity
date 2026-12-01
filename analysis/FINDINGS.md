@@ -1,5 +1,15 @@
 # Seven-endpoint analysis checkpoint
 
+## Thymol regulatory source lineage, 1 December 2026
+
+The [regulatory follow-up](docs/rat-source-review-2026-11-12.md#thymol-regulatory-lineage-follow-up--1-december-2026)
+recovers an official 2006 assessment and audits all eight toxicology-summary rows.
+Mouse oral, calculated dermal, theoretical inhalation and QSAR sensitization
+entries remain distinct from measured rat endpoints. The rat 980 mg/kg trail
+still ends at secondary references; no compound-specific original Jenner row
+was recovered. Zero strict measurements or independent original studies were
+added, and the frozen hazard targets remain unchanged.
+
 ## Tentoxin contact-numbering review, 1 December 2026
 
 The [residue-mapping checkpoint](docs/binding-evidence.md#tentoxin-mapping-checkpoint--1-december-2026)

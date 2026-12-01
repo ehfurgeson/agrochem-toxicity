@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "reviewer_type": "AI",
+  "reviewed_at": "2026-12-01",
+  "substance_name": "thymol",
+  "cas": "89-83-8",
+  "source": {
+    "title": "Thymol Biopesticide Registration Action Document",
+    "date": "2006-03-23",
+    "date_basis": "Date encoded in EPA archive filename; no cover publication date transcribed",
+    "source_type": "regulatory_assessment_not_original_experimental_report",
+    "url": "https://www3.epa.gov/pesticides/chem_search/reg_actions/registration/decision_PC-080402_23-Mar-06.pdf",
+    "local_path": "experiments/data_acquisition/2026-12-01-evidence-expansion/thymol-oral-recovery-v1/thymol-brad-2006.pdf",
+    "sha256": "a92677abde187942473b862dfb8121bd52be539545a8519d39b5bdc04ad1b998",
+    "pdf_pages": 24,
+    "printed_pagination": "23 numbered pages plus cover",
+    "review_method": "Text extraction and rendered visual inspection of printed pages 5 and 11-14; reference trail checked on printed pages 21-23"
+  },
+  "table_2_rows": [
+    {
+      "guideline": "870.1100", "endpoint": "acute_oral_LD50",
+      "locator": "Table 2 printed p13; detailed text pp11-12",
+      "native_value": "640", "native_relation": "=", "native_unit": "mg/kg",
+      "source_category": "III", "resolved_species_from_narrative": "mouse", "evidence_tier": "secondary_summary",
+      "disposition": "exclude_from_rat_target",
+      "reason": "Narrative selects the lowest mouse estimate; the table does not establish a rat result. Original study, material, sex and window remain unresolved."
+    },
+    {
+      "guideline": "870.1200", "endpoint": "acute_dermal_LD50",
+      "locator": "Table 2 printed p13; detailed text p12",
+      "native_value": "1049", "native_relation": "=", "native_unit": "mg/kg",
+      "source_category": "II", "resolved_species_from_narrative": "mouse", "evidence_tier": "calculated_estimate",
+      "disposition": "exclude_from_measured_dermal_target",
+      "reason": "Narrative calls this a calculated mouse estimate despite a rat subsection heading. Calculation inputs and method are not recovered."
+    },
+    {
+      "guideline": "870.1300", "endpoint": "acute_inhalation_declared_LD50",
+      "locator": "Table 2 printed p13; waiver rationale p12",
+      "native_value": "5", "native_relation": ">", "native_unit": "mg/L",
+      "source_category": "IV", "resolved_species_from_narrative": null, "evidence_tier": "theoretical_exposure_waiver",
+      "disposition": "exclude_from_measured_inhalation_target",
+      "reason": "The narrative derives an atmospheric exposure from thymol in halothane; no measured lethal concentration is established. Preserve the source LD50 label without silently converting it to LC50."
+    },
+    {
+      "guideline": "870.2400", "endpoint": "primary_eye_irritation",
+      "locator": "Table 2 printed p13; narrative p12",
+      "native_value": null, "native_relation": null, "native_unit": null,
+      "source_call": "corrosive", "source_category": "I",
+      "resolved_species_from_narrative": "rabbit", "evidence_tier": "secondary_regulatory_summary",
+      "disposition": "retain_source_assertion_hold_primary_target",
+      "reason": "Narrative describes persistent corneal opacity through day 28; original report, tested material and full assay conditions are not recovered."
+    },
+    {
+      "guideline": "870.2500", "endpoint": "primary_dermal_irritation",
+      "locator": "Table 2 printed p13; narrative p12",
+      "native_value": null, "native_relation": null, "native_unit": null,
+      "source_call": "corrosive", "source_category": "I",
+      "resolved_species_from_narrative": "rabbit", "evidence_tier": "secondary_regulatory_summary",
+      "disposition": "retain_source_assertion_hold_primary_target",
+      "reason": "Regulatory corrosivity assertion retained; no original test-material or animal-level record recovered."
+    },
+    {
+      "guideline": "870.2600", "endpoint": "dermal_sensitization",
+      "locator": "Table 2 printed p13; narrative p12; reference 20 p23",
+      "native_value": null, "native_relation": null, "native_unit": null,
+      "source_call": "sensitizer", "resolved_species_from_narrative": null, "evidence_tier": "QSAR_prediction",
+      "disposition": "exclude_from_experimental_sensitization_target",
+      "reason": "Despite a guinea-pig maximization subsection heading, the rationale attributes the sensitizer conclusion to Hostynek and Magee QSAR, with conflicting prior classifications."
+    },
+    {
+      "guideline": "870.5000", "endpoint": "genotoxicity_weight_of_evidence",
+      "locator": "Table 2 printed p13; narrative pp12-13",
+      "native_value": null, "native_relation": null, "native_unit": null,
+      "source_call": "negative_weight_of_evidence",
+      "resolved_species_from_narrative": null, "evidence_tier": "mixed_assay_weight_of_evidence",
+      "disposition": "retain_assay_recovery_leads_no_universal_negative",
+      "reason": "Narrative describes both negative and positive assay results and includes essential-oil arms. Recover each original assay/tested form before assigning endpoint-specific targets."
+    },
+    {
+      "guideline": "870.3550", "endpoint": "subchronic_immune_response",
+      "locator": "Table 2 continuation printed p14; narrative p13; reference 21 p23",
+      "native_value": null, "native_relation": null, "native_unit": null,
+      "source_call": "no_subchronic_immune_effects",
+      "resolved_species_from_narrative": "rat", "evidence_tier": "secondary_subchronic_summary",
+      "disposition": "separate_subchronic_lane_hold_original_report",
+      "reason": "Dietary 19-week Hagan 1967 trail; 1000/10000 mg/kg food is not an acute mg/kg-body-weight dose or a new oral LD50."
+    }
+  ],
+  "rat_oral_lineage": {
+    "locator": "printed p11 acute oral narrative; reference 5 p22",
+    "species": "rat", "quantity": "LD50", "value": "980", "relation": "=", "unit": "mg/kg",
+    "citations": ["ERMA 2005 APILIFE VAR application", "Sax 1984 Dangerous Properties of Industrial Materials, 6th edition, p2580"],
+    "original_study": null, "tested_material": null, "sex": null, "observation_window": null,
+    "relationship_to_frozen_ICE_980": "possible_reporting_chain_corroboration_not_independent_experiment",
+    "relationship_to_Jenner_1964": "unresolved_no_compound_specific_original_row_recovered",
+    "disposition": "secondary_lineage_only_no_strict_admission"
+  },
+  "internal_summary_hold": {
+    "locator": "executive summary printed p5 versus detailed text pp11-12 and Table 2 p13",
+    "executive_oral_lower_bound": ">2 g/kg",
+    "detailed_rat_oral_value": "980 mg/kg",
+    "table_selected_mouse_oral_value": "640 mg/kg",
+    "status": "unresolved_material_or_summary_difference; do not equate these to a common experiment or average them"
+  },
+  "next_sources": [
+    "Jenner 1964 DOI 10.1016/S0015-6264(64)80192-9 original thymol/carvacrol rows and methods",
+    "Sax 1984 sixth edition p2580 and the underlying cited experimental report",
+    "EPA Kent Carlson review memoranda 2005-07-19 and 2005-12-07 for calculation/waiver provenance",
+    "BG Chemie Thymol toxicological evaluation 259 (2000), a secondary lead listed in the assessment"
+  ],
+  "strict_measured_records_added": 0,
+  "new_independent_original_studies_verified": 0,
+  "adoption_status": "AI source-review ledger only; frozen targets, human labels and held dossiers unchanged"
+}

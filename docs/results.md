@@ -1,5 +1,10 @@
 # Frozen result and export inventory
 
+The [1 December thymol source audit](../analysis/docs/rat-source-review-2026-11-12.md#thymol-regulatory-lineage-follow-up--1-december-2026)
+retains a recovered regulatory PDF and complete eight-row summary review at
+`experiments/data_acquisition/2026-12-01-evidence-expansion/thymol-oral-recovery-v1/`.
+It clarifies source/species/evidence-tier holds and adds zero strict measurements.
+
 The [1 December tentoxin residue review](../analysis/docs/binding-evidence.md#tentoxin-mapping-checkpoint--1-december-2026)
 at `experiments/data_acquisition/2026-12-01-evidence-expansion/binding-residue-review-v1/`
 maps seven author-contact residues to deposited constructs and author chains,

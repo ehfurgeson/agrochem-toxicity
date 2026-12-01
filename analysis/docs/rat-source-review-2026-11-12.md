@@ -1,5 +1,39 @@
 # Experimental source-linked rat LD50 review — 2026-11-12
 
+## Thymol regulatory lineage follow-up — 1 December 2026
+
+The public [EPA 2006 thymol assessment](https://www3.epa.gov/pesticides/chem_search/reg_actions/registration/decision_PC-080402_23-Mar-06.pdf)
+was recovered as a 24-page PDF (23 numbered pages plus cover), SHA-256
+`a92677abde187942473b862dfb8121bd52be539545a8519d39b5bdc04ad1b998`.
+The local snapshot, retrieval ledger and rendered review pages are under
+`experiments/data_acquisition/2026-12-01-evidence-expansion/thymol-oral-recovery-v1/`.
+The tracked `analysis/resources/thymol_regulatory_lineage_review_v1.json`
+accounts for **all eight rows** of Table 2, including its continuation, and
+separates measured-source claims, secondary summaries, calculations and QSAR.
+
+The oral narrative attributes the rat 980 mg/kg value to ERMA 2005 and Sax
+1984 (sixth edition, p2580). Table 2 instead selects the mouse 640 mg/kg
+value. It supplies no new rat experiment or verified link to Jenner 1964.
+The executive summary's >2 g/kg statement also remains unresolved against
+the detailed values; test-material equivalence is unknown. Neither averaging
+these statements nor selecting the apparently least hazardous value is supported.
+
+Other table entries require distinct handling: the 1049 mg/kg dermal estimate
+is calculated and identified as mouse in the narrative; the inhalation entry
+comes from a theoretical exposure waiver; the sensitization conclusion is QSAR.
+Eye/skin corrosivity remains a secondary source assertion. The genotoxicity
+summary combines different assays, and the immune row refers to a separate
+subchronic dietary study. None supplies a new strict measured rat oral target.
+
+The original NEPIS redirect target and a 2019 regulatory PDF request returned
+HTTP 403 and are retained as failures. The recovered official FOIA index lists
+product-specific reviews; product names and registrations do not establish pure
+thymol tested form. Next recovery targets are the original Jenner rows, Sax's
+underlying citation and the dated 2005 EPA calculation/waiver memoranda.
+This source-ledger release adds zero strict measurements and verifies zero new
+independent original studies. Frozen A targets, human labels and held dossiers
+remain unchanged; no model or prospective test was used.
+
 Two pending ECOTOX rat cases now have primary-source mappings and four priority
 overlap decisions. These are **AI experimental** decisions authorized for this
 local branch. The historical baseline, native fields and accepted biological
