@@ -1,5 +1,10 @@
 # Allelochemical membership and conservative screening
 
+Current modeling: [provenance-aware exploratory development](allelochemical-model-development.md)
+separates original experiments from shared secondary documentation. The old
+three-component grouping remains an ascertainment sensitivity, not a blanket
+barrier to development. Independent qualification is still unrun.
+
 ## Reviewed-evidence reconciliation: policy v2
 
 Current local release: `experiments/data_acquisition/allelochemical-classification-2026-12-02/review-reconciliation-v4/`.
