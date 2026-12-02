@@ -123,3 +123,48 @@ review must address exact forms, source passages, full response series, uncertai
 and original lineage before another batch. Regulatory commercial evidence requires
 its own source recovery; PubMed alone does not establish N1. Acquisition never
 selects final qualification cases using model errors or difficulty.
+
+## Protected memberships (AC-05)
+
+```bash
+uv run --project analysis --locked --offline python analysis/allelochemical_inventory.py ADOPTED_REVIEW_RELEASE DIETARY_AUDIT_RELEASE HISTORICAL_ADOPTION_RELEASE UPDATED_INVENTORY --additions REVIEWED_ADDITIONS.json
+uv run --project analysis --locked --offline python analysis/allelochemical_splits.py LABEL_RELEASE PARTITION_PLAN.json HISTORICAL_EXPOSURE.json SPLITS
+```
+
+`PARTITION_PLAN.json` maps stable `global_group` IDs to `development`,
+`threshold_selection` or `qualification` in `group_roles`, and declares
+`qualification_group_count`. Unassigned groups remain development. A nonempty
+qualification sample also requires `population`, `sampling_design`,
+`evidence_cutoff` and `selection_seed`. Representatives are selected by the minimum
+SHA-256 of `seed:full_key` across all group members, including unresolved cases;
+labels cannot influence selection. This estimates group-representative performance,
+not compound-weighted performance. Exact sample size is checked before publishing.
+
+`HISTORICAL_EXPOSURE.json` maps full keys to `unused_verified` or a documented
+previously trained/evaluated/inspected status. Missing information is unknown.
+Qualification rejects every component with unverified independence or exposure.
+Fold membership is global across both tasks. Five-fold class support is checked
+on both training and validation memberships, with explicit deficits on failure.
+The first release reserves zero qualification groups; it does not disguise
+previously inspected or unknown-exposure compounds as a prospective holdout.
+
+The bounded source review adds two exact P1 designation routes from
+[the 2013 scientific review](https://doi.org/10.1007/s10886-013-0240-0):
+benzoxazolin-2(3H)-one and leptospermone. Exact named neutral achiral forms match
+existing selected identities. Source passages, paragraph locations, citation
+chains, snapshot hashes and automated reviewer attribution are retained locally.
+Both are secondary-only designations; original experiments are not admitted as
+primary evidence. The shared review is protected as source dependence while
+original-study independence remains unverified. This gives two positive structures
+in one protected group for each task, zero ready negative targets, five P3 routes
+and 200 N2 membership routes. Omitting secondary-only designations leaves no
+strict positives in this bounded pass. Broader grouped claims and putative
+allelochemicals were not silently promoted.
+
+AC-06 through AC-11 are scientifically blocked: neither task has negative targets
+with completed positive-evidence ascertainment or five independently supported
+class-bearing development groups; no untouched qualification groups exist.
+Model profiles, calibration, thresholds, policy sensitivities and final freezing
+must wait for those inputs. No model is fitted, no operating rule is frozen and
+no qualification attempt is consumed. These are explicit unexecuted stages,
+not successful model improvements or qualified screening rules.

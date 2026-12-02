@@ -37,3 +37,12 @@ def test_no_classes_reports_no_model_support():
     assert tasks['model_1']['status'] == 'INSUFFICIENT_LABEL_SUPPORT'
     assert tasks['model_2']['positives'] == tasks['model_2']['negatives'] == 0
     assert neighbors == []
+
+
+def test_shared_secondary_review_protects_dependence_without_certifying_original_lineage():
+    rows = [row('A', 'a', 'one'), row('B', 'b', 'two')]
+    for r in rows:
+        r['protected_source_ids'] = ['review-doi']
+    groups = registry(rows)
+    assert len({r['global_group'] for r in groups}) == 1
+    assert not any(r['independence_verified'] for r in groups)

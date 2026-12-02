@@ -106,3 +106,11 @@ def test_historical_label_interface_untouched():
     from pathlib import Path
     assert subprocess.check_output(['git', 'show', '4b7b0d9:analysis/labels.py']) == (
         Path(__file__).parents[1] / 'labels.py').read_bytes()
+
+
+def test_secondary_designation_preserves_source_dependence_without_inventing_original_lineage():
+    _, targets = build([evidence(primary_status='reviewed_traceable_secondary',
+                                protected_source_ids=['review-doi'])])
+    assert targets[0]['model_1_target'] == 1
+    assert targets[0]['source_lineage_ids'] == []
+    assert targets[0]['protected_source_ids'] == ['review-doi']

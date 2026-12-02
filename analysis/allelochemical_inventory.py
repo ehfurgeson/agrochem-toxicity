@@ -29,6 +29,7 @@ def registry(targets, exposure=None):
             tokens.append(('connectivity', row['connectivity']))
         if row.get('scaffold') and row['scaffold'] != 'ACYCLIC':
             tokens.append(('scaffold', row['scaffold']))
+        tokens.extend(('source_dependence', value) for value in row.get('protected_source_ids', []))
         tokens.extend(('lineage', value) for value in row.get('source_lineage_ids', []))
         for axis, value in tokens:
             edges.append({'connectivity': key, 'scaffold': f'{axis}:{value}'})
@@ -73,7 +74,8 @@ def summarize(targets):
                                                    if r['group_unused_verified']}),
             'valid_features': sum(features[r['full_key']]['structure_status'] == 'valid'
                                   for r in cohort),
-            'status': 'SUPPORTED_INVENTORY' if cohort else 'INSUFFICIENT_LABEL_SUPPORT',
+            'status': 'SUPPORTED_INVENTORY' if all(any(r[task + '_target'] == c
+                       for r in cohort) for c in (0, 1)) else 'INSUFFICIENT_LABEL_SUPPORT',
         }
         positives = [r for r in cohort if r[task + '_target'] == 1 and
                      features[r['full_key']]['fingerprint'] is not None]
@@ -204,8 +206,12 @@ def mine(adoption, dietary, historical):
     return evidence, holdings, inputs
 
 
-def run(adoption, dietary, historical, output):
+def run(adoption, dietary, historical, output, additions=None):
     evidence, holdings, inputs = mine(adoption, dietary, historical)
+    if additions is not None:
+        additions = Path(additions)
+        evidence.extend(json.loads(additions.read_text()))
+        inputs.append(additions)
     ledger, targets = build(evidence)
     tasks, groups, neighbors = summarize(targets)
     with release(output, [*inputs, POLICY]) as dest:
@@ -239,5 +245,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('adoption', 'dietary', 'historical', 'output'):
         parser.add_argument(name, type=Path)
+    parser.add_argument('--additions', type=Path, help='Separately reviewed additional evidence JSON')
     args = parser.parse_args()
-    print(json.dumps(run(args.adoption, args.dietary, args.historical, args.output), indent=2))
+    print(json.dumps(run(args.adoption, args.dietary, args.historical, args.output, args.additions), indent=2))

@@ -87,7 +87,9 @@ def build(rows, policy=None):
         conflict = any(r.get('material_contradiction') is True for r in evidence)
         structures = {r['canonical_smiles'] for r in supported}
         # Equivalent SMILES are permitted, but competing exact forms are not.
-        valid = next((r for r in supported), evidence[0])
+        valid = next(iter(supported), next((r for r in evidence if
+                     r.get('canonical_smiles') and structure_features(
+                         r['canonical_smiles'])['structure_inchikey'] == key), evidence[0]))
         target = {k: valid.get(k) for k in ('canonical_smiles', 'connectivity', 'scaffold')}
         positive = bool(set(tiers) & set(policy['main_positive_tiers']))
         permissive = bool(set(tiers) & set(policy['permissive_positive_tiers']))
@@ -106,6 +108,8 @@ def build(rows, policy=None):
                         'contradiction_status': 'held' if conflict else 'none',
                         'label_policy_id': policy['policy_id'],
                         'evidence_ids': [r['evidence_id'] for r in evidence],
+                        'protected_source_ids': sorted({v for r in evidence for v in
+                            r.get('protected_source_ids', [])}),
                         'negative_ascertainment_complete': any(ascertained(r) for r in supported),
                         'equivalent_representations': len(structures)})
     return ledger, targets
@@ -122,10 +126,10 @@ def run(evidence, output, policy_path=POLICY):
         table(dest / 'evidence_ledger.csv', ledger, list(dict.fromkeys(
             [*LEDGER_FIELDS, *(k for r in ledger for k in r)])))
         table(dest / 'compound_labels.csv', targets, [*TARGET_FIELDS,
-              'negative_ascertainment_complete', 'equivalent_representations'])
+              'protected_source_ids', 'negative_ascertainment_complete', 'equivalent_representations'])
         table(dest / 'label_overlap_audit.csv', [r for r in targets if
               len(r['supported_evidence_tiers']) > 1], [*TARGET_FIELDS,
-              'negative_ascertainment_complete', 'equivalent_representations'])
+              'protected_source_ids', 'negative_ascertainment_complete', 'equivalent_representations'])
         table(dest / 'label_conflicts.csv', [r for r in ledger if
               r.get('material_contradiction')], list(dict.fromkeys([*LEDGER_FIELDS, *(k for r in ledger for k in r)])))
         for filename, subset in [('held_labels.csv', [r for r in ledger if
