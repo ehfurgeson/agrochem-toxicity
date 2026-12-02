@@ -99,3 +99,27 @@ are planning assumptions, not achieved model performance. The best-case zero-err
 minimum is 59; simultaneous two-task 95% confidence via Bonferroni requires 72
 zero-error independent negatives per task. The initial inventory establishes no
 untouched qualification groups and no strict class-bearing development groups.
+
+## Bounded source acquisition (AC-04)
+
+```bash
+uv run --project analysis --locked --offline python analysis/allelochemical_acquisition.py INVENTORY ACQUISITION
+uv run --project analysis --locked python analysis/allelochemical_acquisition.py INVENTORY ACQUISITION_WITH_SOURCES --cache CACHE --dotenv .env
+```
+
+The first command prepares queries without contacting providers. The second uses
+the existing credential loader and literature transport, source snapshot hashing,
+JATS parsing and supplement extraction. `--offline` with `--cache` replays existing
+snapshots. Credentials never enter release products. The versioned profile caps
+one initial hit per compound and 20 full-text attempts per batch. This is bounded
+discovery, not exhaustive negative ascertainment. Every retrieved claim remains a
+review candidate; no search hit or provider transcription creates a label.
+
+Priority is driven by measured task/class group deficits and chemistry diversity,
+with shared positive support benefiting both tasks. Expected independent-group
+yield remains unknown until original-study and chemistry links are reviewed.
+Commercial herbicide and dietary gaps compete on the same deficit rule. Source
+review must address exact forms, source passages, full response series, uncertainty
+and original lineage before another batch. Regulatory commercial evidence requires
+its own source recovery; PubMed alone does not establish N1. Acquisition never
+selects final qualification cases using model errors or difficulty.

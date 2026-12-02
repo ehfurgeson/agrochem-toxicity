@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "profile_id": "allelochemical-classification-acquisition-v1",
+  "batch_size": 20,
+  "per_compound_search_cap": 1,
+  "fulltext_cap": 20,
+  "positive_search_template": "(\"{name}\"[Title/Abstract]) AND (allelopath*[Title/Abstract] OR allelochemical*[Title/Abstract] OR phytotox*[Title/Abstract])",
+  "limits": "A bounded discovery query, not exhaustive positive-evidence ascertainment; all results require exact-identity, passage and primary-method review. Commercial evidence may require separate regulatory source recovery. No automatic label adoption."
+}
