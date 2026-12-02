@@ -271,3 +271,7 @@ scores, class-specific logistic weights and forest OOB permutation importance.
 It distinguishes stability from statistical significance. The maintained
 [same-target OOB command](docs/modeled-evidence.md#same-target-forest-oob-exploration)
 rebuilds the additional diagnostic bundle; the notebook itself stays untracked.
+
+The [allelochemical classification workflow](docs/allelochemical-classification.md)
+builds separate evidence-ledger targets for the two compound-membership tasks;
+historical biological labels and toxicity models remain unchanged.

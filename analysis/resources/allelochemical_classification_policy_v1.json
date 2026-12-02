@@ -1,0 +1,25 @@
+{
+  "policy_id": "AGROTOX-ALLELOCHEMICAL-CLASSIFICATION-v1",
+  "schema_version": 1,
+  "tasks": {"model_1": "allelochemical versus commercial herbicide", "model_2": "allelochemical versus natural comparator"},
+  "tiers": {
+    "P1": "Credible, traceable scientific designation of the exact compound as an allelochemical; primary or reviewed secondary evidence",
+    "P2": "Supported exact-form natural occurrence and experimentally supported plant inhibition; no 40 percent cutoff",
+    "P3": "Supported natural occurrence and reported inhibition with uncertain experimental support; sensitivity only",
+    "N1": "Reviewed commercial herbicide status of the exact form; does not establish synthetic origin",
+    "N2": "Exact membership in the accepted 200-compound dietary-comparator cohort; does not establish inactivity or safety",
+    "N3": "Supported exact-form natural occurrence and reviewed tested-low inhibition at most 20 percent under documented conditions",
+    "U": "Insufficient, unresolved or contradictory evidence"
+  },
+  "identity": "Full InChIKey must agree with the existing structure processor and source-tested form must be reviewed; no salt-parent or connectivity-only substitution",
+  "main_positive_tiers": ["P1", "P2"],
+  "permissive_positive_tiers": ["P1", "P2", "P3"],
+  "negative_tiers": {"model_1": ["N1"], "model_2": ["N2", "N3"]},
+  "precedence": "Supported positives override supported comparator roles globally by full InChIKey; P3 does not override a strict negative",
+  "accepted_evidence_types": ["reviewed_primary", "reviewed_traceable_secondary", "accepted_cohort_membership", "reviewed_commercial_record"],
+  "contradictions": "Material identity or source contradictions hold both targets until explicitly resolved; role overlap alone is not contradiction",
+  "uncertainty": "Missing evidence never becomes negative; provider transcription and inventory claims alone cannot establish primary experimental support",
+  "negative_ascertainment": "A documented search for qualifying positive evidence, with date, terms, identifiers, databases, outcome and uncertainty, is required before a comparator route can create a negative target",
+  "historical_review": "Retain original dispositions, reviewer, adoption ID, caveats and source claims unchanged; never automatically adopt unresolved AI decisions",
+  "limitations": ["Policy-defined compound membership only", "No universal activity, inactivity, natural occurrence, efficacy or safety inference", "Low responses remain context specific", "Potency is not a fixed-dose percent response", "Evidence mirrors do not increase independence", "Scientific review assertions are inputs, not certified by software"]
+}
