@@ -99,3 +99,33 @@ Candidate metadata pins training keys/groups, policy, feature conventions and
 artifact hash. Artifacts are trusted local pickles; do not deserialize arbitrary
 external files. Candidate selection does not freeze a deployable operating rule,
 reserve future qualification cases or consume a qualification attempt.
+
+## Policy and source-transfer sensitivity
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 UV_CACHE_DIR=analysis/.uv-cache \
+  uv run --project analysis --locked --offline python analysis/allelochemical_sensitivity.py \
+  LABEL_RELEASE VALIDATION SENSITIVITY
+```
+
+Seven fixed canonical profiles evaluate P1-only, main P1/P2, permissive P1/P2/P3
+and model-2 dietary-only cohorts on the frozen main memberships where supported.
+Removing a positive route excludes that case; it never silently manufactures a
+negative. Permissive labels remain separate from the main policy. The current
+permissive cohorts have 56 positives. Dietary-only model 2 has 192 negatives;
+tested-low-only has one and cannot support five folds. Primary-response-supported
+positives number 12 in three protected components, also insufficient for five
+folds. Their natural-occurrence support can still use secondary documentation;
+the experiment is explicitly not an entirely primary-source-only evidence chain.
+New permissive groups without existing main folds are reported rather than
+silently assigned a favorable fold. Policy-specific scores have differing targets
+or memberships and are not controlled evidence of model improvement.
+
+The old all-sources design receives an explicit transfer stress: hold each
+positive-bearing component out in full, retain every other source/chemical link,
+and fit fixed profiles without tuning. The largest held component has 50 positives;
+only three positives remain for training. These restricted, often single-class
+holdouts are not five-fold validation or estimates of complete-cohort coverage.
+Single-class discrimination metrics remain undefined. The stress preserves the
+scientific consequence of the secondary ascertainment policy rather than hiding
+it after obtaining more favorable chemistry folds.
