@@ -1,5 +1,11 @@
 # Frozen result and export inventory
 
+The [1 December plant potency release](../analysis/docs/plant-potency.md) at
+`experiments/data_acquisition/2026-12-01-evidence-expansion/ecotox-potency-v2/`
+retains 2,233 provider endpoint reports with explicit bounds, units and context.
+It is separate from percent-response training and adds no strict primary cohort
+or model fit. Its 737 native context support checks remain infeasible.
+
 The [1 December ECOTOX identity batch](../analysis/docs/accepted-sprint.md#bounded-recovery-of-provider-chemical-identities)
 at `experiments/data_acquisition/2026-12-01-evidence-expansion/ecotox-continuous-identity-v7/`
 retains 487 provider observations, including 74 recovered through 22 verified

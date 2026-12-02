@@ -2,6 +2,14 @@
 
 ## Accepted-data experiments
 
+The [separate plant potency view](plant-potency.md) uses policy
+`ecotox_plant_effect_50_provider_v1`. A reported EC50/IC50/ED50 is a concentration
+or application-dose summary, not a percent response at a fixed treatment.
+Keeping native units, roles, bounds and source contexts separate prevents false
+40%/20% activity labels and dose-axis pooling. Multiple slots and unspecified
+formulation/basis stay held; provider-reference groups do not establish verified
+original studies or strict primary eligibility.
+
 The separate [ECOTOX identity-recovery view](accepted-sprint.md#bounded-recovery-of-provider-chemical-identities)
 uses policy `ecotox_provider_structure_recovery_v1`. Native DTXSID and CAS matched
 to the substance's own EPA record can resolve a borrowed crosswalk ambiguity

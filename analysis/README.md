@@ -12,6 +12,9 @@ Latest review workflow: [human review adoption](docs/human-review.md)
 The [5 November verification release](docs/verification-release.md) preserves the
 identity hold and earlier source checks.
 
+The [plant potency source view](docs/plant-potency.md) retains ECOTOX
+EC50/IC50/ED50 reports separately from fixed-dose percent responses.
+
 ## Quickstart
 
 Requires Python 3.12+ and `uv`. All commands here run from the repository root:

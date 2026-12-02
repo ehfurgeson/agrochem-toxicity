@@ -1,0 +1,25 @@
+{
+  "version": "ecotox_plant_effect_50_provider_v1",
+  "endpoints": ["EC50", "IC50", "ED50"],
+  "concentration_types": ["A", "D", "T", "U"],
+  "qualifiers": ["=", "~", "<", "<=", ">", ">="],
+  "missing_codes": ["", "NR", "NC", "NA", "--", "-"],
+  "dose_axes": {
+    "mass_per_volume": ["g/L", "mg/L", "ug/L", "ng/L", "mg/mL", "ug/mL", "ug/ml"],
+    "active_ingredient_mass_per_volume": ["AI g/L", "AI mg/L", "AI ug/L"],
+    "molar": ["M", "mM", "uM", "nM", "mol/L", "mmol/L", "umol/L", "nmol/L", "mol/m3", "umol/ml", "umol/mL"],
+    "mass_per_mass_unspecified_material": ["g/kg", "mg/kg", "ug/g"],
+    "mass_per_mass_soil": ["mg/kg soil", "ug/g soil", "AI mg/kg soil"],
+    "mass_per_dry_mass_soil": ["mg/kg dry soil", "ug/g dry soil"],
+    "mass_per_area": ["g/ha", "kg/ha", "mg/m2", "ug/cm2"],
+    "active_ingredient_mass_per_area": ["AI g/ha", "AI kg/ha", "AI mg/m2", "AI ug/ha"],
+    "volume_per_volume": ["uL/L", "mL/L", "ml/L", "uL/mL"],
+    "mass_per_volume_percent": ["% w/v"],
+    "mass_per_mass_percent": ["% w/w"],
+    "volume_per_volume_percent": ["% v/v"]
+  },
+  "unit_conversion": "none; native values and units remain unchanged",
+  "source_dictionary": "ECOTOX 2026-09-15 validation/concentration_type_codes.txt and chemical_analysis_codes.txt",
+  "strict_primary_eligibility": false,
+  "limits": "Provider endpoint assertions only. No percent-response conversion, activity bands, primary tested-form approval, verified original-study identity or pooled safety interpretation. Multiple concentration slots require role review. Formulation and ambiguous units remain held."
+}

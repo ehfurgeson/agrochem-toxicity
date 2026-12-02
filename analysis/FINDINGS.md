@@ -1,5 +1,15 @@
 # Seven-endpoint analysis checkpoint
 
+## Separate ECOTOX plant potency view, 1 December 2026
+
+The [potency source release](docs/plant-potency.md) retains 2,233 provider-reported
+EC50/IC50/ED50 endpoints across 242 structures and 170 reference IDs, with bounds,
+units and exposure-analysis flags preserved. It accounts for all 5,972 records
+in the declared endpoint frame and audits the remaining inventory separately.
+All 737 contexts fail five-fold proxy joint support; primary-source verification
+remains unresolved. These are a separate quantity view, with no percent-response
+labels, new strict primary admissions or model fits.
+
 ## ECOTOX provider-identity recovery, 1 December 2026
 
 The [bounded identity batch](docs/accepted-sprint.md#bounded-recovery-of-provider-chemical-identities)
