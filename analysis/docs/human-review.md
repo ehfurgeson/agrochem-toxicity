@@ -1,5 +1,11 @@
 # Human review adoption and reviewed-cohort comparison
 
+The [2 December independent evidence adoption](independent-evidence-review.md)
+records the user's manual-review attestation for 18,274 scoped claims. It retains
+11,182 confirmations, 7,077 holds and 15 exclusions in fresh views, preserves prior
+reviewer annotations, and withholds the conflicting ECOTOX result 2063905. The
+historical workbook-specific workflow below remains available unchanged.
+
 Run from the repository root in the locked analysis environment. This workflow
 uses local reviewed evidence; it does not obtain additional scientific approvals.
 

@@ -1,5 +1,11 @@
 # Experimental protein–ligand structural evidence
 
+The [2 December user-adopted review](independent-evidence-review.md) confirms the
+two bounded complex records and three deposited constructs. Its current contact
+view confirms three tentoxin assertions, holds four other tentoxin assertions,
+and retains all eight cornexistin contact descriptions as held. Earlier sequence
+mapping checks remain historical evidence, without independent geometry validation.
+
 The offline `binding_catalog.py` audits explicitly declared X-ray complexes and
 exports their parent/bound chemical identities and protein construct sequences.
 It is a small structural-evidence workflow, not an affinity predictor or a

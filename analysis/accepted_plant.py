@@ -89,11 +89,7 @@ def percent_control_direction_unresolved(row, value):
 
 
 def percent_control_increase_contradiction(row, value):
-    """Stimulation override: INC at or below 100 only when the comment says increase.
-
-    A comment that only names percent of control does not match, so inhibition
-    stays 100 − value. Decrease language keeps that reading too.
-    """
+    """A stated increase cannot resolve a conflicting percent-of-control value."""
     return (row.get('effect_direction') == 'INC' and value <= 100
             and documents_increase(row) and not documents_decrease(row))
 
@@ -105,12 +101,11 @@ def ecotox_response(row):
     basis = row.get('response_basis', 'unknown')
     if basis == 'percent_control' and value >= 0:
         # Above 100% of control is stimulation (120% of control → inhibition −20).
-        # At or below 100, direction INC is stimulation only when the comment
-        # documents an increase or stimulation. A bare percent-of-control comment
-        # keeps inhibition = 100 − value. Decrease language does too. If the
-        # comment does not resolve the contradiction, withhold the label.
+        # A value below control and explicit increase language conflict. Preserve
+        # the native fields, but do not choose a scale without primary evidence.
+        # A bare scale comment still permits the documented 100 - value rule.
         if percent_control_increase_contradiction(row, value):
-            return -value, 0
+            return None, None
         if percent_control_direction_unresolved(row, value):
             return None, None
         inhibition = 100 - value
@@ -227,7 +222,7 @@ def ecotox_continuous_rows(native_rows, mapping, identities, baseline_ids, ident
             'identity_crosswalk_resolution': metadata.get('crosswalk_resolution', ''),
             'identity_source_sha256': metadata.get('source_sha256', ''),
             'unassigned_stereocenters': metadata.get('unassigned_stereocenters', ''),
-            'policy': 'existing_accepted_ecotox_response_v5_continuous_view',
+            'policy': 'ecotox_continuous_primary_scale_conflicts_held_v2',
             'limits': 'heterogeneous_context; original_methods_unverified; not_matched_protocol',
         })
     return observations, audit
@@ -357,7 +352,8 @@ def run_ecotox_continuous(sprint, frozen, baseline, output, *, identity_review=N
         'models_fitted': 0,
         'model_support': 'Strict tasks held for primary methods, tested form and original lineage; '
                          'source-reference proxy groups audited separately.',
-        'policy': 'Existing v5 accepted response semantics; intermediate values retained. '
+        'policy': 'Percent-of-control/increase conflicts held for primary review; '
+                  'intermediate values retained. '
                   'Bounds remain bounds; primary tested forms/methods unverified. No human adoption.',
         'limits': 'Recovery from existing inventory, not newly acquired experiments. '
                   'Reference IDs are not verified independent studies; chemistry may bridge groups. '
@@ -515,8 +511,8 @@ def run(sprint, frozen, adoption, flavonoids, output):
                          'reversed bound qualifiers. A percent-of-control value at or below 100 '
                          'keeps inhibition = 100 − response when the comment only names that scale, '
                          'even if direction is INC, and when the comment records a decrease. '
-                         'Stimulation (−response, low) applies only when the comment documents an '
-                         'increase or stimulation. An unresolved INC contradiction is unlabeled. '
+                         'Explicit increase language conflicting with percent-of-control values '
+                         'at or below 100 stays unlabeled pending primary review. '
                          'Individual assay/dose/time/endpoint are retained.',
                'limits': 'Heterogeneous observed response, not universal herbicidal activity. '
                          'Same chemical can have different outcomes in different contexts; these '

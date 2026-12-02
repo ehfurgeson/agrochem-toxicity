@@ -2,6 +2,12 @@
 
 **27 November 2026 · `feat/plant-response-expansion` · evidence and code through `11404e2`**
 
+**Later review boundary:** the [2 December adopted evidence views](independent-evidence-review.md)
+exclude the latest held/excluded claims and withhold contradictory ECOTOX result
+2063905. Model scores in this dated inventory still describe their original frozen
+cohorts; they are not evaluations of the newly confirmed subsets. No new model
+performance or qualified nomination is inferred from review completion.
+
 The project can use several models to **prioritize compounds for evidence review**. Rat acute oral LD50 has the largest measured training set. Plant models can rank hypotheses in familiar assays, but performance varies with species, dose, endpoint, and study. No model combination has demonstrated that it can reliably find a naturally occurring compound that suppresses a weed at a crop-tolerated dose and has low toxicity across relevant exposures. The catalog screen already shows why combining scores alone is insufficient.
 
 ## What has been built

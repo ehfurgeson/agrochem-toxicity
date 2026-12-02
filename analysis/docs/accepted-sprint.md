@@ -1,5 +1,12 @@
 # Accepted-data sprint experiments
 
+**Current review, 2 December 2026:** the [user-adopted review](independent-evidence-review.md)
+provides confirmed subsets and explicit holds. New parser builds withhold result
+2063905, whose percent-of-control scale conflicts with increase language. The
+current continuous source view is `ecotox-continuous-v8` (486 observations),
+and older frozen plant/model releases below retain their historical policies
+and scores. They are not evaluations of the newly confirmed review cohorts.
+
 **Retracted run:** `plant-v1/`, `plant-models-v2/`, `integrated-screen-v2/` and
 `results-v2/` interpreted ECOTOX percent of control as percent inhibition and
 reported 120 three-axis structures. That run is not current. `plant-v3/` corrected

@@ -91,7 +91,6 @@ def test_continuous_recovers_intermediates_without_binary_or_primary_admission(c
 @pytest.mark.parametrize('comment,direction,value,expected', [
     ('PERCENT OF CONTROL', 'DEC', '70', 30),
     ('PERCENT INCREASE', 'INC', '20', -20),
-    ('OF CONTROL, SIGNIFICANT INCREASE', 'INC', '20', -20),
 ])
 def test_continuous_bounds_reverse_for_decreasing_transforms(
         continuous_source, comment, direction, value, expected):
@@ -231,13 +230,13 @@ def test_response_scale_requires_explicit_native_documentation(comment, basis):
     assert ecotox_basis({'effect_pct_comments': comment}) == basis
 
 
-def test_cl20_increase_over_control_is_low_not_high_inhibition():
-    """Rocheleau et al. 2008: CL-20 had no adverse effect on ryegrass growth."""
+def test_cl20_scale_increase_conflict_is_held_pending_primary_review():
+    """User review holds result 2063905 instead of choosing -20 or +80."""
     comment = 'OF CONTROL, FROM GRAPH, SIGNIFICANT INCREASE OVER CONTROL'
     assert ecotox_basis({'effect_pct_comments': comment}) == 'percent_control'
     row = {'observed_response': '20', 'effect_direction': 'INC', 'qualifier': '~',
            'response_basis': 'percent_control', 'effect_pct_comments': comment}
-    assert ecotox_response(row) == (-20, 0)
+    assert ecotox_response(row) == (None, None)
     # 8% of control is 92% inhibition. Direction INC does not override a bare scale comment.
     lemna = row | {'observed_response': '8', 'qualifier': '',
                    'effect_pct_comments': 'PERCENT OF CONTROL'}
@@ -249,6 +248,18 @@ def test_cl20_increase_over_control_is_low_not_high_inhibition():
     ambiguous = row | {'observed_response': '20', 'qualifier': '',
                        'effect_pct_comments': 'OF CONTROL, FROM GRAPH'}
     assert ecotox_response(ambiguous) == (None, None)
+
+
+def test_continuous_conflicting_scale_keeps_native_audit_without_numeric_label(continuous_source):
+    row, mapping, identities = continuous_source
+    row = row | {'observed_response': '20', 'effect_direction': 'INC', 'qualifier': '~',
+                 'source_record_json': json.dumps({'test': {'reference_number': 'R1'},
+                     'result': {'effect_pct_comments': 'OF CONTROL, FROM GRAPH, '
+                                'SIGNIFICANT INCREASE OVER CONTROL'}})}
+    retained, [audit] = ecotox_continuous_rows([row], mapping, identities, set())
+    assert not retained
+    assert audit['status'] == 'missing_or_ambiguous_response'
+    assert audit['response_basis'] == 'percent_control'
 
 
 def test_training_weights_give_equal_total_mass_to_repeated_structures():

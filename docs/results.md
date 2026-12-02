@@ -1,5 +1,11 @@
 # Frozen result and export inventory
 
+The [2 December human-review adoption](../analysis/docs/independent-evidence-review.md)
+at `experiments/data_acquisition/2026-12-02-human-review/adopted-v1/` publishes
+scoped confirmed subsets and held/excluded ledgers for all 18,274 review claims.
+The companion `ecotox-continuous-v8/` source view withholds result 2063905 and
+retains 486 numerical rows. Older releases below remain frozen historical views.
+
 The [1 December plant potency release](../analysis/docs/plant-potency.md) at
 `experiments/data_acquisition/2026-12-01-evidence-expansion/ecotox-potency-v2/`
 retains 2,233 provider endpoint reports with explicit bounds, units and context.

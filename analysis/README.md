@@ -7,8 +7,10 @@ explains ownership. These analyses support toxicity-profile comparisons and
 safer bioherbicide discovery; structural selection classification does not establish
 herbicidal activity or protein binding.
 
-Latest review workflow: [human review adoption](docs/human-review.md)
-(versioned approvals, policy-specific activity readiness and reviewed-cohort models).
+Latest review: [user-adopted independent evidence decisions](docs/independent-evidence-review.md),
+with scoped confirmed views and explicit held/excluded queues.
+The [historical human review workflow](docs/human-review.md) preserves
+versioned approvals, policy-specific activity readiness and reviewed-cohort models.
 The [5 November verification release](docs/verification-release.md) preserves the
 identity hold and earlier source checks.
 

@@ -1,5 +1,15 @@
 # Seven-endpoint analysis checkpoint
 
+## User-adopted independent review, 2 December 2026
+
+The [adoption checkpoint](docs/independent-evidence-review.md) binds 18,274 reviewed
+claims to the user's manual-review declaration: 11,182 Confirmed, 7,077 Held and
+15 Excluded. The current response source view retains 486 rows after withholding
+the scale-conflicting native result 2063905. Confirmed plant evidence spans 316
+structures; the original plant/core inventories remain 452/9,816. Scoped views
+retain primary-source gaps and assumptions, with no model fit or inferred strict
+primary admission. Historical cohorts, labels and evaluations remain unchanged.
+
 ## Separate ECOTOX plant potency view, 1 December 2026
 
 The [potency source release](docs/plant-potency.md) retains 2,233 provider-reported

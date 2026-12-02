@@ -1,5 +1,10 @@
 # Provider-reported plant potency endpoints
 
+The [2 December user-adopted review](independent-evidence-review.md) confirms the
+scoped provider/native claims for all 2,233 retained endpoints while keeping the
+3,739 hold decisions. It preserves bounds, approximate values and original-source
+uncertainties; confirmation does not establish primary tested-form or assay approval.
+
 `ecotox_plant_potency.py` creates a separate ECOTOX EC50/IC50/ED50 source view.
 These are reported concentrations or application doses associated with a
 50-effect endpoint. They are not measured percent responses at an administered

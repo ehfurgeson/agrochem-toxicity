@@ -2,6 +2,15 @@
 
 ## Accepted-data experiments
 
+The [2 December independent review adoption](independent-evidence-review.md)
+uses the user's explicit manual-review attestation while preserving original
+automation/reviewer labels and per-row scope. Confirmed membership, transcription
+or aggregate reproduction does not confer missing primary-study eligibility.
+Held/excluded rows stay outside new confirmed views, with original sources and
+previous adopted labels preserved. Percent-of-control values at or below 100
+with explicit contradictory increase language no longer choose a stimulation
+override: a primary-source resolution is required before numerical labeling.
+
 The [separate plant potency view](plant-potency.md) uses policy
 `ecotox_plant_effect_50_provider_v1`. A reported EC50/IC50/ED50 is a concentration
 or application-dose summary, not a percent response at a fixed treatment.

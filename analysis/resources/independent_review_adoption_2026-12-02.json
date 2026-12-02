@@ -1,0 +1,29 @@
+{
+  "approval_id": "USER-INDEPENDENT-EVIDENCE-ADOPTION-2026-12-02",
+  "reviewer": "Project maintainer (user declaration)",
+  "review_date": "2026-12-02",
+  "scope": "adopt_record_level_independent_review_decisions",
+  "statement": "The user states they manually reviewed all data, used automation for a final pass, personally rechecked its modifications, are confident in the deliverables, and instructs using them to update the project. Adopt the actual Confirmed/Held/Excluded decisions and scoped uncertainties, not blanket confirmation.",
+  "frozen_git_checkpoint": "f12ec865134570a899c580b9aa438addc7cd3c27",
+  "input_hashes": {
+    "experiments/review/2026-12-01-independent-validation/packet.json": "bc6d47d4147f2d84f211a08e86a42fb010d0fd660c38da9e7d5007928c895753",
+    "review/deliverables/review_results.jsonl": "f0a4f8b4581682db47cdc55ff6c7774a988c49d303ff7198b1268636548b9193",
+    "review/deliverables/native_review_results.jsonl": "5e943acf67bdca2e44e4b30bf50f0904990bf06daeef8cf0402ef613685d8655",
+    "review/deliverables/coverage.json": "cb0ed3c0afa3ea01781b248116afe14775ad3d4be43dd437ddc7c1b0e22857db",
+    "review/deliverables/corrections.csv": "e4112ef73df8183538439bbd92d058f5af6c53f105f87f82a7a2e37d4ff9a77f",
+    "review/deliverables/held_queue.csv": "65635a7b60926578fee37c6029a88437ddbc29fc8e74699a30d0ca414cd75e84",
+    "review/deliverables/source_registry.jsonl": "59e0568cde532fbec47cbc2ce2e39d3e6b8d9422d39a748d91b0286b40a8e9a7",
+    "review/deliverables/review_report.md": "b00d9beb5e07b4f84c3acabeec52dbb840dd50be7396c6db320026267ccfec40",
+    "review/deliverables/inventory_coverage.json": "8ea30882e57acb19b136f2db1f8c0fe84447a68c78e6b7a955b81ef8ab5b4ffa"
+  },
+  "potency_audit": "experiments/data_acquisition/2026-12-01-evidence-expansion/ecotox-potency-v2/plant_potency.audit.csv",
+  "source_map": {
+    "data_imports/identity_source_audit.csv": "experiments/data_acquisition/2026-12-01-evidence-expansion/ecotox-continuous-identity-v7/identity_source_audit.csv",
+    "data_imports/plant_activity_observations.csv.gz": "experiments/data_acquisition/2026-11-17-data-sprint/plant-inventory-v2/plant_activity_observations.csv.gz",
+    "data_imports/plant_potency.audit.csv": "experiments/data_acquisition/2026-12-01-evidence-expansion/ecotox-potency-v2/plant_potency.audit.csv",
+    "independent_review/sources/epa/decision_PC-080402_23-Mar-06.pdf": "experiments/data_acquisition/2026-12-01-evidence-expansion/thymol-oral-recovery-v1/thymol-brad-2006.pdf",
+    "data_imports/toxicity_observations.csv.gz": "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/toxicity_observations.csv.gz",
+    "data_imports/all_accepted_source_conflicts.csv": "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/all_accepted_source_conflicts.csv"
+  },
+  "limits": "Original reviewer attribution preserved; user-attested human adoption does not establish missing original studies, tested-form equivalence, efficacy or safety. Historical labels/releases remain immutable."
+}
