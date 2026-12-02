@@ -1165,3 +1165,29 @@ performance. There are three positive-bearing components under conservative join
 chemistry/source protection, below five-fold support, and zero declared untouched
 qualification groups. The local `review-reconciliation-v4/` report, target release,
 updated feasibility and membership audits are indexed in the linked workflow.
+
+## 2026-12-02 — Exploratory models on the reconciled evidence
+
+The [model-development release](docs/allelochemical-model-development.md) uses
+accepted policy-v2 targets: 53/60 positive/negative compounds for the commercial
+contrast and 53/193 for the natural contrast. Provenance typing separates two
+verified secondary-documentation edges from original experimental dependence.
+Primary-joint chemistry/study protection yields 22 positive-bearing components;
+the old all-sources design still has three and remains an explicit stress test.
+These graph components do not certify independent experiments.
+
+Twenty fixed profiles on matched five-fold memberships cover class-prior,
+logistic, forest and Tanimoto baselines. Nested inner folds fit calibration and
+select models/rules before outer predictions. Combined logistic C=0.1 is the
+commercial development candidate (raw/sigmoid fixed-profile macro-F1 0.937/0.955).
+The natural candidate is k=10 Tanimoto (raw macro-F1 0.770); sigmoid worsens it.
+These selected-profile comparisons are exploratory. Nested selector macro-F1 is
+0.919 and 0.737, respectively.
+
+Nested screening decisions cover 44.2% and 64.6% of all task cases, with one of
+50 and six of 159 screened negatives being false omissions. Descriptive upper
+FOR bounds are 9.1% and 7.3%, not independent sampling guarantees. No 5% target
+or qualification is established. The severe shared-source component stress
+substantially reduces performance, especially for the natural comparator task.
+Remaining original-study dependence and repository-only negative ascertainment
+limit transfer. Frozen historical labels, source holds and manifests are unchanged.

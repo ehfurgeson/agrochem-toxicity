@@ -71,12 +71,15 @@ code hashes match. Historical biological labels and frozen products are unchange
 
 Targets are in `reconciled-labels-v1/`; updated sample-size planning is in
 `reconciled-feasibility-v1/`; cross-task development memberships and group-support
-checks are in `reconciled-splits-v1/`, under the same release root. There are
-**three positive-bearing protected components**, despite 53 positive structures.
-The connected-component policy protects shared chemistry and source dependence,
-including the secondary designation book. Five-fold joint development still lacks
-two positive-bearing components, and no untouched qualification sample is declared.
-This is a validation-design limitation, separate from admitting the reviewed data.
+checks are in `reconciled-splits-v1/`, under the same release root. That original
+**all-sources** design has three positive-bearing protected components, despite
+53 positive structures, because it also joins shared secondary documentation.
+It remains preserved as an ascertainment/transfer stress. The current
+[model-development design](allelochemical-model-development.md) distinguishes
+original experiments, chemistry and secondary documentation from provenance;
+its primary-joint development protocol has 22 positive-bearing components and
+supports five folds for both tasks. This is not certification of 22 independent
+experiments. No untouched qualification sample is declared.
 
 Reproduce into fresh directories from the repository root:
 

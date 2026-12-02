@@ -532,3 +532,22 @@ in auditable CSV/JSON products. Two mirrored entries remain held for a published
 The shared-source/chemistry registry has only three positive-bearing components
 for either task, and no untouched qualification population is declared. No new
 model-performance or qualification claim follows from this evidence admission.
+
+## 2 December 2026 — Reconciled allelochemical model development
+
+[Method, commands and interpretation](../analysis/docs/allelochemical-model-development.md).
+Local outputs are under
+`experiments/data_acquisition/allelochemical-classification-2026-12-02/model-development-v2/`:
+`validation/`, `primary-joint/`, `chemistry/`, `sensitivity/`, and `report/report.md`.
+The report retains all fixed-profile results, nested selections and uncertainty,
+calibration/applicability, risk–coverage rules, source-transfer and policy stress,
+16 figures, research candidate artifacts and a development evidence-review queue.
+
+The shared secondary references are distinguished from original experiments by
+provenance, giving 22 positive-bearing primary-joint components while retaining
+the old three-component stress design. Development candidates are combined
+logistic regression for commercial comparators and Tanimoto k=10 for natural
+comparators. Nested selection screens 44.2% / 64.6% of task compounds negative,
+with observed FOR 2.0% / 3.8%; descriptive upper bounds remain 9.1% / 7.3%.
+Those values do not establish independent 5% FOR qualification. All current cases
+are development evidence; no qualification attempt was run or consumed.

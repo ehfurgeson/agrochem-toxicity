@@ -72,3 +72,28 @@ def test_tanimoto_neighbor_and_label_blind_representatives():
     for r in rows:
         r['actual'] = 1 - r['actual']
     assert representatives(rows)[0]['full_key'] == chosen
+
+
+def test_outer_labels_cannot_fit_calibration_or_choose_outer_profile():
+    rows, features = fixture()
+    configs = [profiles()[0], next(p for p in profiles() if p['id'] == 'lr-descriptors-C1')]
+    first = evaluate(rows, features, 'target', configs)
+    for row in rows:
+        if row['fold'] == 0:
+            row['target'] = 1 - row['target']
+    second = evaluate(rows, features, 'target', configs)
+    def scores(result):
+        return {(r['profile'], r['calibration'], r['full_key']): r['probability']
+                for r in result[0] if r['fold'] == 0}
+    assert scores(first) == scores(second)
+    assert first[3][0] == second[3][0]
+
+
+def test_multicomponent_structure_abstains_without_becoming_negative():
+    rows, features = fixture()
+    rows.append({'full_key': 'salt', 'global_group': 'salt', 'fold': 0, 'target': 1})
+    features['salt'] = structure_features('CC.[Na+]')
+    preds, _, _, _, _ = evaluate(rows, features, 'target', [profiles()[0]])
+    held = [r for r in preds if r['full_key'] == 'salt']
+    assert held and all(r['actual'] == 1 and r['probability'] is None for r in held)
+    assert all(r['feature_status'] == 'multicomponent' for r in held)

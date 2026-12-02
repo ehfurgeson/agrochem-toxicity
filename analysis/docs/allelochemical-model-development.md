@@ -129,3 +129,86 @@ holdouts are not five-fold validation or estimates of complete-cohort coverage.
 Single-class discrimination metrics remain undefined. The stress preserves the
 scientific consequence of the secondary ascertainment policy rather than hiding
 it after obtaining more favorable chemistry folds.
+
+## Reporting, candidate artifacts and current results
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 UV_CACHE_DIR=analysis/.uv-cache \
+  uv run --project analysis --locked --offline python analysis/allelochemical_development_report.py \
+  LABEL_RELEASE VALIDATION PRIMARY_JOINT_MODELS CHEMISTRY_MODELS SENSITIVITY REPORT
+```
+
+The current local output root is
+`experiments/data_acquisition/allelochemical-classification-2026-12-02/model-development-v2/`.
+Its `report/report.md` is the model-development synthesis. Inputs remain the frozen
+`reconciled-labels-v1/` and `review-reconciliation-v4/`, under their existing parent
+release. Earlier development passes remain unchanged. Every output directory has
+input/product, code and lockfile hashes; software versions and seeds are retained.
+
+| Development quantity | Commercial comparator task | Natural comparator task |
+|---|---:|---:|
+| Candidate | Combined logistic, C=0.1 | Tanimoto nearest neighbor, k=10 |
+| Fixed raw candidate macro-F1 | 0.937 | 0.770 |
+| Fixed sigmoid candidate macro-F1 | 0.955 | 0.665 |
+| Fixed raw / sigmoid Brier score | 0.072 / 0.040 | 0.099 / 0.110 |
+| Nested selector macro-F1 | 0.919 | 0.737 |
+| Nested selector AUROC | 0.929 | 0.890 |
+| Nested rule negative-screening coverage | 44.2% | 64.6% |
+| Nested rule screened negatives | 50 / 113 | 159 / 246 |
+| Nested rule false omissions | 1 | 6 |
+| Nested rule observed FOR | 2.0% | 3.8% |
+| Nested rule descriptive upper FOR bound | 9.1% | 7.3% |
+| Nested rule allelochemical retention | 98.1% | 88.7% |
+| Independent qualification | NOT_RUN | NOT_RUN |
+
+The fixed-candidate scores are exploratory because development outcomes selected
+the candidate. The nested selector evaluates the profile/rule-selection procedure;
+it can select different profiles and thresholds across outer folds. These are
+not performance estimates of one final operating rule. The two invalid model-1
+commercial forms count in operational coverage as abstentions, while classification
+metrics identify their feature-supported denominator of 111.
+
+Sigmoid calibration helps the commercial task's selected fixed candidate but
+hurts the natural task's selected neighbor candidate; it is not automatically
+promoted for both tasks. Nonlinear models do not uniformly improve on simpler
+baselines. Some model-2 forest rules meet a pointwise compound-count development
+bound at roughly 60% coverage; searching those results does not create a formal
+risk guarantee. Group-representative diagnostics and the nested selector must
+remain visible beside those optimistic fixed-rule comparisons.
+
+The large all-sources component holdout illustrates the limitation: fixed combined
+logistic regression (C=1) retains 76% of its 50 held-out positives at the ordinary
+0.5 classification threshold in model 1, but only 20% in model 2. These are
+classification recall values under a severe source/chemistry shift, not the
+selective-screening retention above. The design leaves three training positives.
+It does not justify treating all secondary-linked compounds as one experiment,
+and it prevents interpreting strong chemistry CV as demonstrated source transfer.
+
+The report includes every profile's fold/pooled metrics, all searched rules,
+matched coverage bands, calibration bins, training-only applicability, policy
+and domain diagnostics, and 500-draw conditional protected-group bootstrap
+intervals. Those intervals resample fixed OOF predictions; they do not quantify
+retraining/selection uncertainty or establish independent-study sampling.
+Sixteen figures identify their partitions and denominators. Prevalence projections
+assume stable class-conditional screening rates and do not adjust family shift.
+The error/evidence review queue prioritizes nested false omissions and high-score
+comparators for future source ascertainment, without modifying accepted labels.
+
+Full-development candidates are serialized under each main task directory with
+artifact hashes and exact training keys/groups. They remain research candidates:
+no operating threshold, deployment readiness or independent 5% FOR claim is made.
+Every inspected compound is development evidence. Future qualification requires a
+separately specified sampling frame, complete reference ascertainment and lineage
+independence audit, frozen model/calibration/threshold/domain rules and a fixed
+sample size before outcomes. No qualification attempt has been consumed.
+
+Verification: the locked offline suites pass 1,078 pipeline and 647 analysis tests,
+including 13 new checks for provenance edge types, global grouping, training-only
+preprocessing/applicability, held-out-label exclusion from calibration/selection,
+invalid-form abstention, denominators, policy sensitivity and conditional
+uncertainty. Both Ruff checks pass. Final release input and product hashes match;
+the final report's code hashes match the current code. Sixteen rendered figures
+were visually inspected. The 14-entry source-review queue contains seven nested
+false omissions and seven high-score comparator leads. No accepted label,
+source hold, dependency lockfile or historical research manifest was changed,
+and no remote push was performed.

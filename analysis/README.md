@@ -280,3 +280,8 @@ To reuse the existing reviews for the two membership targets, run
 `allelochemical_reconcile.py` before constructing the labels. The
 [current reconciliation commands and per-record hold audits](docs/allelochemical-classification.md#reviewed-evidence-reconciliation-policy-v2)
 supersede the initial unassessed-import preflight counts.
+
+For the accepted 53-positive cohorts, see
+[provenance-aware allelochemical model development](docs/allelochemical-model-development.md):
+matched structure baselines, nested grouped calibration and screening, preserved
+source-transfer stress, policy sensitivities and explicit unrun qualification.
