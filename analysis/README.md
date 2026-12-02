@@ -275,3 +275,8 @@ rebuilds the additional diagnostic bundle; the notebook itself stays untracked.
 The [allelochemical classification workflow](docs/allelochemical-classification.md)
 builds separate evidence-ledger targets for the two compound-membership tasks;
 historical biological labels and toxicity models remain unchanged.
+
+To reuse the existing reviews for the two membership targets, run
+`allelochemical_reconcile.py` before constructing the labels. The
+[current reconciliation commands and per-record hold audits](docs/allelochemical-classification.md#reviewed-evidence-reconciliation-policy-v2)
+supersede the initial unassessed-import preflight counts.

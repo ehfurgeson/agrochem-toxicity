@@ -1141,3 +1141,27 @@ assumed 30% screening coverage, before further losses and separate development
 requirements. These are planning quantities, not observed performance. The local
 release and report paths, blocker owners and reproducible commands are in the
 linked workflow. Historical labels, manifests and findings remain unchanged.
+
+## 2026-12-02 — Reused reviews and resolved source-availability holds
+
+The [policy-v2 reconciliation](docs/allelochemical-classification.md#reviewed-evidence-reconciliation-policy-v2)
+supersedes the earlier two-positive preflight as the current label inventory.
+Supported exact structures are P1 47, P2 12, P3 9, N1 60, N2 200 and N3 8;
+tiers overlap. Positive precedence yields **53/60 positive/negative structures
+for model 1** and **53/193 for model 2**. Existing scoped confirmations are
+retained without manufacturing biological labels. Comparator ascertainment is
+explicitly conditional on the hashed reviewed repository corpus, not an exhaustive
+external-literature search or inactivity finding.
+
+Primary XML comparison verifies 324 native/control flavonoid cells and resolves
+586 mirrored missing-source holds. Two mirrored entries remain held because one
+published mean is 10.3 germinated seeds despite a stated 10 seeds per dish. Every
+resolution and remaining hold has a source-linked record; historical review
+attribution and releases remain unchanged. The effective original frame contains
+11,768 Confirmed, 6,491 Held and 15 Excluded scoped claims, not experiments.
+
+The reconciled labels fix an importer limitation; they do not establish screening
+performance. There are three positive-bearing components under conservative joint
+chemistry/source protection, below five-fold support, and zero declared untouched
+qualification groups. The local `review-reconciliation-v4/` report, target release,
+updated feasibility and membership audits are indexed in the linked workflow.

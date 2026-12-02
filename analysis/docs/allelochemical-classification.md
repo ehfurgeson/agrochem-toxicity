@@ -2,6 +2,115 @@
 
 ## Reviewed-evidence reconciliation: policy v2
 
+Current local release: `experiments/data_acquisition/allelochemical-classification-2026-12-02/review-reconciliation-v4/`.
+This supersedes the initial preflight counts, without altering its frozen outputs.
+
+| Supported tier | Exact structures | Evidence records |
+|---|---:|---:|
+| P1 | 47 | 48 |
+| P2 | 12 | 81 |
+| P3 | 9 | 25 |
+| N1 | 60 | 60 |
+| N2 | 200 | 200 |
+| N3 | 8 | 52 |
+
+These counts overlap. After positive precedence, model 1 has **53 positives and
+60 negatives**, and model 2 has **53 positives and 193 negatives**. The two
+multicomponent commercial forms retain labels, but their feature status requires
+model abstention. This is reviewed compound membership, not universal activity,
+inactivity, synthetic origin or safety.
+
+The reconciler consumes the adopted record-level ledger, historical occurrence
+and activity reviews, existing commercial and dietary cohorts, the scientific
+book with exact curation locators, five reviewed primary plant releases, the
+named-enantiomer pulegone fits and the existing flavonoid transcription. Source
+claims without a task role stay available. Provider-only tested-form uncertainty
+does not become a primary positive or a permissive training label. Generic
+stereochemical or positional names are held when they cannot resolve the selected
+form; conventional unambiguous natural-product names and maintained exact-name
+mappings reuse the accepted identity, with their resolution rationale retained.
+
+The 324 flavonoid native/control cells, SD, source significance, species, dose,
+duration and mean-ratio quantities were checked against the existing primary XML.
+This resolves **586** of the **588** mirrored missing-source hold entries. One
+published cell, `FLAV2012:T1:R6:C5`, reports **10.3 germinated seeds** against
+**10 seeds per dish**. Its two mirrored review entries remain held for that
+concrete source-context conflict. No value is capped, corrected or imputed.
+The effective original review frame is **11,768 Confirmed, 6,491 Held and
+15 Excluded**; these are scoped claims, not independent experiments or labels.
+
+Review products:
+
+- `report.md`, `reconciliation_summary.json`: current support and scope totals.
+- `hold_resolutions.csv`: each old review ID, original decision, matched primary
+  cell, resolution, reason and reviewer attribution.
+- `remaining_upstream_holds.csv`: each still-held/excluded original claim with
+  its original checks, uncertainty, source locator and next action.
+- `classification_holds.csv`, `source_eligibility_audit.csv`: source-specific
+  identity, context and route decisions, including why a claim cannot create a target.
+- `primary_cell_recovery.csv`: the full 324-cell comparison and the source-count anomaly.
+- `compound_disposition_audit.csv`: a reason and evidence IDs for every compound,
+  distinguishing an accepted task role from a retained out-of-task claim.
+- `negative_ascertainment.csv`: the dated exact-key/alias search, corpus hashes,
+  positive candidates, related forms, outcome and repository-only limitations.
+
+The label release's `held_labels.csv` describes only the prepared classification
+ledger; it is not the full historical hold register. Use `remaining_upstream_holds.csv`
+and `classification_holds.csv` above for unresolved reviews and source-specific
+interpretation holds. All 18,274 original review decisions remain available.
+
+Verification passed 1,078 pipeline tests, 634 analysis tests (58 focused
+allelochemical tests) and both Ruff checks. Current release inputs, outputs and
+code hashes match. Historical biological labels and frozen products are unchanged.
+
+
+Targets are in `reconciled-labels-v1/`; updated sample-size planning is in
+`reconciled-feasibility-v1/`; cross-task development memberships and group-support
+checks are in `reconciled-splits-v1/`, under the same release root. There are
+**three positive-bearing protected components**, despite 53 positive structures.
+The connected-component policy protects shared chemistry and source dependence,
+including the secondary designation book. Five-fold joint development still lacks
+two positive-bearing components, and no untouched qualification sample is declared.
+This is a validation-design limitation, separate from admitting the reviewed data.
+
+Reproduce into fresh directories from the repository root:
+
+```bash
+BASE=experiments/data_acquisition/allelochemical-classification-NEW_RECONCILIATION
+uv run --project analysis --locked --offline python analysis/allelochemical_reconcile.py \
+  --adoption experiments/data_acquisition/2026-12-02-human-review/adopted-v1 \
+  --dietary analysis/outputs/food-comparator-200-audit-2026-11-05 \
+  --historical analysis/outputs/human-review-adopted-2026-11-11-final \
+  --prior experiments/data_acquisition/allelochemical-classification-2026-12-02/inventory-v4 \
+  --book Allelopathy_Potential_for_Green_Agriculture.md \
+  --provenance notes/provenance/natural-products.md \
+  --potency experiments/data_acquisition/2026-12-01-evidence-expansion/pulegone-potency-v3 \
+  --cache experiments/data_acquisition/2026-12-01-evidence-expansion/cache \
+  --plant-release experiments/allelopathy-model-evidence-2026-11-25/plant-release-v1 \
+  --plant-release experiments/allelopathy-model-evidence-2026-11-25/carvacrol-release-v2 \
+  --plant-release experiments/allelopathy-model-evidence-2026-11-25/angelini-release-v1 \
+  --plant-release experiments/allelopathy-model-evidence-2026-11-25/momilactone-plant-v2 \
+  --plant-release experiments/data_acquisition/2026-12-01-evidence-expansion/eugenol-evidence-v3 \
+  --flavonoids experiments/compatible-assays-2026-11-12 \
+  --flavonoid-xml experiments/import-expansion/plant-screen-inputs/de-martino-2012.xml \
+  --reviewed-at 2026-12-02 --output "$BASE/reconciliation"
+uv run --project analysis --locked --offline python analysis/allelochemical_labels.py \
+  "$BASE/reconciliation/candidate_evidence.json" "$BASE/labels" \
+  --policy analysis/resources/allelochemical_classification_policy_v2.json
+uv run --project analysis --locked --offline python analysis/allelochemical_feasibility.py \
+  "$BASE/reconciliation/inventory.json" "$BASE/feasibility"
+uv run --project analysis --locked --offline python analysis/allelochemical_splits.py \
+  "$BASE/labels" PARTITION_PLAN.json HISTORICAL_EXPOSURE.json "$BASE/splits"
+```
+
+The local provenance file and frozen research inputs are absent from a clean clone;
+the manifests identify the actual paths and hashes. A reviewed release must be
+provided explicitly; missing source or native-cell disagreements fail verification.
+A separately evidenced source resolution never rewrites the old Held decision.
+No retrieval credentials, network calls, frozen label edits or remote pushes are
+required for reconciliation.
+
+
 The initial v1 preflight below is historical. Its small admitted cohort reflected
 an unfinished importer, not an exhaustive shortage of reviewed repository evidence.
 The [v2 policy](../resources/allelochemical_classification_policy_v2.json) retains

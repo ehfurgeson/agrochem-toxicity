@@ -510,3 +510,25 @@ no model improvement or 5% FOR claim is established. Statistical planning requir
 scenario (about 780 evaluation groups at assumed 30% coverage). Three figures
 show available support and planning; unsupported performance plots are explicitly
 listed. Earlier research releases remain unchanged, and no remote push was made.
+
+## 2 December 2026 — Reviewed-evidence reconciliation, current classification targets
+
+The [reconciled classification workflow](../analysis/docs/allelochemical-classification.md#reviewed-evidence-reconciliation-policy-v2)
+replaces the initial preflight inventory as the current source of classification
+counts. Local products under
+`experiments/data_acquisition/allelochemical-classification-2026-12-02/` are
+`review-reconciliation-v4/`, `reconciled-labels-v1/`,
+`reconciled-feasibility-v1/` and `reconciled-splits-v1/`.
+
+The evidence supports 47 P1, 12 P2, nine P3, 60 N1, 200 N2 and eight N3 exact
+structures, with overlap. Strict task targets are 53 positives/60 negatives and
+53 positives/193 negatives. A 324-cell primary-source comparison resolves 586
+mirrored source-availability holds; the effective scope ledger retains 6,491
+reasoned holds and 15 exclusions. Per-review resolutions, exact source locators,
+compound eligibility, repository-only ascertainment and native quantities remain
+in auditable CSV/JSON products. Two mirrored entries remain held for a published
+10.3-seed mean against a stated 10 seeds per dish. No source value is altered.
+
+The shared-source/chemistry registry has only three positive-bearing components
+for either task, and no untouched qualification population is declared. No new
+model-performance or qualification claim follows from this evidence admission.
