@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -51,7 +52,7 @@ def assess(row):
         'N3': natural and primary and row.get('tested_low_reviewed') is True and
               row.get('response_quantity') == 'percent_inhibition' and
               type(row.get('normalized_inhibition')) in (int, float) and
-              row['normalized_inhibition'] <= 20 and
+              math.isfinite(row['normalized_inhibition']) and row['normalized_inhibition'] <= 20 and
               all(row.get(k) is not None and row.get(k) != '' for k in
                   ('endpoint', 'plant_species', 'dose', 'dose_basis', 'duration', 'control_basis')),
     }

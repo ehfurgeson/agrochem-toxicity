@@ -135,9 +135,11 @@ def mine(adoption, dietary, historical):
                 'source_locator': row.get('source_locator') or review['claim_scope'],
                 'source_sha256': sha256(path), 'primary_status': review['primary_status'],
                 'identity_status': 'requires_policy_review',
-                'native_value': row.get('observed_response', row.get('native_value')),
-                'native_unit': row.get('response_unit', row.get('native_unit')),
-                'native_qualifier': row.get('qualifier'), 'endpoint': row.get('endpoint'),
+                'native_value': next((row[k] for k in ('native_value', 'observed_response',
+                    'potency_value', 'value') if row.get(k) not in (None, '')), None),
+                'native_unit': next((row[k] for k in ('native_unit', 'response_unit',
+                    'potency_unit', 'unit') if row.get(k) not in (None, '')), None),
+                'native_qualifier': row.get('native_qualifier', row.get('qualifier')), 'endpoint': row.get('endpoint'),
                 'plant_species': row.get('plant_species'), 'dose': row.get('dose', row.get('concentration')),
                 'dose_basis': row.get('dose_unit', row.get('concentration_unit')),
                 'duration': row.get('duration'), 'control_basis': row.get('control_context'),
@@ -214,9 +216,12 @@ def run(adoption, dietary, historical, output, additions=None):
         inputs.append(additions)
     ledger, targets = build(evidence)
     tasks, groups, neighbors = summarize(targets)
-    with release(output, [*inputs, POLICY]) as dest:
+    availability_path = Path(adoption) / 'source_availability.csv'
+    availability = read_csv(availability_path)
+    with release(output, [*inputs, POLICY, availability_path]) as dest:
         dump(dest / 'candidate_evidence.json', evidence)
         table(dest / 'holdings.csv', holdings)
+        table(dest / 'source_availability.csv', availability)
         table(dest / 'global_group_registry.csv', groups)
         table(dest / 'hard_negative_neighbors.csv', neighbors,
               ['task', 'full_key', 'max_positive_tanimoto', 'nearest_positive', 'role'])
@@ -230,6 +235,7 @@ def run(adoption, dietary, historical, output, additions=None):
                    'exact_structures': len(targets),
                    'supported_tiers': dict(Counter(r['evidence_tier'] for r in ledger
                                                    if r['policy_disposition'] == 'supported')),
+                   'source_availability_counts': dict(Counter(r['availability'] for r in availability)),
                    'scoped_confirmed_plant_structures': verify_products(adoption).get(
                        'confirmed_plant_evidence_structures'),
                    'limitations': ['Provider and inventory confirmations are not primary evidence',

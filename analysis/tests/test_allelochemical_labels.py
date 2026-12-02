@@ -102,10 +102,9 @@ def test_mirrors_do_not_create_more_structures_or_lineages():
 
 
 def test_historical_label_interface_untouched():
-    import subprocess
-    from pathlib import Path
-    assert subprocess.check_output(['git', 'show', '4b7b0d9:analysis/labels.py']) == (
-        Path(__file__).parents[1] / 'labels.py').read_bytes()
+    # Pin the starting interface without requiring full Git history in a clone.
+    assert sha256(Path(__file__).parents[1] / 'labels.py') == (
+        'de58a73de3beac73a2a3eb81f2f636706814fc63d4acd470e4e9d88acbc0e6c1')
 
 
 def test_secondary_designation_preserves_source_dependence_without_inventing_original_lineage():
@@ -114,3 +113,8 @@ def test_secondary_designation_preserves_source_dependence_without_inventing_ori
     assert targets[0]['model_1_target'] == 1
     assert targets[0]['source_lineage_ids'] == []
     assert targets[0]['protected_source_ids'] == ['review-doi']
+
+
+def test_nonfinite_low_response_cannot_create_negative():
+    _, targets = build([evidence('N3', normalized_inhibition=float('-inf'))])
+    assert targets[0]['model_2_target'] is None

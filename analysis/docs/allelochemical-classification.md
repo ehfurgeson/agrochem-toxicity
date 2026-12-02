@@ -168,3 +168,62 @@ Model profiles, calibration, thresholds, policy sensitivities and final freezing
 must wait for those inputs. No model is fitted, no operating rule is frozen and
 no qualification attempt is consumed. These are explicit unexecuted stages,
 not successful model improvements or qualified screening rules.
+
+## Reporting and current release (AC-12 supported portion)
+
+```bash
+uv run --project analysis --locked --offline python analysis/allelochemical_report.py INVENTORY LABEL_RELEASE FEASIBILITY SPLITS ACQUISITION REPORT
+```
+
+The reporter verifies upstream products and emits `report.md`, the two-task final
+summary, explicit stage/qualification statuses, owner-specific blockers and a
+figure-status register. It refuses to substitute this blocked-stage report for
+supported model evaluation. Three supported figures show evidence routes,
+structure/group counts and hypothetical qualification power; nine empirical
+performance figures remain explicitly `NOT_RUN`. Undefined metrics stay null.
+
+The local ignored release root is
+`experiments/data_acquisition/allelochemical-classification-2026-12-02/`.
+Final pointers are `inventory-v4/`, `evidence-v4/`, `feasibility-v4/`,
+`splits-v3/` and `report-v2/`. Earlier initial passes, acquisition and source reviews
+remain unchanged. Source review additions are in
+`source-review-v1/reviewed_additions.json`; its manifest binds the exact retrieved
+source bytes and input ledger. The final report manifest binds all supplied
+upstream products and current code/lockfiles.
+
+Reproduce this local run from the root (all real inputs remain ignored):
+
+```bash
+BASE=experiments/data_acquisition/allelochemical-classification-NEW_DATE
+ADOPTION=experiments/data_acquisition/2026-12-02-human-review/adopted-v1
+DIETARY=analysis/outputs/food-comparator-200-audit-2026-11-05
+HISTORICAL=analysis/outputs/human-review-adopted-2026-11-11-final
+uv run --project analysis --locked --offline python analysis/allelochemical_inventory.py "$ADOPTION" "$DIETARY" "$HISTORICAL" "$BASE/inventory"
+uv run --project analysis --locked python analysis/allelochemical_acquisition.py "$BASE/inventory" "$BASE/acquisition" --cache CACHE --dotenv .env
+# Review source passages/forms and retain a separately hashed REVIEWED_ADDITIONS.json.
+uv run --project analysis --locked --offline python analysis/allelochemical_inventory.py "$ADOPTION" "$DIETARY" "$HISTORICAL" "$BASE/inventory-reviewed" --additions REVIEWED_ADDITIONS.json
+uv run --project analysis --locked --offline python analysis/allelochemical_labels.py "$BASE/inventory-reviewed/candidate_evidence.json" "$BASE/evidence"
+uv run --project analysis --locked --offline python analysis/allelochemical_feasibility.py "$BASE/inventory-reviewed/inventory.json" "$BASE/feasibility"
+uv run --project analysis --locked --offline python analysis/allelochemical_splits.py "$BASE/evidence" PARTITION_PLAN.json HISTORICAL_EXPOSURE.json "$BASE/splits"
+uv run --project analysis --locked --offline python analysis/allelochemical_report.py "$BASE/inventory-reviewed" "$BASE/evidence" "$BASE/feasibility" "$BASE/splits" "$BASE/acquisition" "$BASE/report"
+```
+
+For the present no-qualification run, the plan is
+`{"group_roles": {}, "qualification_group_count": 0}` and the exposure registry
+is `{}` (unknown, therefore development only). These conservative inputs do not
+assert that all holdings were previously evaluated. No commands for model fitting,
+calibration, threshold selection, final model/rule freezing or qualification are
+implemented yet: their required evidence is blocked, and those stages remain
+outstanding. Implement them against sufficiently supported protected memberships;
+do not substitute a historical target or lower the support guards.
+
+Verification: 1,078 pipeline tests, 619 analysis tests (43 new focused checks),
+and both Ruff checks pass in the locked environments. Final release input,
+product, code and lockfile hashes were checked; the 43 upstream input declarations
+across the three existing holdings releases also match. All intermediate releases
+remain unchanged. Native potency quantities remain potency; the two missing
+pulegone slots remain missing. The source-gap audit preserves all 76 missing
+adopted-registry artifact paths and expected hashes without claiming that every
+entry is needed by these tasks. Three generated figures were visually inspected.
+No historical label changes, dependency changes, credentials or ignored research
+inputs are included in commits. No remote push was performed.

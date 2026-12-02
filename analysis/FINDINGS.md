@@ -1117,3 +1117,27 @@ study novelty unknown. ECOTOX adds a review inventory of 73,317 non-algal plant
 growth/germination/biomass results, with no new labels. All four accepted plant
 policies still fail existing class/scaffold support. Only one A structure has
 already adopted occurrence and plant-response evidence. No new model was fitted.
+
+## 2026-12-02 — Allelochemical policy and qualification feasibility
+
+The new [classification workflow](docs/allelochemical-classification.md) keeps the
+two membership targets separate from historical activity and toxicity labels.
+The bounded local ledger contains 4,258 records across 763 exact structures:
+200 dietary-membership routes, five tentative P3 routes and two newly reviewed
+secondary-only P1 designations. The two strict positives share one protected
+review-source group. No comparator has completed the new positive-evidence
+ascertainment requirement, and original-study independence/exposure remain
+unverified. Five-fold model development and untouched qualification are blocked;
+no classifier was fitted, promoted or qualified.
+
+One 20-compound discovery batch recovered 13 publications and eight full texts.
+Source review retained exact passages and citation chains for benzoxazolin-2(3H)-one
+and leptospermone; ambiguous grouped claims remained unadmitted. The adopted
+316-structure plant count retains its original claim scope.
+
+Exact-binomial planning at an assumed true FOR of 2% first reaches 80% power at
+234 independent negative predictions, approximately 780 evaluation groups at
+assumed 30% screening coverage, before further losses and separate development
+requirements. These are planning quantities, not observed performance. The local
+release and report paths, blocker owners and reproducible commands are in the
+linked workflow. Historical labels, manifests and findings remain unchanged.

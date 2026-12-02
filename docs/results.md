@@ -491,3 +491,22 @@ five-compound source-review queue. There are 5,935 source cells and eight provid
 reference labels; the independent-study count remains unknown. The
 [contract](../analysis/docs/screening-panel.md#audit-original-study-lineage-before-a-study-holdout)
 explains why no study split or target correction is produced.
+
+## 2 December 2026 — Allelochemical classification preflight and evidence refinement
+
+[Workflow and exact commands](../analysis/docs/allelochemical-classification.md).
+The local ignored release is
+`experiments/data_acquisition/allelochemical-classification-2026-12-02/`, with
+`report-v2/report.md`, `report-v2/final_summary.csv`, `report-v2/blockers.csv` and hashed
+policy/evidence, inventory, feasibility and development-only partition bundles.
+The source-recovery batch and exact-passage review remain separately versioned.
+
+The final inventory has 4,258 records and 763 exact keys, including two
+secondary-only P1 positives in one protected source group, five P3 routes and
+200 N2 membership routes. Ready negatives and untouched qualification groups are
+absent. Model fitting, calibration, thresholds and qualification are `NOT_RUN`;
+no model improvement or 5% FOR claim is established. Statistical planning requires
+234 independent negative predictions for the initial assumed 2% FOR / 80% power
+scenario (about 780 evaluation groups at assumed 30% coverage). Three figures
+show available support and planning; unsupported performance plots are explicitly
+listed. Earlier research releases remain unchanged, and no remote push was made.
