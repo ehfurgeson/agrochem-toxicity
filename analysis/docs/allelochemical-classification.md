@@ -1,5 +1,23 @@
 # Allelochemical membership and conservative screening
 
+## Reviewed-evidence reconciliation: policy v2
+
+The initial v1 preflight below is historical. Its small admitted cohort reflected
+an unfinished importer, not an exhaustive shortage of reviewed repository evidence.
+The [v2 policy](../resources/allelochemical_classification_policy_v2.json) retains
+P1/P2 positives and the same three comparator roles while reusing existing review
+decisions. Confirmed claims without a classification route are `retained_scope`,
+not blanket scientific holds. Historical Held/Excluded decisions retain priority;
+a later source-based resolution must name the original review and its evidence.
+
+Classification labels and model feature support are separate. A reviewed commercial
+salt can retain its exact full-form identity and N1 role even when the current
+single-component feature calculator must abstain. No salt stripping or parent
+substitution occurs. Comparator ascertainment against a declared, hashed repository
+corpus is explicitly **repository-only development evidence**; it is not an exhaustive
+external literature search, proof of inactivity, or qualification reference certification.
+
+
 This workflow implements exactly two policy-defined tasks: allelochemical versus
 commercial herbicide, and allelochemical versus natural comparator. Neither target
 establishes universal plant inactivity, origin, safety or field efficacy. Historical

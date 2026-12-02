@@ -8,6 +8,7 @@ from pathlib import Path
 
 from allelochemical_release import dump, release, table
 from data_sprint import sha256
+from evidence_release import structure as structure_identity
 from structure import structure_features
 
 POLICY = Path(__file__).with_name('resources') / 'allelochemical_classification_policy_v1.json'
@@ -22,12 +23,17 @@ def ascertained(row):
             and search['review_outcome'] == 'no_qualifying_positive_found')
 
 
-def assess(row):
+def assess(row, policy=None):
     """Require explicit reviewed scientific support, not a guessed tier or a keyword."""
     if row.get('original_review_disposition') in {'Held', 'Excluded'}:
         return 'held', 'historical_hold_or_exclusion'
     if row.get('material_contradiction') is True:
         return 'held', 'material_contradiction'
+    if ((policy or {}).get('schema_version', 1) >= 2 and row.get('evidence_tier') == 'U'
+            and row.get('scope_admission') == 'accepted_scoped_claim'):
+        return 'retained_scope', row.get('disposition_reason') or 'confirmed_claim_without_classification_route'
+    if row.get('policy_hold_reason'):
+        return 'held', row['policy_hold_reason']
     if row.get('identity_status') != 'exact_form_verified':
         return 'held', 'unresolved_source_identity'
     if not all(row.get(k) for k in ('source_id', 'source_locator', 'reviewer', 'review_date')):
@@ -66,14 +72,33 @@ def build(rows, policy=None):
     rows = sorted(rows, key=lambda r: r['evidence_id'])
     if len({r['evidence_id'] for r in rows}) != len(rows):
         raise ValueError('Duplicate evidence_id')
+    feature_cache = {}
+
+    def features_for(smiles):
+        if not isinstance(smiles, (str, type(None))):
+            return structure_features(smiles)
+        if smiles not in feature_cache:
+            feature_cache[smiles] = structure_features(smiles)
+        return feature_cache[smiles]
+
     ledger, groups = [], defaultdict(list)
     for original in rows:
         row = {**dict.fromkeys(LEDGER_FIELDS), **original}
-        features = structure_features(row.get('canonical_smiles'))
-        status, reason = assess(row)
-        if (features['structure_status'] != 'valid' or
-                features['structure_inchikey'] != row.get('full_key')):
+        features = features_for(row.get('canonical_smiles'))
+        status, reason = assess(row, policy)
+        whole = (structure_identity(row.get('canonical_smiles')) if
+                 policy.get('schema_version', 1) >= 2 and features['structure_status'] == 'multicomponent'
+                 else {})
+        accepted_whole_form = (row.get('identity_status') == 'exact_form_verified' and
+                               whole.get('full_key') == row.get('full_key') and
+                               whole.get('identity_status') == 'multiple_components')
+        row['feature_status'] = features['structure_status']
+        if (not accepted_whole_form and status != 'retained_scope' and (status != 'held' or reason == 'unresolved_source_identity')
+                and (features['structure_status'] != 'valid' or
+                     features['structure_inchikey'] != row.get('full_key'))):
             status, reason = 'held', 'structure_identity_mismatch_or_unavailable'
+        if accepted_whole_form:
+            row['connectivity'], row['scaffold'] = whole['connectivity'], whole['scaffold']
         if features['structure_status'] == 'valid':
             row['connectivity'] = features['structure_inchikey'].split('-')[0]
             row['scaffold'] = features['scaffold']
@@ -88,9 +113,9 @@ def build(rows, policy=None):
         conflict = any(r.get('material_contradiction') is True for r in evidence)
         structures = {r['canonical_smiles'] for r in supported}
         # Equivalent SMILES are permitted, but competing exact forms are not.
-        valid = next(iter(supported), next((r for r in evidence if
-                     r.get('canonical_smiles') and structure_features(
-                         r['canonical_smiles'])['structure_inchikey'] == key), evidence[0]))
+        valid = supported[0] if supported else next((r for r in evidence if
+                     r.get('canonical_smiles') and features_for(
+                         r['canonical_smiles'])['structure_inchikey'] == key), evidence[0])
         target = {k: valid.get(k) for k in ('canonical_smiles', 'connectivity', 'scaffold')}
         positive = bool(set(tiers) & set(policy['main_positive_tiers']))
         permissive = bool(set(tiers) & set(policy['permissive_positive_tiers']))
@@ -112,6 +137,7 @@ def build(rows, policy=None):
                         'protected_source_ids': sorted({v for r in evidence for v in
                             r.get('protected_source_ids', [])}),
                         'negative_ascertainment_complete': any(ascertained(r) for r in supported),
+                        'feature_status': features_for(valid.get('canonical_smiles'))['structure_status'],
                         'equivalent_representations': len(structures)})
     return ledger, targets
 
@@ -127,10 +153,10 @@ def run(evidence, output, policy_path=POLICY):
         table(dest / 'evidence_ledger.csv', ledger, list(dict.fromkeys(
             [*LEDGER_FIELDS, *(k for r in ledger for k in r)])))
         table(dest / 'compound_labels.csv', targets, [*TARGET_FIELDS,
-              'protected_source_ids', 'negative_ascertainment_complete', 'equivalent_representations'])
+              'protected_source_ids', 'negative_ascertainment_complete', 'feature_status', 'equivalent_representations'])
         table(dest / 'label_overlap_audit.csv', [r for r in targets if
               len(r['supported_evidence_tiers']) > 1], [*TARGET_FIELDS,
-              'protected_source_ids', 'negative_ascertainment_complete', 'equivalent_representations'])
+              'protected_source_ids', 'negative_ascertainment_complete', 'feature_status', 'equivalent_representations'])
         table(dest / 'label_conflicts.csv', [r for r in ledger if
               r.get('material_contradiction')], list(dict.fromkeys([*LEDGER_FIELDS, *(k for r in ledger for k in r)])))
         for filename, subset in [('held_labels.csv', [r for r in ledger if
@@ -143,6 +169,10 @@ def run(evidence, output, policy_path=POLICY):
                    'exact_structures': len(targets),
                    'tiers': dict(Counter(r['evidence_tier'] for r in ledger
                                          if r['policy_disposition'] == 'supported')),
+                   'retained_scoped_claims': sum(r['policy_disposition'] == 'retained_scope' for r in ledger),
+                   'tier_structure_counts': {tier: len({r['full_key'] for r in ledger
+                       if r['policy_disposition'] == 'supported' and r['evidence_tier'] == tier})
+                       for tier in ('P1', 'P2', 'P3', 'N1', 'N2', 'N3')},
                    'held_reasons': dict(Counter(r['disposition_reason'] for r in ledger
                                                if r['policy_disposition'] == 'held')),
                    'tasks': {task: {str(value): sum(r[task + '_target'] == value for r in targets)
