@@ -47,3 +47,33 @@ on 2 December 2026. Local `feat/plant-response-expansion` equals `origin/main`
 and is 34 commits ahead of its remote counterpart, including the December 2
 adoption. No merge was needed. Locked setup succeeded; baseline checks passed
 1,078 pipeline tests, 576 analysis tests and both Ruff checks. No remote push.
+
+## Holdings inventory (AC-02)
+
+```bash
+uv run --project analysis --locked --offline python analysis/allelochemical_inventory.py ADOPTED_REVIEW_RELEASE DIETARY_AUDIT_RELEASE HISTORICAL_ADOPTION_RELEASE INVENTORY
+```
+
+The adapter verifies all declared product hashes, discovers confirmed-family paths
+through `family_summary.csv`, checks family counts, and preserves native scoped
+claims and historical dispositions in `candidate_evidence.json`. It does not
+promote provider confirmations into P1/P2. The historical condition-specific
+categorical responses with adopted occurrence and exact identity support supply
+P3 review routes only. Dietary records supply N2 membership, with negative targets
+held until positive-evidence ascertainment. The inventory is a conservative first
+pass, not an assertion that no compound in the holdings is an allelochemical.
+
+The first local pass contains 4,256 records across 763 exact full keys, including
+200 supported N2 membership routes and five supported P3 routes. Neither task yet
+has strict-policy supervised class support. The review's 316 confirmed plant
+structures remain a scoped count, not 316 new classification labels. Commercial
+herbicide selections, primary designation sources, tested-form evidence, and
+positive-evidence searches must be reviewed under this new policy.
+
+`registry` reuses `evidence_models.merged_groups` to protect transitive exact,
+connectivity, nonempty scaffold and verified original-study links across both
+tasks. Acyclic compounds are protected by connectivity rather than merging all
+acyclic structures. Unknown lineages and historical exposure remain explicit.
+No group is considered genuinely unused without verified exposure and lineage
+information throughout its component. Counts, hold reasons, feature support and
+nearest-positive Morgan similarities are diagnostics, never qualification.
