@@ -77,3 +77,25 @@ acyclic structures. Unknown lineages and historical exposure remain explicit.
 No group is considered genuinely unused without verified exposure and lineage
 information throughout its component. Counts, hold reasons, feature support and
 nearest-positive Morgan similarities are diagnostics, never qualification.
+
+## Statistical feasibility (AC-03)
+
+```bash
+uv run --project analysis --locked --offline python analysis/allelochemical_feasibility.py INVENTORY/inventory.json FEASIBILITY --max-n 10000
+```
+
+The code reuses `plant_abstention.upper_for_bound` for individual exact 95%
+one-sided bounds. Undefined empty denominators stay null. It calculates all
+zero-through-five-error minimum sample sizes, exact-binomial power for true FOR
+0.5%, 1%, 2%, 3% and 4%, and first crossing of 80%/90% power through 10,000
+independent negative predictions. Power is sawtoothed at allowed-error changes;
+minimum planning sample size is not a sequential stopping rule.
+
+The requested 2% true-FOR, 80% power scenario first requires **234 independent
+negative predictions**. At assumed 30% negative-screening coverage that corresponds
+to **780 evaluation groups**, before feature, reference-label and applicability
+losses, in addition to separate development and threshold-selection cases. These
+are planning assumptions, not achieved model performance. The best-case zero-error
+minimum is 59; simultaneous two-task 95% confidence via Bonferroni requires 72
+zero-error independent negatives per task. The initial inventory establishes no
+untouched qualification groups and no strict class-bearing development groups.
