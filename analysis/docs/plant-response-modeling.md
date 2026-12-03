@@ -3,6 +3,42 @@
 Navigation: [December research map](ensemble-results-2026-12-02.md) ·
 [Release access and availability](../../docs/data/README.md).
 
+## Tier A/B root-length addition, 3 December 2026
+
+The [Parthenium review adapter](../plant_parthenium_review.py) reads Tables 5
+and 9 of [the pinned source paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC9414375/).
+The resulting strict release contains 20 root-length measurements for vanillic
+acid and p-anisic acid on *Digitaria sanguinalis* and *Eleusine indica*. Each
+compound–species pair contributes all five nominal treatment doses and retains
+its published water control, native means and standard errors. The methods
+identify commercial single compounds, one week of exposure, filter paper and
+four replicates. Cultivars are unreported. The two simple named acids have
+unambiguous structures. Other endpoints and compounds are outside this review.
+
+From the repository root, generate the review and strict release into a fresh
+local directory. The source XML is read directly from the existing dossier.
+
+```powershell
+$bundle = 'automated_data/model_additions_tier_a_b'
+$output = 'experiments/plant-tier-ab-2026-12-03'
+New-Item -ItemType Directory -Path $output -Force | Out-Null
+uv run --project analysis --locked python analysis/plant_parthenium_review.py $bundle "$output/parthenium-review-v1.json" --reviewed-at 2026-12-03
+uv run --project analysis --locked python analysis/plant_evidence_release.py "$output/parthenium-review-v1.json" $bundle "$output/parthenium-evidence-v1" --strict
+uv run --project analysis --locked python analysis/plant_task_inventory.py --release "$output/parthenium-evidence-v1" --output "$output/parthenium-inventory-v1" --strict
+```
+
+The release accepts five low, eight intermediate and seven high observations.
+Both tasks are exploratory. For `root-benchmarks-v1`, pass the new release as
+an additional `--release` to the molar growth benchmark below. The local run
+replayed the three previous evidence inputs using each archived manifest's
+review file and snapshot root. The replay matched every archived measurement
+on its original columns and resolved historical publisher code hash drift.
+The combined panel grew from 375 to 395 rows, from 29 to 31 structures, and
+from five to six studies. It still has three joint chemistry–study groups, so
+the five-fold joint holdout remains infeasible. The addition is available in
+the development panel. The existing pooled `plant-v5` and qualification status
+retain their frozen scope.
+
 ## Eugenol source reconstruction — 1 December 2026
 
 The historical expansion directory described below is absent in this checkout.

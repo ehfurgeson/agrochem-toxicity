@@ -3,7 +3,9 @@
 Navigation: [December research map](ensemble-results-2026-12-02.md) ·
 [Release access and availability](../../docs/data/README.md).
 
-The user selected `data_imports/model_additions_tier_a_b/` for model addition.
+The original refit used the user-selected `data_imports/model_additions_tier_a_b/`
+bundle. In the working checkout the verified dossier is available at
+`automated_data/model_additions_tier_a_b/` and can be passed directly to the importer.
 The importer verifies all 185 declared file hashes, all 29 source-XML hashes and
 schema/source-grounding validation. It reconciles 77 dossiers containing 265
 origin claims and 417 effect observations. Input code is read as provenance and
@@ -66,12 +68,13 @@ or network requests are needed.
 
 ```bash
 BASE=experiments/data_acquisition/allelochemical-classification-2026-12-02/NEW_TIER_AB_RUN
+BUNDLE=automated_data/model_additions_tier_a_b
 PRIOR=experiments/data_acquisition/allelochemical-classification-2026-12-02/review-reconciliation-v4
 OLD_LABELS=experiments/data_acquisition/allelochemical-classification-2026-12-02/reconciled-labels-v1
 POLICY=analysis/resources/allelochemical_classification_policy_v2.json
 export UV_CACHE_DIR=analysis/.uv-cache
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-uv run --project analysis --locked --offline python analysis/allelochemical_additions.py data_imports/model_additions_tier_a_b "$PRIOR" "$BASE/reconciliation" --reviewed-at 2026-12-02
+uv run --project analysis --locked --offline python analysis/allelochemical_additions.py "$BUNDLE" "$PRIOR" "$BASE/reconciliation" --reviewed-at 2026-12-02
 uv run --project analysis --locked --offline python analysis/allelochemical_labels.py "$BASE/reconciliation/candidate_evidence.json" "$BASE/labels" --policy "$POLICY"
 uv run --project analysis --locked --offline python analysis/allelochemical_validation.py "$BASE/labels" "$BASE/validation"
 uv run --project analysis --locked --offline python analysis/allelochemical_models.py "$BASE/labels" "$BASE/validation" "$BASE/primary-joint"
