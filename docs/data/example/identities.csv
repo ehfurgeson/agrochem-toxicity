@@ -1,0 +1,6 @@
+catalog_release,native_catalog_id,full_key,identity_status,synthetic
+SYNTHETIC-v1,synthetic-1,LFQSCWFLJHTTHZ-UHFFFAOYSA-N,valid,true
+SYNTHETIC-v1,synthetic-2,KFZMGEQAYNKOFK-UHFFFAOYSA-N,valid,true
+SYNTHETIC-v1,synthetic-3,BDERNNFJNOPAEC-UHFFFAOYSA-N,valid,true
+SYNTHETIC-v1,synthetic-alias,LFQSCWFLJHTTHZ-UHFFFAOYSA-N,valid,true
+SYNTHETIC-v1,synthetic-invalid,,invalid,true

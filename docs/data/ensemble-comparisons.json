@@ -1,0 +1,80 @@
+[
+  {
+    "id": "model_1",
+    "table": "experiments/data_acquisition/allelochemical-classification-2026-12-02/tier-ab-additions-v4/primary-joint/model_1/out_of_fold.csv",
+    "profiles": [
+      "lr-combined-balanced",
+      "tanimoto-k5"
+    ],
+    "filter": {
+      "calibration": "sigmoid"
+    },
+    "unit": "probability",
+    "classification": true,
+    "fields": {
+      "case_id": "full_key",
+      "fold": "fold",
+      "group": "global_group",
+      "actual": "actual",
+      "estimate": "probability"
+    }
+  },
+  {
+    "id": "model_2",
+    "table": "experiments/data_acquisition/allelochemical-classification-2026-12-02/tier-ab-additions-v4/primary-joint/model_2/out_of_fold.csv",
+    "profiles": [
+      "lr-combined-balanced",
+      "tanimoto-k5"
+    ],
+    "filter": {
+      "calibration": "sigmoid"
+    },
+    "unit": "probability",
+    "classification": true,
+    "fields": {
+      "case_id": "full_key",
+      "fold": "fold",
+      "group": "global_group",
+      "actual": "actual",
+      "estimate": "probability"
+    }
+  },
+  {
+    "id": "rat_oral_ld50",
+    "table": "experiments/screening-panel-2026-11-28/oral-fingerprint-v2/predictions.csv",
+    "profiles": [
+      "stored_descriptor_forest",
+      "morgan_ridge_alpha10"
+    ],
+    "unit": "log10(mg/kg)",
+    "classification": false,
+    "fields": {
+      "case_id": "full_key",
+      "fold": "fold",
+      "group": "chemical_group",
+      "actual": "observed_log10_mg_kg",
+      "estimate": "predicted_log10_mg_kg"
+    }
+  },
+  {
+    "id": "daphnia_nominal_joint",
+    "table": "experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-v2/predictions.csv",
+    "profiles": [
+      "forest_logp",
+      "ridge_logp"
+    ],
+    "filter": {
+      "basis": "nominal",
+      "protocol": "joint"
+    },
+    "unit": "log10(mg/L)",
+    "classification": false,
+    "fields": {
+      "case_id": "observation_id",
+      "fold": "fold",
+      "group": "fold",
+      "actual": "observed",
+      "estimate": "predicted"
+    }
+  }
+]

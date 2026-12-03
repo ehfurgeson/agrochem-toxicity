@@ -1,20 +1,17 @@
-# Agrochemical toxicity
+# Agrochemical toxicity and allelochemical evidence
 
-Study toxicity profiles of synthetic herbicides and natural products, identify
-differentiating properties, and characterize known natural-product–protein binding
-interactions to support discovery of safer bioherbicides. Deliverables are analyzed
-datasets, reproducible computational workflows and a semester presentation.
+Which natural compounds merit experimental investigation when allelochemical
+membership, target-plant response, crop injury and endpoint-specific toxicity
+are considered together? The project keeps these questions on three research
+paths and brings their evidence together on compound cards. Natural origin alone
+does not establish safety. Current models are development results; independent
+qualification remains unrun.
 
-The maintained workflows currently cover evidence retrieval, toxicity-profile
-exploration, structural selection classification and assay-review preparation.
-Two source-linked experimental binding case studies and the bounded preliminary
-research package are documented in the
-[30 November delivery](analysis/docs/goal-week-results-2026-11-30.md).
-Affinity, weed selectivity and independent screening validation remain open.
-Evidence availability measures coverage, measured toxicity needs
-comparable study context, structural selection labels describe curation, and
-herbicidal activity requires independent review. Natural origin alone does not
-establish safety.
+| Start here | What you can do |
+| --- | --- |
+| **[See the results](analysis/docs/ensemble-results-2026-12-02.md)** | Read the dated classifier, oral/aquatic and quantitative plant results, with release-bound claims and held-card examples. |
+| **[Explore the tables](docs/data/README.md)** | Open the tracked offline example, browse release/model registers and find authorized access routes for local real-data tables. |
+| **[Reproduce a figure or count](docs/data/example/README.md)** | Recompute the real 18-slot pulegone table count and synthetic card accounting offline using standard Python. Follow the analysis guide for locked scientific workflows. |
 
 | Task | Start here |
 | --- | --- |
@@ -31,10 +28,10 @@ Requires Python **3.12+** and **uv**. From the repository root, set up each lock
 environment separately and run the offline suites:
 
 ```bash
-uv sync --project pipeline --locked
-uv run --project pipeline pytest pipeline/tests -q
-uv sync --project analysis --locked
-uv run --project analysis pytest analysis/tests -q
+UV_CACHE_DIR=analysis/.uv-cache uv sync --project pipeline --locked
+UV_CACHE_DIR=analysis/.uv-cache uv run --project pipeline --locked --offline pytest pipeline/tests -q
+UV_CACHE_DIR=analysis/.uv-cache uv sync --project analysis --locked
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline pytest analysis/tests -q
 ```
 
 Environment setup may download dependencies. Offline tests need neither research
@@ -52,7 +49,8 @@ bundles and makes no retrieval requests.
 | `prototype/` | [Historical standalone retrieval prototype](prototype/README.md) |
 | `experiments/`, `notes/` | Ignored local preparation, provenance and research history |
 
-**A fresh clone does not include real-data inputs or frozen results.**
+**A fresh clone includes a small attributed real-data example and synthetic integration rows.**
+The full real-data inputs and frozen results require authorized transfer.
 `experiments/`, `notes/`, `analysis/data/` and `analysis/outputs/` are intentionally
 ignored. The local `notes/GOALS.md` is the unmodified research compass, not a
 clean-clone prerequisite. Read the [data guide](docs/data.md) before running

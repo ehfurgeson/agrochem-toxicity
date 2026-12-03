@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "scope": "selected seeds and recursive manifest dependencies",
+  "releases": 82,
+  "files": 1642,
+  "dependency_assertions": 3759,
+  "assertion_status": {
+    "verified": 3629,
+    "hash_mismatch": 125,
+    "missing": 5
+  },
+  "products": {
+    "releases.csv": "70b57550923b0051f16c7c5a2a78bce9aef1a144390137a29a5d7f34ab36603b",
+    "files.csv": "8d7b11b601b2b983dd147a91bc36373ef479ef9e0ed31b57f54103e24d25b90d",
+    "dependencies.csv": "dba683b2424b432b156e8a88557b66c59130a162742785905dc4f464ef517318"
+  },
+  "inputs": {},
+  "limits": "Metadata only. Hash integrity does not establish replay, acceptance or rights."
+}

@@ -9,6 +9,7 @@ from pathlib import Path
 import polars as pl
 
 from data_sprint import sha256
+from plant_context import CONTEXT_V2, signature
 from plant_splits import freeze_splits
 from sprint_report import verify_bundle
 
@@ -41,7 +42,7 @@ def quantitative(row):
     return row.get('normalized_qualifier') == '=' and value is not None and math.isfinite(value)
 
 
-def describe(rows, policy):
+def describe(rows, policy, *, strict=False):
     """Report both full reviewed tasks and source-specific comparable contexts."""
     by_task, by_context, seen = defaultdict(list), defaultdict(list), set()
     for row in rows:
@@ -49,12 +50,14 @@ def describe(rows, policy):
             'measured', 'derived_from_measured',
         }:
             continue
+        if strict and row.get('review_decision') != 'accept':
+            continue
         obs = row['observation_id']
         if obs in seen:
             raise ValueError(f'Overlapping review releases contain the same observation: {obs}')
         seen.add(obs)
         family = policy['endpoints'].get(row['endpoint'], 'unmapped')
-        key = family, row['endpoint'], row['plant_species']
+        key = (family, row['endpoint'], row['plant_species'], *(signature(row) if strict else ()))
         by_task[key].append(row)
         context = tuple(row.get(field) or MISSING for field in CONTEXT)
         source_context = tuple(row.get(field) or MISSING for field in SOURCE_CONTEXT)
@@ -86,9 +89,11 @@ def describe(rows, policy):
         }, exact
 
     tasks, contexts = [], []
-    for (family, endpoint, species), members in sorted(by_task.items()):
+    for task_key, members in sorted(by_task.items()):
+        family, endpoint, species = task_key[:3]
         summary, exact = summarize(members)
-        signatures = {(*[r.get(f) for f in CONTEXT], duration_hours(r)) for r in exact}
+        signatures = ({signature(r) for r in exact} if strict else
+                      {(*[r.get(f) for f in CONTEXT], duration_hours(r)) for r in exact})
         split = freeze_splits(exact, folds=policy['protected_folds'])
         joint = next((r for r in split['support'] if r['protocol'] == 'joint' and r['fold'] == 0), {})
         joint_groups = Counter()
@@ -109,8 +114,10 @@ def describe(rows, policy):
             'joint_split_status': split['status']['joint'],
             'joint_outer_studies': joint.get('test_study_lineages', 0),
             'joint_outer_groups': roles['outer_test'],
+            **(dict(zip(CONTEXT_V2, task_key[3:], strict=True)) if strict else {}),
         })
-    fields = ('endpoint_family', 'endpoint', 'species', *SOURCE_CONTEXT, *CONTEXT,
+    fields = ('endpoint_family', 'endpoint', 'species', *(CONTEXT_V2 if strict else ()),
+              *SOURCE_CONTEXT, *CONTEXT,
               'duration_band', 'source_lineage_id')
     for key, members in sorted(by_context.items()):
         summary, _ = summarize(members)
@@ -131,25 +138,30 @@ def reviewed_rows(releases):
     return rows, inputs
 
 
-def run(releases, output, policy_path=POLICY):
+def run(releases, output, policy_path=POLICY, *, strict=False):
     policy_path = Path(policy_path).resolve()
     policy = json.loads(policy_path.read_text(encoding='utf-8'))
     rows, inputs = reviewed_rows(releases)
     for p in (policy_path, Path(__file__), Path(__file__).with_name('plant_splits.py'),
               Path(__file__).with_name('evidence_models.py'), Path(__file__).with_name('uv.lock')):
         inputs[str(p.resolve())] = sha256(p)
-    tasks, contexts = describe(rows, policy)
+    if strict:
+        p = Path(__file__).with_name('plant_context.py')
+        inputs[str(p.resolve())] = sha256(p)
+    tasks, contexts = describe(rows, policy, strict=strict)
     if any(sha256(path) != digest for path, digest in inputs.items()):
         raise ValueError('Input changed during task inventory')
-    if not tasks:
+    if not tasks and not strict:
         raise ValueError('No accepted measured observations in the supplied releases')
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     products = {}
     for name, records in (('task_inventory.csv', tasks), ('assay_contexts.csv', contexts)):
-        pl.DataFrame(records).write_csv(output / name)
+        (pl.DataFrame(records) if records else pl.DataFrame(schema={'status': pl.String})).write_csv(output / name)
         products[name] = sha256(output / name)
     summary = {'policy': policy['version'], 'tasks': len(tasks), 'assay_contexts': len(contexts),
+               'context_version': 2 if strict else 1,
+               'status': 'NO_EXPLICITLY_ACCEPTED_ROWS' if not tasks else 'inventoried',
                'statuses': dict(Counter(t['status'] for t in tasks)), 'inputs': inputs, 'products': products}
     (output / 'manifest.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
     return summary
@@ -160,5 +172,6 @@ if __name__ == '__main__':
     parser.add_argument('--release', type=Path, action='append', required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--policy', type=Path, default=POLICY)
+    parser.add_argument('--strict', action='store_true')
     args = parser.parse_args()
-    print(json.dumps(run(args.release, args.output, args.policy), indent=2))
+    print(json.dumps(run(args.release, args.output, args.policy, strict=args.strict), indent=2))

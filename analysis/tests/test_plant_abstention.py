@@ -85,3 +85,27 @@ def test_report_manifest_pins_frozen_policy_and_test_predictions(tmp_path):
     assert verify_bundle(output) == result
     with pytest.raises(FileExistsError):
         run(policy, predictions, output)
+
+
+@pytest.mark.parametrize('axis', ['full_key', 'chemical_group', 'source_lineage_id'])
+def test_named_test_split_cannot_conceal_development_overlap(axis):
+    development = [case('dev', full_key='dev-key')]
+    held = case('held', full_key='held-key')
+    held[axis] = development[0][axis]
+    with pytest.raises(ValueError, match='membership overlap'):
+        evaluate(POLICY, [held], test_split='new-name', independence_attested=True,
+                 development_rows=development)
+
+
+def test_version_two_requires_actual_development_memberships_before_qualification():
+    policy = Policy('radish/root/120h', .15, .8, 'development', protocol_version=2)
+    rows = [case(i, full_key=f'key-{i}') for i in range(60)]
+    report = evaluate(policy, rows, test_split='test', independence_attested=True)
+    assert report['validation_status'] == 'independence_unverified'
+    development = [case('development', full_key='development-key')]
+    report = evaluate(policy, rows, test_split='test', independence_attested=True,
+                      development_rows=development)
+    assert report['target_met'] is True
+    assert report['development_overlap_audit'] == {
+        'full_key': 0, 'chemical_group': 0, 'source_lineage_id': 0,
+    }

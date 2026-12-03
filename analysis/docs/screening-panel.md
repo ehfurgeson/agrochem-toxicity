@@ -1,5 +1,8 @@
 # Context-specific screening panel
 
+Navigation: [December research map](ensemble-results-2026-12-02.md) ·
+[Release access and availability](../../docs/data/README.md).
+
 The first executable [roadmap](model-screening-status-2026-11-27.md#roadmap-to-a-multi-model-screening-panel)
 boundary is a development protocol, loaded and validated by
 `analysis/screening_protocol.py`. The versioned default is

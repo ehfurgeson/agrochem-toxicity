@@ -13,6 +13,7 @@ from sklearn.model_selection import GroupKFold
 
 from data_sprint import sha256
 from evidence_models import merged_groups
+from plant_context import context_sha256, select_context
 from sprint_report import verify_bundle
 
 FIELDS = ('observation_id', 'full_key', 'connectivity', 'scaffold', 'source_lineage_id')
@@ -96,7 +97,7 @@ def freeze_splits(rows, *, folds = 5):
             'split_sha256': digest, 'support': support}
 
 
-def run(release, output, *, species, endpoint, folds = 5):
+def run(release, output, *, species, endpoint, folds = 5, context=None):
     release, output = (Path(p).resolve() for p in (release, output))
     if not species.strip() or not endpoint.strip():
         raise ValueError('Specify one species and one endpoint')
@@ -111,9 +112,19 @@ def run(release, output, *, species, endpoint, folds = 5):
     rows = pl.read_parquet(BytesIO(product)).filter(
         (pl.col('plant_species') == species) & (pl.col('endpoint') == endpoint),
     ).to_dicts()
+    if context is not None:
+        if context['plant_species'] != species or context['endpoint'] != endpoint:
+            raise ValueError('Context must match the declared species and endpoint')
+        rows = select_context(rows, context)
+        if any(r.get('review_decision') != 'accept' or r.get('disposition') != 'accepted'
+               for r in rows):
+            raise ValueError('Version-2 splits require explicitly accepted observations')
     if sha256(manifest_path) != release_digest:
         raise ValueError('Plant release manifest changed during split construction')
     result = freeze_splits(rows, folds = folds)
+    if context is not None:
+        result.update(context_version=2, context=context, context_sha256=context_sha256(context))
+        result['context_code_sha256'] = sha256(Path(__file__).with_name('plant_context.py'))
     output.mkdir(parents = True, exist_ok = False)
     membership = output / 'split_manifest.csv'
     pl.DataFrame(result.pop('assignments'), schema = ASSIGNMENT_SCHEMA).write_csv(membership)
@@ -132,6 +143,8 @@ if __name__ == '__main__':
     parser.add_argument('--species', required = True)
     parser.add_argument('--endpoint', required = True)
     parser.add_argument('--folds', type = int, default = 5)
+    parser.add_argument('--context', type=Path, help='Version-2 full context JSON')
     args = parser.parse_args()
     print(json.dumps(run(args.release, args.output, species = args.species,
-                         endpoint = args.endpoint, folds = args.folds), indent = 2))
+                         endpoint = args.endpoint, folds = args.folds,
+                         context=json.loads(args.context.read_text()) if args.context else None), indent = 2))

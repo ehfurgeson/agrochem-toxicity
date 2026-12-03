@@ -1,5 +1,8 @@
 # Separate experimental and external-model evidence
 
+Navigation: [December research map](ensemble-results-2026-12-02.md) ·
+[Release access and availability](../../docs/data/README.md).
+
 This is an AI experimental workflow, not human scientific review. A and B are
 evidence pathways within the existing research tracks. They do not establish
 plant activity, natural origin, safety or field efficacy.

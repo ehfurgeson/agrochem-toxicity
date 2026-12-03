@@ -132,9 +132,11 @@ def _normalize(row):
     return 'unresolved_response_basis_or_direction', None, '', ''
 
 
-def _eligible(row, source, primary):
+def _eligible(row, source, primary, *, strict=False):
     if row['review_decision'] in {'reject', 'quarantine'}:
         return {'reject': 'rejected', 'quarantine': 'quarantined'}[row['review_decision']], 'scientific_review_hold'
+    if strict and row['review_decision'] != 'accept':
+        return 'quarantined', 'explicit_acceptance_required'
     if source['status'] == 'failed':
         return 'quarantined', 'source_unavailable'
     if row['evidence_class'] in {'nonplant', 'predicted', 'inferred'}:
@@ -165,7 +167,7 @@ def _eligible(row, source, primary):
     return 'accepted', 'verified_quantitative_response'
 
 
-def curate(candidates, sources, *, high, low):
+def curate(candidates, sources, *, high, low, strict=False):
     """Preserve each native row with a disposition and traceable response transform."""
     records, slots = {}, set()
     for candidate in candidates:
@@ -186,7 +188,7 @@ def curate(candidates, sources, *, high, low):
     for rid, row in sorted(records.items()):
         source = sources[row['snapshot_id']]
         primary = sources.get(row['primary_snapshot_id'], {})
-        status, reason = _eligible(row, source, primary)
+        status, reason = _eligible(row, source, primary, strict=strict)
         observation_id, value, qualifier, transform, band = '', None, '', '', 'unknown'
         if target := row['duplicate_of']:
             canonical = records.get(target)
@@ -220,12 +222,13 @@ def curate(candidates, sources, *, high, low):
     return audit
 
 
-def run(review, snapshot_root, output):
+def run(review, snapshot_root, output, *, strict=False):
     review, snapshot_root, output = (Path(p).resolve() for p in (review, snapshot_root, output))
-    review_bytes, policy_bytes = review.read_bytes(), POLICY.read_bytes()
+    policy_path = POLICY.with_name('plant_evidence_policy_v2.json') if strict else POLICY
+    review_bytes, policy_bytes = review.read_bytes(), policy_path.read_bytes()
     draft, policy = json.loads(review_bytes), json.loads(policy_bytes)
     sources, inputs = verify_sources(draft['sources'], snapshot_root)
-    audit = curate(draft['candidates'], sources, **policy['descriptive_bands'])
+    audit = curate(draft['candidates'], sources, **policy['descriptive_bands'], strict=strict)
     analysis_dir = Path(__file__).resolve().parent
     inputs.update({p.as_posix(): sha256(p) for p in [
         Path(__file__), analysis_dir / 'accepted_plant.py', analysis_dir / 'data_sprint.py',
@@ -233,7 +236,7 @@ def run(review, snapshot_root, output):
         analysis_dir / 'uv.lock', analysis_dir.parent / 'pipeline/uv.lock',
     ]})
     inputs[review.as_posix()] = hashlib.sha256(review_bytes).hexdigest()
-    inputs[POLICY.as_posix()] = hashlib.sha256(policy_bytes).hexdigest()
+    inputs[policy_path.as_posix()] = hashlib.sha256(policy_bytes).hexdigest()
     table = pl.DataFrame(audit, schema = MEASUREMENT_FIELDS)
     accepted = table.filter(pl.col('disposition') == 'accepted')
     studies = table.filter(pl.col('source_lineage_id') != '').select(
@@ -259,8 +262,10 @@ def run(review, snapshot_root, output):
     git_sha = subprocess.run(['git', '-C', str(analysis_dir), 'rev-parse', 'HEAD'],
                              capture_output = True, text = True, check = False).stdout.strip()
     manifest = {
-        'schema_version': 1, 'policy_version': policy['version'], 'release': output.name,
-        'policy_sha256': inputs[POLICY.as_posix()], 'git_sha': git_sha or None,
+        'schema_version': 1,
+        'policy_version': policy['version'],
+        'explicit_acceptance_required': strict, 'release': output.name,
+        'policy_sha256': inputs[policy_path.as_posix()], 'git_sha': git_sha or None,
         'python': sys.version.split()[0], 'polars': pl.__version__,
         'command': ['plant_evidence_release.py', str(review), str(snapshot_root), str(output)],
         'inputs': inputs, 'candidate_rows': table.height, 'accepted_rows': accepted.height,
@@ -280,5 +285,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description = __doc__)
     for name in ('review', 'snapshot_root', 'output'):
         parser.add_argument(name, type = Path)
+    parser.add_argument('--strict', action='store_true', help='Version 2: require explicit acceptance')
     args = parser.parse_args()
-    print(json.dumps(run(args.review, args.snapshot_root, args.output), indent = 2))
+    print(json.dumps(run(args.review, args.snapshot_root, args.output, strict=args.strict), indent = 2))

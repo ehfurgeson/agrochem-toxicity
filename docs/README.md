@@ -1,5 +1,9 @@
 # Documentation index
 
+Start with [See the results](../analysis/docs/ensemble-results-2026-12-02.md),
+[Explore the tables](data/README.md), or
+[Reproduce a count](data/example/README.md).
+
 Use this index for maintained guidance. Dated records explain a particular run;
 their test counts and results are historical observations.
 
@@ -47,5 +51,5 @@ their test counts and results are historical observations.
 The [prototype status](../prototype/README.md) identifies the earlier retrieval
 implementation. Local `notes/README.md` indexes current research context, dated scientific reports,
 provenance and utilities. Local agent instructions live in `notes/AGENTS/README.md`;
-the root `AGENTS.md` explains discovery and clean-clone guidance. See [data](data.md)
+these local files are not clean-clone prerequisites. See [data](data.md)
 for acquisition dependencies and ignored input requirements.

@@ -20,12 +20,15 @@ class Policy:
     active_min: float
     development_split: str
     for_target: float = .05
+    protocol_version: int = 1
 
     def __post_init__(self):
         if (not self.context or not self.development_split
                 or not 0 <= self.inactive_max < self.active_min <= 1
                 or not 0 < self.for_target <= .05):
             raise ValueError('Invalid split, assay context, thresholds, or FOR target')
+        if type(self.protocol_version) is not int or self.protocol_version not in {1, 2}:
+            raise ValueError('Unsupported abstention protocol version')
 
     def proposal(self, row):
         if row['context'] != self.context:
@@ -65,11 +68,23 @@ def _cluster_sensitivity(rows, field):
             'groups_with_missed_actives': sum(1 in values for values in known)}
 
 
-def evaluate(policy, rows, *, test_split, independence_attested = False):
+def evaluate(policy, rows, *, test_split, independence_attested = False, development_rows=None):
     """Report the proposed rule's errors and gate strong inactivity decisions."""
     if not test_split or test_split == policy.development_split:
         raise ValueError('Validation needs a distinct test split')
     rows = list(rows)
+    overlap_audit = None
+    if development_rows is not None:
+        development_rows = list(development_rows)
+        axes = ('full_key', 'chemical_group', 'source_lineage_id')
+        if any(not row.get(axis) for row in [*rows, *development_rows] for axis in axes):
+            raise ValueError('Overlap audit requires exact structure, chemistry and study memberships')
+        if not development_rows:
+            raise ValueError('Overlap audit requires nonempty development membership')
+        overlap_audit = {axis: len({r[axis] for r in rows} &
+                                  {r[axis] for r in development_rows}) for axis in axes}
+        if any(overlap_audit.values()):
+            raise ValueError(f'Development/test membership overlap: {overlap_audit}')
     if len({r['id'] for r in rows}) != len(rows):
         raise ValueError('Duplicate validation case')
     cohort, inactive, decisions = [], [], []
@@ -93,7 +108,8 @@ def evaluate(policy, rows, *, test_split, independence_attested = False):
         status = 'no_predicted_inactive'
     elif any(row['actual'] is None for row in cohort):
         status = 'unresolved_reference'
-    elif independence_attested is not True or any(not all(keys) for keys in groups.values()):
+    elif (independence_attested is not True or any(not all(keys) for keys in groups.values())
+          or policy.protocol_version == 2 and overlap_audit is None):
         status = 'independence_unverified'
     elif any(len(set(keys)) != len(keys) for keys in groups.values()):
         status = 'correlated_cases'
@@ -123,18 +139,22 @@ def evaluate(policy, rows, *, test_split, independence_attested = False):
         'proposed_inactive_coverage': n / len(cohort) if cohort else None,
         'abstention_rate': (sum(r['decision'] == 'uncertain' for r in decisions) / len(rows)) if rows else None,
         'cluster_sensitivity': cluster, 'decisions': decisions,
+        'development_overlap_audit': overlap_audit,
     }
 
 
-def run(policy_path, predictions_path, output, *, independence_attested = False):
+def run(policy_path, predictions_path, output, *, independence_attested = False,
+        development_membership=None):
     policy_path, predictions_path, output = (Path(path).resolve()
                                              for path in (policy_path, predictions_path, output))
     policy_bytes = policy_path.read_bytes()
     prediction_bytes = predictions_path.read_bytes()
     policy = Policy(**json.loads(policy_bytes))
     predictions = json.loads(prediction_bytes)
+    development_bytes = Path(development_membership).read_bytes() if development_membership else None
     report = evaluate(policy, predictions['cases'], test_split = predictions['test_split'],
-                      independence_attested = independence_attested)
+                      independence_attested = independence_attested,
+                      development_rows=json.loads(development_bytes) if development_bytes else None)
     output.mkdir(parents = True, exist_ok = False)
     product = output / 'validation_report.json'
     product.write_text(json.dumps(report, indent = 2) + '\n', encoding = 'utf-8')
@@ -149,6 +169,9 @@ def run(policy_path, predictions_path, output, *, independence_attested = False)
         },
         'products': {product.name: sha256(product)},
     }
+    if development_bytes is not None:
+        manifest['inputs'][str(Path(development_membership).resolve())] = hashlib.sha256(
+            development_bytes).hexdigest()
     (output / 'manifest.json').write_text(json.dumps(manifest, indent = 2) + '\n', encoding = 'utf-8')
     return manifest
 
@@ -158,6 +181,9 @@ if __name__ == '__main__':
     for name in ('policy', 'predictions', 'output'):
         parser.add_argument(name, type = Path)
     parser.add_argument('--independence-attested', action = 'store_true')
+    parser.add_argument('--development-membership', type=Path,
+                        help='JSON array of exact/chemistry/study development memberships')
     args = parser.parse_args()
     print(json.dumps(run(args.policy, args.predictions, args.output,
-                         independence_attested = args.independence_attested), indent = 2))
+                         independence_attested = args.independence_attested,
+                         development_membership=args.development_membership), indent = 2))

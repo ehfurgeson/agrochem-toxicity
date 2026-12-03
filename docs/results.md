@@ -1,5 +1,11 @@
 # Frozen result and export inventory
 
+The [2 December presentation view](../analysis/docs/ensemble-results-2026-12-02.md)
+leads with both Tier A/B classifier tasks, endpoint-specific hazards and the
+quantitative plant path. Its [claim index](data/claims.csv), [model register](data/models.csv)
+and [access register](data/README.md) link each result to a release.
+Historical reports below retain their original cohorts and decisions.
+
 The [2 December human-review adoption](../analysis/docs/independent-evidence-review.md)
 at `experiments/data_acquisition/2026-12-02-human-review/adopted-v1/` publishes
 scoped confirmed subsets and held/excluded ledgers for all 18,274 review claims.

@@ -1,5 +1,8 @@
 # Model status and screening strategy
 
+Navigation: [December research map](ensemble-results-2026-12-02.md) ·
+[Release access and availability](../../docs/data/README.md).
+
 **27 November 2026 · `feat/plant-response-expansion` · evidence and code through `11404e2`**
 
 **Later review boundary:** the [2 December adopted evidence views](independent-evidence-review.md)

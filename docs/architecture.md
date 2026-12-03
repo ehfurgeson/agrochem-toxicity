@@ -5,13 +5,47 @@ properties toward safer bioherbicides. Known natural-product–protein interacti
 remain a broader research objective. Target references and assay evidence provide
 context; selection classifiers and screening scores do not demonstrate binding.
 
-```text
-preserved references + curated selection / identity decisions
-    -> live acquisition (pipeline APIs; local preparation scripts)
-    -> frozen PubChem / EPA / ChEMBL snapshots
-    -> offline normalization, endpoint matching, evidence coverage
-    -> cached analysis / presentation, structural screening, human review
+```mermaid
+flowchart LR
+    S[Source snapshots and exact structure identity] --> R[Reviewed evidence ledger]
+    R --> A[Two allelochemical membership tasks]
+    R --> B[Endpoint-specific hazard models]
+    R --> C[Context-specific plant response]
+    A --> Q[Compound cards and exploratory review queue]
+    B --> Q
+    C --> Q
+    Q --> E[Independent experimental evidence]
 ```
+
+Within-task model combinations are development comparisons. Across tasks, cards
+retain a vector of quantities, uncertainty, missingness and disagreements. They
+never multiply the two classifier probabilities or replace observations with
+predictions. Independent qualification is separately unrun.
+
+The complete [module/workflow index](data/workflows.csv) classifies tracked
+non-test Python modules by acquisition, identity/curation, model training,
+evaluation, screening, reporting and historical reproduction. Paths, flat imports,
+snapshot-bound script names and cross-component tests remain stable.
+
+| Workflow | Owners under `analysis/` | Current boundary |
+| --- | --- | --- |
+| Source/review | `independent_review`, `allelochemical_reconcile`, `allelochemical_additions`, source-specific plant adapters | Original decisions and later scoped eligibility are distinct. |
+| Membership | `allelochemical_labels`, `allelochemical_validation`, `allelochemical_models` | Two current policy-v2 tasks; shared positives, different comparators. |
+| Oral / aquatic hazards | `oral_fingerprint_regression`, `oral_agreement`, `oral_lineage_audit`, `daphnia_transfer` | Endpoint/context-specific development estimates and lineage limits. |
+| Plant response | `plant_evidence_release`, `plant_context`, `plant_task_inventory`, `plant_splits`, `plant_benchmark`, `plant_abstention` | Optional strict-v2 acceptance and common full-context selector; protected no-fit records. |
+| Access / reporting | `bundle_access`, `release_registry`, `ensemble_report`, `cleanup_example` | Portable digest verification, release/model/claim indices, worked source trace. |
+| Within-task comparisons | `within_task_ensemble` | Prespecified equal mean on paired saved OOF cases; no promotion. |
+| Integration | `ensemble_review`, existing `screening_panel` / `screening_cards` | Explicit long-table contracts, held reasons, Pareto review strata and native-ID accounting. |
+| Catalog inventory | `sprint_natural`, `sprint_catalog_cross` | Catalog joins, not execution of the requested full ensemble. |
+
+`classifiers.py` models selection/coverage; `structure_models.py` owns historical
+structural selection and shared feature utilities; `allelochemical_models.py`
+owns current allelochemical membership tasks. They have different targets.
+Sibling branch `feat/import-coverage` contains historical catalog generators;
+[the audit](../analysis/docs/ensemble-implementation-2026-12-02.md) records their
+path comparison. No module was moved or ported speculatively.
+
+
 
 `pipeline/src/agrotox/` owns reusable inputs, identity, storage, source adapters,
 parsing, normalization, endpoint matching and provenance. `sources/` owns

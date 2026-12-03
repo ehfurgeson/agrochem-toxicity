@@ -1,5 +1,49 @@
 # Professor presentation: herbicides and natural compounds
 
+## December research map and portable examples
+
+[See the results](docs/ensemble-results-2026-12-02.md),
+[explore release/model tables](../docs/data/README.md), or run the standard-library
+example from the repository root:
+
+```sh
+python3 analysis/cleanup_example.py docs/data/example
+```
+
+The [implementation audit](docs/ensemble-implementation-2026-12-02.md) distinguishes
+artifact inspection, source replay and new development diagnostics. No module or
+historical release was relocated. Full classifier reproduction remains in
+[the Tier A/B guide](docs/allelochemical-tier-ab-additions.md#rebuild-commands).
+New source publication should use the explicit-acceptance path:
+
+```sh
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline \
+  python analysis/plant_evidence_release.py REVIEW.json SNAPSHOT_ROOT NEW_RELEASE --strict
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline \
+  python analysis/plant_task_inventory.py --release NEW_RELEASE --output NEW_INVENTORY --strict
+```
+
+For one completely specified context, pass `--context CONTEXT.json` to
+`plant_splits.py` alongside `--species`, `--endpoint` and `--folds`.
+The JSON must contain every `plant_context.CONTEXT_V2` field as reviewed,
+nonblank native text. Do not fill unknown cultivar, medium or control with an
+invented value to pass the check. `plant_benchmark.py` consumes the context and
+its digest from the frozen split. V2 requires explicit accepted rows and reports
+infeasible support without fallback. Omitting the new options keeps the
+historical-v1 workflow available for dated cohort reproduction.
+New abstention policy JSON should set `protocol_version: 2`; it withholds
+qualification without an actual development-membership audit.
+`plant_abstention.py --development-membership MEMBERSHIP.json` audits actual
+full-key, chemistry-group and study intersections before evaluating a purported
+independent test; the JSON is an array of development memberships.
+
+Use `ensemble_review.py IDENTITIES.csv PREDICTIONS.csv OBSERVATIONS.csv POLICY.json
+NEW_OUTPUT` for the explicit long-table contract. The policy must declare all
+required axes, directions, context and a review budget. It cannot qualify
+experimental candidates. The [dictionary](../docs/data/dictionary.md) defines
+native accounting, missingness and the observed/predicted boundary.
+
+
 Maintained research workflows explore molecular traits, toxicity-evidence
 availability and structural classification in a purposive compound selection.
 [Findings](FINDINGS.md) preserves dated results; the [module map](../docs/architecture.md)

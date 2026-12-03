@@ -18,6 +18,7 @@ from sklearn.preprocessing import StandardScaler
 from data_sprint import sha256
 from evidence_release import FEATURES, structure
 from plant_assay_regression import cluster_mae_interval
+from plant_context import CONTEXT_V2, context_sha256, select_context, signature
 from plant_splits import ASSIGNMENT_SCHEMA, OUTER_FOLD, freeze_splits
 from sprint_report import verify_bundle
 from structure import structure_features
@@ -28,12 +29,12 @@ CONTEXT = ('plant_species', 'endpoint', 'tissue', 'control_basis', 'vehicle',
            'dose_basis', 'dose_unit', 'duration', 'duration_unit')
 
 
-def _profiles(dose, descriptors, fingerprints):
+def _profiles(dose, descriptors, fingerprints, *, chemistry_only=False):
     def ridge():
         return make_pipeline(StandardScaler(), Ridge())
 
     alpha = {'ridge__alpha': [.1, 1., 10., 100.]}
-    return {
+    profiles = {
         'median': (dose, DummyRegressor(strategy = 'median'), {}),
         'dose_only_ridge': (dose, ridge(), alpha),
         'descriptor_dose_ridge': (np.hstack((dose, descriptors)), ridge(), alpha),
@@ -43,11 +44,19 @@ def _profiles(dose, descriptors, fingerprints):
             {'min_samples_leaf': [2, 5]},
         ),
     }
+    if chemistry_only:
+        profiles['chemistry_only_ridge'] = (descriptors, ridge(), alpha)
+    return profiles
 
 
-def benchmark(rows, membership, protocol):
+def benchmark(rows, membership, protocol, *, context=None):
     if protocol not in PROTOCOLS:
         raise ValueError('Benchmark requires a declared protected protocol')
+    if context is not None:
+        rows = select_context(rows, context)
+        if any(r.get('review_decision') != 'accept' or r.get('disposition') != 'accepted'
+               for r in rows):
+            raise ValueError('Version-2 benchmark requires explicitly accepted observations')
     split = {r['observation_id']: r for r in membership if r['protocol'] == protocol}
     if not split:
         return {'status': 'INFEASIBLE_SPLIT', 'predictions': []}
@@ -55,8 +64,10 @@ def benchmark(rows, membership, protocol):
     if set(split) != {row['observation_id'] for row in panel}:
         raise ValueError('Frozen assignment does not cover the assay cohort')
     panel = [r for r in panel if r['normalized_qualifier'] == '=']
-    context = {tuple(row[field] for field in CONTEXT) for row in panel}
-    if len(context) != 1 or not all(next(iter(context))):
+    context_fields = CONTEXT_V2 if context is not None else CONTEXT
+    contexts = {signature(row) if context is not None else tuple(row[f] for f in CONTEXT)
+                for row in panel}
+    if len(contexts) != 1 or not all(next(iter(contexts))):
         return {'status': 'UNRESOLVED_ASSAY_CONTEXT', 'predictions': []}
 
     groups = np.array([split[r['observation_id']]['holdout_group'] for r in panel])
@@ -77,7 +88,7 @@ def benchmark(rows, membership, protocol):
     fingerprints = np.array([features[r['canonical_structure']][1]['fingerprint'] for r in panel])
     if not np.isfinite(y).all() or not np.isfinite(dose).all():
         raise ValueError('Expected finite exact response and log dose')
-    profiles = _profiles(dose, descriptors, fingerprints)
+    profiles = _profiles(dose, descriptors, fingerprints, chemistry_only=context is not None)
     models, inner_scores, parameters = {}, {}, {}
     for name, (x, estimator, grid) in profiles.items():
         if grid:
@@ -91,7 +102,8 @@ def benchmark(rows, membership, protocol):
             models[name] = estimator.fit(x[~outer], y[~outer])
     chosen = min((name for name in inner_scores if name not in {'dose_only_ridge'}),
                  key = lambda name: (inner_scores[name], name))
-    tested = ['median', 'dose_only_ridge', chosen]
+    tested = list(dict.fromkeys(['median', 'dose_only_ridge',
+                                *(['chemistry_only_ridge'] if context is not None else []), chosen]))
     predictions = {name: models[name].predict(profiles[name][0][outer]) for name in tested}
     intervals = {name: cluster_mae_interval(y[outer], predictions[name], predictions[chosen], groups[outer])
                  for name in ('median', 'dose_only_ridge')}
@@ -99,7 +111,7 @@ def benchmark(rows, membership, protocol):
         interval['holdout_clusters'] = interval.pop('chemical_clusters')
     summary = {
         'status': 'EXPLORATORY_ONLY', 'protocol': protocol,
-        'context': dict(zip(CONTEXT, next(iter(context)), strict = True)),
+        'context': dict(zip(context_fields, next(iter(contexts)), strict = True)),
         'selected_on_development': chosen, 'development_inner_mae': inner_scores,
         'development_parameters': parameters, 'development_groups': train_n,
         'outer_test_groups': test_n, 'development_rows': int((~outer).sum()),
@@ -141,6 +153,8 @@ def run(release, splits, output, protocol):
              analysis_dir / 'plant_splits.py', analysis_dir / 'plant_assay_regression.py',
              analysis_dir / 'evidence_release.py', analysis_dir / 'structure.py', analysis_dir / 'uv.lock',
              analysis_dir.parent / 'pipeline/uv.lock']
+    if freeze.get('context_version') == 2:
+        paths.append(analysis_dir / 'plant_context.py')
     inputs = {str(path): sha256(path) for path in paths}
     if (freeze['release_sha256'] != sha256(release / 'manifest.json')
             or freeze['products'][membership.name] != sha256(membership)):
@@ -149,13 +163,18 @@ def run(release, splits, output, protocol):
     rows = pl.read_parquet(product).filter(
         (pl.col('plant_species') == freeze['species']) & (pl.col('endpoint') == freeze['endpoint']),
     ).to_dicts()
+    context = freeze.get('context') if freeze.get('context_version') == 2 else None
+    if context is not None:
+        if context_sha256(context) != freeze['context_sha256']:
+            raise ValueError('Frozen context failed verification')
+        rows = select_context(rows, context)
     assignments = pl.read_csv(membership, schema_overrides = ASSIGNMENT_SCHEMA).to_dicts()
     rebuilt = freeze_splits(rows, folds = freeze['folds'])
     if freeze['split_sha256'] != rebuilt['split_sha256'] or assignments != rebuilt['assignments']:
         raise ValueError('Frozen membership differs from the declared split policy')
     if manifest['products'][product.name] != sha256(product):
         raise ValueError('Plant product changed during benchmark setup')
-    result = benchmark(rows, assignments, protocol)
+    result = benchmark(rows, assignments, protocol, context=context)
     if any(sha256(path) != digest for path, digest in inputs.items()):
         raise ValueError('An input changed during benchmark evaluation')
     output.mkdir(parents = True, exist_ok = False)

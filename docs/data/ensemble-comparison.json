@@ -1,0 +1,110 @@
+{
+  "model_1": {
+    "status": "RETROSPECTIVE_DEVELOPMENT_NOT_PROMOTED",
+    "eligible": 137,
+    "common_scored": 135,
+    "residual_pearson": 0.5652804619201752,
+    "mean_minus_single_MAE": {
+      "left": {
+        "mae_difference": 0.07809514676079543,
+        "conditional_lower95": 0.057939559435984105,
+        "conditional_upper95": 0.11829571602864503,
+        "draws": 2000,
+        "resampled_groups": 55
+      },
+      "right": {
+        "mae_difference": -0.07809514676079544,
+        "conditional_lower95": -0.11829571602864503,
+        "conditional_upper95": -0.057939559435984105,
+        "draws": 2000,
+        "resampled_groups": 55
+      }
+    },
+    "limits": "Common scored cases; missing inputs abstain. Fixed 0.5 classifier diagnostic. Conditional group intervals do not include refitting or model-selection uncertainty. No independent qualification or fitted blend weights.",
+    "profiles": [
+      "lr-combined-balanced",
+      "tanimoto-k5"
+    ]
+  },
+  "model_2": {
+    "status": "RETROSPECTIVE_DEVELOPMENT_NOT_PROMOTED",
+    "eligible": 266,
+    "common_scored": 266,
+    "residual_pearson": 0.8819135492604595,
+    "mean_minus_single_MAE": {
+      "left": {
+        "mae_difference": 0.008266765363708045,
+        "conditional_lower95": -0.0015016783787214529,
+        "conditional_upper95": 0.019088694489996165,
+        "draws": 2000,
+        "resampled_groups": 141
+      },
+      "right": {
+        "mae_difference": -0.008266765363708049,
+        "conditional_lower95": -0.019088694489996175,
+        "conditional_upper95": 0.0015016783787214483,
+        "draws": 2000,
+        "resampled_groups": 141
+      }
+    },
+    "limits": "Common scored cases; missing inputs abstain. Fixed 0.5 classifier diagnostic. Conditional group intervals do not include refitting or model-selection uncertainty. No independent qualification or fitted blend weights.",
+    "profiles": [
+      "lr-combined-balanced",
+      "tanimoto-k5"
+    ]
+  },
+  "rat_oral_ld50": {
+    "status": "RETROSPECTIVE_DEVELOPMENT_NOT_PROMOTED",
+    "eligible": 4234,
+    "common_scored": 4234,
+    "residual_pearson": 0.7851277405051185,
+    "mean_minus_single_MAE": {
+      "left": {
+        "mae_difference": -0.05340745750288336,
+        "conditional_lower95": -0.06397585276621742,
+        "conditional_upper95": -0.027966792778683837,
+        "draws": 2000,
+        "resampled_groups": 1096
+      },
+      "right": {
+        "mae_difference": -0.01579217283846411,
+        "conditional_lower95": -0.042058940316386545,
+        "conditional_upper95": 0.0005355800696603805,
+        "draws": 2000,
+        "resampled_groups": 1096
+      }
+    },
+    "limits": "Common scored cases; missing inputs abstain. Fixed 0.5 classifier diagnostic. Conditional group intervals do not include refitting or model-selection uncertainty. No independent qualification or fitted blend weights.",
+    "profiles": [
+      "stored_descriptor_forest",
+      "morgan_ridge_alpha10"
+    ]
+  },
+  "daphnia_nominal_joint": {
+    "status": "RETROSPECTIVE_DEVELOPMENT_NOT_PROMOTED",
+    "eligible": 45,
+    "common_scored": 45,
+    "residual_pearson": 0.472012358909034,
+    "mean_minus_single_MAE": {
+      "left": {
+        "mae_difference": -0.11241113242455358,
+        "conditional_lower95": -0.5617411678473984,
+        "conditional_upper95": 0.17212515735317174,
+        "draws": 2000,
+        "resampled_groups": 5
+      },
+      "right": {
+        "mae_difference": -0.3161093414519719,
+        "conditional_lower95": -0.5561045130723135,
+        "conditional_upper95": -0.22007828511095948,
+        "draws": 2000,
+        "resampled_groups": 5
+      }
+    },
+    "limits": "Common scored cases; missing inputs abstain. Fixed 0.5 classifier diagnostic. Conditional group intervals do not include refitting or model-selection uncertainty. No independent qualification or fitted blend weights.",
+    "profiles": [
+      "forest_logp",
+      "ridge_logp"
+    ]
+  }
+}

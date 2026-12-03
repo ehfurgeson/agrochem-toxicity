@@ -1,5 +1,8 @@
 # User-adopted independent evidence review
 
+Navigation: [December research map](ensemble-results-2026-12-02.md) ·
+[Release access and availability](../../docs/data/README.md).
+
 ## Current state, 2 December 2026
 
 The project maintainer states that they manually reviewed the data, used automation

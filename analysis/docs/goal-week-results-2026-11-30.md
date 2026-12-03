@@ -1,5 +1,8 @@
 # Research-week delivery — 30 November 2026
 
+Navigation: [December research map](ensemble-results-2026-12-02.md) ·
+[Release access and availability](../../docs/data/README.md).
+
 The [one-week roadmap](../../docs/one-week-goal-roadmap-2026-11-28.md) is complete
 as a **bounded preliminary research package**: three held dossiers, two structural
 case studies, descriptive group/property/toxicity comparisons and a ten-slide

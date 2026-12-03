@@ -1,5 +1,10 @@
 # Plant evidence input readiness
 
+**Dated checkout audit, preserved below.** Its absence statements apply to the
+checkout then inspected. For 2 December availability use the
+[current release register](data/releases.csv), [file/dependency findings](data/README.md)
+and [implementation audit](../analysis/docs/ensemble-implementation-2026-12-02.md).
+
 Base `dcbfc6f` was inventoried with Python 3.11.6. The locked projects use
 CPython 3.13.12 and uv 0.12.15. Both environments synced from the local cache
 using `uv sync --project <pipeline|analysis> --locked --offline`.

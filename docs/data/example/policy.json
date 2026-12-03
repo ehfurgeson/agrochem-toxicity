@@ -1,0 +1,43 @@
+{
+  "version": "SYNTHETIC-wiring-v1",
+  "budget": 1,
+  "tasks": {
+    "membership_commercial": {
+      "unit": "probability",
+      "direction": "higher",
+      "context_id": "commercial-comparators-v1",
+      "probability": true
+    },
+    "membership_natural": {
+      "unit": "probability",
+      "direction": "higher",
+      "context_id": "dietary-or-tested-low-v1",
+      "probability": true
+    },
+    "weed_response": {
+      "unit": "inhibition_percent",
+      "direction": "higher",
+      "context_id": "synthetic-weed-context-v1"
+    },
+    "crop_response": {
+      "unit": "inhibition_percent",
+      "direction": "lower",
+      "context_id": "synthetic-crop-context-v1"
+    },
+    "rat_oral_ld50": {
+      "unit": "mg/kg",
+      "direction": "higher",
+      "context_id": "rat-acute-oral",
+      "adverse_below": 100
+    },
+    "daphnia_ec50": {
+      "unit": "mg/L",
+      "direction": "higher",
+      "context_id": "daphnia-static-48h-immobilization",
+      "adverse_below": 1
+    }
+  },
+  "scientific_question": "SYNTHETIC: which missing endpoint or conflicting measurement should be reviewed?",
+  "qualification_status": "NOT_EVALUATED",
+  "threshold_status": "synthetic-only; no scientific endorsement"
+}

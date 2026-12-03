@@ -11,6 +11,23 @@ from plant_evidence_release import run
 from sprint_report import verify_bundle
 
 
+def test_strict_release_requires_acceptance_and_preserves_native_signed_values(tmp_path, reviewed):
+    review, draft = reviewed
+    empty = run(review, tmp_path, tmp_path / 'strict-empty', strict=True)
+    assert empty['accepted_rows'] == 0
+    for row in draft['candidates']:
+        if row['raw_record_id'] in {'stimulus', 'low'}:
+            row.update(review_decision='accept', review_decision_reason='Explicit fixture review')
+    review.write_text(json.dumps(draft))
+    release = tmp_path / 'strict'
+    result = run(review, tmp_path, release, strict=True)
+    assert result['policy_version'] == 'plant-evidence-v2-explicit-acceptance'
+    accepted = pl.read_parquet(release / 'plant_measurements.parquet').to_dicts()
+    assert {r['normalized_inhibition_percent'] for r in accepted} == {0., -10.}
+    assert {r['native_value'] for r in accepted} == {'0', '10'}
+    assert all(r['review_decision'] == 'accept' for r in accepted)
+
+
 @pytest.fixture
 def reviewed(tmp_path):
     common = {

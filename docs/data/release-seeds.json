@@ -1,0 +1,138 @@
+[
+  {
+    "id": "class/tier-ab-additions-v4",
+    "path": "experiments/data_acquisition/allelochemical-classification-2026-12-02/tier-ab-additions-v4"
+  },
+  {
+    "id": "class/review-reconciliation-v4",
+    "path": "experiments/data_acquisition/allelochemical-classification-2026-12-02/review-reconciliation-v4"
+  },
+  {
+    "id": "adopt/adopted-v1",
+    "path": "experiments/data_acquisition/2026-12-02-human-review/adopted-v1"
+  },
+  {
+    "id": "adopt/ecotox-continuous-v8",
+    "path": "experiments/data_acquisition/2026-12-02-human-review/ecotox-continuous-v8"
+  },
+  {
+    "id": "expand/eugenol-evidence-v3",
+    "path": "experiments/data_acquisition/2026-12-01-evidence-expansion/eugenol-evidence-v3"
+  },
+  {
+    "id": "expand/eugenol-task-inventory-v3",
+    "path": "experiments/data_acquisition/2026-12-01-evidence-expansion/eugenol-task-inventory-v3"
+  },
+  {
+    "id": "expand/pulegone-acquisition-v1",
+    "path": "experiments/data_acquisition/2026-12-01-evidence-expansion/pulegone-acquisition-v1"
+  },
+  {
+    "id": "expand/pulegone-identities-v1",
+    "path": "experiments/data_acquisition/2026-12-01-evidence-expansion/pulegone-identities-v1"
+  },
+  {
+    "id": "expand/pulegone-potency-v3",
+    "path": "experiments/data_acquisition/2026-12-01-evidence-expansion/pulegone-potency-v3"
+  },
+  {
+    "id": "expand/pulegone-supplement-v1",
+    "path": "experiments/data_acquisition/2026-12-01-evidence-expansion/pulegone-supplement-v1"
+  },
+  {
+    "id": "expand/ecotox-potency-v2",
+    "path": "experiments/data_acquisition/2026-12-01-evidence-expansion/ecotox-potency-v2"
+  },
+  {
+    "id": "sprint/coconut-v2",
+    "path": "experiments/data_acquisition/2026-11-17-data-sprint/coconut-v2"
+  },
+  {
+    "id": "sprint/npass-v3",
+    "path": "experiments/data_acquisition/2026-11-17-data-sprint/npass-v3"
+  },
+  {
+    "id": "sprint/catalog-cross-v1",
+    "path": "experiments/data_acquisition/2026-11-17-data-sprint/catalog-cross-v1"
+  },
+  {
+    "id": "accept/toxicity-v2",
+    "path": "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2"
+  },
+  {
+    "id": "accept/toxicity-models-v2",
+    "path": "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-models-v2"
+  },
+  {
+    "id": "accept/plant-v5",
+    "path": "experiments/data_acquisition/2026-11-17-accepted-experiments/plant-v5"
+  },
+  {
+    "id": "accept/integrated-screen-v5",
+    "path": "experiments/data_acquisition/2026-11-17-accepted-experiments/integrated-screen-v5"
+  },
+  {
+    "id": "plant/angelini-release-v1",
+    "path": "experiments/allelopathy-model-evidence-2026-11-25/angelini-release-v1"
+  },
+  {
+    "id": "plant/daphnia-transfer-v2",
+    "path": "experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-v2"
+  },
+  {
+    "id": "oral/oral-fingerprint-v2",
+    "path": "experiments/screening-panel-2026-11-28/oral-fingerprint-v2"
+  },
+  {
+    "id": "oral/oral-agreement-v2",
+    "path": "experiments/screening-panel-2026-11-28/oral-agreement-v2"
+  },
+  {
+    "id": "oral/oral-lineage-v2",
+    "path": "experiments/screening-panel-2026-11-28/oral-lineage-v2"
+  },
+  {
+    "id": "oral/cards-oral-v1",
+    "path": "experiments/screening-panel-2026-11-28/cards-oral-v1"
+  },
+  {
+    "id": "import/other-toxicity-endpoints-v2",
+    "path": "experiments/import-expansion/other-toxicity-endpoints-v2"
+  },
+  {
+    "id": "import/catalog-joint-screen-v1",
+    "path": "experiments/import-expansion/catalog-joint-screen-v1"
+  },
+  {
+    "id": "review-deliverables",
+    "path": "review/deliverables"
+  },
+  {
+    "id": "separate-evidence-v2",
+    "path": "analysis/outputs/separate-evidence-2026-11-12-v2"
+  },
+  {
+    "id": "goal-week-v1",
+    "path": "analysis/outputs/goal-week-2026-11-30-v1"
+  },
+  {
+    "id": "model-additions-input",
+    "path": "data_imports/model_additions_tier_a_b"
+  },
+  {
+    "id": "panel-v2",
+    "path": "experiments/screening-panel-2026-11-27/panel-v2"
+  },
+  {
+    "id": "cards-v1",
+    "path": "experiments/screening-panel-2026-11-27/cards-v1"
+  },
+  {
+    "id": "public-offline-example-v1",
+    "path": "docs/data/example"
+  },
+  {
+    "id": "expand/ecotox-continuous-identity-v7",
+    "path": "experiments/data_acquisition/2026-12-01-evidence-expansion/ecotox-continuous-identity-v7"
+  }
+]

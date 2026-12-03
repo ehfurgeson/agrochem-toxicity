@@ -1,0 +1,560 @@
+{
+  "cards": [
+    {
+      "catalog_release": "SYNTHETIC-v1",
+      "full_key": "BDERNNFJNOPAEC-UHFFFAOYSA-N",
+      "native_catalog_ids": [
+        "synthetic-3"
+      ],
+      "axes": {
+        "membership_commercial": {
+          "prediction": {
+            "catalog_release": "SYNTHETIC-v1",
+            "full_key": "BDERNNFJNOPAEC-UHFFFAOYSA-N",
+            "task_id": "membership_commercial",
+            "context_id": "commercial-comparators-v1",
+            "model_version": "synthetic-model-v1",
+            "role": "frozen_model_inference",
+            "estimate": "0.8",
+            "unit": "probability",
+            "direction": "higher",
+            "lower": "",
+            "upper": "",
+            "uncertainty_unavailable_reason": "synthetic wiring values; no fitted uncertainty",
+            "applicability_status": "in_domain",
+            "training_overlap": "false",
+            "abstention_reason": "",
+            "synthetic": "true"
+          },
+          "observations": [],
+          "status": "linked"
+        },
+        "membership_natural": {
+          "prediction": {
+            "catalog_release": "SYNTHETIC-v1",
+            "full_key": "BDERNNFJNOPAEC-UHFFFAOYSA-N",
+            "task_id": "membership_natural",
+            "context_id": "dietary-or-tested-low-v1",
+            "model_version": "synthetic-model-v1",
+            "role": "frozen_model_inference",
+            "estimate": "0.7",
+            "unit": "probability",
+            "direction": "higher",
+            "lower": "",
+            "upper": "",
+            "uncertainty_unavailable_reason": "synthetic wiring values; no fitted uncertainty",
+            "applicability_status": "in_domain",
+            "training_overlap": "false",
+            "abstention_reason": "",
+            "synthetic": "true"
+          },
+          "observations": [],
+          "status": "linked"
+        },
+        "weed_response": {
+          "prediction": {
+            "catalog_release": "SYNTHETIC-v1",
+            "full_key": "BDERNNFJNOPAEC-UHFFFAOYSA-N",
+            "task_id": "weed_response",
+            "context_id": "synthetic-weed-context-v1",
+            "model_version": "synthetic-model-v1",
+            "role": "frozen_model_inference",
+            "estimate": "60",
+            "unit": "inhibition_percent",
+            "direction": "higher",
+            "lower": "",
+            "upper": "",
+            "uncertainty_unavailable_reason": "synthetic wiring values; no fitted uncertainty",
+            "applicability_status": "in_domain",
+            "training_overlap": "false",
+            "abstention_reason": "",
+            "synthetic": "true"
+          },
+          "observations": [],
+          "status": "linked"
+        },
+        "crop_response": {
+          "prediction": {
+            "catalog_release": "SYNTHETIC-v1",
+            "full_key": "BDERNNFJNOPAEC-UHFFFAOYSA-N",
+            "task_id": "crop_response",
+            "context_id": "synthetic-crop-context-v1",
+            "model_version": "synthetic-model-v1",
+            "role": "frozen_model_inference",
+            "estimate": "10",
+            "unit": "inhibition_percent",
+            "direction": "lower",
+            "lower": "",
+            "upper": "",
+            "uncertainty_unavailable_reason": "synthetic wiring values; no fitted uncertainty",
+            "applicability_status": "in_domain",
+            "training_overlap": "false",
+            "abstention_reason": "",
+            "synthetic": "true"
+          },
+          "observations": [],
+          "status": "linked"
+        },
+        "rat_oral_ld50": {
+          "prediction": {
+            "catalog_release": "SYNTHETIC-v1",
+            "full_key": "BDERNNFJNOPAEC-UHFFFAOYSA-N",
+            "task_id": "rat_oral_ld50",
+            "context_id": "rat-acute-oral",
+            "model_version": "synthetic-model-v1",
+            "role": "frozen_model_inference",
+            "estimate": "1000",
+            "unit": "mg/kg",
+            "direction": "higher",
+            "lower": "",
+            "upper": "",
+            "uncertainty_unavailable_reason": "synthetic wiring values; no fitted uncertainty",
+            "applicability_status": "in_domain",
+            "training_overlap": "false",
+            "abstention_reason": "",
+            "synthetic": "true"
+          },
+          "observations": [
+            {
+              "catalog_release": "SYNTHETIC-v1",
+              "full_key": "BDERNNFJNOPAEC-UHFFFAOYSA-N",
+              "task_id": "rat_oral_ld50",
+              "context_id": "rat-acute-oral",
+              "observation_id": "synthetic-hazard-1",
+              "evidence_class": "measured",
+              "source_locator": "SYNTHETIC-source:row[1]",
+              "estimate": "10",
+              "unit": "mg/kg",
+              "direction": "higher",
+              "relation": "=",
+              "disposition": "accepted",
+              "synthetic": "true"
+            }
+          ],
+          "status": "linked"
+        },
+        "daphnia_ec50": {
+          "prediction": {
+            "catalog_release": "SYNTHETIC-v1",
+            "full_key": "BDERNNFJNOPAEC-UHFFFAOYSA-N",
+            "task_id": "daphnia_ec50",
+            "context_id": "daphnia-static-48h-immobilization",
+            "model_version": "synthetic-model-v1",
+            "role": "frozen_model_inference",
+            "estimate": "10",
+            "unit": "mg/L",
+            "direction": "higher",
+            "lower": "",
+            "upper": "",
+            "uncertainty_unavailable_reason": "synthetic wiring values; no fitted uncertainty",
+            "applicability_status": "in_domain",
+            "training_overlap": "false",
+            "abstention_reason": "",
+            "synthetic": "true"
+          },
+          "observations": [],
+          "status": "linked"
+        }
+      },
+      "favorable_vector": {
+        "membership_commercial": 0.8,
+        "membership_natural": 0.7,
+        "weed_response": 60.0,
+        "crop_response": -10.0,
+        "rat_oral_ld50": 10.0,
+        "daphnia_ec50": 10.0
+      },
+      "coverage_stratum": [
+        "crop_response",
+        "daphnia_ec50",
+        "membership_commercial",
+        "membership_natural",
+        "rat_oral_ld50",
+        "weed_response"
+      ],
+      "applicability_stratum": [
+        "crop_response:in_domain",
+        "daphnia_ec50:in_domain",
+        "membership_commercial:in_domain",
+        "membership_natural:in_domain",
+        "rat_oral_ld50:observed",
+        "weed_response:in_domain"
+      ],
+      "hold_reasons": [
+        "known_adverse_measurement:rat_oral_ld50"
+      ],
+      "qualification_status": "NOT_EVALUATED",
+      "state": "held",
+      "question": "SYNTHETIC: which missing endpoint or conflicting measurement should be reviewed?",
+      "pareto_front": 0
+    },
+    {
+      "catalog_release": "SYNTHETIC-v1",
+      "full_key": "KFZMGEQAYNKOFK-UHFFFAOYSA-N",
+      "native_catalog_ids": [
+        "synthetic-2"
+      ],
+      "axes": {
+        "membership_commercial": {
+          "prediction": {
+            "catalog_release": "SYNTHETIC-v1",
+            "full_key": "KFZMGEQAYNKOFK-UHFFFAOYSA-N",
+            "task_id": "membership_commercial",
+            "context_id": "commercial-comparators-v1",
+            "model_version": "synthetic-model-v1",
+            "role": "frozen_model_inference",
+            "estimate": "0.8",
+            "unit": "probability",
+            "direction": "higher",
+            "lower": "",
+            "upper": "",
+            "uncertainty_unavailable_reason": "synthetic wiring values; no fitted uncertainty",
+            "applicability_status": "in_domain",
+            "training_overlap": "false",
+            "abstention_reason": "",
+            "synthetic": "true"
+          },
+          "observations": [],
+          "status": "linked"
+        },
+        "membership_natural": {
+          "prediction": null,
+          "observations": [],
+          "status": "unknown"
+        },
+        "weed_response": {
+          "prediction": {
+            "catalog_release": "SYNTHETIC-v1",
+            "full_key": "KFZMGEQAYNKOFK-UHFFFAOYSA-N",
+            "task_id": "weed_response",
+            "context_id": "synthetic-weed-context-v1",
+            "model_version": "synthetic-model-v1",
+            "role": "frozen_model_inference",
+            "estimate": "60",
+            "unit": "inhibition_percent",
+            "direction": "higher",
+            "lower": "",
+            "upper": "",
+            "uncertainty_unavailable_reason": "synthetic wiring values; no fitted uncertainty",
+            "applicability_status": "in_domain",
+            "training_overlap": "false",
+            "abstention_reason": "",
+            "synthetic": "true"
+          },
+          "observations": [],
+          "status": "linked"
+        },
+        "crop_response": {
+          "prediction": {
+            "catalog_release": "SYNTHETIC-v1",
+            "full_key": "KFZMGEQAYNKOFK-UHFFFAOYSA-N",
+            "task_id": "crop_response",
+            "context_id": "synthetic-crop-context-v1",
+            "model_version": "synthetic-model-v1",
+            "role": "frozen_model_inference",
+            "estimate": "10",
+            "unit": "inhibition_percent",
+            "direction": "lower",
+            "lower": "",
+            "upper": "",
+            "uncertainty_unavailable_reason": "synthetic wiring values; no fitted uncertainty",
+            "applicability_status": "in_domain",
+            "training_overlap": "false",
+            "abstention_reason": "",
+            "synthetic": "true"
+          },
+          "observations": [],
+          "status": "linked"
+        },
+        "rat_oral_ld50": {
+          "prediction": {
+            "catalog_release": "SYNTHETIC-v1",
+            "full_key": "KFZMGEQAYNKOFK-UHFFFAOYSA-N",
+            "task_id": "rat_oral_ld50",
+            "context_id": "rat-acute-oral",
+            "model_version": "synthetic-model-v1",
+            "role": "frozen_model_inference",
+            "estimate": "1000",
+            "unit": "mg/kg",
+            "direction": "higher",
+            "lower": "",
+            "upper": "",
+            "uncertainty_unavailable_reason": "synthetic wiring values; no fitted uncertainty",
+            "applicability_status": "in_domain",
+            "training_overlap": "false",
+            "abstention_reason": "",
+            "synthetic": "true"
+          },
+          "observations": [],
+          "status": "linked"
+        },
+        "daphnia_ec50": {
+          "prediction": null,
+          "observations": [],
+          "status": "unknown"
+        }
+      },
+      "favorable_vector": {
+        "membership_commercial": 0.8,
+        "weed_response": 60.0,
+        "crop_response": -10.0,
+        "rat_oral_ld50": 1000.0
+      },
+      "coverage_stratum": [
+        "crop_response",
+        "membership_commercial",
+        "rat_oral_ld50",
+        "weed_response"
+      ],
+      "applicability_stratum": [
+        "crop_response:in_domain",
+        "membership_commercial:in_domain",
+        "rat_oral_ld50:in_domain",
+        "weed_response:in_domain"
+      ],
+      "hold_reasons": [
+        "missing_axis:daphnia_ec50",
+        "missing_axis:membership_natural"
+      ],
+      "qualification_status": "NOT_EVALUATED",
+      "state": "held",
+      "question": "SYNTHETIC: which missing endpoint or conflicting measurement should be reviewed?",
+      "pareto_front": 0
+    },
+    {
+      "catalog_release": "SYNTHETIC-v1",
+      "full_key": "LFQSCWFLJHTTHZ-UHFFFAOYSA-N",
+      "native_catalog_ids": [
+        "synthetic-1",
+        "synthetic-alias"
+      ],
+      "axes": {
+        "membership_commercial": {
+          "prediction": {
+            "catalog_release": "SYNTHETIC-v1",
+            "full_key": "LFQSCWFLJHTTHZ-UHFFFAOYSA-N",
+            "task_id": "membership_commercial",
+            "context_id": "commercial-comparators-v1",
+            "model_version": "synthetic-model-v1",
+            "role": "frozen_model_inference",
+            "estimate": "0.8",
+            "unit": "probability",
+            "direction": "higher",
+            "lower": "",
+            "upper": "",
+            "uncertainty_unavailable_reason": "synthetic wiring values; no fitted uncertainty",
+            "applicability_status": "in_domain",
+            "training_overlap": "false",
+            "abstention_reason": "",
+            "synthetic": "true"
+          },
+          "observations": [],
+          "status": "linked"
+        },
+        "membership_natural": {
+          "prediction": {
+            "catalog_release": "SYNTHETIC-v1",
+            "full_key": "LFQSCWFLJHTTHZ-UHFFFAOYSA-N",
+            "task_id": "membership_natural",
+            "context_id": "dietary-or-tested-low-v1",
+            "model_version": "synthetic-model-v1",
+            "role": "frozen_model_inference",
+            "estimate": "0.7",
+            "unit": "probability",
+            "direction": "higher",
+            "lower": "",
+            "upper": "",
+            "uncertainty_unavailable_reason": "synthetic wiring values; no fitted uncertainty",
+            "applicability_status": "in_domain",
+            "training_overlap": "false",
+            "abstention_reason": "",
+            "synthetic": "true"
+          },
+          "observations": [],
+          "status": "linked"
+        },
+        "weed_response": {
+          "prediction": {
+            "catalog_release": "SYNTHETIC-v1",
+            "full_key": "LFQSCWFLJHTTHZ-UHFFFAOYSA-N",
+            "task_id": "weed_response",
+            "context_id": "synthetic-weed-context-v1",
+            "model_version": "synthetic-model-v1",
+            "role": "frozen_model_inference",
+            "estimate": "60",
+            "unit": "inhibition_percent",
+            "direction": "higher",
+            "lower": "",
+            "upper": "",
+            "uncertainty_unavailable_reason": "synthetic wiring values; no fitted uncertainty",
+            "applicability_status": "in_domain",
+            "training_overlap": "false",
+            "abstention_reason": "",
+            "synthetic": "true"
+          },
+          "observations": [
+            {
+              "catalog_release": "SYNTHETIC-v1",
+              "full_key": "LFQSCWFLJHTTHZ-UHFFFAOYSA-N",
+              "task_id": "weed_response",
+              "context_id": "synthetic-weed-context-v1",
+              "observation_id": "synthetic-plant-1",
+              "evidence_class": "measured",
+              "source_locator": "SYNTHETIC-source:row[2]",
+              "estimate": "55",
+              "unit": "inhibition_percent",
+              "direction": "higher",
+              "relation": "=",
+              "disposition": "accepted",
+              "synthetic": "true"
+            }
+          ],
+          "status": "linked"
+        },
+        "crop_response": {
+          "prediction": {
+            "catalog_release": "SYNTHETIC-v1",
+            "full_key": "LFQSCWFLJHTTHZ-UHFFFAOYSA-N",
+            "task_id": "crop_response",
+            "context_id": "synthetic-crop-context-v1",
+            "model_version": "synthetic-model-v1",
+            "role": "frozen_model_inference",
+            "estimate": "10",
+            "unit": "inhibition_percent",
+            "direction": "lower",
+            "lower": "",
+            "upper": "",
+            "uncertainty_unavailable_reason": "synthetic wiring values; no fitted uncertainty",
+            "applicability_status": "in_domain",
+            "training_overlap": "false",
+            "abstention_reason": "",
+            "synthetic": "true"
+          },
+          "observations": [],
+          "status": "linked"
+        },
+        "rat_oral_ld50": {
+          "prediction": {
+            "catalog_release": "SYNTHETIC-v1",
+            "full_key": "LFQSCWFLJHTTHZ-UHFFFAOYSA-N",
+            "task_id": "rat_oral_ld50",
+            "context_id": "rat-acute-oral",
+            "model_version": "synthetic-model-v1",
+            "role": "frozen_model_inference",
+            "estimate": "1000",
+            "unit": "mg/kg",
+            "direction": "higher",
+            "lower": "",
+            "upper": "",
+            "uncertainty_unavailable_reason": "synthetic wiring values; no fitted uncertainty",
+            "applicability_status": "in_domain",
+            "training_overlap": "false",
+            "abstention_reason": "",
+            "synthetic": "true"
+          },
+          "observations": [],
+          "status": "linked"
+        },
+        "daphnia_ec50": {
+          "prediction": {
+            "catalog_release": "SYNTHETIC-v1",
+            "full_key": "LFQSCWFLJHTTHZ-UHFFFAOYSA-N",
+            "task_id": "daphnia_ec50",
+            "context_id": "daphnia-static-48h-immobilization",
+            "model_version": "synthetic-model-v1",
+            "role": "frozen_model_inference",
+            "estimate": "10",
+            "unit": "mg/L",
+            "direction": "higher",
+            "lower": "",
+            "upper": "",
+            "uncertainty_unavailable_reason": "synthetic wiring values; no fitted uncertainty",
+            "applicability_status": "in_domain",
+            "training_overlap": "false",
+            "abstention_reason": "",
+            "synthetic": "true"
+          },
+          "observations": [],
+          "status": "linked"
+        }
+      },
+      "favorable_vector": {
+        "membership_commercial": 0.8,
+        "membership_natural": 0.7,
+        "weed_response": 55.0,
+        "crop_response": -10.0,
+        "rat_oral_ld50": 1000.0,
+        "daphnia_ec50": 10.0
+      },
+      "coverage_stratum": [
+        "crop_response",
+        "daphnia_ec50",
+        "membership_commercial",
+        "membership_natural",
+        "rat_oral_ld50",
+        "weed_response"
+      ],
+      "applicability_stratum": [
+        "crop_response:in_domain",
+        "daphnia_ec50:in_domain",
+        "membership_commercial:in_domain",
+        "membership_natural:in_domain",
+        "rat_oral_ld50:in_domain",
+        "weed_response:observed"
+      ],
+      "hold_reasons": [],
+      "qualification_status": "NOT_EVALUATED",
+      "state": "selected_for_evidence_review",
+      "question": "SYNTHETIC: which missing endpoint or conflicting measurement should be reviewed?",
+      "pareto_front": 0
+    }
+  ],
+  "identity_audit": [
+    {
+      "catalog_release": "SYNTHETIC-v1",
+      "native_catalog_id": "synthetic-1",
+      "full_key": "LFQSCWFLJHTTHZ-UHFFFAOYSA-N",
+      "identity_status": "valid",
+      "synthetic": "true"
+    },
+    {
+      "catalog_release": "SYNTHETIC-v1",
+      "native_catalog_id": "synthetic-2",
+      "full_key": "KFZMGEQAYNKOFK-UHFFFAOYSA-N",
+      "identity_status": "valid",
+      "synthetic": "true"
+    },
+    {
+      "catalog_release": "SYNTHETIC-v1",
+      "native_catalog_id": "synthetic-3",
+      "full_key": "BDERNNFJNOPAEC-UHFFFAOYSA-N",
+      "identity_status": "valid",
+      "synthetic": "true"
+    },
+    {
+      "catalog_release": "SYNTHETIC-v1",
+      "native_catalog_id": "synthetic-alias",
+      "full_key": "LFQSCWFLJHTTHZ-UHFFFAOYSA-N",
+      "identity_status": "valid",
+      "synthetic": "true"
+    },
+    {
+      "catalog_release": "SYNTHETIC-v1",
+      "native_catalog_id": "synthetic-invalid",
+      "full_key": "",
+      "identity_status": "invalid",
+      "synthetic": "true"
+    }
+  ],
+  "counts": {
+    "native_rows": 5,
+    "valid_native_rows": 4,
+    "valid_exact_forms": 3,
+    "cards": 3,
+    "complete_in_domain_profiles": 1,
+    "selected_for_evidence_review": 1,
+    "held": 2,
+    "qualified": 0
+  },
+  "limits": "Exploratory point-estimate Pareto fronts within coverage/domain strata; exact-key tie-break, no probability multiplication or independent qualification."
+}

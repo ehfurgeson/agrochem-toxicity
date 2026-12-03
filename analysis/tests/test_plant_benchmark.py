@@ -3,11 +3,13 @@ import sys
 from pathlib import Path
 
 import polars as pl
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from data_sprint import sha256
 from evidence_release import structure
 from plant_benchmark import benchmark, run
+from plant_context import CONTEXT_V2, select_context
 from plant_splits import freeze_splits
 from plant_splits import run as split_run
 
@@ -63,3 +65,28 @@ def test_benchmark_holds_mixed_contexts_and_infeasible_splits():
     rows[0]['vehicle'] = 'solvent'
     assert benchmark(rows, membership, 'joint')['status'] == 'UNRESOLVED_ASSAY_CONTEXT'
     assert benchmark(rows, [], 'joint')['status'] == 'INFEASIBLE_SPLIT'
+
+
+def test_version_two_uses_the_same_full_context_for_splits_and_benchmark(tmp_path):
+    rows = [{**r, 'cultivar': 'fixture cultivar', 'medium': 'filter paper',
+             'response_basis': 'percent_inhibition', 'native_unit': '%',
+             'review_decision': 'accept', 'disposition': 'accepted'} for r in panel()]
+    context = {f: rows[0][f] for f in CONTEXT_V2}
+    other = [dict(rows[0], observation_id='different-' + field, **{field: 'different'})
+             for field in ('cultivar', 'medium', 'vehicle', 'duration', 'dose_unit', 'response_basis')]
+    assert select_context([*rows, *other], context) == rows
+    release, splits = tmp_path / 'release', tmp_path / 'splits'
+    release.mkdir()
+    product = release / 'plant_measurements.parquet'
+    pl.DataFrame([*rows, *other]).write_parquet(product)
+    (release / 'manifest.json').write_text(json.dumps({'schema_version': 1, 'inputs': {},
+                                                      'products': {product.name: sha256(product)}}))
+    frozen = split_run(release, splits, species=context['plant_species'], endpoint=context['endpoint'],
+                       folds=2, context=context)
+    assert frozen['cohort_rows'] == len(rows)
+    result = run(release, splits, tmp_path / 'benchmark', 'joint')
+    assert result['status'] == 'EXPLORATORY_ONLY'
+    assert result['context'] == context
+    rows[0]['review_decision'] = ''
+    with pytest.raises(ValueError, match='explicitly accepted'):
+        benchmark(rows, freeze_splits(rows, folds=2)['assignments'], 'joint', context=context)

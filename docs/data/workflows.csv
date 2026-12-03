@@ -1,0 +1,163 @@
+path,workflow,role,scope
+analysis/ablations.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/accepted_plant.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/accepted_plant_models.py,analysis,model training,See module docstring and linked workflow guide.
+analysis/accepted_report.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/accepted_screen.py,analysis,screening,See module docstring and linked workflow guide.
+analysis/accepted_sprint.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/accepted_toxicity_models.py,analysis,model training,See module docstring and linked workflow guide.
+analysis/accepted_uncertainty.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/activity_preflight.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/allelochemical_acquisition.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/allelochemical_addition_comparison.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/allelochemical_additions.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/allelochemical_development_report.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/allelochemical_feasibility.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/allelochemical_inventory.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/allelochemical_labels.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/allelochemical_models.py,analysis,model training,"Current two membership tasks, policy v2; development only."
+analysis/allelochemical_reconcile.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/allelochemical_release.py,analysis,shared analysis / release support,See module docstring and linked workflow guide.
+analysis/allelochemical_report.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/allelochemical_review_recovery.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/allelochemical_sensitivity.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/allelochemical_splits.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/allelochemical_thresholds.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/allelochemical_validation.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/allelopathy_plant_review.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/angelini_plant_review.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/binding_catalog.py,analysis,screening,See module docstring and linked workflow guide.
+analysis/build_traits.py,analysis,shared analysis / release support,See module docstring and linked workflow guide.
+analysis/bundle_access.py,analysis,shared analysis / release support,See module docstring and linked workflow guide.
+analysis/carvacrol_plant_review.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/classifiers.py,analysis,model training,Selection/coverage labels; not current allelochemical membership.
+analysis/cleanup_example.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/collect_data_sprint.py,analysis,acquisition,See module docstring and linked workflow guide.
+analysis/collect_evidence_sources.py,analysis,acquisition,See module docstring and linked workflow guide.
+analysis/compare.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/context_overlay.py,analysis,screening,See module docstring and linked workflow guide.
+analysis/daphnia_citation_audit.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/daphnia_natural_probe.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/daphnia_transfer.py,analysis,model training,See module docstring and linked workflow guide.
+analysis/data_sprint.py,analysis,shared analysis / release support,See module docstring and linked workflow guide.
+analysis/dietary_candidates.py,analysis,acquisition,See module docstring and linked workflow guide.
+analysis/distributions.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/ecotox_approved.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/ecotox_comparison.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/ecotox_plant_potency.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/endpoint_analysis.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/endpoint_coverage.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/ensemble_report.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/ensemble_review.py,analysis,screening,See module docstring and linked workflow guide.
+analysis/evidence_comparison.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/evidence_models.py,analysis,model training,See module docstring and linked workflow guide.
+analysis/evidence_oob.py,analysis,model training,See module docstring and linked workflow guide.
+analysis/evidence_release.py,analysis,shared analysis / release support,See module docstring and linked workflow guide.
+analysis/evidence_review.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/expand_test_evidence.py,analysis,acquisition,See module docstring and linked workflow guide.
+analysis/expansion_report.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/expansion_toxicity.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/formula.py,analysis,shared analysis / release support,See module docstring and linked workflow guide.
+analysis/goal_week.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/goal_week_presentation.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/independent_review.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/labels.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/literature_cache.py,analysis,acquisition,See module docstring and linked workflow guide.
+analysis/literature_jats.py,analysis,shared analysis / release support,See module docstring and linked workflow guide.
+analysis/literature_sources.py,analysis,acquisition,See module docstring and linked workflow guide.
+analysis/momilactone_plant_review.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/oob.py,analysis,model training,See module docstring and linked workflow guide.
+analysis/oral_agreement.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/oral_fingerprint_regression.py,analysis,model training,See module docstring and linked workflow guide.
+analysis/oral_lineage_audit.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/plant_abstention.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/plant_assay_regression.py,analysis,model training,See module docstring and linked workflow guide.
+analysis/plant_benchmark.py,analysis,model training,See module docstring and linked workflow guide.
+analysis/plant_context.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/plant_eugenol_review.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/plant_evidence_acquire.py,analysis,acquisition,See module docstring and linked workflow guide.
+analysis/plant_evidence_experiments.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/plant_evidence_extra_sources.py,analysis,acquisition,See module docstring and linked workflow guide.
+analysis/plant_evidence_release.py,analysis,shared analysis / release support,See module docstring and linked workflow guide.
+analysis/plant_evidence_report.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/plant_literature.py,analysis,acquisition,See module docstring and linked workflow guide.
+analysis/plant_literature_biochar.py,analysis,acquisition,See module docstring and linked workflow guide.
+analysis/plant_literature_review.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/plant_primary_tables.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/plant_pulegone.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/plant_response_benchmarks.py,analysis,model training,See module docstring and linked workflow guide.
+analysis/plant_selectivity.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/plant_splits.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/plant_task_inventory.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/plant_validation_queue.py,analysis,screening,See module docstring and linked workflow guide.
+analysis/presentation.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/professor_followup.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/professor_notebook.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/publication_transfer.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/rebuild.py,analysis,shared analysis / release support,See module docstring and linked workflow guide.
+analysis/release_registry.py,analysis,shared analysis / release support,See module docstring and linked workflow guide.
+analysis/render_goal_week.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/research_followup.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/research_followup_report.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/review_adoption.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/review_assays.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/reviewed_progress.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/screen.py,analysis,screening,See module docstring and linked workflow guide.
+analysis/screening_cards.py,analysis,screening,See module docstring and linked workflow guide.
+analysis/screening_oral_evidence.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/screening_panel.py,analysis,screening,See module docstring and linked workflow guide.
+analysis/screening_protocol.py,analysis,screening,See module docstring and linked workflow guide.
+analysis/sprint_catalog_cross.py,analysis,screening,See module docstring and linked workflow guide.
+analysis/sprint_chembl_review.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/sprint_natural.py,analysis,screening,See module docstring and linked workflow guide.
+analysis/sprint_npass_context.py,analysis,screening,See module docstring and linked workflow guide.
+analysis/sprint_plant_inventory.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/sprint_report.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/sprint_toxval.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/stats.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/stress.py,analysis,evaluation,See module docstring and linked workflow guide.
+analysis/structure.py,analysis,shared analysis / release support,See module docstring and linked workflow guide.
+analysis/structure_models.py,analysis,model training,Historical structural selection; also shared feature utilities.
+analysis/triage_dietary.py,analysis,screening,See module docstring and linked workflow guide.
+analysis/validate_activity_proposal.py,analysis,identity/curation,See module docstring and linked workflow guide.
+analysis/verification_release.py,analysis,shared analysis / release support,See module docstring and linked workflow guide.
+analysis/weekly_literature.py,analysis,acquisition,See module docstring and linked workflow guide.
+analysis/weekly_report.py,analysis,reporting,See module docstring and linked workflow guide.
+analysis/weekly_toxicity.py,analysis,model training,See module docstring and linked workflow guide.
+analysis/within_task_ensemble.py,analysis,evaluation,See module docstring and linked workflow guide.
+notes/notebooks/findings.py,notes,shared analysis / release support,See module docstring and linked workflow guide.
+pipeline/examples/analyze_epa_hazards.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+pipeline/examples/fetch_chembl_assay.py,pipeline,acquisition,See module docstring and linked workflow guide.
+pipeline/examples/fetch_snapshots.py,pipeline,acquisition,See module docstring and linked workflow guide.
+pipeline/examples/inspect_snapshots.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+pipeline/src/agrotox/__init__.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+pipeline/src/agrotox/_context.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+pipeline/src/agrotox/analysis.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+pipeline/src/agrotox/chembl.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+pipeline/src/agrotox/contracts.py,pipeline,identity/curation,See module docstring and linked workflow guide.
+pipeline/src/agrotox/coverage.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+pipeline/src/agrotox/ecotox_inventory.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+pipeline/src/agrotox/ecotox_selected.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+pipeline/src/agrotox/endpoints.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+pipeline/src/agrotox/epa_hazard.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+pipeline/src/agrotox/epa_identity.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+pipeline/src/agrotox/epa_properties.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+pipeline/src/agrotox/epa_test.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+pipeline/src/agrotox/epa_workflow.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+pipeline/src/agrotox/identity.py,pipeline,identity/curation,See module docstring and linked workflow guide.
+pipeline/src/agrotox/inputs.py,pipeline,identity/curation,See module docstring and linked workflow guide.
+pipeline/src/agrotox/normalize.py,pipeline,identity/curation,See module docstring and linked workflow guide.
+pipeline/src/agrotox/parsers/__init__.py,pipeline,identity/curation,See module docstring and linked workflow guide.
+pipeline/src/agrotox/parsers/pubchem.py,pipeline,identity/curation,See module docstring and linked workflow guide.
+pipeline/src/agrotox/retrieval.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+pipeline/src/agrotox/sources/__init__.py,pipeline,acquisition,See module docstring and linked workflow guide.
+pipeline/src/agrotox/sources/comptox.py,pipeline,acquisition,See module docstring and linked workflow guide.
+pipeline/src/agrotox/sources/pubchem.py,pipeline,acquisition,See module docstring and linked workflow guide.
+pipeline/src/agrotox/sources/pubchem_payloads.py,pipeline,acquisition,See module docstring and linked workflow guide.
+pipeline/src/agrotox/storage.py,pipeline,identity/curation,See module docstring and linked workflow guide.
+pipeline/src/agrotox/tables.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+pipeline/src/agrotox/toxcast.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+pipeline/src/agrotox/units.py,pipeline,identity/curation,See module docstring and linked workflow guide.
+pipeline/src/agrotox/workflow.py,pipeline,shared pipeline library,See module docstring and linked workflow guide.
+prototype/pubchem_toxicity.py,prototype,historical reproduction,See module docstring and linked workflow guide.
+analysis/recover_release_inputs.py,analysis,identity/curation,Recover exact Git blobs by digest without executing or replacing maintained source.

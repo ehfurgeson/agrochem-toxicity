@@ -1,0 +1,7 @@
+{
+  "version": "plant-evidence-v2-explicit-acceptance",
+  "require_explicit_acceptance": true,
+  "descriptive_bands": {"high": 40, "low": 20},
+  "context_contract": "plant_context.CONTEXT_V2",
+  "limits": "Explicit acceptance is necessary; primary review, exact form and quantitative context checks still apply. Historical cohorts remain under policy v1."
+}

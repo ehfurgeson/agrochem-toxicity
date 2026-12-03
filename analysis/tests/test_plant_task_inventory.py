@@ -61,3 +61,14 @@ def test_source_panels_remain_distinct_with_identical_species_and_physical_conte
     assert {c['assay_context_id'] for c in contexts} == {'crop', 'weedy_population'}
     assert all(c['rows'] == 1 for c in contexts)
     assert task['joint_split_status'] == 'INFEASIBLE_SPLIT'
+
+
+def test_strict_inventory_keeps_cultivar_time_and_response_basis_separate():
+    policy = json.loads(POLICY.read_text())
+    base = observations()[0] | {'review_decision': 'accept', 'cultivar': 'fixture',
+                                'response_basis': 'percent_inhibition', 'native_unit': '%'}
+    other = base | {'observation_id': 'other', 'cultivar': 'another'}
+    tasks, _ = describe([base, other], policy, strict=True)
+    assert len(tasks) == 2
+    assert all(t['distinct_exact_contexts'] == 1 for t in tasks)
+    assert describe([base | {'review_decision': ''}], policy, strict=True) == ([], [])

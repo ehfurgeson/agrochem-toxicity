@@ -1,5 +1,8 @@
 # Plant response expansion
 
+Navigation: [December research map](ensemble-results-2026-12-02.md) ·
+[Release access and availability](../../docs/data/README.md).
+
 ## Eugenol source reconstruction — 1 December 2026
 
 The historical expansion directory described below is absent in this checkout.

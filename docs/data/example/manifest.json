@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "release": "ensemble-offline-example-2026-12-02-v1",
+  "inputs": {},
+  "products": {
+    "PMC9143748.1.xml": "3c26edb30056c3c1e0809addf903d231098b86dafdeb0f9636114908d4b9d1a6",
+    "README.md": "74df8d0e27872dd01c1db5bfcf82b311defece764cee6a514763694c555dc44b",
+    "candidate_cards.json": "bb89fefc64c80f30985415991ea5aeb3ce569421e7fa61e0376e4385ef1693ab",
+    "identities.csv": "a6d00ecba28eafabf11e95ea974f556e0df58e12f03419de216b29503a607c78",
+    "observations.csv": "36cf2bf910d36daa94038b659aa47009e6d4224f94c38ac1cb43cd27fd425274",
+    "policy.json": "5413997417a8d04328b3d29501750494bbf97ad3046c450a4e8b287e479ba5c9",
+    "predictions.csv": "cee9ca8f80081b13c85bab1187b571d1f208fc9554168fcb1e65dc08fa93a536",
+    "pulegone-table.csv": "90c1c8c0c154b4cb1f31297837dda8cf51c73cf79e462b7f1490882982d4fbf9"
+  },
+  "sizes": {
+    "PMC9143748.1.xml": 125382,
+    "README.md": 3553,
+    "candidate_cards.json": 19661,
+    "identities.csv": 374,
+    "observations.csv": 475,
+    "policy.json": 1222,
+    "predictions.csv": 3683,
+    "pulegone-table.csv": 5133
+  },
+  "rights": {
+    "PMC9143748.1.xml": "CC BY 4.0; authors 2022; unmodified pinned XML",
+    "pulegone-table.csv": "Derived Table 2 extraction; CC BY 4.0; key annotations added",
+    "synthetic_tables": "Generated wiring examples; no source biological observations"
+  },
+  "limits": "Only the pulegone source and table are real biological data. All integration estimates are synthetic."
+}

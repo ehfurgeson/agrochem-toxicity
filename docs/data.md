@@ -1,5 +1,10 @@
 # Data, provenance and reproduction
 
+The current [release register, access routes and portable verification](data/README.md)
+and [field dictionary](data/dictionary.md) cover the December research map.
+A tracked [CC BY source-table example](data/example/README.md) works offline;
+the full scientific bundles still require authorized transfer.
+
 The [plant response expansion](../analysis/docs/plant-response-modeling.md)
 records the local reviewed releases, source supplements and access status.
 
@@ -118,7 +123,8 @@ from whether today's code matches the original recorded version.
 For future frozen runs use `analysis/outputs/<workflow>-<YYYY-MM-DD>-<run-id>/`
 and a short bundle README recording the question, exact command, input root,
 manifest, status and any explicitly superseding run. Keep existing folders stable.
-A root-relative manifest format requires a separate compatibility change.
+New access verification uses `analysis/bundle_access.py` with explicit root/file
+mappings and recorded digests; it preserves historical manifests byte-for-byte.
 
 ## Dietary comparison pilot
 

@@ -1,5 +1,14 @@
 # Agrotox pipeline
 
+## Where normalized evidence goes
+
+The [December research map](../analysis/docs/ensemble-results-2026-12-02.md)
+connects exact identities and native endpoint contexts to membership, hazard and
+plant-response tasks. Use the [release/access register](../docs/data/README.md)
+for available inputs and the standard-library offline example. Pipeline source
+adapters remain shared; modeling and screening decisions belong to `analysis/`.
+
+
 Agrotox is the maintained Python package for auditable evidence retrieval and
 analysis. It implements PubChem retrieval and caching, identity reconciliation,
 annotation normalization, endpoint matching, coverage, comparison records and
