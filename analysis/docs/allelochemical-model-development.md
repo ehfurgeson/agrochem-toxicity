@@ -1,5 +1,11 @@
 # Development of the two allelochemical membership models
 
+Latest release: [Tier A/B additions](allelochemical-tier-ab-additions.md) expands
+the cohorts to 77 positives / 60 commercial comparators and 77 positives / 189
+natural comparators, with refreshed models, provenance groups and matched training
+comparisons. The 53-positive development results below remain their historical
+checkpoint, not current cohort counts.
+
 The accepted policy-v2 labels, source cells and remaining holds in
 `review-reconciliation-v4/` are the source of truth. The cohorts contain 53
 positives and 60 commercial comparators (model 1), and 53 positives and 193 natural

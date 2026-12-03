@@ -1,5 +1,9 @@
 # Allelochemical membership and conservative screening
 
+The [Tier A/B integration](allelochemical-tier-ab-additions.md) is the latest
+model-input release, with 77 shared positive structures and preserved policy-v2
+precedence and holds. The earlier reconciliation counts below remain historical.
+
 Current modeling: [provenance-aware exploratory development](allelochemical-model-development.md)
 separates original experiments from shared secondary documentation. The old
 three-component grouping remains an ascertainment sensitivity, not a blanket
