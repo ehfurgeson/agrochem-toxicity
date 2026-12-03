@@ -1191,3 +1191,31 @@ or qualification is established. The severe shared-source component stress
 substantially reduces performance, especially for the natural comparator task.
 Remaining original-study dependence and repository-only negative ascertainment
 limit transfer. Frozen historical labels, source holds and manifests are unchanged.
+
+## 2026-12-02 — Tier A/B dossier integration
+
+The [Tier A/B integration](docs/allelochemical-tier-ab-additions.md) accounts for
+all 77 user-selected dossiers, 682 source claims and 29 papers, with 185 input
+file hashes verified. Twenty-four compounds become new policy-v2 positives and
+14 reinforce existing positives. Thirty-seven retain exact-identity holds
+(17 missing structures, 20 unresolved stereochemical/form mappings), one remains
+sensitivity-only and one supplies no new target. Missing extracted duration does
+not discard otherwise supported controlled inhibition; unknown fields stay unknown.
+No native potency is converted to a fixed-dose percentage or null response to a
+negative label.
+
+Positive precedence updates the cohorts to 77 positives / 60 commercial
+comparators and 77 positives / 189 natural comparators. Original-study and
+chemistry grouping is rebuilt globally. Twenty positive-bearing primary-joint
+components support five-fold development; the all-sources design has four and
+retains its support deficit. Every added case is development evidence.
+
+Updated candidates are balanced combined logistic C=1 and Tanimoto k=5. Nested
+selector macro-F1 is 0.891 and 0.729. Negative screening covers 34.3% and 64.3%,
+with two of 47 and 19 of 171 negative-screened cases being false omissions.
+Observed FOR is 4.3% and 11.1%, with descriptive upper bounds 12.8% and 15.9%.
+No independent qualification or 5% risk guarantee is established. Matched
+training-membership comparisons show improvements for some natural-task
+baselines and regressions for some commercial-task profiles. Complete outputs,
+including failures, remain in the new local release; historical releases and
+accepted source dossiers are unchanged.

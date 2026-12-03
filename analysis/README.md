@@ -285,3 +285,8 @@ For the accepted 53-positive cohorts, see
 [provenance-aware allelochemical model development](docs/allelochemical-model-development.md):
 matched structure baselines, nested grouped calibration and screening, preserved
 source-transfer stress, policy sensitivities and explicit unrun qualification.
+
+[User-selected Tier A/B additions](docs/allelochemical-tier-ab-additions.md) now
+supply 24 new strict-policy positives and reinforce 14 existing positives.
+Updated models use 77/60 and 77/189 positive/negative cohorts, with explicit
+identity holds and matched training-membership comparisons.

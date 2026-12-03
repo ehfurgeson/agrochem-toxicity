@@ -551,3 +551,22 @@ comparators. Nested selection screens 44.2% / 64.6% of task compounds negative,
 with observed FOR 2.0% / 3.8%; descriptive upper bounds remain 9.1% / 7.3%.
 Those values do not establish independent 5% FOR qualification. All current cases
 are development evidence; no qualification attempt was run or consumed.
+
+## 2 December 2026 — Tier A/B model additions
+
+[Reconciliation rules, commands and results](../analysis/docs/allelochemical-tier-ab-additions.md).
+The local release is
+`experiments/data_acquisition/allelochemical-classification-2026-12-02/tier-ab-additions-v4/`,
+with `report/report.md`, per-task research artifacts in `primary-joint/`, an
+exact-key dossier audit in `reconciliation/`, updated `labels/` and `validation/`,
+and `membership-comparison/` on shared unchanged evaluation cases.
+
+Twenty-four new positives and 14 reinforced positives enter the evidence ledger;
+37 identity-limited dossiers retain specific holds. All 77 dossiers and 682 source
+claims are accounted for. The two current cohorts contain 77/60 and 77/189
+positive/negative structures. Nested screening covers 34.3% and 64.3%, with
+observed FOR 4.3% and 11.1%; descriptive upper bounds are 12.8% and 15.9%.
+Neither task has an independent 5% FOR qualification. The report includes all
+fixed-profile and nested results, source/policy stress, 16 figures, matched
+training-membership comparisons and retained failures. Prior labels, models,
+source holds and dataset snapshots remain unchanged. No remote push was made.

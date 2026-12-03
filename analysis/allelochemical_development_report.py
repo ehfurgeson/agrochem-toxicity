@@ -72,11 +72,15 @@ def _plot(directory, name, rows, x, y, title, color=None, kind='line'):
     chart.save(directory / f'{name}.svg')
 
 
-def run(labels, validation, models, chemistry, sensitivity, output):
+def run(labels, validation, models, chemistry, sensitivity, output, additions=None, training_comparison=None):
     dirs = list(map(Path, (labels, validation, models, chemistry, sensitivity)))
     for directory in dirs:
         verify_products(directory)
     labels, validation, models, chemistry, sensitivity = dirs
+    for extra in (additions, training_comparison):
+        if extra is not None:
+            verify_products(extra)
+            dirs.append(Path(extra))
     targets = read_targets(labels / 'compound_labels.csv')
     by_key = {r['full_key']: r for r in targets}
     features = {r['full_key']: structure_features(r['canonical_smiles']) for r in targets}
@@ -255,7 +259,7 @@ def run(labels, validation, models, chemistry, sensitivity, output):
         support = [{'protocol': protocol, 'task': task, 'positive_components': detail['class_groups']['1']}
                    for protocol, tasks in design['protocols'].items() for task, detail in tasks.items()]
         _plot(figures, 'protected_components', support, 'protocol:N', 'positive_components:Q',
-              ['Reviewed positive cohorts / 53 structures per task', 'Denominator: protected graph components, not certified experiments'], 'task:N', 'bar')
+              ['Reviewed positive cohorts / policy-defined exact structures', 'Denominator: protected graph components, not certified experiments'], 'task:N', 'bar')
         _plot(figures, 'family_composition', [r for r in subgroup if r['subgroup'] in ('halogenated', 'nonhalogenated', 'acyclic')],
               'subgroup:N', 'cases:Q', ['Nested outer-fold cases / policy v2', 'Denominator: all task compounds, including feature abstentions'], 'task:N', 'bar')
         simple = {'prior', 'lr-descriptors-C1', 'lr-morgan-C1', 'lr-combined-C1',
@@ -294,12 +298,13 @@ def run(labels, validation, models, chemistry, sensitivity, output):
             ('Substantial accepted evidence supports development of both models. Original experiments and chemistry '
             'are protected separately from shared secondary ascertainment. Neither model is independently qualified.'),
             '## Evidence and validation',
-            ('Policy v2 and reconciled-labels-v1 are unchanged: 53/60 positive/negative structures for model 1 and '
-            '53/193 for model 2. Model 1 has 111 valid feature sets and two exact multicomponent-form abstentions. '
-            'The source-edge audit finds two secondary-documentation sources. Primary-joint protection has 22 '
-            'positive-bearing components, chemistry-only has 27, and all-sources has three. The book-only change '
-            'would give 21; both documented secondary sources are typed here. These counts do not certify '
-            'original-study independence. Unknown original lineages remain a limitation, not a reason for blanket reapproval.'),
+            ('The supplied versioned label release is the source of truth. Cohorts (positive/negative; valid features): '
+             + '; '.join(f"{r['task']}: {r['positives']}/{r['negatives']}; {r['feature_valid']}" for r in final)
+             + '. Positive-bearing graph components: ' + '; '.join(
+                 f"{protocol}: " + ', '.join(f"{task}={detail['class_groups']['1']}" for task, detail in tasks.items())
+                 for protocol, tasks in design['protocols'].items())
+             + '. Secondary documentation is distinguished from original experimental dependence by the source-edge audit. '
+             'These component counts do not certify independent experiments. Unknown original-study dependence remains unknown.'),
             '## Matched models and calibration',
             ('Twenty prespecified profiles cover seven model families and modest grids. Main performance uses five '
             'shared global folds. Calibration and profile/rule selection fit only inner OOF evidence in each outer '
@@ -317,6 +322,44 @@ def run(labels, validation, models, chemistry, sensitivity, output):
                         f"{r['fixed_candidate_sigmoid_macro_f1']:.3f} | {r['nested_selector_macro_f1']:.3f} | "
                         f"{r['nested_selector_auroc']:.3f} |")
         text[header_index:] = ['\n'.join(text[header_index:] + rows)]
+        if additions is not None:
+            addition_summary = json.loads((Path(additions) / 'addition_summary.json').read_text())
+            addition_audit = read_csv(Path(additions) / 'compound_addition_audit.csv')
+            dump(dest / 'addition_summary.json', addition_summary)
+            table(dest / 'compound_addition_audit.csv', addition_audit)
+            text += ['## Tier A/B additions',
+                (f"All {addition_summary['bundle_compounds']} user-selected dossiers and "
+                f"{addition_summary['addition_claims']} source claims were reconciled against "
+                f"{addition_summary['verified_bundle_files']} verified bundle files and "
+                f"{addition_summary['source_papers']} source papers. Dispositions: "
+                f"{addition_summary['dispositions']}. Identity holds: {addition_summary['identity_holds']}."),
+                'New strict positives: ' + ', '.join(r['name'] for r in addition_audit
+                                                    if r['disposition'] == 'NEW_POSITIVE') + '.',
+                ('A/B selection is not a binary model label. Exact-identity duplicates reinforce existing cases. '
+                'Positive precedence can reclassify dietary comparators. Missing structures and unresolved '
+                'source stereochemistry remain explicit holds; no generic name chooses a particular '
+                'enantiomer. Native quantities and nonplant/null/stimulatory observations are retained. '
+                'No null response is automatically treated as a negative target.')]
+        if training_comparison is not None:
+            comparison_metrics = read_csv(Path(training_comparison) / 'matched_metrics.csv')
+            table(dest / 'training_membership_comparison.csv', comparison_metrics)
+            text += ['## Added training membership on matched evaluation cases',
+                ('Both conditions use the same expanded chemistry/study folds, current corrected training '
+                'labels and shared evaluation cases with unchanged reference targets. Only training '
+                'membership differs. These comparisons isolate additional membership; they do not '
+                'measure the separate effect of label correction or establish independent generalization. '
+                'Do not compare expanded full-cohort scores directly to historical scores on smaller cohorts.')]
+            comparisons = []
+            for task in ('model_1', 'model_2'):
+                for profile in sorted({r['profile'] for r in comparison_metrics}):
+                    old = next(r for r in comparison_metrics if r['task'] == task and r['profile'] == profile
+                               and r['membership'] == 'previous_membership_corrected_labels')
+                    new = next(r for r in comparison_metrics if r['task'] == task and r['profile'] == profile
+                               and r['membership'] == 'expanded_membership')
+                    comparisons.append(f"| {task} | {profile} | {old['cases']} | "
+                        f"{float(old['macro_f1']):.3f} | {float(new['macro_f1']):.3f} |")
+            text.append('\n'.join(['| Task | Fixed profile | Shared cases | Previous membership F1 | Expanded membership F1 |',
+                                      '|---|---|---:|---:|---:|', *comparisons]))
         text += ['## Negative-screening results of the nested selector',
                  ('Each outer decision uses thresholds selected on that outer training set only. All cases, '
                  'including feature/applicability abstentions, enter coverage; FOR uses screened negatives; '
@@ -350,13 +393,12 @@ def run(labels, validation, models, chemistry, sensitivity, output):
                  'not controlled evidence of model improvement. common_policy_evaluation.csv additionally compares '
                  'canonical profiles on identical evaluation keys and unchanged reference targets, while noting '
                  'that training cohorts differ. overlap_model_comparison.csv compares all main profiles on '
-                 'a matched, training-reference-defined chemically overlapping subset. The N3-only comparator cohort has one eligible '
-                 'negative and cannot support five-fold comparison. Primary-response positives have 12 '
-                 'structures in three components and remain unsupported for five folds. Primary response '
-                 'does not establish an entirely primary-only provenance chain.'),
+                 'a matched, training-reference-defined chemically overlapping subset. Each policy cohort has its own '
+                 'class/group counts and fold-support status; unsupported comparisons retain explicit deficits. '
+                 'Primary response evidence alone does not establish an entirely primary-only provenance chain.'),
                  ('The original all-sources design is preserved. Each positive-bearing component is held out '
-                 'in full for transfer stress, using seven fixed profiles without tuning. Holding the large '
-                 'component out leaves only three training positives. This harsh source/chemistry transfer '
+                 'in full for transfer stress, using seven fixed profiles without tuning. The transfer ledger '
+                 'retains training and evaluation class counts for each holdout. This harsh source/chemistry transfer '
                  'test can be much worse than main CV. It measures a restricted, shifted population and '
                  'cannot estimate full-cohort coverage or independent prospective performance.'),
                  '## Qualification, freezes and remaining work',
@@ -384,7 +426,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('labels', 'validation', 'models', 'chemistry', 'sensitivity', 'output'):
         parser.add_argument(name, type=Path)
+    parser.add_argument('--additions-reconciliation', type=Path)
+    parser.add_argument('--training-comparison', type=Path)
     args = parser.parse_args()
-    result = run(args.labels, args.validation, args.models, args.chemistry, args.sensitivity, args.output)
+    result = run(args.labels, args.validation, args.models, args.chemistry, args.sensitivity, args.output, args.additions_reconciliation, args.training_comparison)
     print(json.dumps([{k: r[k] for k in ('task', 'candidate', 'nested_rule', 'qualification_status')}
                       for r in result], indent=2))

@@ -91,3 +91,55 @@ The current report is `report/report.md`. Per-task research artifacts and their
 exact training memberships are in `primary-joint/`. Addition dispositions, native
 claims and retained source references are in `reconciliation/`. Earlier v1/v2
 import passes and the first development report remain unchanged.
+
+## Updated development results
+
+Both tasks were refitted with the existing 20-profile, nested five-fold procedure,
+including calibration, applicability diagnostics, policy sensitivities and the
+all-sources transfer stress. Source-aware positive components now number 20 in
+the primary-joint design, 45 for chemistry alone, and four in the all-sources
+design. New original-study links can merge previously separate groups; counts
+must be recomputed rather than adding the dossiers to old frozen folds.
+These are graph components, not certified independent experiments.
+
+| Quantity | Model 1 | Model 2 |
+|---|---:|---:|
+| Current development candidate | Balanced combined logistic, C=1 | Tanimoto k=5 |
+| Nested selector macro-F1 | 0.891 | 0.729 |
+| Nested selector AUROC | 0.988 | 0.787 |
+| Nested screen-negative cases | 47 / 137 | 171 / 266 |
+| Negative-screening coverage | 34.3% | 64.3% |
+| False omissions | 2 | 19 |
+| Observed FOR | 4.3% | 11.1% |
+| Descriptive upper FOR bound | 12.8% | 15.9% |
+| Allelochemical retention | 97.4% | 75.3% |
+| Independent qualification | NOT_RUN | NOT_RUN |
+
+The nested selector assesses model/rule selection and can use different profiles
+in each outer fold; it is not a performance estimate of one final frozen rule.
+No deployment or independent 5% FOR claim is established. The natural-comparator
+screening rule also exceeds 5% **observed** FOR on this expanded development
+cohort. Adding supported compounds exposes a harder classification problem and
+does not guarantee uniformly better performance.
+
+Matched evaluation helps distinguish added training support from cohort changes.
+On the 242 unchanged natural-task evaluation cases, the fixed k=3 neighbor
+baseline improves macro-F1 from 0.741 to 0.776 and the fingerprint forest with
+minimum leaf size 3 from 0.553 to 0.612. Commercial-task combined logistic C=1
+instead changes from 0.892 to 0.874 on its 113 shared cases. All seven canonical
+profiles, including regressions, are retained. Both conditions use corrected
+current labels and identical new protected folds; these are exploratory paired
+membership comparisons, not comparisons to historical scores on different folds.
+
+The report retains all searched rules, calibration and domain results, conditional
+group uncertainty, 16 figures and source-linked review priorities. All supplied
+and inspected cases remain development evidence; qualification attempts consumed
+remain zero.
+
+Verification passed 1,078 pipeline tests, 655 analysis tests and both Ruff checks.
+All 185 supplied file hashes, release input/product/lockfile hashes and final
+candidate artifact hashes were checked. The final report code hashes match the
+current code; historical release products verify unchanged. All 417 native effect
+values and units were checked against the original claim JSON. Sixteen rendered
+figures were visually inspected. No source bundle, accepted historical label,
+dependency lockfile or frozen output was edited, and no remote push was made.
