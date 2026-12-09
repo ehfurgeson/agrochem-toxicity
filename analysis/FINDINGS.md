@@ -1,5 +1,22 @@
 # Seven-endpoint analysis checkpoint
 
+## Full Sukhoverkov membership expansion, 9 December 2026
+
+The [source-based successor](docs/model1-data-expansion-progress.md#complete-sukhoverkov-sniff-test-import--current-model-1)
+accepts all 360 commercial-reference claims: 353 have mapped representations and
+seven retain unresolved forms. The cohort gains 275 eligible identities after
+the book release, reaching **144 positives / 364 commercial comparators**. The
+fixed refit includes all 495 feature-supported structures; 13 multicomponent
+members abstain. Historical reviews and Model 2 targets remain unchanged.
+
+On the original 137 cases/folds with expanded transitive protections, fixed-profile
+AUROC deteriorates **0.974474 → 0.937976**, recall **0.987013 → 0.844156**, and
+Brier **0.053948 → 0.103379**. The fixed rule has **12/64 false omissions**,
+18.75% observed FOR and a descriptive 95% upper bound of 28.60%, exceeding the 5%
+target. Valid data remain accepted independently of these outcomes. Paired
+uncertainty, class-composition shortcuts and source-transfer stress remain saved.
+These development results do not qualify a deployment rule.
+
 ## Complete eligible Model 1 cohort, 9 December 2026
 
 The user clarified that model scores must not filter scientifically eligible

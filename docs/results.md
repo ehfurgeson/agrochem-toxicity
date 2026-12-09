@@ -6,6 +6,17 @@ quantitative plant path. Its [claim index](data/claims.csv), [model register](da
 and [access register](data/README.md) link each result to a release.
 Historical reports below retain their original cohorts and decisions.
 
+The [complete Sukhoverkov source import](../analysis/docs/model1-data-expansion-progress.md#complete-sukhoverkov-sniff-test-import--current-model-1)
+now supplies the current Model 1 refit: 144 positives / 364 commercial comparators,
+495 feature-supported training structures and 13 feature abstentions. All 360
+source memberships are accepted; seven retain unresolved representations. Under
+`experiments/data_acquisition/model1-expansion-2026-12-09/`, releases
+`sukhoverkov-sniff-v1`, `sukhoverkov-sniff-comparison-v1` and
+`sukhoverkov-sniff-diagnostics-v1` preserve cumulative evidence, labels, refit,
+original-fold comparisons and source/chemistry stress. Worse validation results
+remain reported without filtering data. Model 2 stays frozen; qualification is
+unrun and source acquisition is active.
+
 The [current expansion progress tracker](../analysis/docs/model1-data-expansion-progress.md)
 records the user's eligibility-only data acceptance instruction. All 29 verified
 commercial additions and both new positives are included (79/89). Under the local
@@ -13,7 +24,7 @@ expansion root, `eligible-reviewed-v1`, `eligible-labels-v1`,
 `eligible-cumulative-comparison-v1` and `eligible-development-v1` retain the complete
 cohort, fixed original evaluation and raw refit. Lower AUROC is reported without
 filtering valid data; qualification remains separate. Earlier decisions below
-are historical. Model 2 stays frozen and source acquisition is paused.
+are historical. Model 2 stays frozen; these pre-book artifacts are historical.
 
 The [9 December exact trans-cinnamic designation](../analysis/docs/compound_sources.md#exact-trans-cinnamic-p1-literature-designation--2026-12-09)
 adds a second positive to Model 1's development cohort (79/60), preserving older

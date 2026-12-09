@@ -6,6 +6,39 @@ unreviewed database membership supplies activity ground truth. The present
 
 ## Herbicide identities
 
+### Complete Sukhoverkov source membership — 2026-12-09
+
+**Accepted: all 360 membership claims**, under source-based policy v4. This
+supersedes the bounded 30-row identity-crosscheck scope below, while preserving
+that review and its frozen results. The article explicitly identifies ESI Dataset 1
+as 360 commercial herbicides (Results, physicochemical-properties opening
+paragraph). Each claim cites that context and its exact `Data!Arow:Jrow` location.
+The unchanged CC BY 3.0 workbook and article XML are hash-pinned by the
+[successor review](../resources/sukhoverkov_2021_sniff_review.json).
+
+`allelochemical_commercial_sniff.py` imports the full collection through
+`allelochemical_source_import.py`: C1 denotes the permissive commercial route,
+and S1 remains the permissive positive route. One source is sufficient. Supplied
+salts and unspecified stereochemistry are retained without selecting another
+form, and a truncated CAS alone is not an automatic rejection. Seven concrete
+conflicts remain accepted memberships with unresolved representations: acid/anion
+flupropanate, oleic-acid E/Z disagreement, vernolate's prior CAS disagreement,
+and both names in the cyclopyrimorate/tiafenaci and tioclorim/tolpyralate copied
+structure pairs. Literal source SMILES, derived keys, formulas, CAS, IUPAC and
+mechanism annotations remain available alongside the unresolved mapping reason.
+No conflicted depiction is used to assign a different named compound.
+
+The source provides 353 mapped rows and **275 newly eligible Model 1 identities**
+relative to the completed book import. The complete cohort is 144 positives /
+364 commercial comparators; 495 structures are fitted and 13 multicomponent
+identities abstain. All previous evidence is preserved and Model 2 targets are
+unchanged. The new fixed-fold comparison records worse AUROC, recall and FOR;
+these observations do not filter data. Commands, exact counts, diagnostics,
+artifacts and verification are maintained in the
+[progress tracker](model1-data-expansion-progress.md#complete-sukhoverkov-sniff-test-import--current-model-1).
+Historical crosschecking results and performance gates below describe earlier
+releases and are not requirements for source-based membership.
+
 ### Current acceptance and progress — 2026-12-09
 
 The latest user instruction adopts a **one-source membership sniff test**:
@@ -23,7 +56,7 @@ Licensing, provenance, duplicate handling and positive precedence still apply.
 Scores diagnose the complete cohort; they do not filter it. Qualification stays
 separate. The [progress tracker](model1-data-expansion-progress.md) records the
 current releases, source queue, commits, checks and unfavorable diagnostics.
-New source acquisition is paused at the user's request.
+Source acquisition is active under the current user instruction.
 
 ### Targeted ChEMBL expansion check — 2026-12-09
 

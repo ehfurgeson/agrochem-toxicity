@@ -1,8 +1,79 @@
 # Model 1 data expansion progress
 
-Updated: 2026-12-09. **Source acquisition is paused at the user's request.**
+Updated: 2026-12-09. **Acquisition resumed under the source-based sniff test.**
 Branch: `research/model1-dataset-expansion`. No commits have been pushed.
 Detailed provenance and source limitations live in [compound sources](compound_sources.md).
+
+## Complete Sukhoverkov sniff-test import — current Model 1
+
+Policy [v4](../resources/allelochemical_classification_policy_v4.json) accepts
+all **360** Dataset 1 membership claims using the paper's explicit commercial
+collection designation. **353 rows have mapped representations; seven retain
+accepted membership with unresolved representation.** No primary assay,
+independent CAS check or performance improvement is required. Literal salts and
+unspecified stereochemistry remain unchanged. The earlier 29 N1 reviews and all
+5,654 preceding evidence records are preserved, with 360 new C1 source claims.
+
+The cohort now has **144 positives / 364 commercial comparators**, 508 full keys,
+499 connectivity groups and 209 ring scaffolds. **275 identities gain Model 1
+training eligibility** relative to the book release. The refit contains all
+**495 feature-supported structures**; 13 multicomponent cohort members retain
+feature abstention. Seven additional source claims lack resolved keys and remain
+outside numerical training. Positive precedence and every Model 2 target remain
+unchanged. C1 is source-based membership, not historical strict N1 crosschecking.
+
+Current local outputs under
+`experiments/data_acquisition/model1-expansion-2026-12-09/`:
+
+- `sukhoverkov-sniff-v1/`: cumulative evidence, all 360 audit rows, seven unresolved
+  mappings, exact labels, policy, repository-only positive ascertainment and a
+  raw `lr-combined-balanced` refit with training keys and artifact hash.
+- `sukhoverkov-sniff-comparison-v1/`: original 137 development cases/folds, both
+  conditions protected by expanded transitive components, fixed balanced combined
+  logistic profile. The previous condition includes all book additions.
+- `sukhoverkov-sniff-diagnostics-v1/`: matched metrics, 500-draw paired group
+  intervals, composition and full-source/chemistry transfer stress. The pinned
+  local driver is `diagnose_sukhoverkov_sniff.py` in the same parent directory.
+
+On the 135 scored original cases, AUROC **0.974474 → 0.937976**, balanced accuracy
+**0.924541 → 0.870354**, Brier **0.053948 → 0.103379**, and positive recall
+**0.987013 → 0.844156**. At the unchanged 0.5 threshold/domain 0, false omissions
+rise **1/51 → 12/64** screened negatives: observed FOR 18.75%, descriptive one-sided
+95% upper bound **28.60%**. The 5% target is unmet. Data remain accepted.
+Paired 95% intervals (expanded minus previous) are AUROC [−0.056128, 0.030008],
+balanced accuracy [−0.081207, 0.030947] and Brier [−0.017313, 0.076681]. These
+condition on fixed development predictions and omit refitting/selection uncertainty.
+
+Halogen prevalence remains 64.10% among feature-supported commercial comparators
+versus 0.69% among positives, a substantial collection-composition shortcut.
+Full secondary-source/chemistry protection leaves only 45 positives/four commercial
+comparators for training and holds out 459 identities (447 scored). The same
+profile has AUROC 0.956635 and recall 0.858586 on this severe, imbalanced stress;
+its descriptor and neighbor sensitivities also remain saved. This is conditional
+development evidence, not independent qualification or a newly qualified rule.
+
+Reproduce the source import into a fresh directory from the repository root:
+
+```bash
+BASE=experiments/data_acquisition/model1-expansion-2026-12-09
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+uv run --project analysis --locked --offline python analysis/allelochemical_commercial_sniff.py \
+  "$BASE/raw/RA-011-D1RA00914A-s002.xlsx" "$BASE/raw/sukhoverkov-complete.xml" \
+  experiments/data_acquisition/book-review-2026-12-09/model1-v2 NEW_MODEL1_DIRECTORY
+```
+
+The [review input](../resources/sukhoverkov_2021_sniff_review.json) pins the CC BY
+source snapshots and seven concrete conflicts: flupropanate's acid/anion fields,
+oleic acid's E/Z fields, vernolate's earlier CAS disagreement, and both members
+of the cyclopyrimorate/tiafenaci and tioclorim/tolpyralate depiction collisions.
+Trifludimoxazin's truncated CAS remains metadata; its internally consistent
+source structure is accepted. **No user action is needed for routine processing.**
+An authoritative mapping can resolve those seven forms; membership is already
+accepted. Reimporting is idempotent and outputs never overwrite a prior release.
+
+Verification: 725 analysis tests pass, including four new importer regressions;
+analysis Ruff passes. No pipeline code changed. See the source section in
+[compound sources](compound_sources.md#complete-sukhoverkov-source-membership--2026-12-09).
 
 ## Current acceptance rule
 
@@ -34,14 +105,13 @@ it records the preceding checkpoint, not an implementation of the new sniff test
 The working `notes/DATA_EXPANSION.md` now explicitly defines the relaxed rule.
 It remains unstaged and uncommitted under the repository's notes rule.
 
-**Implementation status:** this is a plan/progress-document update. The cohort,
-software classification policy v2 and frozen artifacts below have not been
-relabeled or rebuilt under the sniff test. On resumption, create a versioned
-successor and reassess previous holds; do not carry strict-review exclusions
-forward automatically or claim the new route meets historical strict P1/P2 rules.
-Source acquisition remains paused.
+**Implementation status:** policy v4 now extends the one-source route beyond the
+book import: S1 for allelochemicals and C1 for commercial membership. Both affect
+Model 1 only. The full Sukhoverkov source is reassessed above; the remaining
+historical source holds below are pending reassessment. Frozen v2/v3 artifacts
+remain unchanged. Old strict-review exclusions are not automatic rejections.
 
-## Last built cohort and reproducible artifacts
+## Pre-book policy-v2 cohort and reproducible artifacts
 
 | Property | Original | Last built |
 | --- | ---: | ---: |
@@ -76,15 +146,14 @@ No Model 2 refit or expansion was performed. Shared label construction exposes
 
 ## Dataset checkpoints
 
-Counts and accepted contributions below describe the last built releases, before
-the sniff-test relaxation. Historical holds are pending reassessment, not automatic
+Counts describe each source's latest built release; Sukhoverkov now uses the sniff test. Historical holds are pending reassessment, not automatic
 rejections under the new rule. “User can help” describes an available route; routine
 review/parsing remains agent work and does not require user intervention.
 
 | Source | Inspected records | Last built contribution / status | Remaining work | Explanation: can the user resolve it, and how? | Checkpoint |
 | --- | ---: | --- | --- | --- | --- |
 | HRAC | 365 ingredient rows | None; `BLOCKED_LICENSE` | Reuse terms and structure mapping | **Yes, for permission:** provide existing written reuse permission or request it from HRAC. A classification-list citation can satisfy the new membership sniff test; it does not settle reuse terms. The agent can map names and structures once use is permitted. | `1c728fe` |
-| Sukhoverkov Dataset 1 | 360 rows; 30 CAS checks | **29 commercial training additions** | Reassess 330 unreviewed rows and one CAS conflict | **No user action needed for routine review:** the commercial list already supplies group context, so independent CAS confirmation is no longer a blanket gate. The agent can process the remaining rows. **You can help** with an authoritative structure or corrected source row for a concrete name/CAS disagreement; an assertion alone cannot select between conflicting structures. | `e114b2b`; acceptance superseded by `b7ea6be` |
+| Sukhoverkov Dataset 1 | **All 360 rows reassessed** | **360 accepted claims; 353 mapped, seven unresolved; 275 newly eligible identities after book release** | Resolve seven concrete representation conflicts | **No routine user action needed:** all source-supported memberships are accepted. You can help supply a source mapping for the seven named conflicts; representation remains unresolved until then. Source salts and unspecified stereo need no additional confirmation. | `sukhoverkov-sniff-v1/`; prior reviews preserved |
 | cropCSM commercial | Reported 356; actual membership unavailable | None; `BLOCKED_ACCESS` | Locate the actual commercial membership list | **Yes, if you have access:** provide the authors' 356-compound export/supplement or request it from them. The agent can cite the collection's commercial designation once members are known. A reported total cannot reveal which four Sukhoverkov rows were omitted, so the agent cannot reconstruct the missing list reliably from counts. | `c821f6a` |
 | USDA Duke | 139 activity records/131 names; 33 Allelopathic leads | **1 positive training addition** | Reassess source categories and name/structure mappings | **No additional primary proof is needed from you:** the Allelopathic category can itself satisfy the new sniff test with its record locator. The agent can revisit those leads and the Herbicide/Phytotoxic contexts. **You can help** resolve a genuinely ambiguous name with a source identifier or structure; missing primary full text alone is no longer a blocker. | `cac40ce` |
 | EPA PPIS | 102,952 Section 3 products; 13,536 herbicide products | 15 existing-identity registration assertions; `ACCEPTED_EVIDENCE_ONLY` | Reassess registration context; Section 24(c) remains unparsed | **No immediate user action needed:** relevant registration/classification context can imply herbicide membership under the sniff test; individual marketing proof is no longer required. These 15 identities already overlap accepted data, so adding their citations cannot create 15 new examples. The agent can inspect further ingredients and Section 24(c). | `34f0eb2` |
@@ -104,8 +173,8 @@ The new criterion removes independent primary-assay and routine crosscheck burde
 it does not make missing files appear, grant reuse rights, resolve contradictory
 structures or create distinct examples from duplicate identities. Source-supported
 membership claims and usable molecular representations are tracked separately.
-None of the historical source holds above has been newly applied as a sniff-test
-rejection during this documentation update.
+Sukhoverkov memberships have now been reassessed; its seven representation conflicts
+retain membership. Other historical holds await their own source reassessment.
 
 ## Model diagnostics, not acceptance gates
 
@@ -153,12 +222,12 @@ remain in their source releases. Independent qualification has not been run.
 
 ## Resume queue
 
-When the user resumes acquisition:
+Acquisition is active:
 
-1. Implement a versioned source-based sniff-test route and reassess historical
-   holds. Require one supporting source/location and a brief inference rationale,
-   without strict P1/P2, primary-paper or routine independent-CAS gates.
-2. Continue the 330 unreviewed Sukhoverkov rows without score filtering.
+1. Policy v4 and all 360 Sukhoverkov claims are complete. Resolve its seven
+   representation conflicts when suitable mappings are available.
+2. Reassess Duke categories and source-name mappings using S1, without strict
+   P1/P2, primary-paper or routine independent-CAS gates.
 3. Follow the remaining Duke/asparagus/TPPT source and representation leads, including
    the two Impatiens naphthoquinones and ChEMBL natural-compound publications.
 4. Retry the two explicit ChEMBL assay IDs when endpoints recover.

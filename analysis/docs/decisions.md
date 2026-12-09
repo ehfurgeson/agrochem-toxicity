@@ -17,6 +17,29 @@ from the last built 168-compound, policy-v2 cohort and records actionable source
 blockers. Implementation/reassessment requires a versioned successor; this
 documentation update does not relabel historical records or rebuild models.
 
+## General source-membership successor, policy v4 — 9 December 2026
+
+[Policy v4](../resources/allelochemical_classification_policy_v4.json) extends
+the one-source membership rule to the acquisition queue. S1 accepts source-based
+allelochemical membership; C1 accepts source-based commercial-reference membership.
+Neither asserts historical strict evidence review. Original labels/holds remain
+unchanged; separately sourced successor records document the new decision.
+
+Traceable group context, a source locator, quotation or faithful paraphrase,
+explicit/inferred status and rationale are required. A documented literal-source
+mapping suffices, including unspecified stereo and complete salts; software
+checks graph/key agreement. A concrete conflicting mapping retains accepted
+membership as `retained_membership` with representation abstention. It does not
+invent a key, constituent, salt or stereoisomer. C1 ascertainment searches all
+accepted repository positives, including S1, before assigning a comparator target.
+Exact-key positive precedence is retained. Both new tiers affect Model 1 only.
+
+The [complete Sukhoverkov import](model1-data-expansion-progress.md#complete-sukhoverkov-sniff-test-import--current-model-1)
+implements this successor and includes every feature-supported eligible identity
+in a fixed-profile refit. Worse discrimination, recall and false omission results
+are reported without excluding valid data. Qualification and deployment remain
+separate from membership acceptance. Frozen v2/v3 releases are preserved.
+
 ## Accepted-data experiments
 
 The [2 December independent review adoption](independent-evidence-review.md)
