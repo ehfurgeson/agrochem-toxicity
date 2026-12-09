@@ -6,6 +6,77 @@ unreviewed database membership supplies activity ground truth. The present
 
 ## Herbicide identities
 
+### TPPT targeted evidence discovery — 2026-12-09
+
+**Outcome: `INCONCLUSIVE` for allelochemical evidence; zero verified eligible
+or training additions.** No local TPPT holdings were found. The
+[official Agroscope release](https://www.agroscope.admin.ch/en/toxic-plants-phytotoxin-tppt-database)
+was acquired as a native SQLite archive, dated 25 June 2018. Its 11 actual tables
+contain 1,586 phytotoxins, 844 plant species, 6,268 occurrence links, 288
+bibliographic entries and 318 measured animal-toxicity records. All occurrence
+foreign-key joins resolve. The measured test organisms are mouse (185), rat
+(75), cat (31), guinea pig (22), dog (4) and frog (1); there is no compound-level
+plant-inhibition assay table. ECOSAR green-algae endpoints are predictions.
+Neither toxicity nor the word phytotoxin creates an allelochemical label.
+
+The [NORMAN S29 mirror](https://doi.org/10.5281/zenodo.15758276) explicitly licenses
+its corrected identity CSV CC BY 4.0. That 27 June 2025 version fixes duplicate
+CAS headers, incorporates 2019 InChIKey corrections and 2022 merged SMILES.
+It is used for identity inventory rather than silently replacing structures
+from the older SQLite file. Seven source keys differ between versions.
+The official SQLite redistribution terms were not independently established;
+raw records remain ignored. The CC BY mirror supplies a reusable identity source,
+not verified plant activity.
+
+Acquisition on 2026-12-09 used `curl -sS -L --max-time 60 URL -o PATH`, retained
+native bytes, inspected the ZIP member list, extracted its sole `tppt-db.db`
+member and opened SQLite read-only. The ignored `tppt_acquisition.json` records
+all URLs, dates, source versions, sizes, attribution, license limitations and
+hashes. The principal snapshots are:
+
+| Snapshot | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Official `tppt-db.zip` | 1,188,682 | `8c16c7c5f8032ddd20ebcbb06f35ed1d9fb94ee10a91bd1384cc504465a47b85` |
+| Extracted `tppt-db.db` | 3,624,960 | `6c32630af478dda1ad4365200b1fcffe9c377e757b75d8d09e78f07ac39cef05` |
+| `S29_PHYTOTOXINS.csv` | 871,097 | `11c9d0e147341abcac14617edbe2db78dd990dcb932af9824e1618eaa2c1e218` |
+| Zenodo record metadata | 5,678 | `582079f0bb10538d0ad06d2631fe6510787625e0f49c76ffe3a05a94bc11ab53` |
+
+The maintained processor produces 1,579 valid single-component structures and
+seven multicomponent abstentions. Among valid structures, 11 source keys disagree
+with the structure-derived key; there are 1,568 internal agreements. Examples
+include stereochemical disagreement, absent stereochemistry and connectivity
+disagreement for eupatoriopicrine and hyperforin. Agreement is an internal check,
+not independent identity verification. Of the 1,579 valid derived keys, 43 match
+the accepted evidence ledger exactly and 64 match connectivity. These overlaps
+do not establish 1,536 eligible new compounds; natural-product membership alone
+is insufficient.
+
+Seven bibliography titles match allelopathy/phytotoxicity discovery terms. Five
+have unstructured reference-string links to 50 chemical IDs (52 links): 29
+Allium sulfur-compound leads, 18 Adonis cardiac-glycoside leads, one ailanthone
+lead and two Impatiens naphthoquinones linked twice. Forty-nine candidate IDs
+are absent from the current evidence ledger by the derived exact key.
+These are unreviewed literature leads, not verified experimental joins. A direct
+check of the [Adonis study](https://file.scirp.org/Html/2-2750133_56454.htm)
+shows hot/cold water extracts as the tested materials; their root-growth and
+cytogenetic effects cannot be assigned to all 18 listed compounds. No compound
+is admitted from those whole-extract results.
+
+`allelochemical_tppt.py` retains source IDs/names/SMILES, native versus corrected
+key changes, source disagreements, overlaps, complete schema counts and separate
+plant-reference candidates. It rejects duplicate CSV headers and IDs and never
+creates training targets. The final `tppt-inventory-v2/` release under the local
+expansion root pins inputs/products; the earlier v1 is retained as an intermediate.
+No supervised model was fitted, and both accepted model cohorts remain unchanged.
+Independent exact-form and compound-specific primary-reference review is the
+next useful step. Rebuild offline into a fresh directory:
+
+```bash
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline \
+  python analysis/allelochemical_tppt.py NATIVE_SQLITE CORRECTED_CSV \
+  ACCEPTED_EVIDENCE ZENODO_METADATA NEW_INVENTORY_RELEASE
+```
+
 ### Exact trans-cinnamic P1 literature designation — 2026-12-09
 
 **Outcome: `PARTIALLY_ACCEPTED`; one existing exact identity gains eligible P1
