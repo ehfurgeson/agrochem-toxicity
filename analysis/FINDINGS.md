@@ -1,5 +1,18 @@
 # Seven-endpoint analysis checkpoint
 
+## Exact trans-cinnamic P1 addition, 9 December 2026
+
+The [asparagus literature review](docs/compound_sources.md#exact-trans-cinnamic-p1-literature-designation--2026-12-09)
+supplies a separate secondary designation for exact E-cinnamic acid. Older
+generic-form holds remain unchanged. One existing identity gains training
+eligibility; six other table leads remain unaccepted. The development gate
+passes and Model 1 now contains **79 positives/60 commercial comparators**.
+On the original 137 evaluation cases/folds, cumulative AUROC changes from
+0.986565 to 0.986117, balanced accuracy stays 0.883565 and Brier changes from
+0.063985 to 0.064092. The 12.54% upper FOR bound still exceeds the 5% target.
+The raw refit is a development artifact; no calibrated rule, qualification or
+Model 2 refit is promoted. The 29 commercial additions remain evidence only.
+
 ## First Duke P1 addition to Model 1, 9 December 2026
 
 The [Duke review](docs/compound_sources.md#duke-discovery-and-first-reviewed-p1-addition--2026-12-09)

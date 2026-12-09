@@ -1,0 +1,94 @@
+{
+  "source_id": "doi:10.3390/biology15070537",
+  "source_sha256": "2f7f6b527db76d7235a8421a8e9c9970407aaa5f3e443d58f83e0843ca9c26ce",
+  "license": "CC BY 4.0; authors retain copyright; identity properties from NIH/NLM PubChem",
+  "attribution": "Hisashi Kato-Noguchi and Midori Kato (2026), Biology 15(7), 537, DOI 10.3390/biology15070537. Primary lineage: Kato-Noguchi, Nakamura and Okuda (2018), DOI 10.1016/j.jplph.2018.03.005. PubChem CID 444539.",
+  "acquisition": {
+    "date": "2026-12-09",
+    "publication_date_native": "2026-03-27",
+    "collection_date_native": "2026-04",
+    "issue_native": "7",
+    "source_url": "https://www.mdpi.com/2079-7737/15/7/537",
+    "resolved_download_url": "https://mdpi-res.com/d_attachment/biology/biology-15-00537/article_deploy/biology-15-00537.xml",
+    "filename": "asparagus-review-publisher.xml",
+    "bytes": 306740,
+    "procedure": "curl -sS -L --max-time 60 URL -o PATH; native publisher JATS XML retained unchanged",
+    "metadata_note": "Native issue 7 and April collection field retained as given; no inferred correction."
+  },
+  "snapshots": {
+    "experiments/data_acquisition/model1-expansion-2026-12-09/raw/trans-cinnamic-pubchem.json": "262ef7aeabd4882ea5aa03d0d3d050969d4fc946f888a940708791290dd78382"
+  },
+  "records": [
+    {
+      "evidence_id": "asparagus:2026:table1:trans-cinnamic-P1",
+      "source_record_id": "biology-15-00537-t001:row-1",
+      "source_compound_name": "trans-Cinnamic acid",
+      "compound_name": "cinnamic acid",
+      "full_key": "WBYWAXJHAXSJNI-VOTSOKGWSA-N",
+      "canonical_smiles": "C1=CC=C(C=C1)/C=C/C(=O)O",
+      "identity_status": "exact_form_verified",
+      "evidence_tier": "P1",
+      "evidence_route": "reviewed_exact_trans_autotoxic_designation",
+      "explicit_allelochemical_designation": true,
+      "primary_status": "reviewed_traceable_secondary",
+      "source_id": "doi:10.3390/biology15070537",
+      "source_locator": "Table 1 row 1 (Autotoxic Substance) and section 5 (An Autotoxic Substance in Asparagus Rhizosphere Soil and Root Exudation), reference 150",
+      "source_snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/asparagus-review-publisher.xml",
+      "source_sha256": "2f7f6b527db76d7235a8421a8e9c9970407aaa5f3e443d58f83e0843ca9c26ce",
+      "source_lineage_id": "doi:10.1016/j.jplph.2018.03.005",
+      "lineage_verified": true,
+      "protected_source_ids": [
+        "doi:10.3390/biology15070537",
+        "doi:10.1016/j.jplph.2018.03.005"
+      ],
+      "original_review_disposition": "source-reviewed",
+      "reviewer": "Codex source review; not a human attestation",
+      "review_date": "2026-12-09",
+      "designation_section_id": "sec5-biology-15-00537",
+      "primary_reference_id": "B150-biology-15-00537",
+      "primary_reference_doi": "10.1016/j.jplph.2018.03.005",
+      "identity_crosscheck_snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/trans-cinnamic-pubchem.json",
+      "identity_rationale": "The source table and section explicitly distinguish trans-cinnamic acid. The single PubChem CID 444539 result supplies an E double-bond, free-acid SMILES and full key, reproduced by the maintained structure processor and its existing trans-cinnamic designation check. No generic name alone is used to select E over Z.",
+      "designation_rationale": "The table explicitly designates the exact trans compound an asparagus autotoxic substance. Section 5 independently links that form to isolation from asparagus rhizosphere soil, growth inhibition of asparagus and root exudation, with reference 150. Autotoxicity is the same-species allelopathic context for this P1 route. Mechanism references in the table are not substituted for the primary isolation lineage.",
+      "uncertainty": "P1 reviewed secondary designation only. The 2018 primary full text was not reviewed; no new quantitative primary assay, controls, P2 route or independent natural-occurrence experiment is asserted. Historical exact-form holds remain unchanged; this is separate source-specific support."
+    }
+  ],
+  "held_records": [
+    {
+      "source_record_id": "biology-15-00537-t001:row-2",
+      "source_compound_name": "p-Coumaric acid",
+      "reason": "Table name alone does not specify E/Z; exact source figure/primary identity not yet independently reconciled."
+    },
+    {
+      "source_record_id": "biology-15-00537-t001:row-3",
+      "source_compound_name": "Caffeic acid",
+      "reason": "Table name alone does not specify E/Z; no generic-name selection of an exact double-bond form."
+    },
+    {
+      "source_record_id": "biology-15-00537-t001:row-4",
+      "source_compound_name": "Ferulic acid",
+      "reason": "Table name alone does not specify E/Z; exact-form source review still needed."
+    },
+    {
+      "source_record_id": "biology-15-00537-t001:row-5",
+      "source_compound_name": "Tryptophan",
+      "reason": "Table name does not resolve L/D; no selected enantiomer adopted."
+    },
+    {
+      "source_record_id": "biology-15-00537-t001:row-6",
+      "source_compound_name": "3.4-Methylenedioxycinnamic acid",
+      "reason": "Native punctuation retained. E/Z and exact structural identity not yet independently reviewed."
+    },
+    {
+      "source_record_id": "biology-15-00537-t001:row-7",
+      "source_compound_name": "Iso-agatharesinol",
+      "reason": "Identity, stereochemistry and primary support require independent review; unknown mechanism is not a negative label."
+    }
+  ],
+  "model_acceptance_protocol": {
+    "current_candidate": "lr-combined-balanced",
+    "gate": "Same conservative gate prespecified for earlier batches: paired 95% protected-group differences must stay above -0.02 for AUROC/BA and below +0.02 for Brier, and fixed baseline-rule observed FOR <=5%. No independent qualification claim.",
+    "evaluation": "Original frozen 137 Model 1 targets/folds; accepted Duke cohort is the previous training membership. Also report cumulative original-to-expanded comparison.",
+    "frozen_before_provisional_results": true
+  }
+}

@@ -6,6 +6,79 @@ unreviewed database membership supplies activity ground truth. The present
 
 ## Herbicide identities
 
+### Exact trans-cinnamic P1 literature designation — 2026-12-09
+
+**Outcome: `PARTIALLY_ACCEPTED`; one existing exact identity gains eligible P1
+support and is `ACCEPTED_TRAINING` for Model 1 development.** The
+[Kato-Noguchi and Kato asparagus review](https://doi.org/10.3390/biology15070537)
+explicitly designates trans-cinnamic acid an autotoxic substance in Table 1.
+Section 5 links that form to asparagus rhizosphere/root exudation and the
+[2018 isolation study](https://doi.org/10.1016/j.jplph.2018.03.005).
+This is reviewed secondary P1 designation; primary full text, quantitative
+controls and new experimental P2 support were not reviewed or admitted.
+
+The unchanged native XML was acquired on 2026-12-09 from
+`https://mdpi-res.com/d_attachment/biology/biology-15-00537/article_deploy/biology-15-00537.xml`:
+306,740 bytes, SHA-256 `2f7f6b527db76d7235a8421a8e9c9970407aaa5f3e443d58f83e0843ca9c26ce`.
+Permissions specify CC BY 4.0. The [review input](../resources/asparagus_2026_p1_review.json)
+records attribution, dates, URLs, procedure and identity-response hash. Native
+March publication date, April collection field and issue 7 remain as given.
+The parser reads all seven actual table rows without treating mechanism
+references as the original isolation references.
+
+The source trans designation agrees with PubChem CID 444539 and the maintained
+processor's E free-acid key `WBYWAXJHAXSJNI-VOTSOKGWSA-N`. All 5,509 previous
+evidence records and older generic-name identity holds remain unchanged.
+Six other source-table entries remain unaccepted: generic E/Z phenolic acid
+names, tryptophan without an enantiomer, a native punctuation anomaly and
+iso-agatharesinol requiring exact-form review. None is a negative label.
+The 2018 DOI supplies the primary lineage; the review DOI remains protected
+as a secondary ascertainment source.
+
+The gate was frozen before provisional results. Comparing accepted Duke
+training membership with this addition on the **original 137 evaluation cases
+and folds**, the current fixed balanced logistic profile has AUROC
+0.985893 → 0.986117, balanced accuracy 0.883565 → 0.883565 and Brier
+0.064477 → 0.064092. Paired protected-group bootstrap intervals (500 draws)
+for expanded minus previous are AUROC [−0.003516, 0.002937], balanced accuracy
+[0, 0] and Brier [−0.001577, 0.000029]. The fixed baseline rule retains 2 false
+omissions among 48 screened negatives (4.17%; descriptive one-sided 95% upper
+bound 12.54%). The development gate passes; the 5% qualification target remains
+unmet. Relative to the original pre-expansion cohort, AUROC changes from
+0.986565 to 0.986117 and Brier from 0.063985 to 0.064092, with unchanged
+classification metrics. No profile was selected or retuned from these outcomes.
+
+The accepted cohort is **79 positives/60 commercial comparators, 139 full keys,
+138 connectivity groups, 63 nonempty ring scaffolds and 137 feature-compatible
+structures**, plus two multicomponent abstentions. This adds no ring scaffold
+or halogen atoms. The new positive trains in folds 0, 2, 3 and 4 only; fold 1
+protects its full transitive component. The separate all-sources stress trains
+on 5 positives/42 comparators and holds 74/18: AUROC 0.825826, balanced accuracy
+0.690691 and recall 0.770270. This severe source/chemistry-shift stress is not
+independent qualification. Shared label construction exposes extra Model 2
+eligibility; its accepted cohort, model and operating rules remain frozen.
+
+Under `experiments/data_acquisition/model1-expansion-2026-12-09/`, releases are
+`asparagus-reviewed-v1`, `asparagus-labels-v1`, `asparagus-comparison-v1`,
+`asparagus-cumulative-comparison-v1`, `asparagus-acceptance-v1` and
+`asparagus-source-stress-v1`. Acceptance/stress scripts are pinned as manifest
+inputs. The raw refit is a development candidate without new calibration or
+screening-rule promotion. Rebuild into fresh directories:
+
+```bash
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline \
+  python analysis/allelochemical_asparagus.py SOURCE_XML DUKE_EVIDENCE \
+  analysis/resources/asparagus_2026_p1_review.json NEW_REVIEW_RELEASE
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline \
+  python analysis/allelochemical_labels.py NEW_REVIEW_RELEASE/candidate_evidence.json \
+  NEW_LABEL_RELEASE --policy analysis/resources/allelochemical_classification_policy_v2.json
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 UV_CACHE_DIR=analysis/.uv-cache \
+  uv run --project analysis --locked --offline \
+  python analysis/allelochemical_expansion_comparison.py DUKE_LABELS NEW_LABEL_RELEASE \
+  ORIGINAL_VALIDATION NEW_COMPARISON --include-profile lr-combined-balanced \
+  --evaluation-labels ORIGINAL_LABELS
+```
+
 ### Model 1 expansion checks — 2026-12-09
 
 The expansion starts from `61cb260`, using the frozen

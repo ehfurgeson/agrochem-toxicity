@@ -3,8 +3,9 @@
 Navigation: [December research map](ensemble-results-2026-12-02.md) ·
 [Release access and availability](../../docs/data/README.md).
 
-The later [9 December Model 1-only Duke addition](compound_sources.md#duke-discovery-and-first-reviewed-p1-addition--2026-12-09)
-updates its development cohort to 78 positives / 60 comparators. The dated
+The later [Duke addition](compound_sources.md#duke-discovery-and-first-reviewed-p1-addition--2026-12-09)
+and [exact trans-cinnamic designation](compound_sources.md#exact-trans-cinnamic-p1-literature-designation--2026-12-09)
+update Model 1's development cohort to 79 positives / 60 comparators. The dated
 Tier A/B release and Model 2 results below remain frozen.
 
 The user selected `data_imports/model_additions_tier_a_b/` for model addition.

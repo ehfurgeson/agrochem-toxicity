@@ -6,6 +6,13 @@ quantitative plant path. Its [claim index](data/claims.csv), [model register](da
 and [access register](data/README.md) link each result to a release.
 Historical reports below retain their original cohorts and decisions.
 
+The [9 December exact trans-cinnamic designation](../analysis/docs/compound_sources.md#exact-trans-cinnamic-p1-literature-designation--2026-12-09)
+adds a second positive to Model 1's development cohort (79/60), preserving older
+generic-form holds. The local expansion root contains `asparagus-reviewed-v1`,
+`asparagus-labels-v1`, `asparagus-comparison-v1`, `asparagus-cumulative-comparison-v1`,
+`asparagus-acceptance-v1` and `asparagus-source-stress-v1`. Original evaluation
+cases/folds stay fixed; qualification remains unrun and Model 2 stays frozen.
+
 The [9 December Duke P1 review](../analysis/docs/compound_sources.md#duke-discovery-and-first-reviewed-p1-addition--2026-12-09)
 adds one positive to Model 1's development training cohort. Under the local
 `experiments/data_acquisition/model1-expansion-2026-12-09/` root,
