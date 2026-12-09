@@ -6,6 +6,52 @@ unreviewed database membership supplies activity ground truth. The present
 
 ## Herbicide identities
 
+### Targeted ChEMBL expansion check — 2026-12-09
+
+**New complete-assay acquisition: `BLOCKED_ACCESS`; cached evidence eligibility:
+`INCONCLUSIVE`. Zero new verified identities or training additions.** Local
+holdings were checked first: the October 14-assay collection and November
+six-assay collection together contain 20 distinct complete assays, 197 unique
+activity IDs, 182 source molecules/derived full keys and 19 publication DOIs,
+all acquired under ChEMBL_37. Counts, terminal pagination, activity uniqueness
+and assay/document foreign keys were rechecked. All 197 source SMILES have valid
+features. Ninety-nine derived keys already occur in the accepted evidence
+ledger; only six are currently eligible for Model 1. Eighty-three are absent
+from that ledger. These are inventory counts, not 83 verified new positives.
+
+New official API queries targeted `description__icontains=allelopathic` and
+`phytotoxic`, each with `limit=100`. The first query succeeded on its bounded
+retry, returning exactly two metadata records with terminal pagination:
+`CHEMBL4235789` (Raphanus sativus) and `CHEMBL4235790` (Triticum aestivum), both
+linked to document `CHEMBL4229520`. The phytotoxic query returned EBI's
+unavailable-service HTML on both attempts. A separate status request returned
+JSON `UP`; this does not establish that other endpoints worked. The maintained
+`agrotox.chembl.fetch_assay` client was tried for both discovered assays, with
+a 500-activity bound. After approved network access resolved sandbox DNS failure,
+both calls failed with HTTP 500 at the status endpoint. Direct official document
+and activity requests also returned unavailable-service HTML. No complete new
+assay bundle was published; failed bodies remain separate from valid JSON.
+
+The older snapshots retain promising ophiobolin, eremophilane, apocarotenoid and
+podolactone literature leads, alongside synthetic series and controls. A leaf
+necrosis diameter, qualitative across-dose summary or synthetic stereoisomer
+panel does not independently establish natural occurrence and exact tested-form
+P1/P2 support. The existing shared accepted plant-response assumptions remain
+unchanged; they are not automatically new classification labels. No commercial
+status is inferred from experimental herbicidal activity.
+
+The ignored `chembl_acquisition.json` records URLs/parameters, bounded failures,
+source version, licensing, procedures, sizes and response hashes. The
+[official license documentation](https://chembl.gitbook.io/chembl-interface-documentation/frequently-asked-questions/general-questions)
+specifies CC BY-SA 3.0; attribution is ChEMBL, `https://www.ebi.ac.uk/chembl/`,
+version ChEMBL_37. Primary publication rights remain separate. Under the local
+expansion root, `chembl-targeted-audit-v2/` pins all 20 cached bundles, valid and
+failed new responses, current label file and the executed `inspect_chembl.py`.
+It retains 197 candidates and the assay registry with no model fit. The v1 audit
+was an intermediate before the successful metadata retry; v2 is authoritative.
+Retry the two explicit assay IDs when those API endpoints are available, then
+review the tested forms and primary publications before any label promotion.
+
 ### TPPT targeted evidence discovery — 2026-12-09
 
 **Outcome: `INCONCLUSIVE` for allelochemical evidence; zero verified eligible
