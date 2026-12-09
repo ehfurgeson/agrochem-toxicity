@@ -16,7 +16,7 @@ from structure import structure_features
 TARGET = 'model_1_target'
 
 
-def fixed_partitions(previous, expanded, folds):
+def fixed_partitions(previous, expanded, folds, evaluation=None):
     """Never move old evaluation cases to make room for new connected compounds.
 
     Expanded transitive chemistry/study components can join old folds. In that
@@ -24,19 +24,24 @@ def fixed_partitions(previous, expanded, folds):
     Protect every original fold member, including cases absent from Model 1.
     """
     old = {r['full_key']: r for r in previous}
+    evaluation = previous if evaluation is None else evaluation
+    reference = {r['full_key']: r for r in evaluation}
     current = {r['full_key']: r for r in expanded}
     if len(current) != len(expanded) or len(old) != len(previous):
         raise ValueError('Duplicate exact identities')
     if set(old) - set(current):
         raise ValueError('Expansion removed baseline identities')
-    required = {k for k, r in old.items() if r[TARGET] is not None}
+    if len(reference) != len(evaluation) or set(reference) - set(old):
+        raise ValueError('Evaluation identities must be unique and retained in the training baseline')
+    previous_members = {k for k, r in old.items() if r[TARGET] is not None}
+    required = {k for k, r in reference.items() if r[TARGET] is not None}
     if required - set(folds):
         raise ValueError('Missing frozen baseline folds')
     if set(folds) - set(current):
         raise ValueError('Frozen fold member missing from expansion')
     if len(set(folds.values())) < 2:
         raise ValueError('Multiple frozen folds required')
-    unchanged = {k for k in required if old[k][TARGET] == current[k][TARGET]}
+    unchanged = {k for k in required if reference[k][TARGET] == current[k][TARGET]}
     eligible = [r for r in expanded if r[TARGET] is not None]
     partitions, audit = [], []
     for fold in sorted(set(folds.values())):
@@ -44,7 +49,7 @@ def fixed_partitions(previous, expanded, folds):
         test = [current[k] for k in sorted(unchanged) if folds[k] == fold]
         train = [r for r in eligible if r['global_group'] not in protected and
                  folds.get(r['full_key']) != fold]
-        baseline = [r for r in train if r['full_key'] in required]
+        baseline = [r for r in train if r['full_key'] in previous_members]
         if not test or {r[TARGET] for r in baseline} != {0, 1}:
             raise ValueError('Insufficient fixed-fold Model 1 support')
         partitions.append((fold, baseline, train, test))
@@ -88,11 +93,15 @@ def compare(partitions, features, configs):
     return predictions, summaries, risks, rules
 
 
-def run(previous, expanded, validation, output, configs=None):
+def run(previous, expanded, validation, output, configs=None, evaluation=None):
     previous, expanded, validation = map(Path, (previous, expanded, validation))
     for directory in (previous, expanded, validation):
         verify_products(directory)
     old = read_targets(previous / 'compound_labels.csv')
+    if evaluation is not None:
+        evaluation = Path(evaluation)
+        verify_products(evaluation)
+    reference = read_targets(evaluation / 'compound_labels.csv') if evaluation is not None else old
     targets = read_targets(expanded / 'compound_labels.csv')
     ledger = read_csv(expanded / 'evidence_ledger.csv')
     targets = grouped_targets(targets, source_audit(ledger), 'primary_joint')
@@ -100,7 +109,7 @@ def run(previous, expanded, validation, output, configs=None):
     folds = {r['full_key']: int(r['fold']) for r in fold_rows}
     if len(folds) != len(fold_rows):
         raise ValueError('Duplicate frozen fold identities')
-    parts, audit = fixed_partitions(old, targets, folds)
+    parts, audit = fixed_partitions(old, targets, folds, reference)
     needed = {r['full_key']: r for _, baseline, train, test in parts
               for r in [*baseline, *train, *test]}
     features = {k: structure_features(r['canonical_smiles']) for k, r in needed.items()}
@@ -111,6 +120,8 @@ def run(previous, expanded, validation, output, configs=None):
     inputs = [p / name for p in (previous, expanded) for name in
               ('manifest.json', 'compound_labels.csv', 'evidence_ledger.csv')]
     inputs += [validation / 'manifest.json', validation / 'primary_joint_folds.csv']
+    if evaluation is not None:
+        inputs += [evaluation / 'manifest.json', evaluation / 'compound_labels.csv']
     with release(output, inputs) as dest:
         predictions, summaries, risks, rules = compare(parts, features, configs)
         table(dest / 'matched_predictions.csv', predictions)
@@ -120,6 +131,7 @@ def run(previous, expanded, validation, output, configs=None):
         dump(dest / 'baseline_rules.json', rules)
         dump(dest / 'comparison_design.json', {
             'task': 'model_1', 'evaluation': 'Unchanged original targets and frozen original folds',
+            'evaluation_labels': str(evaluation if evaluation is not None else previous),
             'protection': 'Expanded transitive primary-joint groups protect every original fold member; '
                           'linked original training rows are removed in both conditions',
             'new_compounds': 'Training only when outside all components protected for that fold',
@@ -138,6 +150,8 @@ if __name__ == '__main__':
     parser.add_argument('--include-profile', action='append', default=[],
                         choices=[p['id'] for p in profiles()],
                         help='Include an existing prespecified profile alongside the canonical seven')
+    parser.add_argument('--evaluation-labels', type=Path,
+                        help='Original frozen evaluation reference when previous includes training-only additions')
     args = parser.parse_args()
     configs = [p for p in profiles() if p['id'] in (*CANONICAL, *args.include_profile)]
-    run(args.previous, args.expanded, args.validation, args.output, configs)
+    run(args.previous, args.expanded, args.validation, args.output, configs, args.evaluation_labels)

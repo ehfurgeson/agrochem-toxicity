@@ -164,6 +164,13 @@ evaluation; both training conditions use the current corrected labels.
 canonical baselines; the commercial-reference batch includes the already selected
 `lr-combined-balanced` candidate this way, without a new profile search.
 
+For later batches, pass `--evaluation-labels ORIGINAL_LABELS` with the original
+validation release. `PREVIOUS_LABELS` may then include earlier accepted additions
+that have no evaluation fold. Those additions remain in baseline training wherever
+expanded-component protection permits; they never acquire a new evaluation role.
+Both conditions are evaluated only on the unchanged original reference cases.
+Omitting this option preserves the first-batch behavior and rejects missing folds.
+
 The command recomputes transitive primary-joint chemistry/study components on the
 expanded evidence. Every original fold member, including members outside Model 1,
 protects its entire expanded component. If a new link bridges original folds,

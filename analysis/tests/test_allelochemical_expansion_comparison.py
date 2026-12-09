@@ -61,6 +61,23 @@ def test_changed_targets_are_excluded_and_missing_identities_fail():
         fixed_partitions(old, expanded + expanded[:1], folds)
 
 
+def test_later_baseline_keeps_training_additions_out_of_original_evaluation():
+    original, _, folds = fixture()
+    earlier_addition = dict(original[0], full_key='earlier', global_group='earlier')
+    latest_addition = dict(original[0], full_key='latest', global_group=original[0]['global_group'])
+    previous = original + [earlier_addition]
+    expanded = previous + [latest_addition]
+    with pytest.raises(ValueError, match='Missing frozen'):
+        fixed_partitions(previous, expanded, folds)
+    parts, _ = fixed_partitions(previous, expanded, folds, original)
+    for fold, baseline, train, test in parts:
+        assert 'earlier' in {r['full_key'] for r in baseline}
+        assert 'earlier' in {r['full_key'] for r in train}
+        assert not {'earlier', 'latest'} & {r['full_key'] for r in test}
+        assert {r['full_key'] for r in test} == {k for k, f in folds.items() if f == fold}
+        assert ('latest' in {r['full_key'] for r in train}) == (fold != 0)
+
+
 def test_expansion_outcomes_do_not_select_baseline_rule():
     old, features, folds = fixture()
     parts, _ = fixed_partitions(old, old, folds)
