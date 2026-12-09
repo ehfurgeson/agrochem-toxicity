@@ -6,6 +6,47 @@ unreviewed database membership supplies activity ground truth. The present
 
 ## Herbicide identities
 
+### Model 1 expansion checks — 2026-12-09
+
+The expansion starts from `61cb260`, using the frozen
+`experiments/data_acquisition/allelochemical-classification-2026-12-02/tier-ab-additions-v4/`
+labels and primary-joint development folds. The cohort contains 77 P1/P2 positives
+and 60 commercial comparators: 137 full keys, 136 connectivity groups, 63 distinct
+nonempty ring scaffolds and 19 acyclic compounds. The latter are not one shared
+chemical family. Two multicomponent commercial forms abstain under the unchanged
+feature pipeline; 135 compounds have valid features. The Model 1 nested baseline
+was rerun offline without fitting Model 2. Its `metrics.csv` is byte-identical to
+the frozen result (SHA-256
+`d54a6fbafec0828ffbf8a018042e988f5805088cd8a8a3b7013f805ef2f68e7f`).
+The new local baseline is
+`experiments/data_acquisition/model1-expansion-2026-12-09/baseline-v1/`.
+This reproduces development results; independent qualification remains unrun.
+
+**HRAC outcome: `BLOCKED_LICENSE`.** The unchanged local workbook
+`experiments/import-expansion/raw/hrac-2026.xlsx` has 365 active-ingredient rows
+on `Master List` (rows 2–366), including the five trailing additions. Its five
+columns contain mode of action, family, active name, current group and legacy
+group, without CAS or machine-readable molecular structures. The original
+acquisition record dates it to 2026-11-19 and records 28,496 bytes and SHA-256
+`44f7b0727c5eb8a726a8631e5a266055b31c849e72f046795d0f94582848b1a2`.
+The archived acquisition URL is
+`https://hracglobal.com/getdoc.php?file=2026-Herbicide-MoA-Classification-Master-List-without-Molecular-Structures.xlsx`.
+The live page now links differently named downloads, so this cached workbook is
+not asserted to be a newly acquired current export.
+
+The existing `public-panel-reviewed-v1/panel.csv` offers 274 name-to-key leads,
+81 unresolved names and 10 ambiguous names for these rows. Of the 274 leads,
+103 full keys occur in the current evidence ledger and 171 do not. These are
+candidate overlaps, not verified commercial eligibility or net training additions.
+The [HRAC terms](https://hracglobal.com/terms), inspected on 2026-12-09, restrict
+reproduction, storage and modification without prior written consent. An open
+dataset reuse license was not established. No HRAC export or derived compound
+list is committed, and no training labels are added from this source. Consent or
+an independently usable source is needed before further integration. The current
+source page and terms were retained locally under the expansion's `raw/` folder.
+
+The preceding 2026-10-27 assessment remains a dated source-discovery assessment.
+
 [HRAC's 2026 classification](https://hracglobal.com/tools/2026-hrac-global-herbicide-moa-classification)
 provides an active-ingredient master list in XLSX, with and without molecular
 structures, plus the classification poster and revision report. This is the
