@@ -4,7 +4,82 @@ Updated: 2026-12-09. **Acquisition resumed under the source-based sniff test.**
 Branch: `research/model1-dataset-expansion`. No commits have been pushed.
 Detailed provenance and source limitations live in [compound sources](compound_sources.md).
 
-## Complete Sukhoverkov sniff-test import — current Model 1
+## Duke source-category import — current Model 1
+
+All **139** Duke plant-activity records qualify under policy v4: 33 explicit
+`Allelopathic` claims and 106 inferred claims from the 103 `Herbicide`/three
+`Phytotoxic` annotations in their phytochemical context. These infer positive
+group membership, not commercial use or independently verified experimental
+activity. The two `Herbicide-Safener` records remain outside this group.
+Missing primary papers and incomplete reference codes are visible, not gates.
+
+The 131 literal names yield **109 mapped names / 117 mapped rows** and **22
+accepted unresolved names/rows**. Standard-name PubChem responses and existing
+repository mappings supply representations; generic terpenoid/phenylpropenoid
+names retain unspecified stereo. No salt constituent or particular enantiomer is
+invented. Failed and ambiguous lookups, source reference disagreements and three
+discarded provisional mappings remain in the
+[identity review](../resources/duke_sniff_identity_review_2026_12_09.json).
+
+**91 identities gain positive Model 1 eligibility.** The cumulative cohort now
+has **235 positives / 364 commercial comparators**, 599 full keys, 581 connectivity
+groups and 255 ring scaffolds. All **585 feature-supported structures** enter the
+raw fixed-profile refit; **14** multicomponent members retain feature abstention.
+The 22 Duke and seven preceding commercial claims with unresolved mappings remain
+accepted outside numerical training. All **6,014** preceding evidence records
+are unchanged, with 139 new S1 records. Model 2 targets and artifacts stay frozen.
+
+Local outputs under `experiments/data_acquisition/model1-expansion-2026-12-09/`:
+
+- `duke-sniff-v1/`: current complete evidence/label release, all 139 membership
+  audit rows, 22 unresolved claims and the 585-key raw fitted artifact.
+- `duke-sniff-comparison-v1/`: original 137 development cases/folds, identical
+  expanded-component protection in both conditions, fixed balanced combined
+  logistic profile, prior Sukhoverkov cohort versus cumulative Duke cohort.
+- `duke-sniff-diagnostics-v2/`: extended metrics, composition, 500-draw paired
+  group intervals, full-source stress and `fixed_original_rule_risk.csv`, using
+  the original **threshold 0.5/domain 0**. The hashed local driver is
+  `diagnose_duke_sniff_fixed_rule.py`. Diagnostic v1 and the comparison's auxiliary
+  rule selected on its previous-cohort predictions use threshold 0.1; they are
+  preserved but do not replace the fixed original-rule comparison.
+
+On 135 scored original cases, AUROC **0.937976 → 0.945589**, balanced accuracy
+**0.870354 → 0.881214**, Brier **0.103379 → 0.096207**, and positive recall
+**0.844156 → 0.883117**. With the original fixed screening rule, false omissions
+are **12/64 → 9/60**, observed FOR **15%** and descriptive one-sided 95% upper
+bound **24.72%**. The 5% target remains unmet; data acceptance does not depend on
+these results. Paired 95% intervals (expanded minus preceding) are AUROC
+[−0.022030, 0.021008], balanced accuracy [−0.026818, 0.047116], and Brier
+[−0.019123, 0.027411]. Fixed-prediction intervals omit refitting/selection
+uncertainty. No new calibration or independent qualification is asserted.
+
+Halogen prevalence is 64.10% among feature-supported commercial comparators
+versus 0.43% among positives. Full source/chemistry protection leaves only 32
+positives/three comparators for training; 564 held identities include 551 scored.
+The fixed profile's AUROC is 0.926296 and recall 0.698020 on that stress. Strong
+collection composition and uncertain original-study independence limit transfer.
+
+Reproduce offline from the repository root into a fresh output directory:
+
+```bash
+BASE=experiments/data_acquisition/model1-expansion-2026-12-09
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+uv run --project analysis --locked --offline python analysis/allelochemical_duke_sniff.py \
+  "$BASE/raw/Duke-Source-CSV.zip" "$BASE/sukhoverkov-sniff-v1" \
+  analysis/resources/duke_sniff_identity_review_2026_12_09.json NEW_MODEL1_DIRECTORY
+```
+
+Provider snapshots referenced by the review are required; their paths/hashes and
+bounded acquisition drivers remain in the local bundle. The archive is the
+CC0 Figshare file 43363335, not a guessed database version. **No routine user
+intervention is needed.** An explicit source identifier/structure may resolve
+one of the 22 names, but membership is already accepted. Verification: **727
+analysis tests pass**, including two new Duke regressions, and analysis Ruff
+passes. No pipeline code changed. Sukhoverkov checkpoint: local commit `f99075a`.
+
+<a id="complete-sukhoverkov-sniff-test-import--current-model-1"></a>
+
+## Complete Sukhoverkov sniff-test import — preceding Model 1
 
 Policy [v4](../resources/allelochemical_classification_policy_v4.json) accepts
 all **360** Dataset 1 membership claims using the paper's explicit commercial
@@ -107,7 +182,7 @@ It remains unstaged and uncommitted under the repository's notes rule.
 
 **Implementation status:** policy v4 now extends the one-source route beyond the
 book import: S1 for allelochemicals and C1 for commercial membership. Both affect
-Model 1 only. The full Sukhoverkov source is reassessed above; the remaining
+Model 1 only. The full Sukhoverkov and Duke plant-category sources are reassessed above; other
 historical source holds below are pending reassessment. Frozen v2/v3 artifacts
 remain unchanged. Old strict-review exclusions are not automatic rejections.
 
@@ -146,7 +221,7 @@ No Model 2 refit or expansion was performed. Shared label construction exposes
 
 ## Dataset checkpoints
 
-Counts describe each source's latest built release; Sukhoverkov now uses the sniff test. Historical holds are pending reassessment, not automatic
+Counts describe each source's latest built release; Sukhoverkov and Duke now use the sniff test. Historical holds are pending reassessment, not automatic
 rejections under the new rule. “User can help” describes an available route; routine
 review/parsing remains agent work and does not require user intervention.
 
@@ -155,7 +230,7 @@ review/parsing remains agent work and does not require user intervention.
 | HRAC | 365 ingredient rows | None; `BLOCKED_LICENSE` | Reuse terms and structure mapping | **Yes, for permission:** provide existing written reuse permission or request it from HRAC. A classification-list citation can satisfy the new membership sniff test; it does not settle reuse terms. The agent can map names and structures once use is permitted. | `1c728fe` |
 | Sukhoverkov Dataset 1 | **All 360 rows reassessed** | **360 accepted claims; 353 mapped, seven unresolved; 275 newly eligible identities after book release** | Resolve seven concrete representation conflicts | **No routine user action needed:** all source-supported memberships are accepted. You can help supply a source mapping for the seven named conflicts; representation remains unresolved until then. Source salts and unspecified stereo need no additional confirmation. | `sukhoverkov-sniff-v1/`; prior reviews preserved |
 | cropCSM commercial | Reported 356; actual membership unavailable | None; `BLOCKED_ACCESS` | Locate the actual commercial membership list | **Yes, if you have access:** provide the authors' 356-compound export/supplement or request it from them. The agent can cite the collection's commercial designation once members are known. A reported total cannot reveal which four Sukhoverkov rows were omitted, so the agent cannot reconstruct the missing list reliably from counts. | `c821f6a` |
-| USDA Duke | 139 activity records/131 names; 33 Allelopathic leads | **1 positive training addition** | Reassess source categories and name/structure mappings | **No additional primary proof is needed from you:** the Allelopathic category can itself satisfy the new sniff test with its record locator. The agent can revisit those leads and the Herbicide/Phytotoxic contexts. **You can help** resolve a genuinely ambiguous name with a source identifier or structure; missing primary full text alone is no longer a blocker. | `cac40ce` |
+| USDA Duke | **All 139 plant-activity records / 131 names** | **139 accepted claims; 117 mapped rows/109 names; 22 unresolved; 91 newly positive identities** | Resolve 22 source-name representations; preserve ambiguous references | **No routine user action needed:** one source category suffices; primary full text is not required. You can help supply an identifier/structure for an unresolved name. Those memberships are already retained. | `duke-sniff-v1/`; prior P1 review preserved |
 | EPA PPIS | 102,952 Section 3 products; 13,536 herbicide products | 15 existing-identity registration assertions; `ACCEPTED_EVIDENCE_ONLY` | Reassess registration context; Section 24(c) remains unparsed | **No immediate user action needed:** relevant registration/classification context can imply herbicide membership under the sniff test; individual marketing proof is no longer required. These 15 identities already overlap accepted data, so adding their citations cannot create 15 new examples. The agent can inspect further ingredients and Section 24(c). | `34f0eb2` |
 | Asparagus literature batch | 7 source-table entries | **1 positive training addition**, existing ledger identity | Revisit six previously held forms | **Partly:** the table already provides autotoxic group designations, so primary experiments are no longer required. The agent can accept those source claims and review representations. **You can help** identify a specific enantiomer/E/Z form from a source figure, identifier or structure; otherwise keep the source-level claim and unresolved form explicit. | `1ac0c6e` |
 | Agroscope TPPT | 1,586 compounds; 6,268 occurrence links | Discovery inventory; `INCONCLUSIVE` | Reassess 50 bibliographic compound leads and context | **Partly:** a citation/location linking an individual compound to plant-inhibitory or allelopathic effects can suffice; no new pure-compound experiment is required. The agent can inspect the existing leads. General plant-derived toxicity includes animal toxicity, so membership in this broad database alone does not necessarily imply the intended group. You can supply a relevant passage if it is inaccessible. | `8aec7d3` |
@@ -226,8 +301,8 @@ Acquisition is active:
 
 1. Policy v4 and all 360 Sukhoverkov claims are complete. Resolve its seven
    representation conflicts when suitable mappings are available.
-2. Reassess Duke categories and source-name mappings using S1, without strict
-   P1/P2, primary-paper or routine independent-CAS gates.
+2. Duke category reassessment is complete. Its 22 unresolved names remain
+   representation leads; continue EPA PPIS registration contexts and asparagus.
 3. Follow the remaining Duke/asparagus/TPPT source and representation leads, including
    the two Impatiens naphthoquinones and ChEMBL natural-compound publications.
 4. Retry the two explicit ChEMBL assay IDs when endpoints recover.

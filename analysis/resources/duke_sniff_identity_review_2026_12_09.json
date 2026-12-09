@@ -1,0 +1,1850 @@
+{
+  "source_sha256": "ff325bc477c355799d12194e2d172c9e181ba44e59056c5ca97f41db595b7d19",
+  "review_date": "2026-12-09",
+  "identities": {
+    "1,3,7-TRIMETHYLXANTHINE": {
+      "compound_name": "1,3,7-TRIMETHYLXANTHINE",
+      "canonical_smiles": "Cn1c(=O)c2c(ncn2C)n(C)c1=O",
+      "full_key": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+      "query": "caffeine",
+      "pubchem_cid": 2519,
+      "provider_key": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+      "provider_title": "Caffeine",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/24e37de320539e23177738c5eddfc1e96d5d030fa0b30ab6cf3be4e17dfa4688.json": "58a01255f2d62fa04adf83df257326e51236851020b5c2ce517c4740656b985e",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/4df2135149eb263157c99c21cea122b2767876377d8ac9dbbbdadf38c5ecd245.json": "b92e44155d788fc3d31b74acd76972baa7b2a71ad87d29ab3631ef3a93cf7ac8"
+      }
+    },
+    "1,8-CINEOLE": {
+      "compound_name": "1,8-CINEOLE",
+      "canonical_smiles": "CC12CCC(CC1)C(C)(C)O2",
+      "full_key": "WEEGYLXZBRQIMU-UHFFFAOYSA-N",
+      "mapping_evidence_id": "tier-ab:004:effect:1",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained.",
+      "snapshots": {}
+    },
+    "15-ALPHA-ACETOXYKAUREN-19-OIC-ACID": {
+      "compound_name": "15-ALPHA-ACETOXYKAUREN-19-OIC-ACID",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: 404 Client Error: PUGREST.NotFound for url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/15-ALPHA-ACETOXYKAUREN-19-OIC-ACID/cids/JSON",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/be7f5f83bc7f3e5306d53543b7506bf7ea664b389775d5b858e3c86c65823fe8.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691"
+      }
+    },
+    "2',6'-DIHYDROXY-4'-METHOXYDIHYDROCHALCONE": {
+      "compound_name": "2',6'-DIHYDROXY-4'-METHOXYDIHYDROCHALCONE",
+      "canonical_smiles": "COc1cc(O)c(C(=O)CCc2ccccc2)c(O)c1",
+      "full_key": "MDMCODCJMHTFIZ-UHFFFAOYSA-N",
+      "query": "2',6'-DIHYDROXY-4'-METHOXYDIHYDROCHALCONE",
+      "pubchem_cid": 169676,
+      "provider_key": "MDMCODCJMHTFIZ-UHFFFAOYSA-N",
+      "provider_title": "2',6'-Dihydroxy-4'-methoxydihydrochalcone",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c8b2b12180d408f1894ca71fc08eb8f1f817def53130ab5c9aad55f12385220e.json": "eea4581aa004275bbbb61fe0af819ea82c9c90cc13e8953e003f07bdbd0885e4",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/957070a6696797411bd90587c511d9312fe103bd8e6442cb91bc05c2c0487820.json": "a44e7a5cfe5689808e13cce3d7bd1ef43ab34c41d0b4a8d419e96b923ac9ba9d"
+      }
+    },
+    "2-(1'-PENTENYL)-QUINOLINE": {
+      "compound_name": "2-(1'-PENTENYL)-QUINOLINE",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: 404 Client Error: PUGREST.NotFound for url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/2-%281%27-PENTENYL%29-QUINOLINE/cids/JSON",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/02e3aab959855d75214dc44f839af7960dacc8458e42fc85b6cc85407166637f.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691"
+      }
+    },
+    "2-(3',4'-METHYLENEDIOXYPHENYLETHYL)-QUINOLINE": {
+      "compound_name": "2-(3',4'-METHYLENEDIOXYPHENYLETHYL)-QUINOLINE",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: 404 Client Error: PUGREST.NotFound for url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/2-%283%27%2C4%27-METHYLENEDIOXYPHENYLETHYL%29-QUINOLINE/cids/JSON",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/dec6cfc4b5d1e3c4c66b24ad11b85c0056eca4e1b45a8cd573d3e6f93b9092ff.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691"
+      }
+    },
+    "2-HYDROXY-3-O-TRANS-P-COUMARYL-1,2-PROPANE-DICARBOXYLIC-ACID": {
+      "compound_name": "2-HYDROXY-3-O-TRANS-P-COUMARYL-1,2-PROPANE-DICARBOXYLIC-ACID",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: 404 Client Error: PUGREST.NotFound for url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/2-HYDROXY-3-O-TRANS-P-COUMARYL-1%2C2-PROPANE-DICARBOXYLIC-ACID/cids/JSON",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/acf7a0ad294202a58d72a0d87b8e2faf879b3c7b139250f9048a1bead858ede8.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691"
+      }
+    },
+    "2-N-PENTYLQUINOLINE": {
+      "compound_name": "2-N-PENTYLQUINOLINE",
+      "canonical_smiles": "CCCCCc1ccc2ccccc2n1",
+      "full_key": "GMTGCIAJHZEUNB-UHFFFAOYSA-N",
+      "query": "2-pentylquinoline",
+      "pubchem_cid": 185231,
+      "provider_key": "GMTGCIAJHZEUNB-UHFFFAOYSA-N",
+      "provider_title": "2-Pentylquinoline",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/7d0832403c8b69925307f5c96860dfa53730b16f2dc65ae0c1aea2d15c7853cc.json": "37ad4f5e2033ac70b8a7871ddc94f13ae83fe88a398883192ca84ed60bc3f862",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/fba5dad752e97c2382dd1fc79e9876533668ab1c62df367163cebc6bf5f692e2.json": "76254e66be4bd155ae5123b866ae0f8bb8f73619529b9102815247137c7b4165"
+      }
+    },
+    "2-N-PROPYLQUINOLINE": {
+      "compound_name": "2-N-PROPYLQUINOLINE",
+      "canonical_smiles": "CCCc1ccc2ccccc2n1",
+      "full_key": "IZXJPGLOYYDHRM-UHFFFAOYSA-N",
+      "query": "2-N-PROPYLQUINOLINE",
+      "pubchem_cid": 74166,
+      "provider_key": "IZXJPGLOYYDHRM-UHFFFAOYSA-N",
+      "provider_title": "2-Propylquinoline",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/292f24275ac5d5ca3808459873372b492ac1580beae26c003d9efe2f5e68f543.json": "db8ec49b20ff321ce784a225ed2b780f4d087c314925dc7029eb4e6c792ed2ce",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c46927aa8737bfddab99f65e42532d186ce312ef9d42c3bb24ba3f7b0739c49b.json": "5f96988a181bcf1b98c77c5ce03c364429b1c9afe2ee329e0df32efa74e0256f"
+      }
+    },
+    "2-PHENYLETHYL-ISOTHIOCYANATE": {
+      "compound_name": "2-PHENYLETHYL-ISOTHIOCYANATE",
+      "canonical_smiles": "S=C=NCCc1ccccc1",
+      "full_key": "IZJDOKYDEWTZSO-UHFFFAOYSA-N",
+      "query": "phenethyl isothiocyanate",
+      "pubchem_cid": 16741,
+      "provider_key": "IZJDOKYDEWTZSO-UHFFFAOYSA-N",
+      "provider_title": "Phenethyl Isothiocyanate",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/e0043fba340bb3ea2f5329d87a89d3d0fb98976e7ea837d91e3b91d2f07a9541.json": "82025690212ddb7d9a1119506d7b72946bb974c47de0cf4d189aea38f9172323",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/685dbdf735a9a4194be07c247af9d3f5b7eadfe04d61ab280a39e0cce06b43c7.json": "38104f722c42a87ff2d801d283a71e8371e7b7b9a3cab0537fb7d6fd63055894"
+      }
+    },
+    "3-ACETYL-6-METHOXYBENZALDEHYDE": {
+      "compound_name": "3-ACETYL-6-METHOXYBENZALDEHYDE",
+      "canonical_smiles": "COc1ccc(C(C)=O)cc1C=O",
+      "full_key": "WGQVKYPDHREEJU-UHFFFAOYSA-N",
+      "query": "3-ACETYL-6-METHOXYBENZALDEHYDE",
+      "pubchem_cid": 288758,
+      "provider_key": "WGQVKYPDHREEJU-UHFFFAOYSA-N",
+      "provider_title": "5-Acetyl-2-methoxybenzaldehyde",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/61c0ddd56c2923d7531f8ee1f59dfa1e2d897b15c9ddb5fa219b04850c65cfa2.json": "c84d98498d404affae45e4b67776eae94e5bdca913880898de7a0147d86921fa",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/aa839d5f5aa1be5aeaed5e214851597258db7f5f48e0a1e39d0675f8a517ec0a.json": "b12c9be95c1793e75dd7af700e8520f7595828ed8ae6c8333d3c10efd3c696d0"
+      }
+    },
+    "3-HYDROXYURIDINE": {
+      "compound_name": "3-HYDROXYURIDINE",
+      "canonical_smiles": "O=c1ccn([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)c(=O)n1O",
+      "full_key": "RSDVTBJFCGBNOI-XVFCMESISA-N",
+      "query": "3-HYDROXYURIDINE",
+      "pubchem_cid": 14330990,
+      "provider_key": "RSDVTBJFCGBNOI-XVFCMESISA-N",
+      "provider_title": "3-Hydroxyuridine",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/69a12118f8952f7cc369545c0915a9be0bbdccbe967bf7ced058bb025b6f335d.json": "6a8f02a8c3b5ab435943e9e09c9aff5daa43f5096d6199cf1a6e28fa2f33cba1",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/9d7f26ec458ee175bff5b2a102e842b6c45b1aff29a6c632598c77d2737aa3c0.json": "5fb4d02acde058d4359f4431f1ba673e037311a4363e62d3a510e2c90f1dba52"
+      }
+    },
+    "5,7-DIHYDROXYCHROMONE": {
+      "compound_name": "5,7-DIHYDROXYCHROMONE",
+      "canonical_smiles": "O=c1ccoc2cc(O)cc(O)c12",
+      "full_key": "NYCXYKOXLNBYID-UHFFFAOYSA-N",
+      "query": "5,7-DIHYDROXYCHROMONE",
+      "pubchem_cid": 5281343,
+      "provider_key": "NYCXYKOXLNBYID-UHFFFAOYSA-N",
+      "provider_title": "5,7-Dihydroxychromone",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c1f7e0db8376fe277a1b28fb701a9978d460162a12d16791eaf38dff1acfc5a8.json": "9da9734f7319b76e8c317992ec5f8b40a4f27cbc4cc34d7514d62e2ea182bed4",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e7bcf8eadca927fabdb8ea53b231209c31b65dff29b485a85d1af7d064cc436d.json": "8415ca604f36d3cf7ad540fd103ce1de401277d991a6ff8a3096ae717bfbb04d"
+      }
+    },
+    "5-HYDROXYINDOLE-3-ACETIC-ACID": {
+      "compound_name": "5-HYDROXYINDOLE-3-ACETIC-ACID",
+      "canonical_smiles": "O=C(O)Cc1c[nH]c2ccc(O)cc12",
+      "full_key": "DUUGKQCEGZLZNO-UHFFFAOYSA-N",
+      "mapping_evidence_id": "duke:128670:hagin-1989-P1",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained.",
+      "snapshots": {}
+    },
+    "5-HYDROXYTRYPTOPHAN": {
+      "compound_name": "5-HYDROXYTRYPTOPHAN",
+      "canonical_smiles": "NC(Cc1c[nH]c2ccc(O)cc12)C(=O)O",
+      "full_key": "LDCYZAJDBXYCGN-UHFFFAOYSA-N",
+      "query": "5-HYDROXYTRYPTOPHAN",
+      "pubchem_cid": 144,
+      "provider_key": "LDCYZAJDBXYCGN-UHFFFAOYSA-N",
+      "provider_title": "(+-)-5-Hydroxytryptophan",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e6240b888be27db3ebff45de5c2cc44e548812a05099adfee630f467ae51a2ee.json": "957c8382a1554e924f66903a2ba6b51f0b2975c8fbf8b8b5684e4f15722ec6b8",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e433be4def5e2ab12f8653804d9cc5531978caf6ba7b6ce54a304afc1262aa31.json": "3922c265ca60aaeed9562d0689ec21f77299d6c2cceb5b230c52d3a8d7f666f3"
+      }
+    },
+    "8(14),15-SANDARACOPIMARADIEN-7ALPHA,18-DIOL": {
+      "compound_name": "8(14),15-SANDARACOPIMARADIEN-7ALPHA,18-DIOL",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: 404 Client Error: PUGREST.NotFound for url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/8%2814%29%2C15-SANDARACOPIMARADIEN-7ALPHA%2C18-DIOL/cids/JSON",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/0019eac02e4935859b6704cf6035442e83620af989bf099e4964d1a064c35582.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691"
+      }
+    },
+    "ACHILLIN": {
+      "compound_name": "ACHILLIN",
+      "canonical_smiles": "CC1=CC(=O)C2=C(C)CC[C@@H]3[C@H](OC(=O)[C@@H]3C)[C@@H]12",
+      "full_key": "BJPSSVHNEGMBDQ-OAACRXHESA-N",
+      "query": "ACHILLIN",
+      "pubchem_cid": 442139,
+      "provider_key": "BJPSSVHNEGMBDQ-OAACRXHESA-N",
+      "provider_title": "Achillin",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/7ab5058b10c9d97ad1d43da0d11ef30dd1bd498ef89818a5d2aacd0607dcffe9.json": "a60637bc74878ab55df0984554d66ad0bb1e2b4be7c63a1e351447271de78e48",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/b8afbb0326fcd8cf34a393930648ab40a7765e67748ea8a6ce09bac06987a5cb.json": "c1534b8f3fd7ad0fdebffdc9cf3c44c300e4c76372e8901b4aa5f16ade473a04"
+      }
+    },
+    "ALLYL-ISOTHIOCYANATE": {
+      "compound_name": "ALLYL-ISOTHIOCYANATE",
+      "canonical_smiles": "C=CCN=C=S",
+      "full_key": "ZOJBYZNEUISWFT-UHFFFAOYSA-N",
+      "query": "ALLYL-ISOTHIOCYANATE",
+      "pubchem_cid": 5971,
+      "provider_key": "ZOJBYZNEUISWFT-UHFFFAOYSA-N",
+      "provider_title": "Allyl Isothiocyanate",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/34d9359dd4c2984d73d3cf301c72e5e2902479991115c9f0ffc85d5d3a0274bd.json": "dc977dccdf70222fb02759502eb8301129992b8e64743c4cc8fd8a22ee698a92",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/88264f2f5f31f7a797948d01f77c60ea63bc794566132d1adf1daea894944953.json": "81ab7f221e3289ff843f01a928ac7fb6d58c46437f5240bbcff1572882b1b846"
+      }
+    },
+    "ALPHA-(METHYLENECYCLOPROPYL)GLYCINE": {
+      "compound_name": "ALPHA-(METHYLENECYCLOPROPYL)GLYCINE",
+      "canonical_smiles": "C=C1CC1C(N)C(=O)O",
+      "full_key": "MPIZVHPMGFWKMJ-UHFFFAOYSA-N",
+      "query": "ALPHA-(METHYLENECYCLOPROPYL)GLYCINE",
+      "pubchem_cid": 4479247,
+      "provider_key": "MPIZVHPMGFWKMJ-UHFFFAOYSA-N",
+      "provider_title": "Cpd-9757",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/d7b6fcf3bf1364d79fde802b3f820b9ab6934eed948e52093807ba8f8bac0800.json": "abdaa81d7050bd738c5a19ae069632866bc9a81a69b48e140b90ce62a1242f5a",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/15ea14e039b8eef331afa99288b5faeb2d2bd1a67dbc314ae44495b6ba4bd53a.json": "270bc359f970c2c8478d45d4465d1b18720ff4f09a880580b0f632bb79048d43"
+      }
+    },
+    "ALPHA-PINENE": {
+      "compound_name": "ALPHA-PINENE",
+      "canonical_smiles": "CC1=CCC2CC1C2(C)C",
+      "full_key": "GRWFGVWFFZKLTI-UHFFFAOYSA-N",
+      "query": "ALPHA-PINENE",
+      "pubchem_cid": 6654,
+      "provider_key": "GRWFGVWFFZKLTI-UHFFFAOYSA-N",
+      "provider_title": "(+-)-alpha-Pinene",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/956cdb0c280fc47607b5b701f4d2b472819ad2bab8c448ce378a12fba71da3e3.json": "082aa51f9424198d215d42efc17b21eddadf13a1f4ddb97cafdb801419959a10",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/696b0375ee0623c1d886b234efb2ada87419aa21a698cc75f86979edf7d9eafe.json": "03da15d8c1dff453a3b569b02404f1ce0f840eba0c5f9b5c9d2fdb3960b4d316"
+      }
+    },
+    "ALPHA-TERPINEOL": {
+      "compound_name": "ALPHA-TERPINEOL",
+      "canonical_smiles": "CC1=CCC(C(C)(C)O)CC1",
+      "full_key": "WUOACPNHFRMFPN-UHFFFAOYSA-N",
+      "mapping_evidence_id": "tier-ab:075:effect:11",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {}
+    },
+    "ALPHA-TERTHIENYL": {
+      "compound_name": "ALPHA-TERTHIENYL",
+      "canonical_smiles": "c1csc(-c2ccc(-c3cccs3)s2)c1",
+      "full_key": "KXSFECAJUBPPFE-UHFFFAOYSA-N",
+      "query": "ALPHA-TERTHIENYL",
+      "pubchem_cid": 65067,
+      "provider_key": "KXSFECAJUBPPFE-UHFFFAOYSA-N",
+      "provider_title": "2,2':5',2''-Terthiophene",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/8b130590ea04d4d32c15f3aee59e7bc678f23cc76fbd9d17df0edf576e2782fb.json": "851f1dd179121d3d908848a6d889fae7e00d385e5a8430f3332074e169f13c0e",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/2b98935b252cf01f0daecc23c02470e1bc49c5e3640c22fedff0017d1002fd0d.json": "f63be680fbe55f5c89a0fadda274df235399fec826005c896d7eca51a74dcfb7"
+      }
+    },
+    "AMINOLEVULINIC-ACID": {
+      "compound_name": "AMINOLEVULINIC-ACID",
+      "canonical_smiles": "NCC(=O)CCC(=O)O",
+      "full_key": "ZGXJTSGNIOSYLO-UHFFFAOYSA-N",
+      "query": "aminolevulinic acid",
+      "pubchem_cid": 137,
+      "provider_key": "ZGXJTSGNIOSYLO-UHFFFAOYSA-N",
+      "provider_title": "5-Aminolevulinic Acid",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/772c9d3150784b7bb419b0cff474b7bb976e24bc22526059063d3924688b2788.json": "0bf4575b2d722fe582c7ae4ea9023e335333870ca980dd7cdb06dcba92f52a07",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/e86bf8ed95a89ced3eaf1f674172185d461ccf64fa8e48c8e6c6b9083e45986d.json": "9a5564c75b97db207c7118afd074a8d9c6256abae130fe03f39daef5ef78b2b8"
+      }
+    },
+    "ARTEMISINEN": {
+      "compound_name": "ARTEMISINEN",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: 404 Client Error: PUGREST.NotFound for url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/artemisinen/cids/JSON",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/e07a14b21c4e95dae92489a3f6845a88db51f6bf222bc7e01b9296e70fa06581.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691"
+      }
+    },
+    "ARTEMISININ": {
+      "compound_name": "ARTEMISININ",
+      "canonical_smiles": "C[C@@H]1CC[C@H]2[C@@H](C)C(=O)O[C@@H]3O[C@@]4(C)CC[C@@H]1[C@]32OO4",
+      "full_key": "BLUAFEHZUWYNDE-NNWCWBAJSA-N",
+      "query": "ARTEMISININ",
+      "pubchem_cid": 68827,
+      "provider_key": "BLUAFEHZUWYNDE-NNWCWBAJSA-N",
+      "provider_title": "Artemisinin",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/852f553b9a805961796c5643dd9586e09a56920d14b3ff649bc4d28ea14e0a23.json": "d6149dce4ddd5443dec82a4ec15eab8a021ca019f77afaa3534e587a3e16d3c5",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/d01f459afa1d177b18c66c585f055083cba3b777bfe48ace45fd1b9a0a4d7e12.json": "6b0b21b82dd42601add9d6e87a7f5ba6b7c9fd65ac2cd71e38f06b1e6795b3c4"
+      }
+    },
+    "ASPARAGUSIC-ACID": {
+      "compound_name": "ASPARAGUSIC-ACID",
+      "canonical_smiles": "O=C(O)C1CSSC1",
+      "full_key": "AYGMEFRECNWRJC-UHFFFAOYSA-N",
+      "query": "asparagusic acid",
+      "pubchem_cid": 16682,
+      "provider_key": "AYGMEFRECNWRJC-UHFFFAOYSA-N",
+      "provider_title": "1,2-Dithiolane-4-carboxylic acid",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/26ca61267c8e10cb6814f8be060c493e12a05e653db9682c7204bcbd23aae049.json": "163d736bbc1df04259cb3c741c68edc9ac87519a2690aadc7816ea84c559b7df",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/4d0b5e9992c8e4c167599e18aa0a4901829216cd891dbcce2372612b95670364.json": "6c72cc1459a03608f854163fa63234847de0955d9df28def123aa110c9123b52"
+      }
+    },
+    "ASPERULOSIDE": {
+      "compound_name": "ASPERULOSIDE",
+      "canonical_smiles": "CC(=O)OCC1=C[C@@H]2OC(=O)C3=CO[C@@H](O[C@@H]4O[C@H](CO)[C@@H](O)[C@H](O)[C@H]4O)[C@H]1[C@@H]32",
+      "full_key": "IBIPGYWNOBGEMH-DILZHRMZSA-N",
+      "query": "ASPERULOSIDE",
+      "pubchem_cid": 84298,
+      "provider_key": "IBIPGYWNOBGEMH-DILZHRMZSA-N",
+      "provider_title": "Asperuloside",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/1506bf93953f3d436b7273c8eb1c11d3ab45b5549bd82174674705c88bab4b82.json": "5aa3b6007d670a8030be3e1ac4e658a0e8fd8e7bdb86b35be7e1620a9de32226",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/683ab765585ea5fd02a672d5cc85426899f86a8b2f524d10119f9abd9ca7f334.json": "56ee5df47636fc9bb34f137f411d38dd52210578b3b54d7a0ec97edd9d46b4a5"
+      }
+    },
+    "AZETIDINE-2-CARBOXYLIC-ACID": {
+      "compound_name": "AZETIDINE-2-CARBOXYLIC-ACID",
+      "canonical_smiles": "O=C(O)C1CCN1.O=C(O)C1CCN1",
+      "full_key": "XRFKFDNVAJQFLJ-UHFFFAOYSA-N",
+      "query": "AZETIDINE-2-CARBOXYLIC-ACID",
+      "pubchem_cid": 161789613,
+      "provider_key": "XRFKFDNVAJQFLJ-UHFFFAOYSA-N",
+      "provider_title": "CID 161789613",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/cca45676488f1305dfb19dee05c569b94d7bcc8a21eae1190293c7adf6d723ef.json": "1136ebeb0bf41a612b9d893c67836ddebf2bd4f89fe92f85c5af7ac5c897ef49",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/d611cc7b03d98d3c177e009de731eede197d853fea104b37ef43ceba19d743f9.json": "ac886b9675393d6c350341cb756bd60e17a17344d708b7f06846f610827a8a55"
+      }
+    },
+    "BAKAIN": {
+      "compound_name": "BAKAIN",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: 404 Client Error: PUGREST.NotFound for url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/BAKAIN/cids/JSON",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/b4c277deca6c47bca70da4fad608135dbee1908187d0fdabebc931f7c1f235d1.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691"
+      }
+    },
+    "BALFOURODINIUM": {
+      "compound_name": "BALFOURODINIUM",
+      "canonical_smiles": "COc1c2c([n+](C)c3c(OC)cccc13)O[C@@H](C(C)(C)O)C2",
+      "full_key": "OQZCPLGYHZLFBM-CYBMUJFWSA-N",
+      "query": "BALFOURODINIUM",
+      "pubchem_cid": 148302,
+      "provider_key": "OQZCPLGYHZLFBM-CYBMUJFWSA-N",
+      "provider_title": "Balfourodinium",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/d11b53811bd7beaa1dbbed1c7cb9abe0c6f8293d67eecf589ad1273f03eff97e.json": "8bf31f38bbfe24e7dc5282ab79267207b87c25f90a8db1f01b1bdd65a08bdde0",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/95f9dc9382a42e24c84f91fb81edcaed4cc1c90bc2ce98f15d7627f8fd3e616f.json": "1f612816f155e05bdb0e20e47d9cb8a64bd2337ab7fc01a10623a2fe57e3419e"
+      }
+    },
+    "BATATASIN": {
+      "compound_name": "BATATASIN",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Source Batatasin name lacks a distinguishing Roman numeral or structure; do not choose a constituent.",
+      "snapshots": {}
+    },
+    "BENZOXAZOLINONE": {
+      "compound_name": "BENZOXAZOLINONE",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Source shorthand does not specify positional structure; retain membership pending mapping.",
+      "snapshots": {}
+    },
+    "BENZYL-ISOTHIOCYANATE": {
+      "compound_name": "BENZYL-ISOTHIOCYANATE",
+      "canonical_smiles": "S=C=NCc1ccccc1",
+      "full_key": "MDKCFLQDBWCQCV-UHFFFAOYSA-N",
+      "query": "BENZYL-ISOTHIOCYANATE",
+      "pubchem_cid": 2346,
+      "provider_key": "MDKCFLQDBWCQCV-UHFFFAOYSA-N",
+      "provider_title": "Benzyl Isothiocyanate",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/f60b8ec427aff53253decd21214bc4420dc6ccc9a28f70914a964a2b76222979.json": "c5ac66402ab16314fc64a52fc5141a4da5dd5b0ea02bdcac397e6dc534c223e9",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/867e7f3402ac9deed77c877cdc4eff887bee90fb1ad868cc4d948aa3806a548a.json": "ca9127a3780f0d9f806059d75786f234b66f146a1329d2a36a7f3c2497fd1227"
+      }
+    },
+    "BETA-3-ISOXAZOLIN-5-ON-2-YL-ALANINE": {
+      "compound_name": "BETA-3-ISOXAZOLIN-5-ON-2-YL-ALANINE",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: 404 Client Error: PUGREST.NotFound for url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/beta-%283-isoxazolin-5-on-2-yl%29alanine/cids/JSON",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/e18797e8815e1fe1b98f12d43ed090c980bbca0227c1bf472d514b510f277190.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691"
+      }
+    },
+    "BETA-PINENE": {
+      "compound_name": "BETA-PINENE",
+      "canonical_smiles": "C=C1CCC2CC1C2(C)C",
+      "full_key": "WTARULDDTDQWMU-UHFFFAOYSA-N",
+      "mapping_evidence_id": "tier-ab:076:effect:1",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {}
+    },
+    "BOA": {
+      "compound_name": "BOA",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: 404 Client Error: PUGREST.NotFound for url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/BOA/cids/JSON",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/89cd65e817d9ad6f14b7f4306f88178afee9ced79967a2581fd72e4ebb8f64d9.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691"
+      }
+    },
+    "BORNEOL": {
+      "compound_name": "BORNEOL",
+      "canonical_smiles": "CC1(C)C2CCC1(C)C(O)C2",
+      "full_key": "DTGKSKDOIYIVQL-UHFFFAOYSA-N",
+      "mapping_evidence_id": "book-review:535a3e59598b78a66b695e29",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {}
+    },
+    "CAFFEINE": {
+      "compound_name": "CAFFEINE",
+      "canonical_smiles": "Cn1c(=O)c2c(ncn2C)n(C)c1=O",
+      "full_key": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+      "query": "CAFFEINE",
+      "pubchem_cid": 2519,
+      "provider_key": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+      "provider_title": "Caffeine",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/90d715134cb5642a78ba35b56e6b31527a941ece26eaa1e9cca0553da24b42a1.json": "58a01255f2d62fa04adf83df257326e51236851020b5c2ce517c4740656b985e",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/4df2135149eb263157c99c21cea122b2767876377d8ac9dbbbdadf38c5ecd245.json": "b92e44155d788fc3d31b74acd76972baa7b2a71ad87d29ab3631ef3a93cf7ac8"
+      }
+    },
+    "CALEIN-A": {
+      "compound_name": "CALEIN-A",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: 404 Client Error: PUGREST.NotFound for url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/calein%20A/cids/JSON",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/104556bbf7633b95f05e016c11261673fd906f9f4f4caaa4b8e762ad1f0f3b20.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691"
+      }
+    },
+    "CAMPHENE": {
+      "compound_name": "CAMPHENE",
+      "canonical_smiles": "C=C1C2CCC(C2)C1(C)C",
+      "full_key": "CRPUJAZIXJMDBK-UHFFFAOYSA-N",
+      "query": "CAMPHENE",
+      "pubchem_cid": 6616,
+      "provider_key": "CRPUJAZIXJMDBK-UHFFFAOYSA-N",
+      "provider_title": "Camphene",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/65ef535605d5a95f76996e31ba4fc0a94205bef37cb273ea0810f0a8e61344fd.json": "1f6a870926d85f66be9972b992b477cde75809280608ddbcf349255abb86aa4b",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/fa395d0e84998aa442b954a9bde56f32d2506cff341b2e75adacd1a2eabcdb34.json": "96260a7cf89a50b062110b7a6520d31400ba10714cc533dba5c83d763974d62e"
+      }
+    },
+    "CAMPHOR": {
+      "compound_name": "CAMPHOR",
+      "canonical_smiles": "CC12CCC(CC1=O)C2(C)C",
+      "full_key": "DSSYKIVIOFKYAU-UHFFFAOYSA-N",
+      "mapping_evidence_id": "book-review:6011d5470c6db322cbd3c695",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {}
+    },
+    "CANAVANINE": {
+      "compound_name": "CANAVANINE",
+      "canonical_smiles": "NC(N)=NOCC[C@H](N)C(=O)O",
+      "full_key": "FSBIGDSBMBYOPN-VKHMYHEASA-N",
+      "query": "CANAVANINE",
+      "pubchem_cid": 439202,
+      "provider_key": "FSBIGDSBMBYOPN-VKHMYHEASA-N",
+      "provider_title": "Canavanine",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/089e65bf856f1e2703f48fc2716c43d290dee24360e1e6574241323c99808e2d.json": "6d48af14cd3a76c8d9c44e2ff7af0533fd568d4b89b1926944c40d1e09765c21",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/acce55f990c188951d9e95b9989f2f9b812ecdfa9e8064c025a35c5ba03c25ab.json": "a6e1b088173d3d31d75129f11ea2ffc5f315a462d11a3ee57ad966c3ce7e7400"
+      }
+    },
+    "CARBOXYATRACTYLOSIDE": {
+      "compound_name": "CARBOXYATRACTYLOSIDE",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: Ambiguous PubChem name 'CARBOXYATRACTYLOSIDE': [20055804, 101834999, 155887773, 165360154, 178875168]; use an explicit CID",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/87088d5fddfff73b649026fbdfe8a1ab01862491b71ebba74d779377dc0a18b3.json": "a67d5985d3f36a9e76aa5a1c4dc9de610480f47cfc169c450f9326285cabd9c9"
+      }
+    },
+    "CASTANOSPERMINE": {
+      "compound_name": "CASTANOSPERMINE",
+      "canonical_smiles": "O[C@H]1[C@H](O)[C@@H](O)CN2CC[C@H](O)[C@H]12",
+      "full_key": "JDVVGAQPNNXQDW-TVNFTVLESA-N",
+      "query": "CASTANOSPERMINE",
+      "pubchem_cid": 54445,
+      "provider_key": "JDVVGAQPNNXQDW-TVNFTVLESA-N",
+      "provider_title": "Castanospermine",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/5bda150a9c35e7fcc4e4fdf49cd12a06b5045f7c1c7cfd0fc8eea1447a8da8fc.json": "b8d389d12028a96e219cb733bde65c840636232507b82c24279b5d55136fdc74",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/fc3c3ecf2a47a1e8095f6ecf9be8c6cbd493d5c12bb359ba382af713a9dc3b20.json": "575dc44055d46f009707c75d60c2bfa4be1c2794f67bee0f253215676b9e92c2"
+      }
+    },
+    "CATECHOL": {
+      "compound_name": "CATECHOL",
+      "canonical_smiles": "Oc1ccccc1O",
+      "full_key": "YCIMNLLNPGFGHC-UHFFFAOYSA-N",
+      "mapping_evidence_id": "primary-recovered:FLAV2012:T2:R26:C6",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained.",
+      "snapshots": {}
+    },
+    "CINNAMALDEHYDE": {
+      "compound_name": "CINNAMALDEHYDE",
+      "canonical_smiles": "O=CC=Cc1ccccc1",
+      "full_key": "KJPRLNWUNMBNBZ-UHFFFAOYSA-N",
+      "query": "CINNAMALDEHYDE",
+      "pubchem_cid": 637511,
+      "provider_key": "KJPRLNWUNMBNBZ-QPJJXVBHSA-N",
+      "provider_title": "Cinnamaldehyde",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/82812fd15f4a7129b66edfcc5f23f5d7a2685717b6ec5da94e649cc1dcb64b9d.json": "d3d835c721d12d69161862fa33f07c04f10e699362f63f9a3ab06eb98dc2c7e4",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/fe68da2f6208fef5aeb96ee1f4c80e8a4d99c3fdabd9ee5464306457e35b52ad.json": "245d60845f326ad85ccb314f2cf00885343650338ef891690449f6d90fa358ff"
+      }
+    },
+    "CINNAMIC-ACID": {
+      "compound_name": "CINNAMIC-ACID",
+      "canonical_smiles": "O=C(O)C=Cc1ccccc1",
+      "full_key": "WBYWAXJHAXSJNI-UHFFFAOYSA-N",
+      "mapping_evidence_id": "book-review:413be170b63bd21196b21896",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {}
+    },
+    "CINNAMYL-ALCOHOL": {
+      "compound_name": "CINNAMYL-ALCOHOL",
+      "canonical_smiles": "OCC=Cc1ccccc1",
+      "full_key": "OOCCDEMITAIZTP-UHFFFAOYSA-N",
+      "query": "CINNAMYL-ALCOHOL",
+      "pubchem_cid": 5315892,
+      "provider_key": "OOCCDEMITAIZTP-QPJJXVBHSA-N",
+      "provider_title": "Cinnamyl Alcohol",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/88d2b6608207f0edc6ddff7706e2ec587b30139354230a2fe03ed2ee77c619f2.json": "d1c8521ce3f945b112b71668ee688b5d73faf361cd3d4ca5f90b83b0864a649a",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/bb8f3cbcd99a0b443fe4231c8803972eaeb75899ca749c836c5bc75a8dace9e3.json": "d3db118f0362370721052da1683285330a705d9abf5dcf736d90f2437edb49dc"
+      }
+    },
+    "CIS-DEHYDROMATRICARIA": {
+      "compound_name": "CIS-DEHYDROMATRICARIA",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: 404 Client Error: PUGREST.NotFound for url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/CIS-DEHYDROMATRICARIA/cids/JSON",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/0869ba7bbcd0dacdeb74c319f67b43453857412d92089286e31fadf62e570e5f.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691"
+      }
+    },
+    "CIS-DEHYDROMATRICARIA-ESTER": {
+      "compound_name": "CIS-DEHYDROMATRICARIA-ESTER",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: 404 Client Error: PUGREST.NotFound for url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/CIS-DEHYDROMATRICARIA-ESTER/cids/JSON",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e907c8faf948f16373c2cc1cf53da271fe3de1f0ea0f9a7b6d5fde48c0844c44.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691"
+      }
+    },
+    "CITRAL": {
+      "compound_name": "CITRAL",
+      "canonical_smiles": "CC(C)=CCCC(C)=CC=O",
+      "full_key": "WTEVQBCEXWBHNA-UHFFFAOYSA-N",
+      "mapping_evidence_id": "book-review:cec963979194da08a2e18af2",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {}
+    },
+    "CITRONELLOL": {
+      "compound_name": "CITRONELLOL",
+      "canonical_smiles": "CC(C)=CCCC(C)CCO",
+      "full_key": "QMVPMAAFGQKVCJ-UHFFFAOYSA-N",
+      "query": "CITRONELLOL",
+      "pubchem_cid": 8842,
+      "provider_key": "QMVPMAAFGQKVCJ-UHFFFAOYSA-N",
+      "provider_title": "Citronellol",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/9a53ea02f7d94539e01c507a3a3572609dcc8b19f135010cb6d9ca7060c51fa2.json": "da1188b2af985fe33d3656f90bc492d37654ae897d127f47c7e30a9aec416644",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/bb0a0e2c6f86c31963e00082c71828f98da77a5c3aba8ef54280dfe28f369b54.json": "25e84b0d08730d958ca5f92430d6f2c14dcee7081a9a8f8da6548f13158077c9"
+      }
+    },
+    "CNICIN": {
+      "compound_name": "CNICIN",
+      "canonical_smiles": "C=C1C(=O)O[C@@H]2/C=C(\\CO)CC/C=C(\\C)C[C@H](OC(=O)C(=C)[C@@H](O)CO)[C@@H]12",
+      "full_key": "ZTDFZLVUIVPZDU-QGNHJMHWSA-N",
+      "query": "CNICIN",
+      "pubchem_cid": 5281435,
+      "provider_key": "ZTDFZLVUIVPZDU-QGNHJMHWSA-N",
+      "provider_title": "Cnicin",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/514c1b9833c4826acba8f6583e872a6c933d9072c9ae2441d51bbf3678eb900b.json": "4ab34cf673f0903c8dabdad9841bfcee76a07a9dee69f667d3eafc5f0032370c",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/3fa7202ba335b02ff4a308f3851b3860d85fe3b6b14303acc0383f038c75684c.json": "29953e716be1d01e7de94683502b14f14c71f93bfcc82027cc6095a294c8c11e"
+      }
+    },
+    "CONIFERIN": {
+      "compound_name": "CONIFERIN",
+      "canonical_smiles": "COc1cc(/C=C/CO)ccc1O[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O",
+      "full_key": "SFLMUHDGSQZDOW-FAOXUISGSA-N",
+      "query": "CONIFERIN",
+      "pubchem_cid": 5280372,
+      "provider_key": "SFLMUHDGSQZDOW-FAOXUISGSA-N",
+      "provider_title": "Coniferin",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/9c6a462a0cbbcdec1dedb253b22a4c21925158711d89e37b70169f592a011eca.json": "1c2365f1e782d29ae95649eabe3e12610a52fa5127de56c53a2ceef8d64b5a06",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/15407a62f3ab087931d8c435ff6d78b44519ddbe825e85cce4ddba313e55b4a5.json": "ac04e50efbe2321361c434eb3f029ce97da35a23d72ddc2284b51f05f36ba4ed"
+      }
+    },
+    "CORONOPILIN": {
+      "compound_name": "CORONOPILIN",
+      "canonical_smiles": "C=C1C(=O)O[C@@H]2[C@H]1CC[C@H](C)[C@]1(O)CCC(=O)[C@@]21C",
+      "full_key": "GEUJJEYGSRWXPC-JISBIHODSA-N",
+      "query": "CORONOPILIN",
+      "pubchem_cid": 257278,
+      "provider_key": "GEUJJEYGSRWXPC-JISBIHODSA-N",
+      "provider_title": "Coronopilin",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/fcea5405e6a46ace9a0e74eea57e505d6f68f6ea0a45e49c0dc54ed19230c0e0.json": "eeaa0d22ca6f4f1b1d2201915c50dd6049847d73528d2aa7cf1eda8201c55a2e",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/3cbac2d51649e224c6877b47be7e257fbcd24645ec31d50b5c4ad722437b9edb.json": "1a80fe3f93417fe0d0b800ffaca029fb219d8013af384bd92c7c7ef1ed40457d"
+      }
+    },
+    "CUAUHTEMONE": {
+      "compound_name": "CUAUHTEMONE",
+      "canonical_smiles": "CC(C)=C1C[C@@H]2[C@](C)(CC[C@@H](O)[C@@]2(C)O)CC1=O",
+      "full_key": "JYWBCQDZTOFWOI-TUVASFSCSA-N",
+      "query": "CUAUHTEMONE",
+      "pubchem_cid": 442357,
+      "provider_key": "JYWBCQDZTOFWOI-TUVASFSCSA-N",
+      "provider_title": "Cuauhtemone",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/397e9900a0c5ccc156241de97864c68b04b02713dfc6e296973d3413a72f3f14.json": "3f969fb0875131454012dc5b1e88e19eb6c603e1115c04410c442a549eb46128",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/a46960df698e2bcb6bf5f5656f74cc6d0e65b744d9b7accdf5527b6e810f73db.json": "8bb700dd45af03d14a07ffb1b35e35d35807e88caa3b5f2ef6f66d0ae81415cb"
+      }
+    },
+    "CUMAMBRIN-B": {
+      "compound_name": "CUMAMBRIN-B",
+      "canonical_smiles": "C=C1C(=O)O[C@@H]2[C@H]3C(C)=CC[C@H]3[C@](C)(O)C[C@H](O)[C@@H]12",
+      "full_key": "NKXCPQWCIOWQOE-NQHOMTGGSA-N",
+      "query": "CUMAMBRIN-B",
+      "pubchem_cid": 9992975,
+      "provider_key": "NKXCPQWCIOWQOE-NQHOMTGGSA-N",
+      "provider_title": "Cumambrin B",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/edd2854e3808ee0301949d796991b1777162d9decd96e1e2555a8dcc01bdec9e.json": "f9d14921e7f032801ad002a77ba9ae82791b2d5dab86d554424c72c99b18613e",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/773bceb3fe240e946377133589888578f873f80bb4f3d6ad951b8d505ea63fe5.json": "05efce7d736ad56478cf1887836e90dcdf29be58d0d3e5c9442349ba8bf761e3"
+      }
+    },
+    "D-AFZELECHIN": {
+      "compound_name": "D-AFZELECHIN",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: 404 Client Error: PUGREST.NotFound for url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/D-AFZELECHIN/cids/JSON",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/dd1f1531bd464252156a739ecb14a9a5fbedb832c505dbc3134e9eef6208cffc.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691"
+      }
+    },
+    "DEOXYPODOPHYLLOTOXIN": {
+      "compound_name": "DEOXYPODOPHYLLOTOXIN",
+      "canonical_smiles": "COc1cc([C@@H]2c3cc4c(cc3C[C@H]3COC(=O)[C@@H]32)OCO4)cc(OC)c1OC",
+      "full_key": "ZGLXUQQMLLIKAN-SVIJTADQSA-N",
+      "query": "DEOXYPODOPHYLLOTOXIN",
+      "pubchem_cid": 345501,
+      "provider_key": "ZGLXUQQMLLIKAN-SVIJTADQSA-N",
+      "provider_title": "Deoxypodophyllotoxin",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/897db33533f025d569ff744d9a8a939010f87a7982b22c3d77c0874a568095c8.json": "2ae7835f875ab0df490022c821786dbbf8ef1afd3fed4eb001c1490207ff3b49",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/1655a57acf172723df4c772197116680da5fea89d768fb253a5ccd21f5b0ce30.json": "6440eea34445a4001a966cdf342ec4c87e24dcc03b86e42c8a297bce4e7d7af2"
+      }
+    },
+    "DESACETOXYMATRICARIN": {
+      "compound_name": "DESACETOXYMATRICARIN",
+      "canonical_smiles": "CC1=CC(=O)C2=C(C)CC[C@@H]3[C@H](OC(=O)[C@H]3C)[C@@H]12",
+      "full_key": "BJPSSVHNEGMBDQ-NUZBWSBOSA-N",
+      "query": "DESACETOXYMATRICARIN",
+      "pubchem_cid": 167683,
+      "provider_key": "BJPSSVHNEGMBDQ-NUZBWSBOSA-N",
+      "provider_title": "Leukomisin",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/7101661c11237dc070059bbb8f2a4ddb59dced8aafbedb9bbf043adf72f10673.json": "9bc0664f44da97dd92de6b1c48beb6a7d599f2a0adc731bc4049386347fb0fab",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c73d1dd0e806cbca1bd7992a6c0fdaaa1306287bf30a8ec5b6bf77c9e7e0adb1.json": "75f263087f23b050ebf810a469e8fcb29e06665e0d49909beb9b2e4112296328"
+      }
+    },
+    "DIBOA": {
+      "compound_name": "DIBOA",
+      "canonical_smiles": "O=C1C(O)Oc2ccccc2N1O",
+      "full_key": "COVOPZQGJGUPEY-UHFFFAOYSA-N",
+      "query": "DIBOA",
+      "pubchem_cid": 28495,
+      "provider_key": "COVOPZQGJGUPEY-UHFFFAOYSA-N",
+      "provider_title": "2,4-Dihydroxy-1,4-Benzoxazin-3-One",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/f10c6392ca2e4c16ed4b918349014ce16a5fa4021a626f4bd4d4c8bb4ee84d87.json": "9dc893e6f912700c5bccaa6446808dba1b55dde960c23967eb55078e0c2ffb6b",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/9533347d22dccb961a3c0506178685d95309fc9f739c4c4b1e1bfc2ee8fc5e42.json": "81250cc2e3ecba6db38a2b63517d3575f36c9bb9aaca246267ba2b449828bf16"
+      }
+    },
+    "DIHYDROHEMATINIC-ACID": {
+      "compound_name": "DIHYDROHEMATINIC-ACID",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: 404 Client Error: PUGREST.NotFound for url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/dihydrohematinic%20acid/cids/JSON",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/3d4374fb9d5165d282abf0cb9afa24fc3c5f225311d6528e2793d1f73e39854b.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691"
+      }
+    },
+    "EPOXYPSEUDOISOEUGENOL-2-METHYLBUTYRIC-ESTER": {
+      "compound_name": "EPOXYPSEUDOISOEUGENOL-2-METHYLBUTYRIC-ESTER",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: 404 Client Error: PUGREST.NotFound for url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/EPOXYPSEUDOISOEUGENOL-2-METHYLBUTYRIC-ESTER/cids/JSON",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/7b53a6b3ae883473915dd20afcd927427dcbba5dc7d8122a4f3f7e2ba4fc3c04.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691"
+      }
+    },
+    "EUGENOL": {
+      "compound_name": "EUGENOL",
+      "canonical_smiles": "C=CCc1ccc(O)c(OC)c1",
+      "full_key": "RRAFCDWBNXTKKO-UHFFFAOYSA-N",
+      "mapping_evidence_id": "book-review:2228adaae36a94bac3dad60a",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained.",
+      "snapshots": {}
+    },
+    "FERULIC-ACID": {
+      "compound_name": "FERULIC-ACID",
+      "canonical_smiles": "COc1cc(C=CC(=O)O)ccc1O",
+      "full_key": "KSEBMYQBYZTDHS-UHFFFAOYSA-N",
+      "mapping_evidence_id": "book-review:04adca28ac2b9bd870e3a013",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {}
+    },
+    "GAMMA-HYDROXY-L-ARGININE": {
+      "compound_name": "GAMMA-HYDROXY-L-ARGININE",
+      "canonical_smiles": "NC(N)=NCC(O)C[C@H](N)C(=O)O",
+      "full_key": "OPCBKDJCJYBGTQ-BKLSDQPFSA-N",
+      "query": "GAMMA-HYDROXY-L-ARGININE",
+      "pubchem_cid": 164980,
+      "provider_key": "OPCBKDJCJYBGTQ-BKLSDQPFSA-N",
+      "provider_title": "gamma-hydroxy-L-arginine",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/233179782d153a8efd9fbb42a62459ba399af5f720ec13908549bc65cce40645.json": "748ee22fa41019ae80e283422af3e28fdc7744931f98d289a7db0e7e87d26216",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/3c1da3b904a4b237ca4b5941226b354171e0c44e30980fcc0370257652827b6a.json": "2c8c4064fecdd027c682e99d285878305c882fca0a62b0e3de9b45355c8c1cf2"
+      }
+    },
+    "GENTISIN": {
+      "compound_name": "GENTISIN",
+      "canonical_smiles": "COc1cc(O)c2c(=O)c3cc(O)ccc3oc2c1",
+      "full_key": "XOXYHGOIRWABTC-UHFFFAOYSA-N",
+      "query": "GENTISIN",
+      "pubchem_cid": 5281636,
+      "provider_key": "XOXYHGOIRWABTC-UHFFFAOYSA-N",
+      "provider_title": "Gentisin",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/74b8fc26d2ee3deb50922e816e99bc44a55660d01043b3ff3f0a41ef1176f87d.json": "e2d520b8816ac987414f0b1c1e3fea6e07303ae50beed839e0afd4381c378cb3",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/16c1bc92f4e9aa62e6444471715a782188385c339b5f27ac52201a69b4c612cf.json": "a6bb10ee80b184e9b6022b2e7121e1a478f608645365fce5b74f982717c8232c"
+      }
+    },
+    "GERANIOL": {
+      "compound_name": "GERANIOL",
+      "canonical_smiles": "CC(C)=CCC/C(C)=C/CO",
+      "full_key": "GLZPCOQZEFWAFX-JXMROGBWSA-N",
+      "query": "GERANIOL",
+      "pubchem_cid": 637566,
+      "provider_key": "GLZPCOQZEFWAFX-JXMROGBWSA-N",
+      "provider_title": "Geraniol",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c1de66c1c55c2000411336a7d449d3659e2e93bbd4b46da8cc389e35a3f0fc6c.json": "5f8ad1273f6d0e7b24b2662ea94b6e00e412ca926bacbc48fccc3cf1cbca0caa",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c15e1c20fce282f235f5bdd26299237d640aed5b2de3d41b32c58b81f5607c44.json": "d21151198ff537595597c19f6cf841751df808782768663a2b1b9ba5b22b00c6"
+      }
+    },
+    "GRANDIFLORIC-ACID": {
+      "compound_name": "GRANDIFLORIC-ACID",
+      "canonical_smiles": "C=C1[C@@H]2CC[C@H]3[C@]4(C)CCC[C@@](C)(C(=O)O)[C@H]4CC[C@]3(C2)[C@H]1O",
+      "full_key": "GVGJRXSJJHLPGZ-DZAVYMGKSA-N",
+      "query": "GRANDIFLORIC-ACID",
+      "pubchem_cid": 159930,
+      "provider_key": "GVGJRXSJJHLPGZ-DZAVYMGKSA-N",
+      "provider_title": "Grandifloric acid",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/4981a6ac1f5670d1b7260504845d348d857866d8bc0c739c6e34281afd506889.json": "69580d59294beec94f59f39c6680b13b14c4e507a400e16795841319c9b8aec2",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e41625b0e3deb3bcbd2288b1b2c0dfd74dee30162470e2c6d26fb3b7bcfe6329.json": "c5b1b83d7a5a9c7f8728ff3fe64be2dc5f5c7ff3331702f469f671fc7e5a070c"
+      }
+    },
+    "GRANDINOL": {
+      "compound_name": "GRANDINOL",
+      "canonical_smiles": "Cc1c(O)c(C=O)c(O)c(C(=O)CC(C)C)c1O",
+      "full_key": "NGJANBBWZSMYRM-UHFFFAOYSA-N",
+      "query": "GRANDINOL",
+      "pubchem_cid": 11043217,
+      "provider_key": "NGJANBBWZSMYRM-UHFFFAOYSA-N",
+      "provider_title": "Grandinol",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/a36b5f43a5f4cda77d1d9b2c38e60a5309a1b0cc3897491577319667d455787d.json": "879a53e7c8d68bd05e902adc560133c1f1eb8df788fac099f6f59df05869736f",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c521d094c2b5d6142940cdfe0e741acc298b2ee7023518756b2b23ea89ff8a82.json": "c845bdbe11acd6652cf3eba8a8e251873a09eb4ffd17194ba170ca5c769d1e0f"
+      }
+    },
+    "HARMAN": {
+      "compound_name": "HARMAN",
+      "canonical_smiles": "Cc1nccc2c1[nH]c1ccccc12",
+      "full_key": "PSFDQSOCUJVVGF-UHFFFAOYSA-N",
+      "query": "harmane",
+      "pubchem_cid": 5281404,
+      "provider_key": "PSFDQSOCUJVVGF-UHFFFAOYSA-N",
+      "provider_title": "Harman",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/755582c20eb38a46ec350beb553c0207876f974111182d15fbd7445bff1bcddd.json": "3b485721b68bdb45583038ad2003d1ef025d5c7dd806cfa1db498a916986c2d0",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/71137265a7a4a3fc47d9538546dc11368676b96fb08e95bf48162b895faff5f0.json": "b999dccf201da0a2e02a5a69d83d4558213888edb353a95c4dfb95afc33043f0"
+      }
+    },
+    "HARMANE": {
+      "compound_name": "HARMANE",
+      "canonical_smiles": "Cc1nccc2c1[nH]c1ccccc12",
+      "full_key": "PSFDQSOCUJVVGF-UHFFFAOYSA-N",
+      "query": "HARMANE",
+      "pubchem_cid": 5281404,
+      "provider_key": "PSFDQSOCUJVVGF-UHFFFAOYSA-N",
+      "provider_title": "Harman",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/eb2cd48a447364605682c1c3e7c4789bf66bf4ef297e20fad354380b2aaff27a.json": "3b485721b68bdb45583038ad2003d1ef025d5c7dd806cfa1db498a916986c2d0",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/71137265a7a4a3fc47d9538546dc11368676b96fb08e95bf48162b895faff5f0.json": "b999dccf201da0a2e02a5a69d83d4558213888edb353a95c4dfb95afc33043f0"
+      }
+    },
+    "HARRISONIN": {
+      "compound_name": "HARRISONIN",
+      "canonical_smiles": "COC(=O)/C=C\\[C@]1(C)[C@H]2CC[C@@]3(C)[C@H](c4ccoc4)OC(=O)[C@H]4O[C@]43[C@]2(C)[C@]2(O)OC(C)(C)C(=O)[C@@]21O",
+      "full_key": "DYNIRWNERRSOEV-HPGFDZHLSA-N",
+      "query": "HARRISONIN",
+      "pubchem_cid": 5281308,
+      "provider_key": "DYNIRWNERRSOEV-HPGFDZHLSA-N",
+      "provider_title": "Methyl (2Z)-3-((3S,3aS,5aR,6R,6aR,9aS,9bR,9cR,10aS)-3-(3-furanyl)dodecahydro-6a,9a-dihydroxy-3a,6,8,8,9b-pentamethyl-1,7-dioxo-3H-furo(3',2':4,5)cyclopent(1,2-f)oxireno(d)-2-benzopyran-6-yl)-2-propenoate",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/171ebb73951ad4676b6828e1d4d456e6fd349f0b73864615d9a990bafdb4f251.json": "1bd4d7ab206d7e9fa697d040dc10977c163b4e67379ba02a795888ab6af57e27",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/f0efce9b612f43ecee1c467b596a96d2b6498e901d16419f7faea97d220f63fe.json": "58f7f7c54e41742ccd9afbadeecd3dce2d28448f13d53ea0e3e65d50cb15f847"
+      }
+    },
+    "HEXAHYDRO-2H-AZEPIN-2-ONE": {
+      "compound_name": "HEXAHYDRO-2H-AZEPIN-2-ONE",
+      "canonical_smiles": "O=C1CCCCCN1",
+      "full_key": "JBKVHLHDHHXQEQ-UHFFFAOYSA-N",
+      "query": "HEXAHYDRO-2H-AZEPIN-2-ONE",
+      "pubchem_cid": 7768,
+      "provider_key": "JBKVHLHDHHXQEQ-UHFFFAOYSA-N",
+      "provider_title": "Caprolactam",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/7ac2841ecd33601db4c88fc1ec845700d5e5e88fd1ba9b47cd693cd5b36acde4.json": "e4ea54a832166429c5e2cb9a8bcc6df0525223df83ccbbb11548a3a4ae657e75",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/b2f7afe80b9d859993bb849873236b09e42d9870cab848af58f33a08aace358f.json": "15328996099ae5e566df0bd6f986d6a42ceabadd298bbde341be65bd5b99cbd7"
+      }
+    },
+    "HOLACANTHONE": {
+      "compound_name": "HOLACANTHONE",
+      "canonical_smiles": "CC(=O)O[C@H]1C(=O)O[C@@H]2C[C@H]3C(C)=CC(=O)[C@@H](O)[C@]3(C)[C@H]3[C@@]4(O)OC[C@]32[C@@H]1[C@@H](C)[C@H]4O",
+      "full_key": "OFHVBIQKCNMHKC-FJSLBGAUSA-N",
+      "query": "HOLACANTHONE",
+      "pubchem_cid": 158475,
+      "provider_key": "OFHVBIQKCNMHKC-FJSLBGAUSA-N",
+      "provider_title": "Holacanthone",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/aab932ed33c84d0070f8c172957fa2c7208bcf66aa49d9f7ebf2f42b8b6497df.json": "60927ed2f295902f593719b43facf65fad5210ced685121ca550fb7015e55ff7",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/6d74b569525edecdc819a1aa26a7975889784f8e338a6a276aca37c159dc6337.json": "21f91040dadcc3beab3387d6fc07525d69e32e454d4787c75e442c888b8377e9"
+      }
+    },
+    "HOMOGRANDINOL": {
+      "compound_name": "HOMOGRANDINOL",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: 404 Client Error: PUGREST.NotFound for url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/homograndinol/cids/JSON",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/2cf9bc416e43d3101ea044c0c339749ab323330ca3266e501e2022ddd62283bc.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691"
+      }
+    },
+    "HORDATINE-A": {
+      "compound_name": "HORDATINE-A",
+      "canonical_smiles": "NC(N)=NCCCCNC(=O)/C=C/c1ccc2c(c1)[C@H](C(=O)NCCCCN=C(N)N)[C@@H](c1ccc(O)cc1)O2",
+      "full_key": "KVYNYRIOAYQBFK-AIIPJEMGSA-N",
+      "query": "HORDATINE-A",
+      "pubchem_cid": 45485025,
+      "provider_key": "KVYNYRIOAYQBFK-AIIPJEMGSA-N",
+      "provider_title": "(2S,3S)-N-(4-((Aminoiminomethyl)amino)butyl)-5-((1E)-3-((4-((aminoiminomethyl)amino)butyl)amino)-3-oxo-1-propen-1-yl)-2,3-dihydro-2-(4-hydroxyphenyl)-3-benzofurancarboxamide",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c6df6dab599a2eeb37a32b86dae9cde8ab6d2b39590989fe3a610d4eb9146bc6.json": "9719df0b22931df69346b1ab31599b28ce65c629298113d28b5cda9c9584b340",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/69276dc3b648914849ac05eba1be41911f094b3e111f2f7b413322ebae9db172.json": "0e625d9773c3e1aa115083728ce7d57144bb60b16657ad5aaed7f8d35334644d"
+      }
+    },
+    "HORDATINE-B": {
+      "compound_name": "HORDATINE-B",
+      "canonical_smiles": "COc1cc(/C=C/C(=O)NCCCCN=C(N)N)cc2c1O[C@H](c1ccc(O)cc1)[C@H]2C(=O)NCCCCN=C(N)N",
+      "full_key": "LRLXAXGCQUOKIO-LHYVIZPNSA-N",
+      "query": "HORDATINE-B",
+      "pubchem_cid": 72193633,
+      "provider_key": "LRLXAXGCQUOKIO-LHYVIZPNSA-N",
+      "provider_title": "(2S,3S)-N-(4-((Aminoiminomethyl)amino)butyl)-5-((1E)-3-((4-((aminoiminomethyl)amino)butyl)amino)-3-oxo-1-propen-1-yl)-2,3-dihydro-2-(4-hydroxyphenyl)-7-methoxy-3-benzofurancarboxamide",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/baabaaab9ec2691ac636a07f20143b6834944a7fd87acbe83f8b5b37fba9399f.json": "92ad372401317edd48c18ad675797f823a198f243a6da490d92cef07ff6f5dd9",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/bb008b2da38bec9800a1fe97741c5b331c08cae9ead4dfdadb2c5ccc65c95f28.json": "d9fdb6ca01ad9e32f972bba58cc182b30db2aedfc111953f80b066a6e79efb25"
+      }
+    },
+    "HYDROQUINONE": {
+      "compound_name": "HYDROQUINONE",
+      "canonical_smiles": "Oc1ccc(O)cc1",
+      "full_key": "QIGBRXMKCJKVMJ-UHFFFAOYSA-N",
+      "query": "HYDROQUINONE",
+      "pubchem_cid": 785,
+      "provider_key": "QIGBRXMKCJKVMJ-UHFFFAOYSA-N",
+      "provider_title": "Hydroquinone",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/b2ab99d5a3f9bc7ce7fb350d9dc9b3c05a16c9ceb8a4a790cb18f2168c435a8e.json": "80344efe99a1773d8b3fd44ba166fcde4f866cb77627eb69bbd08330d79fc2ed",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/f6257b2c222da1a004e811d31ea3e9546cc12eabd82bf76ffbfe53a72d7d5382.json": "58f43a1bd8a534b75cdb7c5e096904a4ba3e042f76bf708699cd35b398e702a4"
+      }
+    },
+    "HYDROXYEUCOMIC-ACID": {
+      "compound_name": "HYDROXYEUCOMIC-ACID",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: 404 Client Error: PUGREST.NotFound for url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/hydroxyeucomic%20acid/cids/JSON",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/9a812edd18ffcdfdb2eb2c699bc9022ddef4c24e85e58c91f1698d73373dfa56.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691"
+      }
+    },
+    "HYPERICIN": {
+      "compound_name": "HYPERICIN",
+      "canonical_smiles": "Cc1cc(=O)c2c(O)c3c(O)cc(O)c4c5c(O)cc(O)c6c(O)c7c(=O)cc(C)c8c1c2c(c34)c(c65)c78",
+      "full_key": "YDOIFHVUBCIUHF-UHFFFAOYSA-N",
+      "query": "HYPERICIN",
+      "pubchem_cid": 3663,
+      "provider_key": "YDOIFHVUBCIUHF-UHFFFAOYSA-N",
+      "provider_title": "Hypericin",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/06c7350048cebae2b58c9165db75ad8489886fe217b0355164c3879bfa91b36a.json": "eba4e3f4dee164aae674450b1e1e4eb02523afed544d1532359ddc02ba45b509",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/82b84fd27bc3fc28be2d9a0a3f4c6112847866406fc5ba8216aaef08460cd1eb.json": "bdebdbc839fa585a6147295dc1168a10764a961c7be59328ffe387a73ba860ed"
+      }
+    },
+    "ILICIC-ACID": {
+      "compound_name": "ILICIC-ACID",
+      "canonical_smiles": "C=C(C(=O)O)[C@@H]1CC[C@@]2(C)CCC[C@@](C)(O)[C@@H]2C1",
+      "full_key": "FXKCXGBBUBCRPU-QHSBEEBCSA-N",
+      "query": "ILICIC-ACID",
+      "pubchem_cid": 11876195,
+      "provider_key": "FXKCXGBBUBCRPU-QHSBEEBCSA-N",
+      "provider_title": "Ilicic Acid",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/fd063a13de7eccf03164685af432df1309476be3067ab91a7ee100bad9068ca4.json": "56ca95a52cbb8190c2a8d61108e8fa1f7e50b0babda854bfd45077d54295b21b",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/0072bfb551580f01da96a284585599fb34544e2df3aa548958fae84d47638087.json": "462dfc431b9e83a4b6e018e7c38dd4f5ffe1caf701832cd2c61890aa23e8ce0a"
+      }
+    },
+    "INDOLE-3-ACETIC-ACID": {
+      "compound_name": "INDOLE-3-ACETIC-ACID",
+      "canonical_smiles": "O=C(O)Cc1c[nH]c2ccccc12",
+      "full_key": "SEOVTRFCIGRIMH-UHFFFAOYSA-N",
+      "mapping_evidence_id": "adopted:Selected:171",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained.",
+      "snapshots": {}
+    },
+    "ISOALANTOLACTONE": {
+      "compound_name": "ISOALANTOLACTONE",
+      "canonical_smiles": "C=C1C(=O)O[C@@H]2C[C@@]3(C)CCCC(=C)[C@@H]3C[C@H]12",
+      "full_key": "CVUANYCQTOGILD-QVHKTLOISA-N",
+      "query": "ISOALANTOLACTONE",
+      "pubchem_cid": 73285,
+      "provider_key": "CVUANYCQTOGILD-QVHKTLOISA-N",
+      "provider_title": "(+)-Isoalantolactone",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/4870f8c78c0c9dce5ded2194157c3108f4bd792ae1b82e19685dde1eedb6517f.json": "f09dc0c54ae184b60d26d8b7af2c70dd20106cbf5770d7d45f3804c53106f4fc",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/58d804a654f2f4590f5ae74647ee21b0bb7c3c504b6d97bec130257ce3c436fe.json": "e434b296f99b549081461b55adc2d0e56bdd9160495097af65431bf2e53c0c16"
+      }
+    },
+    "ISOHEMATINIC-ACID": {
+      "compound_name": "ISOHEMATINIC-ACID",
+      "canonical_smiles": "C=C1C(=O)NC(=O)[C@H]1CCC(=O)O",
+      "full_key": "HWRKHCHRWDVQPP-YFKPBYRVSA-N",
+      "query": "ISOHEMATINIC-ACID",
+      "pubchem_cid": 139589054,
+      "provider_key": "HWRKHCHRWDVQPP-YFKPBYRVSA-N",
+      "provider_title": "Isohematinic acid",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/266ef6d669f63c1440d230860534dce7a47e5aee3094c5075412ee6760abfd87.json": "95dc82e404cafe736256662488a81971afb97c31b3c03e1047554444407cfe08",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/7ede22f4159ea858c8c5887f8182f9666d610d699c5eb16d2aed6e5a07673a5a.json": "fdbd3ba210dacae1f125fdfdf30f2279a9de2b98685641ebb027bb39eea19827"
+      }
+    },
+    "L-BAIKIAIN": {
+      "compound_name": "L-BAIKIAIN",
+      "canonical_smiles": "O=C(O)[C@@H]1CC=CCN1",
+      "full_key": "YCQPUTODZKESPK-YFKPBYRVSA-N",
+      "query": "L-BAIKIAIN",
+      "pubchem_cid": 441442,
+      "provider_key": "YCQPUTODZKESPK-YFKPBYRVSA-N",
+      "provider_title": "L-Baikiain",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/403094b77db92065e2dc291a7fbcb656e3f55be2a8e74c618625deb34d0d03d0.json": "8e50a6358b81b0176768802adf93747ce413d7f3e0f7d77762dd487b381b8358",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/121d298fb69fe4575b29157f8de33e17d1e5c58a8ee93baf7998e5b2296e77cb.json": "2df2fa99062b8b0fb4c55e5e45e4e9553be74d1d3e300b9bf819c4ac8e9d3a2e"
+      }
+    },
+    "L-CANALINE": {
+      "compound_name": "L-CANALINE",
+      "canonical_smiles": "NOCC[C@H](N)C(=O)O",
+      "full_key": "FQPGMQABJNQLLF-VKHMYHEASA-N",
+      "query": "L-CANALINE",
+      "pubchem_cid": 441443,
+      "provider_key": "FQPGMQABJNQLLF-VKHMYHEASA-N",
+      "provider_title": "L-Canaline",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/313d8663c3e21e3292c73b5980cef45395f7497e4f80c5ded2d6075a4adce3b0.json": "43a76b35c13387c58a110ec15334856bd1840136281b9d35b63735324ae128a4",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/35d9d5a81be30f33409885874d1b969dfe30593cd613a4ab26cbaf94e2f58e46.json": "a8cd7a1dd8d9fa470ad5105168600d0ddd1e8241438fb4d18da400c834369688"
+      }
+    },
+    "L-HOMOARGININE": {
+      "compound_name": "L-HOMOARGININE",
+      "canonical_smiles": "NC(N)=NCCCC[C@H](N)C(=O)O",
+      "full_key": "QUOGESRFPZDMMT-YFKPBYRVSA-N",
+      "query": "L-HOMOARGININE",
+      "pubchem_cid": 9085,
+      "provider_key": "QUOGESRFPZDMMT-YFKPBYRVSA-N",
+      "provider_title": "L-Homoarginine",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e92b08b56063880441cb077dc5639521a5cb69983d4870fea7ec43ce25b3f111.json": "b7324eba2a3098f9296a2ccfe6353d5456ac1a0166719e6c1f36cf1e3173c810",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/d5ed12f8d6f494e54e9322791bdd2b835f780ede483c8f4fecd66fd21c427d91.json": "8182d3d9004a47bb52173ecbc952cd589af3450a622d2b65c7009c784b0fd04c"
+      }
+    },
+    "LIMONENE": {
+      "compound_name": "LIMONENE",
+      "canonical_smiles": "C=C(C)C1CC=C(C)CC1",
+      "full_key": "XMGQYMWWDOXHJM-UHFFFAOYSA-N",
+      "query": "LIMONENE",
+      "pubchem_cid": 22311,
+      "provider_key": "XMGQYMWWDOXHJM-UHFFFAOYSA-N",
+      "provider_title": "1-Methyl-4-Prop-1-En-2-Ylcyclohexene",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c1fd889cb1de9f14da795c0b0eebb9a3d4a205fdbd7d96472762dbe7c7c1983f.json": "3a18635564562b41ec810b7ead632d8302bc40b75c220a457504c7616f50e227",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/677ad126aaa895cff0e6fcccb2bad3e7ab12ea6dfbfef3bfc9deeed824dc45ef.json": "ff7b3a66ac601327da4a3f05520ef9a3658e66505bdf6de8ea9f366c676e7d49"
+      }
+    },
+    "LYCORICIDINE": {
+      "compound_name": "LYCORICIDINE",
+      "canonical_smiles": "O=C1N[C@@H]2C(=C[C@H](O)[C@@H](O)[C@H]2O)c2cc3c(cc21)OCO3",
+      "full_key": "YYDLFVZOIDOGSO-KKBFJBPOSA-N",
+      "query": "LYCORICIDINE",
+      "pubchem_cid": 73065,
+      "provider_key": "YYDLFVZOIDOGSO-KKBFJBPOSA-N",
+      "provider_title": "(2S,3R,4S,4aR)-3,4,4a,5-Tetrahydro-2,3,4-trihydroxy(1,3)dioxolo(4,5-j)phenanthridin-6(2H)-one",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/63039a2757f68b7c6fc5de90cdd847b8b1315ce0f247acdf4e010dd59115e7ef.json": "3c8464d1034f83132d18d67ac14ca3077fd85cfd74f6c3577ffd110e429c8bf6",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c1580aa8a984a0a7466a5eff58fdcacfb6e0aece98b3d7f7f7e7b1c2abffb984.json": "b686658139b9ed9dbbdd779ce703ea9bde7097cecaea376913a2266144d669c8"
+      }
+    },
+    "MENTHONE": {
+      "compound_name": "MENTHONE",
+      "canonical_smiles": "CC1CCC(C(C)C)C(=O)C1",
+      "full_key": "NFLGAXVYCFJBMK-UHFFFAOYSA-N",
+      "query": "MENTHONE",
+      "pubchem_cid": 26447,
+      "provider_key": "NFLGAXVYCFJBMK-BDAKNGLRSA-N",
+      "provider_title": "Menthone",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/5eebc4d9fbc8150ffdbf79b10df18df81ccd23ceeee7b03f64613548f01da012.json": "3b3c5c504d2159b984be909397713113aba3fbbb0fba062b0148abc652773637",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/78cc7ae8376a8759d67e5a87ac42d8209a7ee0156b4c8455382c00dc9ce5c4cd.json": "9034e9b1575f3eaeeb923a7f530673595fe73248dcaab98cc48d5fff6a421a90"
+      }
+    },
+    "METHYL-10-OXO-11-OCTADECYNOATE": {
+      "compound_name": "METHYL-10-OXO-11-OCTADECYNOATE",
+      "canonical_smiles": "CCCCCCC#CC(=O)CCCCCCCCC(=O)OC",
+      "full_key": "GCYUDDVCAGNKCZ-UHFFFAOYSA-N",
+      "query": "METHYL-10-OXO-11-OCTADECYNOATE",
+      "pubchem_cid": 85524814,
+      "provider_key": "GCYUDDVCAGNKCZ-UHFFFAOYSA-N",
+      "provider_title": "Methyl 10-oxo-11-octadecynoate",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/31d8a0d420a9e1bac8dfddc3f8a85cbace1e9487009f6534a897b8448ed76961.json": "139d37171efa197c5c2b59cad5bde542956a4eb9be268702eedfe2b512983a55",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/85c9bf414d99cf66864c09d45b326c81cee1120f27e1a47227799326cc623ecb.json": "1fc06710a7818d4f1a59a22f88960f218a716115393cda18f83d2594834983f2"
+      }
+    },
+    "METHYL-8-OXO-9-OCTADECYNOATE": {
+      "compound_name": "METHYL-8-OXO-9-OCTADECYNOATE",
+      "canonical_smiles": "CCCCCCCCC#CC(=O)CCCCCCC(=O)OC",
+      "full_key": "NLEWYDKBCGSSNV-UHFFFAOYSA-N",
+      "query": "methyl 8-oxo-9-octadecynoate",
+      "pubchem_cid": 71332554,
+      "provider_key": "NLEWYDKBCGSSNV-UHFFFAOYSA-N",
+      "provider_title": "Methyl 8-oxooctadec-9-ynoate",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/d3a0b98d154e5fc8e6a74c73b581d7a94e3ad6407a6eba8be20142a93e666ad8.json": "7e54adb1053a9cfd989023e53333a35f376a34a68a93b6ebc009ce4bda844b44",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/7b26198a9f55ac010a0b1c86e7dec100656f1f218e846d1a00a05c749e95ef8d.json": "af67d18899b798f7890b686ead68374fca6b297c68d6b99da4914be40b4565b3"
+      }
+    },
+    "METHYL-ISOEUGENOL": {
+      "compound_name": "METHYL-ISOEUGENOL",
+      "canonical_smiles": "CC=Cc1ccc(OC)c(OC)c1",
+      "full_key": "NNWHUJCUHAELCL-UHFFFAOYSA-N",
+      "query": "METHYL-ISOEUGENOL",
+      "pubchem_cid": 7128,
+      "provider_key": "NNWHUJCUHAELCL-UHFFFAOYSA-N",
+      "provider_title": "Methyl isoeugenol",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/9867421edbf18968134641c466a594e63305f5483ba6f5b7fbc9a60b8eb3874c.json": "2b49eb4b9a4ad457e6d309d1f8360da12de207762f88de421a29ffbc71b40360",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/d4bb60e72f184087498e6dc51fbc307d826a0602afde918b4efa35b4b53e1d32.json": "056bc3f82aa09cfbbe90db552a0c50574782f93763ffc055c2e45a7a721692dd"
+      }
+    },
+    "MIMOSINE": {
+      "compound_name": "MIMOSINE",
+      "canonical_smiles": "N[C@@H](Cn1ccc(=O)c(O)c1)C(=O)O",
+      "full_key": "WZNJWVWKTVETCG-YFKPBYRVSA-N",
+      "query": "MIMOSINE",
+      "pubchem_cid": 440473,
+      "provider_key": "WZNJWVWKTVETCG-YFKPBYRVSA-N",
+      "provider_title": "Mimosine",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/7bed7e66ddce20c01d51ccfeffcfff6bf9aa2a94dd0912b7f8221c9591d8aa89.json": "8e2ce25c18a0bc3b5392b80216d3a1d7aab93f97f1b1f0c11af8837897d34d0c",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/f5e565df4d086b2e143870aa27a936d33432b681b1dcf35c3e38b7ef12464bcd.json": "3ca57a7c43af908a9c856bcc35e7a308f67fd7ee61d9df437d71a03b0ecae107"
+      }
+    },
+    "MYRTENAL": {
+      "compound_name": "MYRTENAL",
+      "canonical_smiles": "CC1(C)C2CC=C(C=O)C1C2",
+      "full_key": "KMRMUZKLFIEVAO-UHFFFAOYSA-N",
+      "query": "MYRTENAL",
+      "pubchem_cid": 61130,
+      "provider_key": "KMRMUZKLFIEVAO-UHFFFAOYSA-N",
+      "provider_title": "Myrtenal",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/8fc1cf87df932c89da000fbed13d1d59e888c36361a1e29a56191d8cbd1eebf9.json": "f0b199cd61f1f82d1d498157e5e59750e1043abda3a3d151a2f05253773c4bbd",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/a890ba6b645bfee2e299f18c32299bfd0f9eb16b28fa635429162040733c1966.json": "e65258f365f293b6ba05f9127c8cf7c09ad87a6ed42d29cbc27bb3364b94c431"
+      }
+    },
+    "NARCICLASINE": {
+      "compound_name": "NARCICLASINE",
+      "canonical_smiles": "O=C1N[C@@H]2C(=C[C@H](O)[C@@H](O)[C@H]2O)c2cc3c(c(O)c21)OCO3",
+      "full_key": "LZAZURSABQIKGB-AEKGRLRDSA-N",
+      "query": "NARCICLASINE",
+      "pubchem_cid": 72376,
+      "provider_key": "LZAZURSABQIKGB-AEKGRLRDSA-N",
+      "provider_title": "Narciclasine",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/238c3b3d1fa3da65b4400f17c0d701558f42e4a7e09dde2d646b9f6fb3e89a5d.json": "b0ae308168bdcba0f2756ee4965d76d897f639d9d7e7c0b2157604d7ce38f3eb",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/0dc6405884092907a659cf31fc9448a23cecfda422e9022cd6be69a8cd0e80d5.json": "1277351f3f3cf3d597f2342c80a2f4cfc8b45c290ac24623689826df61f7abd3"
+      }
+    },
+    "NEPETALACTONE": {
+      "compound_name": "NEPETALACTONE",
+      "canonical_smiles": "CC1=COC(=O)C2C(C)CCC12",
+      "full_key": "ZDKZHVNKFOXMND-UHFFFAOYSA-N",
+      "query": "NEPETALACTONE",
+      "pubchem_cid": 92770,
+      "provider_key": "ZDKZHVNKFOXMND-UHFFFAOYSA-N",
+      "provider_title": "Nepetalactone",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/4e808e27c516fc9385db05a18da05277e4a09702e96877688bd8124238496c78.json": "655148c25b80d0318eb2d4daa79079d6704d078d30f0290c3f9ad03b5247917a",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/ccfddcfffdf28008812028a5452105baccb483798716c705cb02fb8b087d4eba.json": "3f16e0450a8c21c8a80335d1a3f10e724fa49021574cc8302d20218f48773e8c"
+      }
+    },
+    "NICOTINE": {
+      "compound_name": "NICOTINE",
+      "canonical_smiles": "CN1CCC[C@H]1c1cccnc1",
+      "full_key": "SNICXCGAKADSCV-JTQLQIEISA-N",
+      "query": "NICOTINE",
+      "pubchem_cid": 89594,
+      "provider_key": "SNICXCGAKADSCV-JTQLQIEISA-N",
+      "provider_title": "Nicotine",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/a264a75acbfd568012f5ff861bf492e4ebdf208d985ae0b6cb338b7f98fe8fb2.json": "fcb6cfce2e2e69803c0caf46909d8069e12bb6fc995b3d1a83d477062dd7a806",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/4ee4c4b3b7cdf8d2084d27d41620fda659b200da09a5bfe40171b1178c7fcf67.json": "35fc3e36242b1f492c301564ce73992c6c3426153250a25b6937140fa1b8147f"
+      }
+    },
+    "NORDIHYDROGUAIARETIC-ACID": {
+      "compound_name": "NORDIHYDROGUAIARETIC-ACID",
+      "canonical_smiles": "CC(Cc1ccc(O)c(O)c1)C(C)Cc1ccc(O)c(O)c1",
+      "full_key": "HCZKYJDFEPMADG-UHFFFAOYSA-N",
+      "query": "nordihydroguaiaretic acid",
+      "pubchem_cid": 4534,
+      "provider_key": "HCZKYJDFEPMADG-UHFFFAOYSA-N",
+      "provider_title": "Nordihydroguaretic acid",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/9639bb8c6a65ffa01724b8dade67619cda352d946ddcb6d4600600d563dbbe1c.json": "338bfe519b98e940e21170074a0df34a3bf53d6bd4d809b70d8a6cbc488fbd80",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/567cb26f1d0050505165feda8c3dc481ccfef9cfb16efe5faf7f9a29ec87821a.json": "5fa6744ab38265afd882d2f9f7b4b6f2d261d1fef651eb5527e55f51fcc74659"
+      }
+    },
+    "O-COUMARIC-ACID": {
+      "compound_name": "O-COUMARIC-ACID",
+      "canonical_smiles": "O=C(O)C=Cc1ccccc1O",
+      "full_key": "PMOWTIHVNWZYFI-UHFFFAOYSA-N",
+      "mapping_evidence_id": "book-review:9f3304eec3c2d505161c1fbc",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {}
+    },
+    "O-METHOXYCINNAMALDEHYDE": {
+      "compound_name": "O-METHOXYCINNAMALDEHYDE",
+      "canonical_smiles": "COc1ccccc1C=CC=O",
+      "full_key": "KKVZAVRSVHUSPL-UHFFFAOYSA-N",
+      "query": "2-methoxycinnamaldehyde",
+      "pubchem_cid": 641298,
+      "provider_key": "KKVZAVRSVHUSPL-GQCTYLIASA-N",
+      "provider_title": "O-Methoxycinnamaldehyde, (E)-",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification. Source omits alkene geometry; use unspecified E/Z representation.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/d459d9b55386aea47e28ef23c1ec5f95477650cd317ce3a7d578e4bdb720599e.json": "a29d127906a45a8b37b20ea523ca1e543ab29ad4fef74906565291bf101f5b54",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/0ef7891f799927a03aed4958a8e4ce99d2c4a45d28717c34313be9917f6d17d0.json": "1f49d103e9d24526bbb0092abadc4d442dd4d8468135addab3d64c0008a8219f"
+      }
+    },
+    "P-COUMARIC-ACID": {
+      "compound_name": "P-COUMARIC-ACID",
+      "canonical_smiles": "O=C(O)C=Cc1ccc(O)cc1",
+      "full_key": "NGSWKAQJJWESNS-UHFFFAOYSA-N",
+      "mapping_evidence_id": "book-review:582420c654b535e1a95010f8",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {}
+    },
+    "P-CYMENE": {
+      "compound_name": "P-CYMENE",
+      "canonical_smiles": "Cc1ccc(C(C)C)cc1",
+      "full_key": "HFPZCAJZSCWRBC-UHFFFAOYSA-N",
+      "mapping_evidence_id": "book-review:36066804e9aca2991d74719b",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained.",
+      "snapshots": {}
+    },
+    "P-METHOXYCINNAMALDEHYDE": {
+      "compound_name": "P-METHOXYCINNAMALDEHYDE",
+      "canonical_smiles": "COc1ccc(/C=C/C=O)cc1",
+      "full_key": "AXCXHFKZHDEKTP-NSCUHMNNSA-N",
+      "query": "P-METHOXYCINNAMALDEHYDE",
+      "pubchem_cid": 641294,
+      "provider_key": "AXCXHFKZHDEKTP-NSCUHMNNSA-N",
+      "provider_title": "p-METHOXYCINNAMALDEHYDE",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/674a1fa4680fa2f9372ef9724c609a1d351cc2f061efa83d760959eedf5afb3b.json": "10d85040b105bfa02ac51c3f5daad91bc7968625204da97e4f35b2dde16a52ff",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/89cf6cd5014506ef06cc71bab3d15a10eea2d8afb93357c3f90ee9b3d6ac8047.json": "28dc598bd24e9b49cd2d2ddace3901c8188f372fd6810a73a65bc3ae06b3090f"
+      }
+    },
+    "PARAXANTHINE": {
+      "compound_name": "PARAXANTHINE",
+      "canonical_smiles": "Cn1c(=O)[nH]c2ncn(C)c2c1=O",
+      "full_key": "QUNWUDVFRNGTCO-UHFFFAOYSA-N",
+      "query": "PARAXANTHINE",
+      "pubchem_cid": 4687,
+      "provider_key": "QUNWUDVFRNGTCO-UHFFFAOYSA-N",
+      "provider_title": "Paraxanthine",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/91241a707d464b6aa123a4359fd31ca3cb2a9070b664428337bc96959171847b.json": "53c2663cc5f0f981d84b5fc5c0147e7d30979154c00a9e707c9c8496c8e027e4",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/db2868d0dee1de03f153044667808c65e28e1ca294ab27fc0788cab78211880c.json": "c2be956a0cf8f355e8366d6762968cdbf839cedae6182c951f6088a9f59f24a1"
+      }
+    },
+    "PARTHENIN": {
+      "compound_name": "PARTHENIN",
+      "canonical_smiles": "C=C1C(=O)O[C@@H]2[C@H]1CC[C@H](C)[C@]1(O)C=CC(=O)[C@@]21C",
+      "full_key": "LLQCRTZROWMVOL-JISBIHODSA-N",
+      "mapping_evidence_id": "book-review:0f311cedf90be3837e3c4525",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained.",
+      "snapshots": {}
+    },
+    "PARTHENOLIDE": {
+      "compound_name": "PARTHENOLIDE",
+      "canonical_smiles": "C=C1C(=O)O[C@H]2[C@H]1CC/C(C)=C/CC[C@@]1(C)O[C@@H]21",
+      "full_key": "KTEXNACQROZXEV-SLXBATTESA-N",
+      "query": "PARTHENOLIDE",
+      "pubchem_cid": 6473881,
+      "provider_key": "KTEXNACQROZXEV-SLXBATTESA-N",
+      "provider_title": "Parthenolide",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/0cf6f614a2bc9ab490364e5ef9e04bf850e63b444b3765bc2ffcaf417a08a72a.json": "2738fad9bc8f83feb9833bf522e885eebc0b9b9ba4adec731138429f51d36be6",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/809b6e29440fa182e4816f39429edc7ebfeac1614147b5951da4fbcb04a74cfc.json": "84fd3951a8d7e13b021db75cc0f714ac5d22134eae538776b80f706e8fd471bb"
+      }
+    },
+    "PICEATANNOL": {
+      "compound_name": "PICEATANNOL",
+      "canonical_smiles": "Oc1cc(O)cc(/C=C/c2ccc(O)c(O)c2)c1",
+      "full_key": "CDRPUGZCRXZLFL-OWOJBTEDSA-N",
+      "query": "PICEATANNOL",
+      "pubchem_cid": 667639,
+      "provider_key": "CDRPUGZCRXZLFL-OWOJBTEDSA-N",
+      "provider_title": "Piceatannol",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/63160aa2c244a88f2155026d27c3e4aee1619a94b6e2c91023d6a967bacf615a.json": "9461116dc44150420f53955e4f09146184443828fda3d7aa539cabbb4d164bc6",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/44557fdbc1c4c4d1c2520ca08ca7687a47cad5e4ddca3e88472c93c4f09d3192.json": "b1e25ac6dccceb4d2e635ffd5ca3b3c718e26258c24a624adfc2bb76bdff1b99"
+      }
+    },
+    "PINENE": {
+      "compound_name": "PINENE",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Generic pinene does not resolve alpha/beta connectivity.",
+      "snapshots": {}
+    },
+    "PIPERITONE": {
+      "compound_name": "PIPERITONE",
+      "canonical_smiles": "CC1=CC(=O)C(C(C)C)CC1",
+      "full_key": "YSTPAHQEHQSRJD-UHFFFAOYSA-N",
+      "mapping_evidence_id": "book-review:4d5374f6439f6274877500d3",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {}
+    },
+    "PIQUEROL-A": {
+      "compound_name": "PIQUEROL-A",
+      "canonical_smiles": "C=C(C)[C@H]1C(=C)[C@@H](O)C=C[C@H]1O",
+      "full_key": "NEMBFIOCFSUBLI-AEJSXWLSSA-N",
+      "query": "PIQUEROL-A",
+      "pubchem_cid": 161734,
+      "provider_key": "NEMBFIOCFSUBLI-AEJSXWLSSA-N",
+      "provider_title": "rel-(+)-(1R,4S,6S)-5-Methylene-6-(1-methylethenyl)-2-cyclohexene-1,4-diol",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/92c4c82a4b995b66b55f3356496fcbc31e4ca5dcd68bb82d0f83718e8487e24d.json": "6444df776a3f2a2e5a65ae072fdb2a22d90495c06fa225f3c484a68a950039b8",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/dde39f95f3ec638fd3dc0d5344cefe98a22ad3fb60eeed1ff22a27a73d38c758.json": "ff7b6476935483c6d71476367cf09c5b2a95447728e827d3ea68092a7cf3441f"
+      }
+    },
+    "PODOLACTONE-E": {
+      "compound_name": "PODOLACTONE-E",
+      "canonical_smiles": "C=C[C@H]1OC(=O)C=C2C1=C[C@H]1OC(=O)[C@]3(C)[C@H]1[C@]2(C)[C@H]1O[C@H]1[C@@H]3O",
+      "full_key": "GYGGJZCRRDXTBB-XCDMZMAZSA-N",
+      "query": "PODOLACTONE-E",
+      "pubchem_cid": 44576053,
+      "provider_key": "GYGGJZCRRDXTBB-XCDMZMAZSA-N",
+      "provider_title": "Podolactone E",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/afcd46be6e01e286ce43d2b353ba4c3b88e2e95efe9323a0d51c100bd719cb71.json": "936b04e7576903b4e4967a3564cb7e5c491945c9da1680422233929a53ef124e",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/4b33aba44bd068e5985fdaf68c69d4d7f4391f91a7950e8b973e38b78266f1e2.json": "57259fb7e0dbb870aa792bc8c789254a3e4af100acdeb59ea14d74016f082f7d"
+      }
+    },
+    "PODOPHYLLOTOXIN": {
+      "compound_name": "PODOPHYLLOTOXIN",
+      "canonical_smiles": "COc1cc([C@@H]2c3cc4c(cc3[C@H](O)[C@H]3COC(=O)[C@H]23)OCO4)cc(OC)c1OC",
+      "full_key": "YJGVMLPVUAXIQN-XVVDYKMHSA-N",
+      "query": "PODOPHYLLOTOXIN",
+      "pubchem_cid": 10607,
+      "provider_key": "YJGVMLPVUAXIQN-XVVDYKMHSA-N",
+      "provider_title": "Podophyllotoxin",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c37d509e9aa43640ee9d9793ebe23d3fce54378d575366b12ab08025d57c4d39.json": "169185a42c79ac56bd107b6d4602ac9a3d98b24b1eced42e679cba1415d600c0",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/1687f120e02cfb8e3b743bc7a10c04d085cdc9c9b3c80c09d28871612b849a60.json": "18d58cb1ea70776b69b3db74d11f6b5875cb957b5af3431e6690c90485bef45e"
+      }
+    },
+    "PROTOANEMONIN": {
+      "compound_name": "PROTOANEMONIN",
+      "canonical_smiles": "C=C1C=CC(=O)O1",
+      "full_key": "RNYZJZKPGHQTJR-UHFFFAOYSA-N",
+      "query": "PROTOANEMONIN",
+      "pubchem_cid": 66948,
+      "provider_key": "RNYZJZKPGHQTJR-UHFFFAOYSA-N",
+      "provider_title": "Protoanemonin",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/9eda414d1b4fc7e5af2e5f9136a39c51fa742bb69d74f3d73e0fcd8fcb30b065.json": "d71c1a07138c1c4728189afc9dd392ffeb422090e22e30d231b6e7020c997572",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/329ed767ee7c96e4a5c6a9dc092051a7ac5cc6a8e0bf6e1433db7b41fd96d701.json": "a5404176a6e9046a338d8e1b371cf6c6960f67ab9b76f68f06c1fef0219a4ce7"
+      }
+    },
+    "PULEGONE": {
+      "compound_name": "PULEGONE",
+      "canonical_smiles": "CC(C)=C1CCC(C)CC1=O",
+      "full_key": "NZGWDASTMWDZIW-UHFFFAOYSA-N",
+      "query": "PULEGONE",
+      "pubchem_cid": 442495,
+      "provider_key": "NZGWDASTMWDZIW-MRVPVSSYSA-N",
+      "provider_title": "(+)-Pulegone",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/f97df0d931d20ebbd74c593ff3f1749b403fbd11edbbac245db3c507b5e67e55.json": "1a9149ec6f31116d3dfba5c8962e854d28da7f005a0d7fa0dce4ff1cde4749f1",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/8fdddd579e7170dfcd852f31830e07f405cd701fea01ad83037d8ec056013a97.json": "6bd926b75bd77012fc135658d484ea1931c8ceb05396443ed105e635b99e6db3"
+      }
+    },
+    "REPIN": {
+      "compound_name": "REPIN",
+      "canonical_smiles": "C=C1C(=O)O[C@@H]2[C@H]1[C@@H](OC(=O)[C@]1(C)CO1)CC(=C)[C@@H]1C[C@@H](O)[C@@]3(CO3)[C@@H]21",
+      "full_key": "HQZJODBJOBTCPI-VHCPEVEQSA-N",
+      "query": "REPIN",
+      "pubchem_cid": 91567,
+      "provider_key": "HQZJODBJOBTCPI-VHCPEVEQSA-N",
+      "provider_title": "Repin",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/1a1e56288d7768e6256e069a8658c9e692efac7615f8ea8f02db99e19c753a6a.json": "2598b0b3a72be8ee35e21ca3c883088ae0f02ffcbc0c12986b67264d43de2d91",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/83f6b582dfa98eb6feec456e8c8feaee740a78913c3c9b5e985eca4d344594e3.json": "05d843bbbcc555b58af8feaaa266be64988f88df4ee7774e50a7f1cbf841f29e"
+      }
+    },
+    "RISHITIN": {
+      "compound_name": "RISHITIN",
+      "canonical_smiles": "C=C(C)[C@@H]1CCC2=C(C1)[C@H](C)[C@@H](O)[C@H](O)C2",
+      "full_key": "XSCYYIVXGBKTOC-GZZJDILISA-N",
+      "query": "RISHITIN",
+      "pubchem_cid": 108064,
+      "provider_key": "XSCYYIVXGBKTOC-GZZJDILISA-N",
+      "provider_title": "Rishitin",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/22ea2facc101394c613bf151baac7e91e444b6c37a3cdd8196b3d1ff4d42c89b.json": "aa5a24b28de042f989aec1e0f4dac7f942cbdcd0f8f8d669e5f8115a45e16127",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/71f977bd2f8c3175833073c77c627c1d7364dba7fdf68451790750be455c62cd.json": "2a0800aae4bd7530bc0109f3d4581ce688fc001f84b6675bfa8b0c698119088b"
+      }
+    },
+    "SCLAREOL": {
+      "compound_name": "SCLAREOL",
+      "canonical_smiles": "C=C[C@](C)(O)CC[C@@H]1[C@@]2(C)CCCC(C)(C)[C@@H]2CC[C@@]1(C)O",
+      "full_key": "XVULBTBTFGYVRC-HHUCQEJWSA-N",
+      "query": "SCLAREOL",
+      "pubchem_cid": 163263,
+      "provider_key": "XVULBTBTFGYVRC-HHUCQEJWSA-N",
+      "provider_title": "Sclareol",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/48286a694d98ce586f19bfccc046412f735fa63911b81894052629ba749f8fee.json": "bb39ce2f42d68afbd446514da5529187cf074db2eb91c90ff5adcaea3f3c92a9",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/1acff2f9511e96f67cc7c8be8a506a5d4fb61efdfbcd35b66fcfe104f2147649.json": "17c1aaddbb4093a83b98cac01c5cd3ba59e442cbc6bdf8f49672df86bedd8600"
+      }
+    },
+    "SCOPOLETIN": {
+      "compound_name": "SCOPOLETIN",
+      "canonical_smiles": "COc1cc2ccc(=O)oc2cc1O",
+      "full_key": "RODXRVNMMDRFIK-UHFFFAOYSA-N",
+      "mapping_evidence_id": "book-review:abea61edf35cd7ec2bba05b8",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained.",
+      "snapshots": {}
+    },
+    "SOLSTITIOLIDE": {
+      "compound_name": "SOLSTITIOLIDE",
+      "canonical_smiles": null,
+      "full_key": null,
+      "rationale": "Representation unresolved after bounded source-name lookup: 404 Client Error: PUGREST.NotFound for url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/SOLSTITIOLIDE/cids/JSON",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/af0f3ef50cedd295090036c33f7369654fc1f05991c476e4d6bf6a3ce3cd0fbc.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691"
+      }
+    },
+    "SYRINGIC-ACID": {
+      "compound_name": "SYRINGIC-ACID",
+      "canonical_smiles": "COc1cc(C(=O)O)cc(OC)c1O",
+      "full_key": "JMSVCTWVEWCHDZ-UHFFFAOYSA-N",
+      "mapping_evidence_id": "book-review:d71a392e0620d4184f946827",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained.",
+      "snapshots": {}
+    },
+    "TERPINEN-4-OL": {
+      "compound_name": "TERPINEN-4-OL",
+      "canonical_smiles": "CC1=CCC(O)(C(C)C)CC1",
+      "full_key": "WRYLYDPHFGVWKC-UHFFFAOYSA-N",
+      "mapping_evidence_id": "book-review:934790e48582645701201499",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {}
+    },
+    "THEOBROMINE": {
+      "compound_name": "THEOBROMINE",
+      "canonical_smiles": "Cn1cnc2c1c(=O)[nH]c(=O)n2C",
+      "full_key": "YAPQBXQYLJRXSA-UHFFFAOYSA-N",
+      "query": "THEOBROMINE",
+      "pubchem_cid": 5429,
+      "provider_key": "YAPQBXQYLJRXSA-UHFFFAOYSA-N",
+      "provider_title": "Theobromine",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/7c2514e91b12c57c325d52bd0949d7110831595923dcce4b0a762f9cdedeb5f3.json": "e6ba69453e403f7202272066ecb6a59308aa8d6272224f7b9777f99b8d3c3c5c",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e53cf1aea26b03a06ffe92080d0ae4016fd0bb0629994639cfdce42bf35d160f.json": "15375525203ef8e3ce91afd74accc90daa1602f734386a5891c48dede4d925a2"
+      }
+    },
+    "THEOPHYLLINE": {
+      "compound_name": "THEOPHYLLINE",
+      "canonical_smiles": "Cn1c(=O)c2[nH]cnc2n(C)c1=O",
+      "full_key": "ZFXYFBGIUFBOJW-UHFFFAOYSA-N",
+      "query": "THEOPHYLLINE",
+      "pubchem_cid": 2153,
+      "provider_key": "ZFXYFBGIUFBOJW-UHFFFAOYSA-N",
+      "provider_title": "Theophylline",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/182246d5b84c8ca33ef34cf03cdaac7f63e30e544d5271573ffeeff388e8eda4.json": "1b99c35efdc4c07e0b5e1f6a96c15e0edd626bf430b32e24a9bee247d0019265",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/7149d3c44e5428f660517c49e04e498e71a7dab01b06e47eb3f6416180270af5.json": "dd93467e50311f2912767975654b237e1173fa386413c579a46144fdf8dc6778"
+      }
+    },
+    "THUJONE": {
+      "compound_name": "THUJONE",
+      "canonical_smiles": "CC1C(=O)CC2(C(C)C)CC12",
+      "full_key": "USMNOWBWPHYOEA-UHFFFAOYSA-N",
+      "query": "THUJONE",
+      "pubchem_cid": 261491,
+      "provider_key": "USMNOWBWPHYOEA-MRTMQBJTSA-N",
+      "provider_title": "Thujone",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification. Generic source name retained with unspecified stereochemistry, without selecting an enantiomer or E/Z form.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/6cef6e855cfac6683240a0bbf736486003b342ea0143f5319df9e49094ed88d9.json": "64ee42a5f83329eeb231c436a5e8b6a7a0bf2b7c1833d26ec937aff6ac70e59b",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/f6a445a7d7d86cfb28df4b58de0b681a2d90b80c33f28668721c087a02bf9b7a.json": "c5f65d28ad9a2f029bb35fad180442fdf52cb080716b2ea0913a17afae53bea5"
+      }
+    },
+    "TRANS-4-HYDROXY-L-PROLINE": {
+      "compound_name": "TRANS-4-HYDROXY-L-PROLINE",
+      "canonical_smiles": "O=C(O)[C@@H]1C[C@@H](O)CN1",
+      "full_key": "PMMYEEVYMWASQN-DMTCNVIQSA-N",
+      "mapping_evidence_id": "dietary:food200:071",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained.",
+      "snapshots": {}
+    },
+    "TRICIN": {
+      "compound_name": "TRICIN",
+      "canonical_smiles": "COc1cc(-c2cc(=O)c3c(O)cc(O)cc3o2)cc(OC)c1O",
+      "full_key": "HRGUSFBJBOKSML-UHFFFAOYSA-N",
+      "mapping_evidence_id": "book-review:cd7f3dca1cc457ecd0263ef5",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained.",
+      "snapshots": {}
+    },
+    "VANILLIC-ACID": {
+      "compound_name": "VANILLIC-ACID",
+      "canonical_smiles": "COc1cc(C(=O)O)ccc1O",
+      "full_key": "WKOLLVMJNQIZCI-UHFFFAOYSA-N",
+      "mapping_evidence_id": "book-review:2abb00598ae3fcc0af06b195",
+      "rationale": "Reuse existing exact normalized source-name mapping; original evidence ID retained.",
+      "snapshots": {}
+    },
+    "VISCIDULIN-C": {
+      "compound_name": "VISCIDULIN-C",
+      "canonical_smiles": "C=C1CC(O)C2C(C)C(=O)OC2C2C1CC1OC12C",
+      "full_key": "VHMXKQUYGYSNAU-UHFFFAOYSA-N",
+      "query": "VISCIDULIN-C",
+      "pubchem_cid": 301777,
+      "provider_key": "VHMXKQUYGYSNAU-UHFFFAOYSA-N",
+      "provider_title": "Viscidulin C",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/16df2c42626ec1a69f3346ccbaf1271384f7de0b60c027dab2d91ed6c5f93d72.json": "ba2a7283a6a6755f0235ee9ef2f52f3e8dab45087f8a0b6edf4b755760e18f12",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/74163a037476a0af5e34cfd05d00c400336c9d5a68b6193c35dea3965f801508.json": "48879fb03fe5567c079a01f797d83e35824f89c6c7222261628b1e2eecd4d0b8"
+      }
+    },
+    "XANTHOTOXIN": {
+      "compound_name": "XANTHOTOXIN",
+      "canonical_smiles": "COc1c2occc2cc2ccc(=O)oc12",
+      "full_key": "QXKHYNVANLEOEG-UHFFFAOYSA-N",
+      "query": "XANTHOTOXIN",
+      "pubchem_cid": 4114,
+      "provider_key": "QXKHYNVANLEOEG-UHFFFAOYSA-N",
+      "provider_title": "8-Methoxypsoralen",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c8a5d2e5aa4090c57b8d77189b2eb804c1b0188aefeaab7565d161940a06ca36.json": "5c62e23b09081336c51aec4c68d102399c4f8b0aefa42261acdc773f9cb8a24d",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/516f29763b922c4a5c6821cd446c077216cb9e143f55f849739450a760979a16.json": "f0ae277dfcd677c6a77611b1a78cab1d15df94ae5212a108a3ed05344f41ba4d"
+      }
+    }
+  },
+  "snapshots": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/24e37de320539e23177738c5eddfc1e96d5d030fa0b30ab6cf3be4e17dfa4688.json": "58a01255f2d62fa04adf83df257326e51236851020b5c2ce517c4740656b985e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/4df2135149eb263157c99c21cea122b2767876377d8ac9dbbbdadf38c5ecd245.json": "b92e44155d788fc3d31b74acd76972baa7b2a71ad87d29ab3631ef3a93cf7ac8",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/be7f5f83bc7f3e5306d53543b7506bf7ea664b389775d5b858e3c86c65823fe8.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c8b2b12180d408f1894ca71fc08eb8f1f817def53130ab5c9aad55f12385220e.json": "eea4581aa004275bbbb61fe0af819ea82c9c90cc13e8953e003f07bdbd0885e4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/957070a6696797411bd90587c511d9312fe103bd8e6442cb91bc05c2c0487820.json": "a44e7a5cfe5689808e13cce3d7bd1ef43ab34c41d0b4a8d419e96b923ac9ba9d",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/02e3aab959855d75214dc44f839af7960dacc8458e42fc85b6cc85407166637f.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/dec6cfc4b5d1e3c4c66b24ad11b85c0056eca4e1b45a8cd573d3e6f93b9092ff.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/acf7a0ad294202a58d72a0d87b8e2faf879b3c7b139250f9048a1bead858ede8.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/0fb27212cd0756909e663f2140e308a40734c68f0b91419aba851c2b5402ff1f.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/292f24275ac5d5ca3808459873372b492ac1580beae26c003d9efe2f5e68f543.json": "db8ec49b20ff321ce784a225ed2b780f4d087c314925dc7029eb4e6c792ed2ce",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c46927aa8737bfddab99f65e42532d186ce312ef9d42c3bb24ba3f7b0739c49b.json": "5f96988a181bcf1b98c77c5ce03c364429b1c9afe2ee329e0df32efa74e0256f",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e6158d62c3ae14fa8a3c3d6e315c2f8b7681855e4f3ae671068447ee68502ae6.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/61c0ddd56c2923d7531f8ee1f59dfa1e2d897b15c9ddb5fa219b04850c65cfa2.json": "c84d98498d404affae45e4b67776eae94e5bdca913880898de7a0147d86921fa",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/aa839d5f5aa1be5aeaed5e214851597258db7f5f48e0a1e39d0675f8a517ec0a.json": "b12c9be95c1793e75dd7af700e8520f7595828ed8ae6c8333d3c10efd3c696d0",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/69a12118f8952f7cc369545c0915a9be0bbdccbe967bf7ced058bb025b6f335d.json": "6a8f02a8c3b5ab435943e9e09c9aff5daa43f5096d6199cf1a6e28fa2f33cba1",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/9d7f26ec458ee175bff5b2a102e842b6c45b1aff29a6c632598c77d2737aa3c0.json": "5fb4d02acde058d4359f4431f1ba673e037311a4363e62d3a510e2c90f1dba52",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c1f7e0db8376fe277a1b28fb701a9978d460162a12d16791eaf38dff1acfc5a8.json": "9da9734f7319b76e8c317992ec5f8b40a4f27cbc4cc34d7514d62e2ea182bed4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e7bcf8eadca927fabdb8ea53b231209c31b65dff29b485a85d1af7d064cc436d.json": "8415ca604f36d3cf7ad540fd103ce1de401277d991a6ff8a3096ae717bfbb04d",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e6240b888be27db3ebff45de5c2cc44e548812a05099adfee630f467ae51a2ee.json": "957c8382a1554e924f66903a2ba6b51f0b2975c8fbf8b8b5684e4f15722ec6b8",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e433be4def5e2ab12f8653804d9cc5531978caf6ba7b6ce54a304afc1262aa31.json": "3922c265ca60aaeed9562d0689ec21f77299d6c2cceb5b230c52d3a8d7f666f3",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/0019eac02e4935859b6704cf6035442e83620af989bf099e4964d1a064c35582.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/7ab5058b10c9d97ad1d43da0d11ef30dd1bd498ef89818a5d2aacd0607dcffe9.json": "a60637bc74878ab55df0984554d66ad0bb1e2b4be7c63a1e351447271de78e48",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/b8afbb0326fcd8cf34a393930648ab40a7765e67748ea8a6ce09bac06987a5cb.json": "c1534b8f3fd7ad0fdebffdc9cf3c44c300e4c76372e8901b4aa5f16ade473a04",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/34d9359dd4c2984d73d3cf301c72e5e2902479991115c9f0ffc85d5d3a0274bd.json": "dc977dccdf70222fb02759502eb8301129992b8e64743c4cc8fd8a22ee698a92",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/88264f2f5f31f7a797948d01f77c60ea63bc794566132d1adf1daea894944953.json": "81ab7f221e3289ff843f01a928ac7fb6d58c46437f5240bbcff1572882b1b846",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/d7b6fcf3bf1364d79fde802b3f820b9ab6934eed948e52093807ba8f8bac0800.json": "abdaa81d7050bd738c5a19ae069632866bc9a81a69b48e140b90ce62a1242f5a",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/15ea14e039b8eef331afa99288b5faeb2d2bd1a67dbc314ae44495b6ba4bd53a.json": "270bc359f970c2c8478d45d4465d1b18720ff4f09a880580b0f632bb79048d43",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/956cdb0c280fc47607b5b701f4d2b472819ad2bab8c448ce378a12fba71da3e3.json": "082aa51f9424198d215d42efc17b21eddadf13a1f4ddb97cafdb801419959a10",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/696b0375ee0623c1d886b234efb2ada87419aa21a698cc75f86979edf7d9eafe.json": "03da15d8c1dff453a3b569b02404f1ce0f840eba0c5f9b5c9d2fdb3960b4d316",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/8b130590ea04d4d32c15f3aee59e7bc678f23cc76fbd9d17df0edf576e2782fb.json": "851f1dd179121d3d908848a6d889fae7e00d385e5a8430f3332074e169f13c0e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/2b98935b252cf01f0daecc23c02470e1bc49c5e3640c22fedff0017d1002fd0d.json": "f63be680fbe55f5c89a0fadda274df235399fec826005c896d7eca51a74dcfb7",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/b3dcec1c77dff2f3d7cdba29e9295053595a522b2ed6108c1ed4658052016a89.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/20a71087de8f96fac9a583a8bf31c16d8b338c8d8eb5ac6a0e22515a6961740d.json": "d6149dce4ddd5443dec82a4ec15eab8a021ca019f77afaa3534e587a3e16d3c5",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/d01f459afa1d177b18c66c585f055083cba3b777bfe48ace45fd1b9a0a4d7e12.json": "6b0b21b82dd42601add9d6e87a7f5ba6b7c9fd65ac2cd71e38f06b1e6795b3c4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/852f553b9a805961796c5643dd9586e09a56920d14b3ff649bc4d28ea14e0a23.json": "d6149dce4ddd5443dec82a4ec15eab8a021ca019f77afaa3534e587a3e16d3c5",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/7f71e6a3ae90014c4ad0a5a68f69fb9cfe28a8a40c7a02886a514e0d7e5f91ea.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/1506bf93953f3d436b7273c8eb1c11d3ab45b5549bd82174674705c88bab4b82.json": "5aa3b6007d670a8030be3e1ac4e658a0e8fd8e7bdb86b35be7e1620a9de32226",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/683ab765585ea5fd02a672d5cc85426899f86a8b2f524d10119f9abd9ca7f334.json": "56ee5df47636fc9bb34f137f411d38dd52210578b3b54d7a0ec97edd9d46b4a5",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/cca45676488f1305dfb19dee05c569b94d7bcc8a21eae1190293c7adf6d723ef.json": "1136ebeb0bf41a612b9d893c67836ddebf2bd4f89fe92f85c5af7ac5c897ef49",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/d611cc7b03d98d3c177e009de731eede197d853fea104b37ef43ceba19d743f9.json": "ac886b9675393d6c350341cb756bd60e17a17344d708b7f06846f610827a8a55",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/b4c277deca6c47bca70da4fad608135dbee1908187d0fdabebc931f7c1f235d1.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/d11b53811bd7beaa1dbbed1c7cb9abe0c6f8293d67eecf589ad1273f03eff97e.json": "8bf31f38bbfe24e7dc5282ab79267207b87c25f90a8db1f01b1bdd65a08bdde0",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/95f9dc9382a42e24c84f91fb81edcaed4cc1c90bc2ce98f15d7627f8fd3e616f.json": "1f612816f155e05bdb0e20e47d9cb8a64bd2337ab7fc01a10623a2fe57e3419e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/f60b8ec427aff53253decd21214bc4420dc6ccc9a28f70914a964a2b76222979.json": "c5ac66402ab16314fc64a52fc5141a4da5dd5b0ea02bdcac397e6dc534c223e9",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/867e7f3402ac9deed77c877cdc4eff887bee90fb1ad868cc4d948aa3806a548a.json": "ca9127a3780f0d9f806059d75786f234b66f146a1329d2a36a7f3c2497fd1227",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/a9d9ce42c220a6170ee7db96633c1b81b03ea407bfc68c7600b34d2bae0552d5.json": "3067192d8c1830d60a09ef5decd937bdb6877d7e9ac024dbfbdbd8b28bd01924",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e6779ffc2afdf173392c404802fbec629849307821af7aeb27dea76b40c6677e.json": "2fc78b032648bf14860adb19d01950c0e27f7526a45a412b00ffc5f7470bc8cd",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e849710d0692796645df781c69f43921b7d3751b5e2b931d179b23ad84afe8d1.json": "5f3af48017c7d7ea2034c9806dbd26e7b2dad1a0f008527d689cfd6adb469f4d",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/755cd3536e5a03ee7114b7d9b3ed2d934741d67715753a4cfcb0ce686b2e9986.json": "3102d835750762e0a9b7f10befe125f489057d7d00866031e2a8e7f632c139d0",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/90d715134cb5642a78ba35b56e6b31527a941ece26eaa1e9cca0553da24b42a1.json": "58a01255f2d62fa04adf83df257326e51236851020b5c2ce517c4740656b985e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/6d43009fec11268d49beea5a69c4bfd365eeec7c4006b4b664729317b0c45895.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/65ef535605d5a95f76996e31ba4fc0a94205bef37cb273ea0810f0a8e61344fd.json": "1f6a870926d85f66be9972b992b477cde75809280608ddbcf349255abb86aa4b",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/fa395d0e84998aa442b954a9bde56f32d2506cff341b2e75adacd1a2eabcdb34.json": "96260a7cf89a50b062110b7a6520d31400ba10714cc533dba5c83d763974d62e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/089e65bf856f1e2703f48fc2716c43d290dee24360e1e6574241323c99808e2d.json": "6d48af14cd3a76c8d9c44e2ff7af0533fd568d4b89b1926944c40d1e09765c21",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/acce55f990c188951d9e95b9989f2f9b812ecdfa9e8064c025a35c5ba03c25ab.json": "a6e1b088173d3d31d75129f11ea2ffc5f315a462d11a3ee57ad966c3ce7e7400",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/87088d5fddfff73b649026fbdfe8a1ab01862491b71ebba74d779377dc0a18b3.json": "a67d5985d3f36a9e76aa5a1c4dc9de610480f47cfc169c450f9326285cabd9c9",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/5bda150a9c35e7fcc4e4fdf49cd12a06b5045f7c1c7cfd0fc8eea1447a8da8fc.json": "b8d389d12028a96e219cb733bde65c840636232507b82c24279b5d55136fdc74",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/fc3c3ecf2a47a1e8095f6ecf9be8c6cbd493d5c12bb359ba382af713a9dc3b20.json": "575dc44055d46f009707c75d60c2bfa4be1c2794f67bee0f253215676b9e92c2",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/82812fd15f4a7129b66edfcc5f23f5d7a2685717b6ec5da94e649cc1dcb64b9d.json": "d3d835c721d12d69161862fa33f07c04f10e699362f63f9a3ab06eb98dc2c7e4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/fe68da2f6208fef5aeb96ee1f4c80e8a4d99c3fdabd9ee5464306457e35b52ad.json": "245d60845f326ad85ccb314f2cf00885343650338ef891690449f6d90fa358ff",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/88d2b6608207f0edc6ddff7706e2ec587b30139354230a2fe03ed2ee77c619f2.json": "d1c8521ce3f945b112b71668ee688b5d73faf361cd3d4ca5f90b83b0864a649a",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/bb8f3cbcd99a0b443fe4231c8803972eaeb75899ca749c836c5bc75a8dace9e3.json": "d3db118f0362370721052da1683285330a705d9abf5dcf736d90f2437edb49dc",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/0869ba7bbcd0dacdeb74c319f67b43453857412d92089286e31fadf62e570e5f.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e907c8faf948f16373c2cc1cf53da271fe3de1f0ea0f9a7b6d5fde48c0844c44.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/9a53ea02f7d94539e01c507a3a3572609dcc8b19f135010cb6d9ca7060c51fa2.json": "da1188b2af985fe33d3656f90bc492d37654ae897d127f47c7e30a9aec416644",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/bb0a0e2c6f86c31963e00082c71828f98da77a5c3aba8ef54280dfe28f369b54.json": "25e84b0d08730d958ca5f92430d6f2c14dcee7081a9a8f8da6548f13158077c9",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/514c1b9833c4826acba8f6583e872a6c933d9072c9ae2441d51bbf3678eb900b.json": "4ab34cf673f0903c8dabdad9841bfcee76a07a9dee69f667d3eafc5f0032370c",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/3fa7202ba335b02ff4a308f3851b3860d85fe3b6b14303acc0383f038c75684c.json": "29953e716be1d01e7de94683502b14f14c71f93bfcc82027cc6095a294c8c11e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/9c6a462a0cbbcdec1dedb253b22a4c21925158711d89e37b70169f592a011eca.json": "1c2365f1e782d29ae95649eabe3e12610a52fa5127de56c53a2ceef8d64b5a06",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/15407a62f3ab087931d8c435ff6d78b44519ddbe825e85cce4ddba313e55b4a5.json": "ac04e50efbe2321361c434eb3f029ce97da35a23d72ddc2284b51f05f36ba4ed",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/fcea5405e6a46ace9a0e74eea57e505d6f68f6ea0a45e49c0dc54ed19230c0e0.json": "eeaa0d22ca6f4f1b1d2201915c50dd6049847d73528d2aa7cf1eda8201c55a2e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/3cbac2d51649e224c6877b47be7e257fbcd24645ec31d50b5c4ad722437b9edb.json": "1a80fe3f93417fe0d0b800ffaca029fb219d8013af384bd92c7c7ef1ed40457d",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/397e9900a0c5ccc156241de97864c68b04b02713dfc6e296973d3413a72f3f14.json": "3f969fb0875131454012dc5b1e88e19eb6c603e1115c04410c442a549eb46128",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/a46960df698e2bcb6bf5f5656f74cc6d0e65b744d9b7accdf5527b6e810f73db.json": "8bb700dd45af03d14a07ffb1b35e35d35807e88caa3b5f2ef6f66d0ae81415cb",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/edd2854e3808ee0301949d796991b1777162d9decd96e1e2555a8dcc01bdec9e.json": "f9d14921e7f032801ad002a77ba9ae82791b2d5dab86d554424c72c99b18613e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/773bceb3fe240e946377133589888578f873f80bb4f3d6ad951b8d505ea63fe5.json": "05efce7d736ad56478cf1887836e90dcdf29be58d0d3e5c9442349ba8bf761e3",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/dd1f1531bd464252156a739ecb14a9a5fbedb832c505dbc3134e9eef6208cffc.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/897db33533f025d569ff744d9a8a939010f87a7982b22c3d77c0874a568095c8.json": "2ae7835f875ab0df490022c821786dbbf8ef1afd3fed4eb001c1490207ff3b49",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/1655a57acf172723df4c772197116680da5fea89d768fb253a5ccd21f5b0ce30.json": "6440eea34445a4001a966cdf342ec4c87e24dcc03b86e42c8a297bce4e7d7af2",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/7101661c11237dc070059bbb8f2a4ddb59dced8aafbedb9bbf043adf72f10673.json": "9bc0664f44da97dd92de6b1c48beb6a7d599f2a0adc731bc4049386347fb0fab",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c73d1dd0e806cbca1bd7992a6c0fdaaa1306287bf30a8ec5b6bf77c9e7e0adb1.json": "75f263087f23b050ebf810a469e8fcb29e06665e0d49909beb9b2e4112296328",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/f10c6392ca2e4c16ed4b918349014ce16a5fa4021a626f4bd4d4c8bb4ee84d87.json": "9dc893e6f912700c5bccaa6446808dba1b55dde960c23967eb55078e0c2ffb6b",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/9533347d22dccb961a3c0506178685d95309fc9f739c4c4b1e1bfc2ee8fc5e42.json": "81250cc2e3ecba6db38a2b63517d3575f36c9bb9aaca246267ba2b449828bf16",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/aabe3989c74b46fa82e432c9c3e6cd3d8f100736db45a0e72b988629c2375994.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/7b53a6b3ae883473915dd20afcd927427dcbba5dc7d8122a4f3f7e2ba4fc3c04.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/233179782d153a8efd9fbb42a62459ba399af5f720ec13908549bc65cce40645.json": "748ee22fa41019ae80e283422af3e28fdc7744931f98d289a7db0e7e87d26216",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/3c1da3b904a4b237ca4b5941226b354171e0c44e30980fcc0370257652827b6a.json": "2c8c4064fecdd027c682e99d285878305c882fca0a62b0e3de9b45355c8c1cf2",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/74b8fc26d2ee3deb50922e816e99bc44a55660d01043b3ff3f0a41ef1176f87d.json": "e2d520b8816ac987414f0b1c1e3fea6e07303ae50beed839e0afd4381c378cb3",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/16c1bc92f4e9aa62e6444471715a782188385c339b5f27ac52201a69b4c612cf.json": "a6bb10ee80b184e9b6022b2e7121e1a478f608645365fce5b74f982717c8232c",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c1de66c1c55c2000411336a7d449d3659e2e93bbd4b46da8cc389e35a3f0fc6c.json": "5f8ad1273f6d0e7b24b2662ea94b6e00e412ca926bacbc48fccc3cf1cbca0caa",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c15e1c20fce282f235f5bdd26299237d640aed5b2de3d41b32c58b81f5607c44.json": "d21151198ff537595597c19f6cf841751df808782768663a2b1b9ba5b22b00c6",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/4981a6ac1f5670d1b7260504845d348d857866d8bc0c739c6e34281afd506889.json": "69580d59294beec94f59f39c6680b13b14c4e507a400e16795841319c9b8aec2",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e41625b0e3deb3bcbd2288b1b2c0dfd74dee30162470e2c6d26fb3b7bcfe6329.json": "c5b1b83d7a5a9c7f8728ff3fe64be2dc5f5c7ff3331702f469f671fc7e5a070c",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/a36b5f43a5f4cda77d1d9b2c38e60a5309a1b0cc3897491577319667d455787d.json": "879a53e7c8d68bd05e902adc560133c1f1eb8df788fac099f6f59df05869736f",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c521d094c2b5d6142940cdfe0e741acc298b2ee7023518756b2b23ea89ff8a82.json": "c845bdbe11acd6652cf3eba8a8e251873a09eb4ffd17194ba170ca5c769d1e0f",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/755582c20eb38a46ec350beb553c0207876f974111182d15fbd7445bff1bcddd.json": "3b485721b68bdb45583038ad2003d1ef025d5c7dd806cfa1db498a916986c2d0",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/71137265a7a4a3fc47d9538546dc11368676b96fb08e95bf48162b895faff5f0.json": "b999dccf201da0a2e02a5a69d83d4558213888edb353a95c4dfb95afc33043f0",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/eb2cd48a447364605682c1c3e7c4789bf66bf4ef297e20fad354380b2aaff27a.json": "3b485721b68bdb45583038ad2003d1ef025d5c7dd806cfa1db498a916986c2d0",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/171ebb73951ad4676b6828e1d4d456e6fd349f0b73864615d9a990bafdb4f251.json": "1bd4d7ab206d7e9fa697d040dc10977c163b4e67379ba02a795888ab6af57e27",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/f0efce9b612f43ecee1c467b596a96d2b6498e901d16419f7faea97d220f63fe.json": "58f7f7c54e41742ccd9afbadeecd3dce2d28448f13d53ea0e3e65d50cb15f847",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/7ac2841ecd33601db4c88fc1ec845700d5e5e88fd1ba9b47cd693cd5b36acde4.json": "e4ea54a832166429c5e2cb9a8bcc6df0525223df83ccbbb11548a3a4ae657e75",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/b2f7afe80b9d859993bb849873236b09e42d9870cab848af58f33a08aace358f.json": "15328996099ae5e566df0bd6f986d6a42ceabadd298bbde341be65bd5b99cbd7",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/aab932ed33c84d0070f8c172957fa2c7208bcf66aa49d9f7ebf2f42b8b6497df.json": "60927ed2f295902f593719b43facf65fad5210ced685121ca550fb7015e55ff7",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/6d74b569525edecdc819a1aa26a7975889784f8e338a6a276aca37c159dc6337.json": "21f91040dadcc3beab3387d6fc07525d69e32e454d4787c75e442c888b8377e9",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/09445434f42044cd9bcc9f86d1b568755e4cfb318772738f6b1d075e46b6e161.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c6df6dab599a2eeb37a32b86dae9cde8ab6d2b39590989fe3a610d4eb9146bc6.json": "9719df0b22931df69346b1ab31599b28ce65c629298113d28b5cda9c9584b340",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/69276dc3b648914849ac05eba1be41911f094b3e111f2f7b413322ebae9db172.json": "0e625d9773c3e1aa115083728ce7d57144bb60b16657ad5aaed7f8d35334644d",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/baabaaab9ec2691ac636a07f20143b6834944a7fd87acbe83f8b5b37fba9399f.json": "92ad372401317edd48c18ad675797f823a198f243a6da490d92cef07ff6f5dd9",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/bb008b2da38bec9800a1fe97741c5b331c08cae9ead4dfdadb2c5ccc65c95f28.json": "d9fdb6ca01ad9e32f972bba58cc182b30db2aedfc111953f80b066a6e79efb25",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/b2ab99d5a3f9bc7ce7fb350d9dc9b3c05a16c9ceb8a4a790cb18f2168c435a8e.json": "80344efe99a1773d8b3fd44ba166fcde4f866cb77627eb69bbd08330d79fc2ed",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/f6257b2c222da1a004e811d31ea3e9546cc12eabd82bf76ffbfe53a72d7d5382.json": "58f43a1bd8a534b75cdb7c5e096904a4ba3e042f76bf708699cd35b398e702a4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c9e36db1d8a55ab92b070653b1d9fecbc75eb20794dc0526d8e98aeeb00d5461.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/06c7350048cebae2b58c9165db75ad8489886fe217b0355164c3879bfa91b36a.json": "eba4e3f4dee164aae674450b1e1e4eb02523afed544d1532359ddc02ba45b509",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/82b84fd27bc3fc28be2d9a0a3f4c6112847866406fc5ba8216aaef08460cd1eb.json": "bdebdbc839fa585a6147295dc1168a10764a961c7be59328ffe387a73ba860ed",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/fd063a13de7eccf03164685af432df1309476be3067ab91a7ee100bad9068ca4.json": "56ca95a52cbb8190c2a8d61108e8fa1f7e50b0babda854bfd45077d54295b21b",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/0072bfb551580f01da96a284585599fb34544e2df3aa548958fae84d47638087.json": "462dfc431b9e83a4b6e018e7c38dd4f5ffe1caf701832cd2c61890aa23e8ce0a",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/4870f8c78c0c9dce5ded2194157c3108f4bd792ae1b82e19685dde1eedb6517f.json": "f09dc0c54ae184b60d26d8b7af2c70dd20106cbf5770d7d45f3804c53106f4fc",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/58d804a654f2f4590f5ae74647ee21b0bb7c3c504b6d97bec130257ce3c436fe.json": "e434b296f99b549081461b55adc2d0e56bdd9160495097af65431bf2e53c0c16",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/266ef6d669f63c1440d230860534dce7a47e5aee3094c5075412ee6760abfd87.json": "95dc82e404cafe736256662488a81971afb97c31b3c03e1047554444407cfe08",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/7ede22f4159ea858c8c5887f8182f9666d610d699c5eb16d2aed6e5a07673a5a.json": "fdbd3ba210dacae1f125fdfdf30f2279a9de2b98685641ebb027bb39eea19827",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/403094b77db92065e2dc291a7fbcb656e3f55be2a8e74c618625deb34d0d03d0.json": "8e50a6358b81b0176768802adf93747ce413d7f3e0f7d77762dd487b381b8358",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/121d298fb69fe4575b29157f8de33e17d1e5c58a8ee93baf7998e5b2296e77cb.json": "2df2fa99062b8b0fb4c55e5e45e4e9553be74d1d3e300b9bf819c4ac8e9d3a2e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/313d8663c3e21e3292c73b5980cef45395f7497e4f80c5ded2d6075a4adce3b0.json": "43a76b35c13387c58a110ec15334856bd1840136281b9d35b63735324ae128a4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/35d9d5a81be30f33409885874d1b969dfe30593cd613a4ab26cbaf94e2f58e46.json": "a8cd7a1dd8d9fa470ad5105168600d0ddd1e8241438fb4d18da400c834369688",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e92b08b56063880441cb077dc5639521a5cb69983d4870fea7ec43ce25b3f111.json": "b7324eba2a3098f9296a2ccfe6353d5456ac1a0166719e6c1f36cf1e3173c810",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/d5ed12f8d6f494e54e9322791bdd2b835f780ede483c8f4fecd66fd21c427d91.json": "8182d3d9004a47bb52173ecbc952cd589af3450a622d2b65c7009c784b0fd04c",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c1fd889cb1de9f14da795c0b0eebb9a3d4a205fdbd7d96472762dbe7c7c1983f.json": "3a18635564562b41ec810b7ead632d8302bc40b75c220a457504c7616f50e227",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/677ad126aaa895cff0e6fcccb2bad3e7ab12ea6dfbfef3bfc9deeed824dc45ef.json": "ff7b3a66ac601327da4a3f05520ef9a3658e66505bdf6de8ea9f366c676e7d49",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/63039a2757f68b7c6fc5de90cdd847b8b1315ce0f247acdf4e010dd59115e7ef.json": "3c8464d1034f83132d18d67ac14ca3077fd85cfd74f6c3577ffd110e429c8bf6",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c1580aa8a984a0a7466a5eff58fdcacfb6e0aece98b3d7f7f7e7b1c2abffb984.json": "b686658139b9ed9dbbdd779ce703ea9bde7097cecaea376913a2266144d669c8",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/5eebc4d9fbc8150ffdbf79b10df18df81ccd23ceeee7b03f64613548f01da012.json": "3b3c5c504d2159b984be909397713113aba3fbbb0fba062b0148abc652773637",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/78cc7ae8376a8759d67e5a87ac42d8209a7ee0156b4c8455382c00dc9ce5c4cd.json": "9034e9b1575f3eaeeb923a7f530673595fe73248dcaab98cc48d5fff6a421a90",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/31d8a0d420a9e1bac8dfddc3f8a85cbace1e9487009f6534a897b8448ed76961.json": "139d37171efa197c5c2b59cad5bde542956a4eb9be268702eedfe2b512983a55",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/85c9bf414d99cf66864c09d45b326c81cee1120f27e1a47227799326cc623ecb.json": "1fc06710a7818d4f1a59a22f88960f218a716115393cda18f83d2594834983f2",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/1ddd8ea013f7ee6b4ea990bdea5fa8698a4229bc183e319ea7777e3be459086b.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/9867421edbf18968134641c466a594e63305f5483ba6f5b7fbc9a60b8eb3874c.json": "2b49eb4b9a4ad457e6d309d1f8360da12de207762f88de421a29ffbc71b40360",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/d4bb60e72f184087498e6dc51fbc307d826a0602afde918b4efa35b4b53e1d32.json": "056bc3f82aa09cfbbe90db552a0c50574782f93763ffc055c2e45a7a721692dd",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/7bed7e66ddce20c01d51ccfeffcfff6bf9aa2a94dd0912b7f8221c9591d8aa89.json": "8e2ce25c18a0bc3b5392b80216d3a1d7aab93f97f1b1f0c11af8837897d34d0c",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/f5e565df4d086b2e143870aa27a936d33432b681b1dcf35c3e38b7ef12464bcd.json": "3ca57a7c43af908a9c856bcc35e7a308f67fd7ee61d9df437d71a03b0ecae107",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/8fc1cf87df932c89da000fbed13d1d59e888c36361a1e29a56191d8cbd1eebf9.json": "f0b199cd61f1f82d1d498157e5e59750e1043abda3a3d151a2f05253773c4bbd",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/a890ba6b645bfee2e299f18c32299bfd0f9eb16b28fa635429162040733c1966.json": "e65258f365f293b6ba05f9127c8cf7c09ad87a6ed42d29cbc27bb3364b94c431",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/238c3b3d1fa3da65b4400f17c0d701558f42e4a7e09dde2d646b9f6fb3e89a5d.json": "b0ae308168bdcba0f2756ee4965d76d897f639d9d7e7c0b2157604d7ce38f3eb",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/0dc6405884092907a659cf31fc9448a23cecfda422e9022cd6be69a8cd0e80d5.json": "1277351f3f3cf3d597f2342c80a2f4cfc8b45c290ac24623689826df61f7abd3",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/4e808e27c516fc9385db05a18da05277e4a09702e96877688bd8124238496c78.json": "655148c25b80d0318eb2d4daa79079d6704d078d30f0290c3f9ad03b5247917a",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/ccfddcfffdf28008812028a5452105baccb483798716c705cb02fb8b087d4eba.json": "3f16e0450a8c21c8a80335d1a3f10e724fa49021574cc8302d20218f48773e8c",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/a264a75acbfd568012f5ff861bf492e4ebdf208d985ae0b6cb338b7f98fe8fb2.json": "fcb6cfce2e2e69803c0caf46909d8069e12bb6fc995b3d1a83d477062dd7a806",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/4ee4c4b3b7cdf8d2084d27d41620fda659b200da09a5bfe40171b1178c7fcf67.json": "35fc3e36242b1f492c301564ce73992c6c3426153250a25b6937140fa1b8147f",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/64879096499c1fbc513cf920bd2aa10e7daf93446828e2ab101109f0a05ce02e.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/9168b6f9408d3a81df77819884557cffae8f6110aa00e709ad8c88f95c2e07f7.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/674a1fa4680fa2f9372ef9724c609a1d351cc2f061efa83d760959eedf5afb3b.json": "10d85040b105bfa02ac51c3f5daad91bc7968625204da97e4f35b2dde16a52ff",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/89cf6cd5014506ef06cc71bab3d15a10eea2d8afb93357c3f90ee9b3d6ac8047.json": "28dc598bd24e9b49cd2d2ddace3901c8188f372fd6810a73a65bc3ae06b3090f",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/91241a707d464b6aa123a4359fd31ca3cb2a9070b664428337bc96959171847b.json": "53c2663cc5f0f981d84b5fc5c0147e7d30979154c00a9e707c9c8496c8e027e4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/db2868d0dee1de03f153044667808c65e28e1ca294ab27fc0788cab78211880c.json": "c2be956a0cf8f355e8366d6762968cdbf839cedae6182c951f6088a9f59f24a1",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/0cf6f614a2bc9ab490364e5ef9e04bf850e63b444b3765bc2ffcaf417a08a72a.json": "2738fad9bc8f83feb9833bf522e885eebc0b9b9ba4adec731138429f51d36be6",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/809b6e29440fa182e4816f39429edc7ebfeac1614147b5951da4fbcb04a74cfc.json": "84fd3951a8d7e13b021db75cc0f714ac5d22134eae538776b80f706e8fd471bb",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/63160aa2c244a88f2155026d27c3e4aee1619a94b6e2c91023d6a967bacf615a.json": "9461116dc44150420f53955e4f09146184443828fda3d7aa539cabbb4d164bc6",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/44557fdbc1c4c4d1c2520ca08ca7687a47cad5e4ddca3e88472c93c4f09d3192.json": "b1e25ac6dccceb4d2e635ffd5ca3b3c718e26258c24a624adfc2bb76bdff1b99",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/92c4c82a4b995b66b55f3356496fcbc31e4ca5dcd68bb82d0f83718e8487e24d.json": "6444df776a3f2a2e5a65ae072fdb2a22d90495c06fa225f3c484a68a950039b8",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/dde39f95f3ec638fd3dc0d5344cefe98a22ad3fb60eeed1ff22a27a73d38c758.json": "ff7b6476935483c6d71476367cf09c5b2a95447728e827d3ea68092a7cf3441f",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/afcd46be6e01e286ce43d2b353ba4c3b88e2e95efe9323a0d51c100bd719cb71.json": "936b04e7576903b4e4967a3564cb7e5c491945c9da1680422233929a53ef124e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/4b33aba44bd068e5985fdaf68c69d4d7f4391f91a7950e8b973e38b78266f1e2.json": "57259fb7e0dbb870aa792bc8c789254a3e4af100acdeb59ea14d74016f082f7d",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c37d509e9aa43640ee9d9793ebe23d3fce54378d575366b12ab08025d57c4d39.json": "169185a42c79ac56bd107b6d4602ac9a3d98b24b1eced42e679cba1415d600c0",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/1687f120e02cfb8e3b743bc7a10c04d085cdc9c9b3c80c09d28871612b849a60.json": "18d58cb1ea70776b69b3db74d11f6b5875cb957b5af3431e6690c90485bef45e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/9eda414d1b4fc7e5af2e5f9136a39c51fa742bb69d74f3d73e0fcd8fcb30b065.json": "d71c1a07138c1c4728189afc9dd392ffeb422090e22e30d231b6e7020c997572",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/329ed767ee7c96e4a5c6a9dc092051a7ac5cc6a8e0bf6e1433db7b41fd96d701.json": "a5404176a6e9046a338d8e1b371cf6c6960f67ab9b76f68f06c1fef0219a4ce7",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/f97df0d931d20ebbd74c593ff3f1749b403fbd11edbbac245db3c507b5e67e55.json": "1a9149ec6f31116d3dfba5c8962e854d28da7f005a0d7fa0dce4ff1cde4749f1",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/8fdddd579e7170dfcd852f31830e07f405cd701fea01ad83037d8ec056013a97.json": "6bd926b75bd77012fc135658d484ea1931c8ceb05396443ed105e635b99e6db3",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/1a1e56288d7768e6256e069a8658c9e692efac7615f8ea8f02db99e19c753a6a.json": "2598b0b3a72be8ee35e21ca3c883088ae0f02ffcbc0c12986b67264d43de2d91",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/83f6b582dfa98eb6feec456e8c8feaee740a78913c3c9b5e985eca4d344594e3.json": "05d843bbbcc555b58af8feaaa266be64988f88df4ee7774e50a7f1cbf841f29e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/22ea2facc101394c613bf151baac7e91e444b6c37a3cdd8196b3d1ff4d42c89b.json": "aa5a24b28de042f989aec1e0f4dac7f942cbdcd0f8f8d669e5f8115a45e16127",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/71f977bd2f8c3175833073c77c627c1d7364dba7fdf68451790750be455c62cd.json": "2a0800aae4bd7530bc0109f3d4581ce688fc001f84b6675bfa8b0c698119088b",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/48286a694d98ce586f19bfccc046412f735fa63911b81894052629ba749f8fee.json": "bb39ce2f42d68afbd446514da5529187cf074db2eb91c90ff5adcaea3f3c92a9",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/1acff2f9511e96f67cc7c8be8a506a5d4fb61efdfbcd35b66fcfe104f2147649.json": "17c1aaddbb4093a83b98cac01c5cd3ba59e442cbc6bdf8f49672df86bedd8600",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/af0f3ef50cedd295090036c33f7369654fc1f05991c476e4d6bf6a3ce3cd0fbc.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/7c2514e91b12c57c325d52bd0949d7110831595923dcce4b0a762f9cdedeb5f3.json": "e6ba69453e403f7202272066ecb6a59308aa8d6272224f7b9777f99b8d3c3c5c",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e53cf1aea26b03a06ffe92080d0ae4016fd0bb0629994639cfdce42bf35d160f.json": "15375525203ef8e3ce91afd74accc90daa1602f734386a5891c48dede4d925a2",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/182246d5b84c8ca33ef34cf03cdaac7f63e30e544d5271573ffeeff388e8eda4.json": "1b99c35efdc4c07e0b5e1f6a96c15e0edd626bf430b32e24a9bee247d0019265",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/7149d3c44e5428f660517c49e04e498e71a7dab01b06e47eb3f6416180270af5.json": "dd93467e50311f2912767975654b237e1173fa386413c579a46144fdf8dc6778",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/6cef6e855cfac6683240a0bbf736486003b342ea0143f5319df9e49094ed88d9.json": "64ee42a5f83329eeb231c436a5e8b6a7a0bf2b7c1833d26ec937aff6ac70e59b",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/f6a445a7d7d86cfb28df4b58de0b681a2d90b80c33f28668721c087a02bf9b7a.json": "c5f65d28ad9a2f029bb35fad180442fdf52cb080716b2ea0913a17afae53bea5",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/16df2c42626ec1a69f3346ccbaf1271384f7de0b60c027dab2d91ed6c5f93d72.json": "ba2a7283a6a6755f0235ee9ef2f52f3e8dab45087f8a0b6edf4b755760e18f12",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/74163a037476a0af5e34cfd05d00c400336c9d5a68b6193c35dea3965f801508.json": "48879fb03fe5567c079a01f797d83e35824f89c6c7222261628b1e2eecd4d0b8",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/c8a5d2e5aa4090c57b8d77189b2eb804c1b0188aefeaab7565d161940a06ca36.json": "5c62e23b09081336c51aec4c68d102399c4f8b0aefa42261acdc773f9cb8a24d",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/516f29763b922c4a5c6821cd446c077216cb9e143f55f849739450a760979a16.json": "f0ae277dfcd677c6a77611b1a78cab1d15df94ae5212a108a3ed05344f41ba4d",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/7d0832403c8b69925307f5c96860dfa53730b16f2dc65ae0c1aea2d15c7853cc.json": "37ad4f5e2033ac70b8a7871ddc94f13ae83fe88a398883192ca84ed60bc3f862",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/fba5dad752e97c2382dd1fc79e9876533668ab1c62df367163cebc6bf5f692e2.json": "76254e66be4bd155ae5123b866ae0f8bb8f73619529b9102815247137c7b4165",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/e0043fba340bb3ea2f5329d87a89d3d0fb98976e7ea837d91e3b91d2f07a9541.json": "82025690212ddb7d9a1119506d7b72946bb974c47de0cf4d189aea38f9172323",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/685dbdf735a9a4194be07c247af9d3f5b7eadfe04d61ab280a39e0cce06b43c7.json": "38104f722c42a87ff2d801d283a71e8371e7b7b9a3cab0537fb7d6fd63055894",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/772c9d3150784b7bb419b0cff474b7bb976e24bc22526059063d3924688b2788.json": "0bf4575b2d722fe582c7ae4ea9023e335333870ca980dd7cdb06dcba92f52a07",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/e86bf8ed95a89ced3eaf1f674172185d461ccf64fa8e48c8e6c6b9083e45986d.json": "9a5564c75b97db207c7118afd074a8d9c6256abae130fe03f39daef5ef78b2b8",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/e07a14b21c4e95dae92489a3f6845a88db51f6bf222bc7e01b9296e70fa06581.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/26ca61267c8e10cb6814f8be060c493e12a05e653db9682c7204bcbd23aae049.json": "163d736bbc1df04259cb3c741c68edc9ac87519a2690aadc7816ea84c559b7df",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/4d0b5e9992c8e4c167599e18aa0a4901829216cd891dbcce2372612b95670364.json": "6c72cc1459a03608f854163fa63234847de0955d9df28def123aa110c9123b52",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/e18797e8815e1fe1b98f12d43ed090c980bbca0227c1bf472d514b510f277190.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/89cd65e817d9ad6f14b7f4306f88178afee9ced79967a2581fd72e4ebb8f64d9.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/104556bbf7633b95f05e016c11261673fd906f9f4f4caaa4b8e762ad1f0f3b20.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/3d4374fb9d5165d282abf0cb9afa24fc3c5f225311d6528e2793d1f73e39854b.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/2cf9bc416e43d3101ea044c0c339749ab323330ca3266e501e2022ddd62283bc.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/9a812edd18ffcdfdb2eb2c699bc9022ddef4c24e85e58c91f1698d73373dfa56.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/d3a0b98d154e5fc8e6a74c73b581d7a94e3ad6407a6eba8be20142a93e666ad8.json": "7e54adb1053a9cfd989023e53333a35f376a34a68a93b6ebc009ce4bda844b44",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/7b26198a9f55ac010a0b1c86e7dec100656f1f218e846d1a00a05c749e95ef8d.json": "af67d18899b798f7890b686ead68374fca6b297c68d6b99da4914be40b4565b3",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/9639bb8c6a65ffa01724b8dade67619cda352d946ddcb6d4600600d563dbbe1c.json": "338bfe519b98e940e21170074a0df34a3bf53d6bd4d809b70d8a6cbc488fbd80",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/567cb26f1d0050505165feda8c3dc481ccfef9cfb16efe5faf7f9a29ec87821a.json": "5fa6744ab38265afd882d2f9f7b4b6f2d261d1fef651eb5527e55f51fcc74659",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/d459d9b55386aea47e28ef23c1ec5f95477650cd317ce3a7d578e4bdb720599e.json": "a29d127906a45a8b37b20ea523ca1e543ab29ad4fef74906565291bf101f5b54",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff-refined/0ef7891f799927a03aed4958a8e4ce99d2c4a45d28717c34313be9917f6d17d0.json": "1f49d103e9d24526bbb0092abadc4d442dd4d8468135addab3d64c0008a8219f"
+  },
+  "reviewer": "Codex source/name mapping review; not human attestation",
+  "source_id": "USDA-DUKE:file-43363335",
+  "source_url": "https://doi.org/10.15482/USDA.ADC/1239279",
+  "license": "USDA ARS/NAL, CC0 1.0; NIH/NLM PubChem standard-name representations",
+  "membership_review": "Accept all 33 Allelopathic, 103 Herbicide and three Phytotoxic annotations in their phytochemical context. Allelopathic is explicit; Herbicide/Phytotoxic membership is inferred plant-inhibitory phytochemical context. No commercial-use or primary-assay assertion.",
+  "mapping_review": "Retain source names, single-name provider mappings or existing evidence mappings. Generic volatile names and phenylpropenoids use unspecified stereo; standard named natural products use provider representations without tested-lot certification. Failures and ambiguous names remain accepted claims.",
+  "discarded_identity_candidates": {
+    "BETA-3-ISOXAZOLIN-5-ON-2-YL-ALANINE": {
+      "compound_name": "BETA-3-ISOXAZOLIN-5-ON-2-YL-ALANINE",
+      "canonical_smiles": "N[C@@H](Cn1oc(=O)[nH]c1=O)C(=O)O",
+      "full_key": "ASNFTDCKZKHJSW-REOHCLBHSA-N",
+      "query": "quisqualic acid",
+      "pubchem_cid": 40539,
+      "provider_key": "ASNFTDCKZKHJSW-REOHCLBHSA-N",
+      "provider_title": "Quisqualic Acid",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/a9d9ce42c220a6170ee7db96633c1b81b03ea407bfc68c7600b34d2bae0552d5.json": "3067192d8c1830d60a09ef5decd937bdb6877d7e9ac024dbfbdbd8b28bd01924",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e6779ffc2afdf173392c404802fbec629849307821af7aeb27dea76b40c6677e.json": "2fc78b032648bf14860adb19d01950c0e27f7526a45a412b00ffc5f7470bc8cd"
+      },
+      "discard_reason": "Incorrect initial alias to quisqualic acid has a different heterocycle. Discarded before admission; direct source-name lookup unresolved."
+    },
+    "ARTEMISINEN": {
+      "compound_name": "ARTEMISINEN",
+      "canonical_smiles": "C[C@@H]1CC[C@H]2[C@@H](C)C(=O)O[C@@H]3O[C@@]4(C)CC[C@@H]1[C@]32OO4",
+      "full_key": "BLUAFEHZUWYNDE-NNWCWBAJSA-N",
+      "query": "artemisinin",
+      "pubchem_cid": 68827,
+      "provider_key": "BLUAFEHZUWYNDE-NNWCWBAJSA-N",
+      "provider_title": "Artemisinin",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/20a71087de8f96fac9a583a8bf31c16d8b338c8d8eb5ac6a0e22515a6961740d.json": "d6149dce4ddd5443dec82a4ec15eab8a021ca019f77afaa3534e587a3e16d3c5",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/d01f459afa1d177b18c66c585f055083cba3b777bfe48ace45fd1b9a0a4d7e12.json": "6b0b21b82dd42601add9d6e87a7f5ba6b7c9fd65ac2cd71e38f06b1e6795b3c4"
+      },
+      "discard_reason": "Initial artemisinin spelling-based alias lacks traceable identity support. Literal query fails; unresolved."
+    },
+    "BOA": {
+      "compound_name": "BOA",
+      "canonical_smiles": "O=c1[nH]c2ccccc2o1",
+      "full_key": "ASSKVPFEZFQQNQ-UHFFFAOYSA-N",
+      "query": "benzoxazolin-2-one",
+      "pubchem_cid": 6043,
+      "provider_key": "ASSKVPFEZFQQNQ-UHFFFAOYSA-N",
+      "provider_title": "2(3H)-Benzoxazolone",
+      "rationale": "Single PubChem name result provides a documented standard-name mapping; not tested-lot verification.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/e849710d0692796645df781c69f43921b7d3751b5e2b931d179b23ad84afe8d1.json": "5f3af48017c7d7ea2034c9806dbd26e7b2dad1a0f008527d689cfd6adb469f4d",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-duke-sniff/755cd3536e5a03ee7114b7d9b3ed2d934741d67715753a4cfcb0ce686b2e9986.json": "3102d835750762e0a9b7f10befe125f489057d7d00866031e2a8e7f632c139d0"
+      },
+      "discard_reason": "Initial abbreviation expansion not validated against source identity; literal query fails, unresolved pending explicit source mapping."
+    }
+  },
+  "acquisition_drivers": {
+    "experiments/data_acquisition/model1-expansion-2026-12-09/acquire_duke_sniff_identities.py": "0314a496eb7e31124097e30cc84d88c77d0a944b6291cfb9ec3e223fff841181",
+    "experiments/data_acquisition/model1-expansion-2026-12-09/refine_duke_sniff_identities.py": "4d9258008dd8a971283617b96c8b71bc66fa19b6ff7eff4792aa23002e03e00e"
+  }
+}

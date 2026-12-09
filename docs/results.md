@@ -6,8 +6,18 @@ quantitative plant path. Its [claim index](data/claims.csv), [model register](da
 and [access register](data/README.md) link each result to a release.
 Historical reports below retain their original cohorts and decisions.
 
+The [Duke source-category successor](../analysis/docs/model1-data-expansion-progress.md#duke-source-category-import--current-model-1)
+is the current Model 1 refit: **235 positives / 364 commercial comparators**, 585
+feature-supported training structures and 14 feature abstentions. It accepts all
+139 plant-activity membership claims; 22 retain unresolved representations.
+Local expansion releases `duke-sniff-v1`, `duke-sniff-comparison-v1` and
+`duke-sniff-diagnostics-v2` retain the cumulative cohort, original protected cases,
+fixed original screening-rule diagnostics and source-transfer stress. Observed
+FOR remains 15% with a 24.72% descriptive upper bound. Model 2 stays frozen;
+valid data remain accepted and independent qualification is unrun.
+
 The [complete Sukhoverkov source import](../analysis/docs/model1-data-expansion-progress.md#complete-sukhoverkov-sniff-test-import--current-model-1)
-now supplies the current Model 1 refit: 144 positives / 364 commercial comparators,
+supplies the preceding Model 1 refit: 144 positives / 364 commercial comparators,
 495 feature-supported training structures and 13 feature abstentions. All 360
 source memberships are accepted; seven retain unresolved representations. Under
 `experiments/data_acquisition/model1-expansion-2026-12-09/`, releases

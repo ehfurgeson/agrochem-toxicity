@@ -6,6 +6,39 @@ unreviewed database membership supplies activity ground truth. The present
 
 ## Herbicide identities
 
+### Duke source-category membership successor — 2026-12-09
+
+**All 139 plant-activity claims accepted** under policy v4: 33 explicit
+Allelopathic records, 103 Herbicide and three Phytotoxic annotations. The latter
+106 reasonably imply plant-inhibitory phytochemical membership in this source
+context; they do not imply commercial use or strict primary-assay review. The
+[official catalog](https://catalog.data.gov/dataset/dr-dukes-phytochemical-and-ethnobotanical-databases)
+describes the chemical/plant/bioactivity context, links file 43363335 and states
+CC0 reuse. The unchanged archive/hash and row/AGGNO locators identify every claim.
+Two Herbicide-Safener entries are retained as outside this positive group.
+
+`allelochemical_duke_sniff.py` reuses the exact source joins and accepts categories
+as S1 evidence. Missing or composite reference codes and zero exported occurrence
+rows do not reinstate old primary-paper gates. All native reference, dosage and
+occurrence fields remain visible. Standard-name provider mappings or documented
+existing corpus mappings resolve 109 names/117 rows; 22 unresolved claims remain
+accepted without a fabricated identity. The
+[review input](../resources/duke_sniff_identity_review_2026_12_09.json) pins all
+responses, failures, mapping rationales and discarded provisional candidates.
+Generic volatile/phenylpropenoid names use unspecified stereo; conventional named
+natural products retain standard provider representations without tested-lot
+certification. Successful graph/key checks are computational consistency, not
+independent biological validation.
+
+The complete cohort gains 91 positive identities, reaching **235 positives /
+364 comparators**, with 585 feature-supported fitted structures and 14 explicit
+feature abstentions. Every previous evidence record and Model 2 target is
+unchanged. The [progress tracker](model1-data-expansion-progress.md#duke-source-category-import--current-model-1)
+owns reproduction commands, actual artifacts, fixed original-rule diagnostics,
+uncertainty and remaining representation leads. The earlier one-record P1 batch
+below remains frozen historical evidence; its strict holds do not reject these
+new source-supported membership claims.
+
 ### Complete Sukhoverkov source membership — 2026-12-09
 
 **Accepted: all 360 membership claims**, under source-based policy v4. This

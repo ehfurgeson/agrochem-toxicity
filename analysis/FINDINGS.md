@@ -1,5 +1,22 @@
 # Seven-endpoint analysis checkpoint
 
+## Duke source-category expansion, 9 December 2026
+
+The [Duke successor](docs/model1-data-expansion-progress.md#duke-source-category-import--current-model-1)
+accepts 139 phytochemical plant-activity claims, adding 91 positive training
+identities. Explicit Allelopathic and inferred Herbicide/Phytotoxic memberships
+remain distinct. Twenty-two claims have unresolved representations. The cumulative
+cohort now has **235 positives / 364 commercial comparators**, with all 585
+feature-supported structures fitted and 14 multicomponent feature abstentions.
+Historical evidence and Model 2 targets remain unchanged.
+
+On the original protected cases/folds, fixed-profile AUROC is 0.945589, recall
+0.883117 and Brier 0.096207. At the original fixed 0.5/domain-0 rule, **9/60
+screened negatives are false omissions**: observed FOR 15%, descriptive one-sided
+95% upper bound 24.72%, above the 5% target. Paired intervals and source-transfer
+stress remain saved, including stress recall 0.698020. Data acceptance remains
+independent of scores. These are development diagnostics, not qualification.
+
 ## Full Sukhoverkov membership expansion, 9 December 2026
 
 The [source-based successor](docs/model1-data-expansion-progress.md#complete-sukhoverkov-sniff-test-import--current-model-1)
