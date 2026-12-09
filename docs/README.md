@@ -53,3 +53,5 @@ implementation. Local `notes/README.md` indexes current research context, dated 
 provenance and utilities. Local agent instructions live in `notes/AGENTS/README.md`;
 these local files are not clean-clone prerequisites. See [data](data.md)
 for acquisition dependencies and ignored input requirements.
+
+Experimental regression data acquisition and reproduction: [toxicity expansion](../analysis/docs/toxicity-expansion-progress.md).
