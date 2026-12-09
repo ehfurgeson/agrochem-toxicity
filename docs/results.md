@@ -6,8 +6,18 @@ quantitative plant path. Its [claim index](data/claims.csv), [model register](da
 and [access register](data/README.md) link each result to a release.
 Historical reports below retain their original cohorts and decisions.
 
+The [asparagus source-table successor](../analysis/docs/model1-data-expansion-progress.md#asparagus-source-table-successor--current-model-1)
+is the current Model 1 refit: **239 positives / 364 commercial comparators**, 589
+fitted structures and 14 feature abstentions. All seven autotoxic-table entries
+are accepted and mapped; four gain positive eligibility after Duke. Under the
+local expansion root, `asparagus-sniff-v2`, `asparagus-sniff-comparison-v2` and
+`asparagus-sniff-diagnostics-v2` retain the complete cohort, fixed original-fold
+comparison, original-rule risks and source/chemistry stress. The fixed rule still
+has 9/60 false omissions and a 24.72% descriptive upper bound; no qualified rule
+is promoted. Model 2 stays frozen and data acceptance is independent of scores.
+
 The [Duke source-category successor](../analysis/docs/model1-data-expansion-progress.md#duke-source-category-import--current-model-1)
-is the current Model 1 refit: **235 positives / 364 commercial comparators**, 585
+is the preceding Model 1 refit: **235 positives / 364 commercial comparators**, 585
 feature-supported training structures and 14 feature abstentions. It accepts all
 139 plant-activity membership claims; 22 retain unresolved representations.
 Local expansion releases `duke-sniff-v1`, `duke-sniff-comparison-v1` and

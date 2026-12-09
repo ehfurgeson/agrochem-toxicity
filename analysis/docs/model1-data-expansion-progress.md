@@ -4,7 +4,80 @@ Updated: 2026-12-09. **Acquisition resumed under the source-based sniff test.**
 Branch: `research/model1-dataset-expansion`. No commits have been pushed.
 Detailed provenance and source limitations live in [compound sources](compound_sources.md).
 
-## Duke source-category import — current Model 1
+## Asparagus source-table successor — current Model 1
+
+All **seven** Table 1 autotoxic-substance claims in the pinned
+[asparagus review](https://doi.org/10.3390/biology15070537) are now accepted as S1,
+including the six held under the old strict review scope. Every row has a mapped
+representation. **Four identities gain positive Model 1 eligibility**:
+unspecified-stereo caffeic acid, tryptophan and 3,4-methylenedioxycinnamic acid,
+and the documented iso-agatharesinol standard-name mapping. The other three
+reinforce existing positives. Original `3.4-` source punctuation remains visible;
+the lookup uses `3,4-`. Explicit trans-cinnamic acid retains E geometry. Generic
+source names do not select an E/Z form or an amino-acid enantiomer.
+
+The complete cohort now contains **239 positives / 364 commercial comparators**,
+**603** full keys, 584 connectivity groups and 257 ring scaffolds. All **589**
+feature-supported structures are fitted; 14 multicomponent members abstain.
+There are no unresolved asparagus entries; the 22 Duke and seven commercial
+unresolved claims remain accepted separately. All **6,153** prior evidence records
+are preserved, with seven new S1 claims. Model 2 remains unchanged.
+
+Current local releases under
+`experiments/data_acquisition/model1-expansion-2026-12-09/`:
+
+- `asparagus-sniff-v2/`: cumulative evidence/labels, seven-row audit, fixed-profile
+  raw candidate and exact training keys.
+- `asparagus-sniff-comparison-v2/`: same original 137 cases/folds, preceding Duke
+  versus expanded cohort under expanded transitive component protection.
+- `asparagus-sniff-diagnostics-v2/`: matched metrics, original threshold-0.5/domain-0
+  risks, 500-draw paired intervals, composition and source/chemistry stress. Its
+  pinned local driver is `diagnose_asparagus_sniff_v2.py`.
+
+The [v2 identity review](../resources/asparagus_2026_sniff_identity_review_v2.json)
+adds the explicit PubChem synonym snapshot: the literal isoagatharesinol query
+returns CID 15558522, titled Agatharesinol, whose synonym list includes
+Isoagatharesinol. This provider mapping and its tested-lot limits stay explicit.
+Review/release v1 remains frozen; v2 clarifies mapping rationales and synonym
+provenance, with byte-identical compound labels and fitted model.
+
+On 135 scored original cases, AUROC **0.945589 → 0.946932** and Brier
+**0.096207 → 0.095270**; balanced accuracy remains **0.881214**, recall
+**0.883117**. The original fixed rule still has **9/60** false omissions:
+observed FOR **15%**, descriptive one-sided 95% upper bound **24.72%**. The 5%
+target remains unmet. Paired 95% intervals for changes are AUROC
+[approximately 0, 0.006884], balanced accuracy [0, 0] and Brier
+[−0.003424, −0.000237]. These condition on fixed predictions and omit refitting
+and selection uncertainty; a zero conditional interval does not establish zero
+uncertainty about future performance. Data acceptance is independent of scores.
+
+Full-source/chemistry stress leaves 32 positives/three comparators for training
+and holds 568 identities (555 scored). Fixed-profile AUROC is **0.925766** and
+recall **0.694175**. Halogen prevalence is 64.10% for feature-supported commercial
+comparators versus 0.42% for positives. Source and collection-composition effects
+remain material; no independent qualification, new calibration or deployed rule
+is asserted.
+
+Reproduce from the repository root into a fresh output directory:
+
+```bash
+BASE=experiments/data_acquisition/model1-expansion-2026-12-09
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+uv run --project analysis --locked --offline python analysis/allelochemical_asparagus_sniff.py \
+  "$BASE/raw/asparagus-review-publisher.xml" "$BASE/duke-sniff-v1" NEW_MODEL1_DIRECTORY \
+  --identity-review analysis/resources/asparagus_2026_sniff_identity_review_v2.json
+```
+
+The article is CC BY 4.0; author attribution, exact table/row names, native
+mechanism annotations, references, provider snapshots and mapping assumptions
+are retained. No additional primary experiment is required. **No user action is
+needed for these seven entries.** Verification: **729 analysis tests pass**,
+including two new asparagus regressions, and analysis Ruff passes. Previous
+source commits are `f99075a` (Sukhoverkov) and `d31f51c` (Duke); none are pushed.
+
+<a id="duke-source-category-import--current-model-1"></a>
+
+## Duke source-category import — preceding Model 1
 
 All **139** Duke plant-activity records qualify under policy v4: 33 explicit
 `Allelopathic` claims and 106 inferred claims from the 103 `Herbicide`/three
@@ -182,7 +255,7 @@ It remains unstaged and uncommitted under the repository's notes rule.
 
 **Implementation status:** policy v4 now extends the one-source route beyond the
 book import: S1 for allelochemicals and C1 for commercial membership. Both affect
-Model 1 only. The full Sukhoverkov and Duke plant-category sources are reassessed above; other
+Model 1 only. Sukhoverkov, Duke plant categories and asparagus Table 1 are reassessed above; other
 historical source holds below are pending reassessment. Frozen v2/v3 artifacts
 remain unchanged. Old strict-review exclusions are not automatic rejections.
 
@@ -221,7 +294,7 @@ No Model 2 refit or expansion was performed. Shared label construction exposes
 
 ## Dataset checkpoints
 
-Counts describe each source's latest built release; Sukhoverkov and Duke now use the sniff test. Historical holds are pending reassessment, not automatic
+Counts describe each source's latest built release; Sukhoverkov, Duke and asparagus now use the sniff test. Historical holds are pending reassessment, not automatic
 rejections under the new rule. “User can help” describes an available route; routine
 review/parsing remains agent work and does not require user intervention.
 
@@ -232,7 +305,7 @@ review/parsing remains agent work and does not require user intervention.
 | cropCSM commercial | Reported 356; actual membership unavailable | None; `BLOCKED_ACCESS` | Locate the actual commercial membership list | **Yes, if you have access:** provide the authors' 356-compound export/supplement or request it from them. The agent can cite the collection's commercial designation once members are known. A reported total cannot reveal which four Sukhoverkov rows were omitted, so the agent cannot reconstruct the missing list reliably from counts. | `c821f6a` |
 | USDA Duke | **All 139 plant-activity records / 131 names** | **139 accepted claims; 117 mapped rows/109 names; 22 unresolved; 91 newly positive identities** | Resolve 22 source-name representations; preserve ambiguous references | **No routine user action needed:** one source category suffices; primary full text is not required. You can help supply an identifier/structure for an unresolved name. Those memberships are already retained. | `duke-sniff-v1/`; prior P1 review preserved |
 | EPA PPIS | 102,952 Section 3 products; 13,536 herbicide products | 15 existing-identity registration assertions; `ACCEPTED_EVIDENCE_ONLY` | Reassess registration context; Section 24(c) remains unparsed | **No immediate user action needed:** relevant registration/classification context can imply herbicide membership under the sniff test; individual marketing proof is no longer required. These 15 identities already overlap accepted data, so adding their citations cannot create 15 new examples. The agent can inspect further ingredients and Section 24(c). | `34f0eb2` |
-| Asparagus literature batch | 7 source-table entries | **1 positive training addition**, existing ledger identity | Revisit six previously held forms | **Partly:** the table already provides autotoxic group designations, so primary experiments are no longer required. The agent can accept those source claims and review representations. **You can help** identify a specific enantiomer/E/Z form from a source figure, identifier or structure; otherwise keep the source-level claim and unresolved form explicit. | `1ac0c6e` |
+| Asparagus literature batch | **All seven table entries** | **Seven accepted/resolved claims; four newly positive identities after Duke** | Complete for this table; pursue additional literature separately | **No user action needed:** source autotoxic designations suffice. All representations are mapped with source spelling, generic stereo and PubChem synonym assumptions retained. | `asparagus-sniff-v2/`; prior P1 review preserved |
 | Agroscope TPPT | 1,586 compounds; 6,268 occurrence links | Discovery inventory; `INCONCLUSIVE` | Reassess 50 bibliographic compound leads and context | **Partly:** a citation/location linking an individual compound to plant-inhibitory or allelopathic effects can suffice; no new pure-compound experiment is required. The agent can inspect the existing leads. General plant-derived toxicity includes animal toxicity, so membership in this broad database alone does not necessarily imply the intended group. You can supply a relevant passage if it is inaccessible. | `8aec7d3` |
 | ChEMBL | 197 cached activities/182 structures; 2 new assay metadata records | No new labels; cache `INCONCLUSIVE`, complete new assays `BLOCKED_ACCESS` | Reassess cached contexts; retrieve two complete assays | **Partly:** provide an accessible export for `CHEMBL4235789`/`CHEMBL4235790` or their linked document `CHEMBL4229520`, if available. You cannot directly repair the provider's server failures; the agent can retry later. Existing accessible source claims may pass the sniff test without primary-paper access, but two assay metadata records do not identify all tested compounds. | `13cde91` |
 | cropCSM experimental | 4,513 rows: 997 active/3,516 inactive | Inventory only, outside supervised membership training | Keep assay activity and commercial/natural membership distinct | **No user action needed to retain this as experimental data.** You can help by providing a source/location stating or implying natural allelochemical or commercial membership for particular entries. Experimental activity by itself does not imply either origin or marketing status, and an inactive assay result is not a commercial-comparator label. The agent can reassess annotated entries and evaluation use. | `c821f6a` |
@@ -258,7 +331,7 @@ below uses the existing `lr-combined-balanced` profile without retuning, on the
 same original 137 cases (135 scored and two feature abstentions), fixed folds and
 expanded component protections. New compounds are training-only where permitted.
 
-| Metric | Original membership | Last built 31-addition cohort |
+| Metric | Original membership | Historical pre-book 31-addition cohort |
 | --- | ---: | ---: |
 | AUROC | 0.986565 | 0.970219 |
 | PR-AUC | 0.990282 | 0.975121 |
@@ -301,9 +374,13 @@ Acquisition is active:
 
 1. Policy v4 and all 360 Sukhoverkov claims are complete. Resolve its seven
    representation conflicts when suitable mappings are available.
-2. Duke category reassessment is complete. Its 22 unresolved names remain
-   representation leads; continue EPA PPIS registration contexts and asparagus.
-3. Follow the remaining Duke/asparagus/TPPT source and representation leads, including
+2. Duke category reassessment and all seven asparagus table entries are complete.
+   Continue EPA PPIS individual-herbicide registration contexts; its existing
+   ingredient inventory spans 659 PC codes and 526 with a single-code formulation
+   somewhere, including biological agents and broad chemical/mixture names. Those
+   product-context counts alone do not establish each ingredient's individual role.
+   Begin clearly named herbicide forms and preserve source ambiguity.
+3. Resolve Duke representation leads and follow TPPT/literature contexts, including
    the two Impatiens naphthoquinones and ChEMBL natural-compound publications.
 4. Retry the two explicit ChEMBL assay IDs when endpoints recover.
 5. Continue the ordered queue with targeted ECOTOX (9), WSSA (10), NPASS (11),

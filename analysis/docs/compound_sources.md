@@ -6,6 +6,34 @@ unreviewed database membership supplies activity ground truth. The present
 
 ## Herbicide identities
 
+### Asparagus autotoxic-table membership successor — 2026-12-09
+
+All seven entries of the [Kato-Noguchi and Kato review](https://doi.org/10.3390/biology15070537),
+Table 1 (`biology-15-00537-t001`), qualify through its explicit **Autotoxic Substance**
+column. The unchanged publisher XML and CC BY 4.0 terms are retained. This source
+context suffices under the sniff test; prior strict holds do not apply automatically.
+`allelochemical_asparagus_sniff.py` imports every row as S1 without inventing a
+primary assay or independently validated mechanism. Exact source names, row
+numbers, mechanism text and reference IDs remain present.
+
+The [identity review](../resources/asparagus_2026_sniff_identity_review_v2.json)
+reuses documented existing graphs or standard-name PubChem responses. Explicit
+trans-cinnamic acid retains its E graph; unspecified caffeic/coumaric/ferulic and
+methylenedioxycinnamic forms do not select E/Z geometry. Generic tryptophan does
+not choose L-tryptophan. Source `3.4-` punctuation is retained while its query uses
+`3,4-`. Iso-agatharesinol resolves to PubChem CID 15558522 (title Agatharesinol);
+its [synonyms](https://pubchem.ncbi.nlm.nih.gov/compound/15558522) explicitly include
+Isoagatharesinol. That provider synonym mapping is documented, not a claim of
+independent tested-lot stereochemical identification. Review v1 remains frozen.
+
+All seven claims are accepted and mapped; four identities gain positive Model 1
+eligibility. The cumulative cohort is **239 positives / 364 comparators** with
+589 fitted structures and 14 feature abstentions. Model 2 and earlier evidence
+remain unchanged. The [progress tracker](model1-data-expansion-progress.md#asparagus-source-table-successor--current-model-1)
+records reproduction commands, current `asparagus-sniff-v2/` outputs, fixed
+original-rule diagnostics, source stress and remaining queue. The 5% upper FOR
+bound is still unmet; eligible data remain included independently of scores.
+
 ### Duke source-category membership successor — 2026-12-09
 
 **All 139 plant-activity claims accepted** under policy v4: 33 explicit

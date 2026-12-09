@@ -1,5 +1,20 @@
 # Seven-endpoint analysis checkpoint
 
+## Asparagus source-table successor, 9 December 2026
+
+The [complete autotoxic-table import](docs/model1-data-expansion-progress.md#asparagus-source-table-successor--current-model-1)
+accepts all seven claims and maps every representation, adding four positive
+identities after Duke. Model 1 now has **239 positives / 364 commercial comparators**,
+with all **589** feature-supported structures fitted and 14 multicomponent feature
+abstentions. Source spelling, generic stereo and the documented iso-agatharesinol
+provider synonym remain visible. Model 2 and previous evidence stay unchanged.
+
+On the original protected development cases, AUROC is **0.946932**, Brier
+**0.095270**, balanced accuracy **0.881214** and recall **0.883117**. At the original
+fixed rule, **9/60 false omissions** still imply observed FOR 15% and a descriptive
+95% upper bound of 24.72%, exceeding the 5% target. Source-stress recall is
+0.694175. These diagnostics do not filter eligible data or qualify deployment.
+
 ## Duke source-category expansion, 9 December 2026
 
 The [Duke successor](docs/model1-data-expansion-progress.md#duke-source-category-import--current-model-1)
