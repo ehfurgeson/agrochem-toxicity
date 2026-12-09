@@ -47,6 +47,119 @@ source page and terms were retained locally under the expansion's `raw/` folder.
 
 The preceding 2026-10-27 assessment remains a dated source-discovery assessment.
 
+### Sukhoverkov commercial reference batch — 2026-12-09
+
+**Outcome: `ACCEPTED_EVIDENCE_ONLY`, 29 new exact commercial-reference identities;
+zero changes to the promoted training cohort.** The primary article is
+[Sukhoverkov et al., RSC Advances (2021), 11, 8459–8467](https://doi.org/10.1039/D1RA00914A),
+with CC BY 3.0 recorded in its machine-readable permissions. The complete
+[Europe PMC supplementary archive](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8695207/supplementaryFiles)
+contains 1,780 members, including three workbooks. Only
+`RA-011-D1RA00914A-s002.xlsx`, **Dataset 1**, supplies the commercial reference
+population; the other two workbooks concern experimental antimalarial compounds.
+The article's methods describe a historical commercial collection, not current
+registration or universal plant efficacy.
+
+The unchanged Dataset 1 workbook is 1,427,781 bytes, SHA-256
+`af65fe7b56f26376f07ddb6924eaf2b5223bfd93109763d16b2c36678a186e85`.
+Its `Data` sheet has 360 names at rows 6–365, with explicit SMILES, CAS numbers,
+formulas, IUPAC names and mechanism annotations. The 358 source-derived full keys
+include two suspicious name pairs: cyclopyrimorate/tiafenaci and
+tioclorim/tolpyralate share depicted structures. There are 348 feature-compatible
+rows and 12 multicomponent forms; no counterions are stripped. Seventy-eight
+single-component rows have unassigned potential stereochemistry. Source errors
+include a formula mismatch for flupropanate, a truncated trifludimoxazin CAS
+number and a trans depiction in the oleic-acid row. These rows are not accepted.
+Among all source rows, 117 exact-key and 122 connectivity matches occur in the
+baseline evidence ledger. Those are inventory overlaps, not new reviewed labels.
+
+The initial review deliberately spans mechanisms and precedes provisional model
+results. Of 30 individually reviewed candidates, 29 source structures agree with
+their source formulas, valid CAS checksums and CAS-resolved PubChem full keys and
+formulas. Vernolate's CAS lookup returns a different identity and stays unresolved.
+The [review records](../resources/sukhoverkov_2021_commercial_review.json) preserve
+literal source SMILES, row locators, record-specific form rationales, PubChem CIDs,
+cached-response hashes, anomalies and the prespecified promotion gate. This is
+Codex source review, not a new human attestation or spectral identification.
+The other 330 records were not included in this bounded CAS-review batch.
+
+`allelochemical_commercial.py` reads literal identity columns only, rejects
+formulas/errors in those columns and ignores source-calculated descriptors and
+charts. It requires explicit reviewed decisions before adding N1 evidence, checks
+the workbook/publication/identity-response hashes and full keys, and preserves all
+5,508 prior evidence records unchanged. New comparator ascertainment searches the
+combined declared repository corpus using the existing reconciliation function.
+Positive precedence remains global by full key; no existing holds are rewritten.
+Source-derived modes of action are metadata, never predictors. No Model 2 fit is run.
+
+With source snapshots transferred to the ignored local cache, reproduce from the
+repository root in the locked offline analysis environment:
+
+```sh
+BASE=experiments/data_acquisition/model1-expansion-2026-12-09
+OLD=experiments/data_acquisition/allelochemical-classification-2026-12-02/tier-ab-additions-v4
+export UV_CACHE_DIR=analysis/.uv-cache OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+uv run --project analysis --locked --offline python analysis/allelochemical_commercial.py \
+  "$BASE/raw/RA-011-D1RA00914A-s002.xlsx" "$OLD/reconciliation/candidate_evidence.json" \
+  "$BASE/NEW_REVIEW" --review analysis/resources/sukhoverkov_2021_commercial_review.json \
+  --reviewed-at 2026-12-09
+uv run --project analysis --locked --offline python analysis/allelochemical_labels.py \
+  "$BASE/NEW_REVIEW/candidate_evidence.json" "$BASE/NEW_LABELS" \
+  --policy analysis/resources/allelochemical_classification_policy_v2.json
+uv run --project analysis --locked --offline python analysis/allelochemical_expansion_comparison.py \
+  "$OLD/labels" "$BASE/NEW_LABELS" "$OLD/validation" "$BASE/NEW_COMPARISON" \
+  --include-profile lr-combined-balanced
+```
+
+Use fresh output names. Acquisition is separate: the complete XML and archive were
+downloaded with `curl -sS -L --fail --connect-timeout 10 --max-time 240 URL -o FILE`;
+the workbook was extracted by its exact member name after ZIP integrity checks.
+`sukhoverkov_acquisition.json` records publisher/version, acquisition date,
+URLs, checksums, sizes, attribution and procedure. CAS verification uses the
+maintained `agrotox.sources.pubchem.PubChemClient`, with one retry, 0.4-second
+pacing and unchanged raw HTTP-response snapshots. All acquisition products stay
+ignored, and ordinary parser/model tests remain offline.
+
+Final local source and provisional products are `sukhoverkov-reviewed-v2/`,
+`sukhoverkov-labels-v2/` and `sukhoverkov-comparison-v2/` under `BASE`. The
+provisional labels contain 77 positives / 89 commercial comparators, with
+29 new connectivity groups and 16 new ring scaffolds. The two original invalid
+forms still abstain; all 29 additions have valid features. Existing Model 2
+targets remain 77 positives / 189 comparators. These provisional counts are
+distinct from the unchanged promoted Model 1 cohort of 77 / 60.
+
+The comparison keeps the original 137 evaluation cases and all original folds,
+protecting expanded chemistry and study components. Eight prespecified profiles
+include the seven canonical baselines and the existing balanced combined logistic
+candidate. For that candidate, balanced accuracy changes from 0.8836 to 0.9224,
+AUROC from 0.9866 to 0.9704 and Brier score from 0.0640 to 0.0627. At the unchanged
+baseline-selected threshold 0.5/domain 0, false omissions change from 2/48 to 0/49
+and screening coverage from 35.0% to 35.8%. The expanded one-sided 95% upper FOR
+bound is **5.93%**, so the 5% criterion is not established even before accounting
+for development rule selection and source dependence.
+
+The source-review JSON freezes a conservative development promotion gate before
+provisional outcomes: paired protected-group intervals must exclude losses greater
+than 0.02 in AUROC/balanced accuracy and an increase greater than 0.02 in Brier,
+with observed FOR at most 5% at the fixed baseline rule. The 500-draw conditional
+AUROC-difference interval is −0.0522 to 0.0022; the Brier-difference interval is
+−0.0093 to 0.0224. The gate fails, so the valid commercial evidence is retained
+separately and no expanded model is promoted. These intervals condition on fixed
+OOF predictions and exclude retraining/selection uncertainty. Structural membership
+performance does not establish herbicidal activity, safety or commercial viability
+of natural candidates. Prior releases remain unchanged.
+
+`sukhoverkov-evaluation-v2/` retains paired intervals, extended metrics,
+descriptor/composition diagnostics and a full-source transfer stress. Commercial
+halogen prevalence among feature-supported forms rises from 63.8% to 65.5%,
+versus 1.3% for positives; the strong collection-composition shortcut remains.
+Protecting all secondary-source and chemical links holds out 74 positives and
+55 comparators and leaves only three positives and 34 comparators for training.
+The fixed balanced combined candidate has AUROC 0.717 and positive recall 0.514
+on that severe 129-case stress. This is conditional development evidence under
+source/chemistry shift, not an independent estimate of population performance.
+The descriptor and neighbor stress profiles are retained alongside it.
+
 [HRAC's 2026 classification](https://hracglobal.com/tools/2026-hrac-global-herbicide-moa-classification)
 provides an active-ingredient master list in XLSX, with and without molecular
 structures, plus the classification poster and revision report. This is the

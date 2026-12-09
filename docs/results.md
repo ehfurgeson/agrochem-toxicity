@@ -6,6 +6,13 @@ quantitative plant path. Its [claim index](data/claims.csv), [model register](da
 and [access register](data/README.md) link each result to a release.
 Historical reports below retain their original cohorts and decisions.
 
+The [9 December Model 1 commercial-reference review](../analysis/docs/compound_sources.md#sukhoverkov-commercial-reference-batch--2026-12-09)
+retains 29 exact commercial forms as evidence only. Local source, provisional
+labels, matched original-fold comparisons and diagnostics live under
+`experiments/data_acquisition/model1-expansion-2026-12-09/` in the
+`sukhoverkov-reviewed-v2`, `sukhoverkov-labels-v2`, `sukhoverkov-comparison-v2` and
+`sukhoverkov-evaluation-v2` releases. The promoted cohort is unchanged.
+
 The [2 December human-review adoption](../analysis/docs/independent-evidence-review.md)
 at `experiments/data_acquisition/2026-12-02-human-review/adopted-v1/` publishes
 scoped confirmed subsets and held/excluded ledgers for all 18,274 review claims.

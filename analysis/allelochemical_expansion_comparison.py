@@ -135,5 +135,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('previous', 'expanded', 'validation', 'output'):
         parser.add_argument(name, type=Path)
+    parser.add_argument('--include-profile', action='append', default=[],
+                        choices=[p['id'] for p in profiles()],
+                        help='Include an existing prespecified profile alongside the canonical seven')
     args = parser.parse_args()
-    run(args.previous, args.expanded, args.validation, args.output)
+    configs = [p for p in profiles() if p['id'] in (*CANONICAL, *args.include_profile)]
+    run(args.previous, args.expanded, args.validation, args.output, configs)

@@ -1,5 +1,24 @@
 # Seven-endpoint analysis checkpoint
 
+## Model 1 commercial-reference evidence, 9 December 2026
+
+The [source review](docs/compound_sources.md#sukhoverkov-commercial-reference-batch--2026-12-09)
+adds 29 verified historical commercial-reference identities from Sukhoverkov
+Dataset 1 as **evidence only**, covering 16 additional ring scaffolds. A bounded
+30-candidate CAS/structure check leaves one identity unresolved; the full
+360-row source retains further unreviewed forms and documented source errors.
+HRAC integration is separately blocked by reuse terms.
+
+The existing Model 1 baseline was reproduced exactly. On its unchanged 137
+development cases and frozen folds, adding the 29 training candidates improves
+the existing balanced logistic candidate's balanced accuracy but reduces AUROC.
+Paired uncertainty fails the prespecified conservative promotion gate. Zero
+false omissions among 49 screened negatives still has a 5.93% one-sided upper
+bound, exceeding the 5% target. The promoted 77-positive/60-comparator cohort,
+Model 2 targets and all historical releases remain unchanged; independent
+qualification remains unrun. This is a structural membership experiment, not
+evidence of natural-compound plant efficacy or safety.
+
 ## User-adopted independent review, 2 December 2026
 
 The [adoption checkpoint](docs/independent-evidence-review.md) binds 18,274 reviewed

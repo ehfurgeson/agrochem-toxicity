@@ -156,6 +156,9 @@ It fits only Model 1 and uses the seven existing canonical fixed profiles, with
 raw scores and unchanged feature processing. New compounds contribute to training
 only. Shared cases whose reference target changes are excluded from paired
 evaluation; both training conditions use the current corrected labels.
+`--include-profile PROFILE` adds an existing prespecified profile to the seven
+canonical baselines; the commercial-reference batch includes the already selected
+`lr-combined-balanced` candidate this way, without a new profile search.
 
 The command recomputes transitive primary-joint chemistry/study components on the
 expanded evidence. Every original fold member, including members outside Model 1,
