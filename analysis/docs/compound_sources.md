@@ -160,6 +160,35 @@ on that severe 129-case stress. This is conditional development evidence under
 source/chemistry shift, not an independent estimate of population performance.
 The descriptor and neighbor stress profiles are retained alongside it.
 
+### cropCSM commercial-reference acquisition — 2026-12-09
+
+**Commercial reference outcome: `BLOCKED_ACCESS`; zero additions.** The
+[cropCSM paper](https://doi.org/10.1093/bib/bbac042) reports 356 commercial
+herbicides and cites Sukhoverkov et al. as reference 12 for that collection.
+This establishes shared source lineage, without establishing the exact reason
+for the 360-to-356 difference. The current data page supplies only the
+experimental training download; an exact 356-member commercial file was not
+located. The publisher supplementary-PDF route returned HTTP 403, and the
+Europe PMC XML route returned HTTP 500 after a bounded attempt. The accessible
+publisher HTML and official data-page snapshot remain in the local `raw/` cache.
+No independent commercial evidence or corrected identities are claimed.
+
+The official download
+`https://biosig.lab.uq.edu.au/crop_csm/static/datasets/crop_csm_herbicide.csv`
+was acquired on 2026-12-09. Despite the extension, it is tab-delimited with
+`SMILES` and `ACTIVITY` columns: 4,513 records, 997 active and 3,516 inactive.
+It is 257,068 bytes, SHA-256
+`158d949eed93892bb28b39f1f022316e9483813a0118c87287de5a1283c33ffe`.
+The unchanged structure processor finds 3,233 single-component feature-supported
+records (2,747 unique full keys) and 1,280 multicomponent records; no fragments
+are removed. Sixty-two feature-supported rows overlap the promoted Model 1
+cohort by full key, so this is not an automatically independent evaluation set.
+These inventory counts are not 4,513 verified activity observations or new
+commercial training examples. Activity labels remain outside Model 1. Source
+licensing, duplicate/activity conflicts, original assay context and family
+overlap require review before any supplementary evaluation. That secondary task
+is deferred while higher-priority allelochemical evidence is investigated.
+
 [HRAC's 2026 classification](https://hracglobal.com/tools/2026-hrac-global-herbicide-moa-classification)
 provides an active-ingredient master list in XLSX, with and without molecular
 structures, plus the classification poster and revision report. This is the
