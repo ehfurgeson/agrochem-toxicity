@@ -146,3 +146,29 @@ current code; historical release products verify unchanged. All 417 native effec
 values and units were checked against the original claim JSON. Sixteen rendered
 figures were visually inspected. No source bundle, accepted historical label,
 dependency lockfile or frozen output was edited, and no remote push was made.
+
+## Later Model 1 expansion comparisons
+
+`allelochemical_expansion_comparison.py PREVIOUS_LABELS EXPANDED_LABELS
+ORIGINAL_VALIDATION NEW_OUTPUT` keeps the original development evaluation cases
+and their original folds. Run it in the same locked offline analysis environment.
+It fits only Model 1 and uses the seven existing canonical fixed profiles, with
+raw scores and unchanged feature processing. New compounds contribute to training
+only. Shared cases whose reference target changes are excluded from paired
+evaluation; both training conditions use the current corrected labels.
+
+The command recomputes transitive primary-joint chemistry/study components on the
+expanded evidence. Every original fold member, including members outside Model 1,
+protects its entire expanded component. If a new link bridges original folds,
+connected old training cases are removed in both conditions. Original evaluation
+cases never move to another fold, and linked additions never train against them.
+Missing old identities, missing folds, duplicate keys and inadequate training-class
+support fail explicitly. A row-level training/evaluation audit records exclusions.
+
+Each profile's screening rule is selected using only baseline out-of-fold scores
+and is then held fixed for expansion. This is an exploratory paired membership
+diagnostic, without new profile selection, calibration or automatic promotion.
+Development rule searches and their pointwise confidence bounds cannot establish
+independent qualification. The older membership comparison above remains the
+historical expanded-fold analysis; its folds are not substituted for this fixed
+evaluation protocol.
