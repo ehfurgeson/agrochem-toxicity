@@ -1,5 +1,22 @@
 # Structural analysis policies
 
+## Model 1 source-based membership sniff test — 9 December 2026
+
+The user authorizes a permissive expansion threshold: one traceable source that
+states or reasonably implies membership in the desired group suffices. Record
+the citation, supporting location, explicit/inferred status and brief inference
+rationale. Primary full text, independent confirmation, quantitative assays and
+the previous strict P1/P2 package are not prerequisites. Keep source qualifiers,
+identity uncertainty, licensing, provenance, duplicate handling and positive
+precedence visible. Retain qualifying unresolved membership claims separately
+from their usable molecular representations. Model scores never filter data.
+
+This instruction supersedes the earlier threshold for future expansion. The
+[progress tracker](model1-data-expansion-progress.md) distinguishes the new rule
+from the last built 168-compound, policy-v2 cohort and records actionable source
+blockers. Implementation/reassessment requires a versioned successor; this
+documentation update does not relabel historical records or rebuild models.
+
 ## Accepted-data experiments
 
 The [2 December independent review adoption](independent-evidence-review.md)

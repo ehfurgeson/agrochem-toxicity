@@ -6,24 +6,44 @@ Detailed provenance and source limitations live in [compound sources](compound_s
 
 ## Current acceptance rule
 
-**Accept all scientifically and technically training-eligible compounds,
-regardless of their effect on model performance.** Exact identity, existing
-evidence tiers, licensing, provenance, duplicate handling, positive precedence
-and feature compatibility still apply. Scores, uncertainty intervals and risk
-targets diagnose the model; they do not filter valid data. Qualification of an
-operating rule remains a separate decision.
+**Use the user's source-based “sniff test”: one traceable source that states or
+reasonably implies membership in the desired group is sufficient.** Cite the
+source and the supporting table/row, page/section, record ID or equivalent
+location. Keep a short quotation or faithful paraphrase, mark explicit versus
+inferred membership, and explain any inference briefly.
 
-The user clarified this on 2026-12-09. The earlier conservative performance gate
-had left 29 verified commercial compounds outside training. That decision is
-superseded: **all 29 are now included**, alongside the two new positives.
-Historical source reviews, earlier decisions and unfavorable results remain
-unchanged. The [superseding decision](../resources/model1_expansion_acceptance_2026_12_09.json)
-records the active rule. The working `notes/DATA_EXPANSION.md` plan has also been
-updated; it is deliberately not staged or committed under the repository rule.
+A source category, review, article, regulatory/classification entry or commercial
+reference list can suffice. Multiple sources, primary full text, independent
+confirmation, separate natural-occurrence studies, quantitative pure-compound
+assays, controls and the former strict P1/P2 package are not prerequisites.
+Source qualifiers and uncertainty remain visible. Mere name occurrence without
+relevant group context is insufficient; animal toxicity alone does not imply
+allelopathy, and an explicitly experimental synthetic compound alone does not
+imply commercial use. Do not invent a chemical form or measured result.
 
-## Accepted cohort and reproducible artifacts
+Retain source-supported claims even if their structures need resolution; track
+representation/feature abstention separately. A reasonable documented source-name
+mapping suffices without routine independent CAS confirmation. Licensing,
+provenance, duplicate handling and positive precedence still apply. Model scores
+never filter eligible data; operating-rule qualification remains separate.
 
-| Property | Original | Current |
+This latest instruction supersedes the stronger evidence threshold used for the
+previous batches. The [earlier decision](../resources/model1_expansion_acceptance_2026_12_09.json)
+removed performance gating and admitted all 29 verified commercial additions;
+it records the preceding checkpoint, not an implementation of the new sniff test.
+The working `notes/DATA_EXPANSION.md` now explicitly defines the relaxed rule.
+It remains unstaged and uncommitted under the repository's notes rule.
+
+**Implementation status:** this is a plan/progress-document update. The cohort,
+software classification policy v2 and frozen artifacts below have not been
+relabeled or rebuilt under the sniff test. On resumption, create a versioned
+successor and reassess previous holds; do not carry strict-review exclusions
+forward automatically or claim the new route meets historical strict P1/P2 rules.
+Source acquisition remains paused.
+
+## Last built cohort and reproducible artifacts
+
+| Property | Original | Last built |
 | --- | ---: | ---: |
 | Allelochemical positives | 77 | 79 |
 | Commercial comparators | 60 | 89 |
@@ -56,25 +76,36 @@ No Model 2 refit or expansion was performed. Shared label construction exposes
 
 ## Dataset checkpoints
 
-Counts describe actual inspected material. Unreviewed candidates are not accepted
-scientific labels. Dataset investigation is complete only for the stated batch.
+Counts and accepted contributions below describe the last built releases, before
+the sniff-test relaxation. Historical holds are pending reassessment, not automatic
+rejections under the new rule. “User can help” describes an available route; routine
+review/parsing remains agent work and does not require user intervention.
 
-| Source | Inspected records | Current accepted contribution | Remaining limitation | Checkpoint |
-| --- | ---: | --- | --- | --- |
-| HRAC | 365 ingredient rows | None; `BLOCKED_LICENSE` | Reuse permission unresolved; identity leads are unverified | `1c728fe` |
-| Sukhoverkov Dataset 1 | 360 rows; 30 CAS checks | **29 commercial training additions** | One CAS conflict held; 330 rows outside the bounded review; source anomalies retained | `e114b2b`; acceptance superseded here |
-| cropCSM commercial | Reported 356; actual membership unavailable | None; `BLOCKED_ACCESS` | It cites Sukhoverkov; 360-to-356 filtering is unknown | `c821f6a` |
-| USDA Duke | 139 activity records/131 names; 33 Allelopathic leads | **1 positive training addition** | 32 other designation leads unaccepted; other activity records need review | `cac40ce` |
-| EPA PPIS | 102,952 Section 3 products; 13,536 herbicide products | 15 existing-identity registration assertions, `ACCEPTED_EVIDENCE_ONLY` | No new structures; registration is not individual marketing proof; Section 24(c) deferred | `34f0eb2` |
-| Asparagus literature batch | 7 exact source-table entries | **1 positive training addition**, existing ledger identity | Six exact-form/primary-reference reviews remain unresolved | `1ac0c6e` |
-| Agroscope TPPT | 1,586 compounds; 6,268 occurrence links | Discovery inventory only; `INCONCLUSIVE` | 50 bibliographic compound leads; no verified compound-specific plant assay admission | `8aec7d3` |
-| ChEMBL | 197 cached activities/182 structures; 2 new assay metadata records | No new labels; cache `INCONCLUSIVE`, new complete assays `BLOCKED_ACCESS` | API endpoint failures; exact tested forms and primary support need review | `13cde91` |
-| cropCSM experimental | 4,513 rows: 997 active/3,516 inactive | Inventory only, kept outside supervised training | Assay interpretation, duplication and evaluation eligibility unresolved | `c821f6a` |
+| Source | Inspected records | Last built contribution / status | Remaining work | Explanation: can the user resolve it, and how? | Checkpoint |
+| --- | ---: | --- | --- | --- | --- |
+| HRAC | 365 ingredient rows | None; `BLOCKED_LICENSE` | Reuse terms and structure mapping | **Yes, for permission:** provide existing written reuse permission or request it from HRAC. A classification-list citation can satisfy the new membership sniff test; it does not settle reuse terms. The agent can map names and structures once use is permitted. | `1c728fe` |
+| Sukhoverkov Dataset 1 | 360 rows; 30 CAS checks | **29 commercial training additions** | Reassess 330 unreviewed rows and one CAS conflict | **No user action needed for routine review:** the commercial list already supplies group context, so independent CAS confirmation is no longer a blanket gate. The agent can process the remaining rows. **You can help** with an authoritative structure or corrected source row for a concrete name/CAS disagreement; an assertion alone cannot select between conflicting structures. | `e114b2b`; acceptance superseded by `b7ea6be` |
+| cropCSM commercial | Reported 356; actual membership unavailable | None; `BLOCKED_ACCESS` | Locate the actual commercial membership list | **Yes, if you have access:** provide the authors' 356-compound export/supplement or request it from them. The agent can cite the collection's commercial designation once members are known. A reported total cannot reveal which four Sukhoverkov rows were omitted, so the agent cannot reconstruct the missing list reliably from counts. | `c821f6a` |
+| USDA Duke | 139 activity records/131 names; 33 Allelopathic leads | **1 positive training addition** | Reassess source categories and name/structure mappings | **No additional primary proof is needed from you:** the Allelopathic category can itself satisfy the new sniff test with its record locator. The agent can revisit those leads and the Herbicide/Phytotoxic contexts. **You can help** resolve a genuinely ambiguous name with a source identifier or structure; missing primary full text alone is no longer a blocker. | `cac40ce` |
+| EPA PPIS | 102,952 Section 3 products; 13,536 herbicide products | 15 existing-identity registration assertions; `ACCEPTED_EVIDENCE_ONLY` | Reassess registration context; Section 24(c) remains unparsed | **No immediate user action needed:** relevant registration/classification context can imply herbicide membership under the sniff test; individual marketing proof is no longer required. These 15 identities already overlap accepted data, so adding their citations cannot create 15 new examples. The agent can inspect further ingredients and Section 24(c). | `34f0eb2` |
+| Asparagus literature batch | 7 source-table entries | **1 positive training addition**, existing ledger identity | Revisit six previously held forms | **Partly:** the table already provides autotoxic group designations, so primary experiments are no longer required. The agent can accept those source claims and review representations. **You can help** identify a specific enantiomer/E/Z form from a source figure, identifier or structure; otherwise keep the source-level claim and unresolved form explicit. | `1ac0c6e` |
+| Agroscope TPPT | 1,586 compounds; 6,268 occurrence links | Discovery inventory; `INCONCLUSIVE` | Reassess 50 bibliographic compound leads and context | **Partly:** a citation/location linking an individual compound to plant-inhibitory or allelopathic effects can suffice; no new pure-compound experiment is required. The agent can inspect the existing leads. General plant-derived toxicity includes animal toxicity, so membership in this broad database alone does not necessarily imply the intended group. You can supply a relevant passage if it is inaccessible. | `8aec7d3` |
+| ChEMBL | 197 cached activities/182 structures; 2 new assay metadata records | No new labels; cache `INCONCLUSIVE`, complete new assays `BLOCKED_ACCESS` | Reassess cached contexts; retrieve two complete assays | **Partly:** provide an accessible export for `CHEMBL4235789`/`CHEMBL4235790` or their linked document `CHEMBL4229520`, if available. You cannot directly repair the provider's server failures; the agent can retry later. Existing accessible source claims may pass the sniff test without primary-paper access, but two assay metadata records do not identify all tested compounds. | `13cde91` |
+| cropCSM experimental | 4,513 rows: 997 active/3,516 inactive | Inventory only, outside supervised membership training | Keep assay activity and commercial/natural membership distinct | **No user action needed to retain this as experimental data.** You can help by providing a source/location stating or implying natural allelochemical or commercial membership for particular entries. Experimental activity by itself does not imply either origin or marketing status, and an inactive assay result is not a commercial-comparator label. The agent can reassess annotated entries and evaluation use. | `c821f6a` |
+| EPA ECOTOX | Not newly processed in this loop | Queued; earlier holdings exist | Target compound/context review | **No current user blocker:** the agent can inspect local holdings on resumption. You can help with an inaccessible export or a cited natural-compound/group context. Plant toxicity records can support an implication when linked to the intended group; unrelated exposure endpoints do not automatically do so. | Queue item 9 |
+| WSSA resources | Not processed in this loop | Queued | Locate usable list and check access/reuse | **No established blocker yet:** the agent must inspect the source first. If access or reuse is restricted, you can provide an authorized export or permission. A relevant herbicide-list entry can satisfy the membership sniff test without extra marketing verification. | Queue item 10 |
+| NPASS | Not processed in this loop | Queued for targeted discovery | Locate compound-specific group or plant-activity context | **No current user action needed:** the agent can inspect relevant annotations. You can supply a specific record/citation if you already have one. Broad natural-product or nonplant bioactivity membership alone does not necessarily imply allelochemical membership. | Queue item 11 |
+| LOTUS | Not processed in this loop | Deferred screening/provenance | Keep occurrence and desired-group claims distinct | **No access problem established.** Natural occurrence alone may not imply the desired group; you can help with a linked allelopathic/plant-inhibitory source. The agent can join such citations when this source is revisited. It remains a screening/provenance resource where no group claim is available. | Queue item 13 |
+| COCONUT | Not processed in this loop | Deferred screening | Inspect relevant group annotations if revisited | **No user blocker established:** broad natural-product membership alone need not imply allelopathy. You can provide a relevant record or passage; otherwise the agent can inspect annotations when its queue turn arrives. No additional experiment is required if a qualifying source implication exists. | Queue item 14 |
+| Natural Products Atlas | Not processed in this loop | Deferred screening/provenance | Link compounds to relevant group claims | **No current user action needed:** microbial natural origin alone does not necessarily imply plant inhibition. A cited record/article implying the desired group would suffice, and you can provide it if known. The agent can examine those links when the deferred source is revisited. | Queue item 15 |
+| KNApSAcK | Not processed in this loop | Deferred screening/provenance | Add relevant group context to occurrence records | **No user blocker established:** a metabolite–organism occurrence link alone may lack the desired group claim. You can supply a citation/location that supplies that implication; the agent can otherwise investigate. Without that context, retain the occurrence data in its provenance role. | Queue item 16 |
 
-PPIS assertions strengthen records already covered by the 29 commercial additions;
-they are not 15 additional training examples. TPPT internal structure/key agreement
-is not independent identity or plant-activity verification. No record is held
-solely because it worsens model scores.
+The new criterion removes independent primary-assay and routine crosscheck burdens;
+it does not make missing files appear, grant reuse rights, resolve contradictory
+structures or create distinct examples from duplicate identities. Source-supported
+membership claims and usable molecular representations are tracked separately.
+None of the historical source holds above has been newly applied as a sniff-test
+rejection during this documentation update.
 
 ## Model diagnostics, not acceptance gates
 
@@ -83,7 +114,7 @@ below uses the existing `lr-combined-balanced` profile without retuning, on the
 same original 137 cases (135 scored and two feature abstentions), fixed folds and
 expanded component protections. New compounds are training-only where permitted.
 
-| Metric | Original membership | All eligible additions |
+| Metric | Original membership | Last built 31-addition cohort |
 | --- | ---: | ---: |
 | AUROC | 0.986565 | 0.970219 |
 | PR-AUC | 0.990282 | 0.975121 |
@@ -124,16 +155,18 @@ remain in their source releases. Independent qualification has not been run.
 
 When the user resumes acquisition:
 
-1. Continue reviewing scientifically eligible commercial forms among the 330
-   unreviewed Sukhoverkov rows, using identity/evidence criteria without score filtering.
-2. Follow the remaining Duke/asparagus/TPPT primary and exact-form leads, including
+1. Implement a versioned source-based sniff-test route and reassess historical
+   holds. Require one supporting source/location and a brief inference rationale,
+   without strict P1/P2, primary-paper or routine independent-CAS gates.
+2. Continue the 330 unreviewed Sukhoverkov rows without score filtering.
+3. Follow the remaining Duke/asparagus/TPPT source and representation leads, including
    the two Impatiens naphthoquinones and ChEMBL natural-compound publications.
-3. Retry the two explicit ChEMBL assay IDs when endpoints recover.
-4. Continue the ordered queue with targeted ECOTOX (9), WSSA (10), NPASS (11),
+4. Retry the two explicit ChEMBL assay IDs when endpoints recover.
+5. Continue the ordered queue with targeted ECOTOX (9), WSSA (10), NPASS (11),
    and cropCSM experimental evaluation review (12).
-5. Keep LOTUS, COCONUT, Natural Products Atlas and KNApSAcK (13–16) in their
+6. Keep LOTUS, COCONUT, Natural Products Atlas and KNApSAcK (13–16) in their
    deferred screening/provenance roles. Do not infer supervised labels from membership.
 
-For every further batch, update this document, the owning source documentation
-and the complete eligible cohort; preserve original evaluation protections and
-all favorable and unfavorable diagnostics.
+For every further batch, update this document, each row's user-action explanation,
+the owning source documentation and the complete eligible cohort. Preserve
+original evaluation protections and all favorable and unfavorable diagnostics.
