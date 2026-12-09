@@ -1,5 +1,22 @@
 # Seven-endpoint analysis checkpoint
 
+## First Duke P1 addition to Model 1, 9 December 2026
+
+The [Duke review](docs/compound_sources.md#duke-discovery-and-first-reviewed-p1-addition--2026-12-09)
+resolves 5-hydroxyindole-3-acetic acid as an exact, traceable P1 designation,
+supported by the cited Hagin 1989 publication metadata. Primary full text and
+quantitative assay support remain unavailable. Thirty-two other initial
+allelopathy leads remain unaccepted. A source-aware discovery queue separates
+139 relevant activity records, 6,412 occurrence leads and two excluded safeners.
+
+This one positive passes the prespecified conservative development comparison
+gate and enters Model 1's 78-positive/60-comparator training cohort. The original
+137 evaluation cases/folds are preserved; balanced accuracy and false omissions
+are unchanged and the AUROC difference is −0.000672. The 95% upper FOR bound
+remains 12.54%, above the 5% target. The new raw fixed-profile artifact is a
+development candidate; no calibrated operating rule or qualification is promoted.
+Model 2 is not refitted. The earlier 29 commercial additions remain evidence only.
+
 ## Model 1 commercial-reference evidence, 9 December 2026
 
 The [source review](docs/compound_sources.md#sukhoverkov-commercial-reference-batch--2026-12-09)

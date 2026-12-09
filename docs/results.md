@@ -6,12 +6,20 @@ quantitative plant path. Its [claim index](data/claims.csv), [model register](da
 and [access register](data/README.md) link each result to a release.
 Historical reports below retain their original cohorts and decisions.
 
+The [9 December Duke P1 review](../analysis/docs/compound_sources.md#duke-discovery-and-first-reviewed-p1-addition--2026-12-09)
+adds one positive to Model 1's development training cohort. Under the local
+`experiments/data_acquisition/model1-expansion-2026-12-09/` root,
+`duke-reviewed-v2`, `duke-labels-v2`, `duke-comparison-v2` and `duke-acceptance-v1`
+retain the source claim, 78/60 cohort, fixed original-fold comparison and raw
+development candidate. `duke-source-stress-v1` retains its source/chemistry holdout.
+Model 2 and all dated historical releases remain unchanged.
+
 The [9 December Model 1 commercial-reference review](../analysis/docs/compound_sources.md#sukhoverkov-commercial-reference-batch--2026-12-09)
 retains 29 exact commercial forms as evidence only. Local source, provisional
 labels, matched original-fold comparisons and diagnostics live under
 `experiments/data_acquisition/model1-expansion-2026-12-09/` in the
 `sukhoverkov-reviewed-v2`, `sukhoverkov-labels-v2`, `sukhoverkov-comparison-v2` and
-`sukhoverkov-evaluation-v2` releases. The promoted cohort is unchanged.
+`sukhoverkov-evaluation-v2` releases. Those 29 commercial forms are not promoted.
 
 The [2 December human-review adoption](../analysis/docs/independent-evidence-review.md)
 at `experiments/data_acquisition/2026-12-02-human-review/adopted-v1/` publishes

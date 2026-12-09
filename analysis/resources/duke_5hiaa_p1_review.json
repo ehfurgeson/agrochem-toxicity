@@ -1,0 +1,64 @@
+{
+  "source_id": "USDA-DUKE:file-43363335",
+  "source_sha256": "ff325bc477c355799d12194e2d172c9e181ba44e59056c5ca97f41db595b7d19",
+  "license": "CC0 for Duke archive; bibliographic facts from Crossref; PubChem identity from NIH/NLM",
+  "attribution": "USDA ARS/NAL, Dr. Duke phytochemical databases, DOI 10.15482/USDA.ADC/1239279; Hagin 1989 DOI 10.1021/jf00088a072; NIH PubChem CID 1826.",
+  "snapshots": {
+    "experiments/data_acquisition/model1-expansion-2026-12-09/raw/duke-5hiaa-pubchem.json": "5f2d6ad0a3434659a65b0e7742d63111ce0955af7727fa6b2b2896cef80a0316",
+    "experiments/data_acquisition/model1-expansion-2026-12-09/raw/hagin-1989-crossref.json": "919588a9225b1dd14b755dcd0b5686a178cbe061e45aa60b4b2f41514b489e96"
+  },
+  "records": [
+    {
+      "evidence_id": "duke:128670:hagin-1989-P1",
+      "duke_aggno": "128670",
+      "compound_name": "5-HYDROXYINDOLE-3-ACETIC-ACID",
+      "full_key": "DUUGKQCEGZLZNO-UHFFFAOYSA-N",
+      "canonical_smiles": "C1=CC2=C(C=C1O)C(=CN2)CC(=O)O",
+      "identity_status": "exact_form_verified",
+      "evidence_tier": "P1",
+      "evidence_route": "reviewed_duke_designation_with_verified_primary_citation",
+      "explicit_allelochemical_designation": true,
+      "primary_status": "reviewed_traceable_secondary",
+      "source_id": "USDA-DUKE:AGGREGAC:128670",
+      "source_locator": "AGGREGAC.csv AGGNO 128670, Allelopathic, native reference JAF37:1143; Hagin 1989 article title",
+      "source_snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/Duke-Source-CSV.zip",
+      "source_sha256": "ff325bc477c355799d12194e2d172c9e181ba44e59056c5ca97f41db595b7d19",
+      "source_lineage_id": "doi:10.1021/jf00088a072",
+      "lineage_verified": true,
+      "protected_source_ids": [
+        "USDA-DUKE:file-43363335",
+        "doi:10.1021/jf00088a072"
+      ],
+      "original_review_disposition": "source-reviewed",
+      "reviewer": "Codex source review; not a human attestation",
+      "review_date": "2026-12-09",
+      "identity_rationale": "The exact positional name identifies achiral free 5-hydroxyindole-3-acetic acid. The single PubChem result CID 1826 supplies the uncharged free-acid structure and full key; the maintained structure processor agrees. No stereoisomer, salt or derivative is substituted.",
+      "identity_crosscheck_snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/duke-5hiaa-pubchem.json",
+      "reference_resolution": {
+        "native_code": "JAF37:1143",
+        "verified_doi": "10.1021/jf00088a072",
+        "metadata_snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/hagin-1989-crossref.json",
+        "rationale": "Crossref and the publisher issue contents identify Hagin 1989, Journal of Agricultural and Food Chemistry 37(4), 1143-1149. The title explicitly identifies this exact compound as a major allelopathic aglycon isolated from quackgrass. The database native code is preserved; this is explicit bibliographic reconciliation, not a guessed journal-code join."
+      },
+      "uncertainty": "P1 designation only. The full primary article was not retrieved (publisher HTTP 403); no quantitative assay, dose, plant inhibition magnitude, controls or P2 experimental support are asserted. Duke lacks an exact chemical structure and this record has no FARMACY_NEW occurrence row; primary-title occurrence context is not treated as an independent occurrence experiment."
+    }
+  ],
+  "held_records": [
+    {
+      "duke_aggno": "128687",
+      "compound_name": "5-HYDROXYTRYPTOPHAN",
+      "reason": "Generic source name does not resolve alpha-carbon stereochemistry; no selected L form is adopted."
+    },
+    {
+      "duke_aggno": "143779",
+      "compound_name": "SCLAREOL",
+      "reason": "The linked reference concerns fungal metabolism; relevant plant activity not established from that citation."
+    }
+  ],
+  "scope": "Initial review of all 33 Allelopathic source leads; one P1 route resolved and other source claims remain candidates or holds.",
+  "model_acceptance_protocol": {
+    "current_candidate": "lr-combined-balanced",
+    "gate": "Same conservative gate prespecified for the commercial batch: paired 95% protected-group differences must stay above -0.02 for AUROC/BA and below +0.02 for Brier, and fixed baseline-rule observed FOR <=5%. No independent qualification claim.",
+    "frozen_before_provisional_results": true
+  }
+}

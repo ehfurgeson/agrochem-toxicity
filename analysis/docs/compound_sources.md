@@ -189,6 +189,117 @@ licensing, duplicate/activity conflicts, original assay context and family
 overlap require review before any supplementary evaluation. That secondary task
 is deferred while higher-priority allelochemical evidence is investigated.
 
+### Duke discovery and first reviewed P1 addition — 2026-12-09
+
+**Outcome: `PARTIALLY_ACCEPTED`; one new Model 1 training identity.** The
+[USDA ARS/NAL catalog](https://catalog.data.gov/dataset/dr-dukes-phytochemical-and-ethnobotanical-databases)
+identifies the archive and preliminary dictionary as CC0. The acquired archive
+is pinned by Figshare file **43363335**, rather than inferred to match the
+catalog's modification date. Its 6,033,990 bytes have SHA-256
+`ff325bc477c355799d12194e2d172c9e181ba44e59056c5ca97f41db595b7d19`.
+Dictionary file **43363338** is 20,719 bytes, SHA-256
+`1b211fe8785f7ae3bc6049afabae75d12cb6581f60c0f9fcf7dccb53c8db1398`.
+The local `duke_acquisition.json` records URLs, sizes, checksums, attribution,
+date and the bounded `curl` procedure. No raw exports are committed.
+
+The actual archive contains 29,585 chemicals, 28,929 chemical–activity rows,
+2,432 activity terms and 2,043 references. `allelochemical_duke.py` selects
+33 `Allelopathic`, 103 `Herbicide` and three `Phytotoxic` records: 139 activity
+rows for 131 literal source names. Two `Herbicide-Safener` rows are excluded into
+their own audit. The complete vocabulary is retained. There is no exported alias
+table or molecular-structure column. `CHEMID` is a packed textual name, not an
+InChIKey. The preliminary dictionary's synthetic `ID` column is absent from the
+actual CSVs; row order must not be substituted for missing foreign identifiers.
+
+Joins use exact source `CHEM`, `REFERENCE` and `FNFNUM`, with duplicate-key
+failures. All 139 chemical-name joins succeed. Reference joins resolve 100 codes
+exactly; 20 are blank and 19 remain unresolved. Composite codes are not silently
+split or interpreted as complete citations. The separate occurrence table has
+6,412 `FARMACY_NEW` rows for candidate names, preserving plant parts, native
+amounts and references. Source-plant identity never becomes an activity-test
+organism. Neither occurrence counts nor Duke's `Herbicide` category supplies a
+training label or commercial status.
+
+The initial inspection covers all 33 `Allelopathic` leads. One exact P1 route is
+resolved: **5-hydroxyindole-3-acetic acid**, full key
+`DUUGKQCEGZLZNO-UHFFFAOYSA-N`. Duke AGGNO 128670 points to `JAF37:1143`.
+The [Hagin publication](https://doi.org/10.1021/jf00088a072), its publisher issue
+contents and cached Crossref metadata resolve that code to the 1989 paper in
+*Journal of Agricultural and Food Chemistry* 37(4), 1143–1149. Its title explicitly
+designates the named compound as an allelopathic quackgrass aglycon. This supports
+the existing **P1 traceable-designation** route. The primary full text returned
+HTTP 403; no P2 primary experimental support, quantitative inhibition, exposure
+conditions or independent natural-occurrence experiment is claimed. A single
+PubChem name result, CID 1826, supplies an achiral free-acid structure whose full
+key agrees with the maintained structure processor. The
+[review input](../resources/duke_5hiaa_p1_review.json) pins both supporting snapshots
+and preserves the native reference code and record-specific rationale.
+
+The other leads remain unaccepted. In particular, generic 5-hydroxytryptophan
+cannot select an L stereoisomer, and sclareol's referenced paper concerns fungal
+metabolism rather than a verified plant-inhibition experiment. Missing or
+misdirected references are not repaired by assuming that every annotation is
+correct. No existing scientific hold is overwritten. All 5,508 baseline evidence
+records remain unchanged; the 29 evidence-only commercial forms remain in their
+separate release and are not smuggled into this training comparison.
+
+Run in the locked offline analysis environment from the repository root, with
+the transferred source cache and fresh output paths:
+
+```sh
+BASE=experiments/data_acquisition/model1-expansion-2026-12-09
+OLD=experiments/data_acquisition/allelochemical-classification-2026-12-02/tier-ab-additions-v4
+export UV_CACHE_DIR=analysis/.uv-cache OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+uv run --project analysis --locked --offline python analysis/allelochemical_duke.py \
+  "$BASE/raw/Duke-Source-CSV.zip" "$BASE/raw/DrDukesDatabaseDataDictionary-prelim.csv" \
+  "$BASE/NEW_DUKE_REVIEW" --evidence "$OLD/reconciliation/candidate_evidence.json" \
+  --review analysis/resources/duke_5hiaa_p1_review.json
+uv run --project analysis --locked --offline python analysis/allelochemical_labels.py \
+  "$BASE/NEW_DUKE_REVIEW/candidate_evidence.json" "$BASE/NEW_DUKE_LABELS" \
+  --policy analysis/resources/allelochemical_classification_policy_v2.json
+uv run --project analysis --locked --offline python analysis/allelochemical_expansion_comparison.py \
+  "$OLD/labels" "$BASE/NEW_DUKE_LABELS" "$OLD/validation" "$BASE/NEW_DUKE_COMPARISON" \
+  --include-profile lr-combined-balanced
+```
+
+Omit `--evidence` and `--review` for discovery only. Explicit review accepts only
+P1 designation claims with resolved reference metadata, exact-form justification,
+matching snapshot hashes and the existing policy checks. It does not turn source
+keyword retrieval into activity labels. Final products are `duke-reviewed-v2/`,
+`duke-labels-v2/`, `duke-comparison-v2/`, `duke-acceptance-v1/` and
+`duke-source-stress-v1/`. The local acceptance script and source-acquisition
+records are retained with the ignored research bundle and hashed by their releases.
+
+The accepted **Model 1 development training cohort is now 78 positives / 60
+comparators**, 138 full keys, 137 connectivity groups and 63 ring scaffolds.
+The indole scaffold already exists; this addition broadens evidence and exact
+identity coverage, without adding a new ring family. There are 136 feature-valid
+compounds and the same two abstaining multicomponent forms. The current raw
+balanced combined logistic candidate is refitted without profile selection or
+calibration promotion; its artifact and training keys are in `duke-acceptance-v1/`.
+It remains a research candidate with no frozen operating rule or qualification.
+
+On the original 137 evaluation cases and unchanged protected folds, balanced
+accuracy remains 0.8836, AUROC changes from 0.986565 to 0.985893, and Brier from
+0.063985 to 0.064477. The 500-draw paired protected-group difference intervals are
+−0.00404 to 0 for AUROC, 0 to 0 for balanced accuracy and −0.000425 to 0.000956
+for Brier. The prespecified conservative development gate passes. At the fixed
+baseline rule, false omissions remain 2/48 (4.17%); the one-sided upper bound is
+12.54%, so the 5% target remains unestablished. Conditional intervals do not
+include retraining/selection uncertainty or establish independent sampling.
+
+The separate all-sources stress holds the entire transitive component containing
+the new claim: 73 positives and 18 comparators. Only five positives and 42
+comparators remain for training. The fixed candidate has AUROC 0.823 and positive
+recall 0.767 on that 91-case stress. This is a severe source/chemistry-shift
+diagnostic, not evidence that one new publication establishes independent transfer.
+
+The shared label builder exposes this P1 identity as eligible in both task
+columns, yielding 78 provisional Model 2 positives. **Model 2 is not refitted or
+promoted**: its accepted 77-positive/189-comparator release remains unchanged.
+Positive-precedence policy is preserved. Broad natural-library screening and
+quantitative plant-response modeling remain separate.
+
 [HRAC's 2026 classification](https://hracglobal.com/tools/2026-hrac-global-herbicide-moa-classification)
 provides an active-ingredient master list in XLSX, with and without molecular
 structures, plus the classification poster and revision report. This is the

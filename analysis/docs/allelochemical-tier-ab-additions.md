@@ -3,6 +3,10 @@
 Navigation: [December research map](ensemble-results-2026-12-02.md) ·
 [Release access and availability](../../docs/data/README.md).
 
+The later [9 December Model 1-only Duke addition](compound_sources.md#duke-discovery-and-first-reviewed-p1-addition--2026-12-09)
+updates its development cohort to 78 positives / 60 comparators. The dated
+Tier A/B release and Model 2 results below remain frozen.
+
 The user selected `data_imports/model_additions_tier_a_b/` for model addition.
 The importer verifies all 185 declared file hashes, all 29 source-XML hashes and
 schema/source-grounding validation. It reconciles 77 dossiers containing 265
