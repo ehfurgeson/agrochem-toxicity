@@ -300,6 +300,73 @@ promoted**: its accepted 77-positive/189-comparator release remains unchanged.
 Positive-precedence policy is preserved. Broad natural-library screening and
 quantitative plant-response modeling remain separate.
 
+### EPA PPIS registration references — 2026-12-09
+
+**Outcome: `ACCEPTED_EVIDENCE_ONLY`; additional registration assertions for 15
+already reviewed commercial identities, zero new structures or training labels.**
+The [official PPIS download](https://www.epa.gov/ingredients-used-pesticide-products/ppis-download-product-information-data)
+supplies active/cancelled XML, an XSD, ASCII formulations and chemical vocabularies.
+The acquired 45,741,803-byte `PPIS-XML.zip` has SHA-256
+`a4f217e976ddd1ea13b032e259d7ac5dad8437572d7c08ccef560e8cbf14acc8`.
+Its four members are dated **2026-12-07**, covering Section 3 and Section 24(c).
+Raw bytes remain unchanged; the six-file local `ppis_acquisition.json` and
+[review snapshot hashes](../resources/ppis_2026_registration_review.json) pin the
+schema, dictionary, formulation and crosswalk downloads as well. These are official
+public EPA exports; no CC license is asserted and no raw export is committed.
+
+The bounded first pass processes Section 3 only: 19,650 active and 83,302 cancelled
+product records. Of these, 5,259 active and 8,277 cancelled records have official
+herbicide type codes 34, 39 or 40. Their XML ingredient lists are empty throughout.
+The live XML also differs from the old XSD, including missing product-level CAS
+fields; no claim of strict XSD validation is made. The official ASCII
+`formula.txt` recovers 7,664 active and 11,801 cancelled herbicide ingredient links,
+spanning 659 PC codes. Nine active and 59 cancelled herbicide records lack an
+ASCII formulation; their identifiers remain in a missing-data audit.
+
+`allelochemical_ppis.py` streams the XML and joins exact Section 3 registration
+numbers to the documented ASCII columns. It uses the
+[EPA data dictionary](https://www.epa.gov/sites/default/files/2021-01/documents/ppis-data-dictionary.pdf)
+positions for FORMULA (11-character registration, six-character PC code,
+seven-character percentage), CHEMCAS and CHEMNAME. Chemical names and many-to-many
+CAS mappings stay in a separate vocabulary. The source contains 13 malformed
+CAS-layout records, seven CAS-checksum failures and one nonnumeric chemical PC
+code; all 21 are retained as holds, without truncating them into other identities.
+Sixteen name records have unresolved non-ASCII encoding. Of 154,223 formulation
+records, 197 contain percentage encodings that differ from the documented implied
+four-decimal layout; native strings remain visible and normalized quantities are
+withheld. Ingredient membership does not depend on guessing these quantities.
+
+The [reviewed reference overlay](../resources/ppis_2026_registration_review.json)
+requires a unique valid CAS mapping, a matching source chemical-name alias and
+one of the 29 independently reviewed exact Sukhoverkov identities. It retains
+15 compound-level registration references: 12 have active-bucket records, while
+cyanazine, dinitramine and desmedipham have only cancelled-bucket support under
+these exact-form rules. The ambiguous phenmedipham PC code 098701 contains three
+CAS numbers, including desmedipham's, and is excluded rather than treated as a
+unique desmedipham identity. Registration references do not independently prove
+marketing, current commercial availability or the herbicidal role of every active
+ingredient in a combination product. They add no N1 labels and do not promote
+the 29 commercial candidates into Model 1. Allelochemical-positive precedence
+and both accepted training configurations remain unchanged.
+
+Run from the repository root in the locked offline analysis environment:
+
+```sh
+BASE=experiments/data_acquisition/model1-expansion-2026-12-09
+UV_CACHE_DIR=analysis/.uv-cache uv run --project analysis --locked --offline \
+  python analysis/allelochemical_ppis.py "$BASE/raw/PPIS-XML.zip" \
+  "$BASE/raw/ppis-formula.zip" "$BASE/raw/ppis-chemcas.zip" "$BASE/raw/ppis-chemname.zip" \
+  "$BASE/NEW_PPIS_INVENTORY" \
+  --commercial-review analysis/resources/sukhoverkov_2021_commercial_review.json
+```
+
+The final `ppis-inventory-v4/` retains all ingredient-registration leads,
+PC vocabularies, reviewed-identity matches, missing formulations and malformed
+crosswalk records. The optional overlay is an exact-CAS reference join, not an
+identity-resolution service or automatic scientific acceptance. Section 24(c),
+unreviewed PC identities and additional independent commercialization review
+remain future work. No model refit is needed for this reference-only addition.
+
 [HRAC's 2026 classification](https://hracglobal.com/tools/2026-hrac-global-herbicide-moa-classification)
 provides an active-ingredient master list in XLSX, with and without molecular
 structures, plus the classification poster and revision report. This is the
