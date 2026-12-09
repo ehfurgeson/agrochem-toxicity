@@ -6,6 +6,19 @@ unreviewed database membership supplies activity ground truth. The present
 
 ## Herbicide identities
 
+### Current acceptance and progress — 2026-12-09
+
+The user clarified that **all scientifically training-eligible data must be
+accepted regardless of model performance**. Earlier performance gates below are
+historical and superseded by the [current decision](../resources/model1_expansion_acceptance_2026_12_09.json).
+All 29 verified Sukhoverkov commercial forms now join the two new positives:
+**79 positives/89 commercial comparators**, 168 full keys and 79 ring scaffolds.
+Identity, evidence, licensing, provenance and positive precedence are unchanged.
+Scores diagnose the complete cohort; they do not filter it. Qualification stays
+separate. The [progress tracker](model1-data-expansion-progress.md) records the
+current releases, source queue, commits, checks and unfavorable diagnostics.
+New source acquisition is paused at the user's request.
+
 ### Targeted ChEMBL expansion check — 2026-12-09
 
 **New complete-assay acquisition: `BLOCKED_ACCESS`; cached evidence eligibility:
@@ -239,8 +252,10 @@ The preceding 2026-10-27 assessment remains a dated source-discovery assessment.
 
 ### Sukhoverkov commercial reference batch — 2026-12-09
 
-**Outcome: `ACCEPTED_EVIDENCE_ONLY`, 29 new exact commercial-reference identities;
-zero changes to the promoted training cohort.** The primary article is
+**Historical initial outcome: `ACCEPTED_EVIDENCE_ONLY`, 29 new exact
+commercial-reference identities. Superseded: all 29 are now `ACCEPTED_TRAINING`
+under the user's eligibility-only acceptance instruction; see the progress
+tracker above.** The primary article is
 [Sukhoverkov et al., RSC Advances (2021), 11, 8459–8467](https://doi.org/10.1039/D1RA00914A),
 with CC BY 3.0 recorded in its machine-readable permissions. The complete
 [Europe PMC supplementary archive](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8695207/supplementaryFiles)

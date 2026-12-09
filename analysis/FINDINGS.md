@@ -1,5 +1,19 @@
 # Seven-endpoint analysis checkpoint
 
+## Complete eligible Model 1 cohort, 9 December 2026
+
+The user clarified that model scores must not filter scientifically eligible
+training data. All 29 verified commercial additions are now included alongside
+the two new positives: **79 positives/89 commercial comparators**, 168 full keys
+and 79 ring scaffolds. The [progress tracker](docs/model1-data-expansion-progress.md)
+records the superseding decision, source queue and current releases.
+On fixed original development cases, AUROC changes from 0.986565 to 0.970219,
+balanced accuracy from 0.883565 to 0.922414 and Brier from 0.063985 to 0.062467.
+The worse AUROC is retained as a diagnostic. Zero false omissions among 49
+screened negatives has a 5.93% upper bound, still above the 5% target.
+No qualified operating rule or Model 2 refit is promoted. Earlier performance-gated
+acceptance decisions below remain historical. Source acquisition is paused.
+
 ## Exact trans-cinnamic P1 addition, 9 December 2026
 
 The [asparagus literature review](docs/compound_sources.md#exact-trans-cinnamic-p1-literature-designation--2026-12-09)

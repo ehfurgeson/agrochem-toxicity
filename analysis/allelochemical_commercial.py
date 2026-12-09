@@ -194,7 +194,8 @@ def run(workbook, evidence, output, review_path=None, reviewed_at=None):
             'reviewed_records': len(audit), 'new_evidence_identities': sum(
                 r['disposition'] == 'NEW_ELIGIBLE_COMPOUND' for r in audit),
             'license': 'CC BY 3.0; Sukhoverkov et al., RSC Advances 2021, DOI 10.1039/D1RA00914A',
-            'model_promotion': 'DEFERRED_PENDING_EVALUATION'})
+            'training_membership_policy': 'ALL_SCIENTIFICALLY_ELIGIBLE_RECORDS_REGARDLESS_OF_MODEL_SCORES',
+            'model_qualification': 'SEPARATE_FROM_DATA_ACCEPTANCE_NOT_EVALUATED_HERE'})
     return candidates
 
 
