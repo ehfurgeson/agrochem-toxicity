@@ -1,7 +1,12 @@
 # Model 1 data expansion progress
 
 Updated: 2026-12-09. **Acquisition resumed under the source-based sniff test.**
-Branch: `research/model1-dataset-expansion`. No commits have been pushed.
+Branch: `research/model1-dataset-expansion`, isolated at
+`/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity-model1` after concurrent
+work switched the shared checkout to the toxicity branch. PPIS is preserved on
+this research branch as `ad5380e`; the shared checkout's original `9551816` is
+left intact. No history was rewritten and no commits were pushed. The ignored
+research bundles are linked to their existing locations; lockfiles are unchanged.
 Detailed provenance and source limitations live in [compound sources](compound_sources.md).
 
 ## PPIS sole-listed-ingredient successor — current Model 1
@@ -318,6 +323,107 @@ accepted. Reimporting is idempotent and outputs never overwrite a prior release.
 Verification: 725 analysis tests pass, including four new importer regressions;
 analysis Ruff passes. No pipeline code changed. See the source section in
 [compound sources](compound_sources.md#complete-sukhoverkov-source-membership--2026-12-09).
+
+<a id="verified-book-review-import--current-model-1"></a>
+
+## Verified book-review import — preceding Model 1
+
+`analysis/allelochemical_book_import.py` processes every Compound table in the
+user-reviewed `notes/ALLELOPATHIC_REVIEW.md`, including bibliography-derived
+entries and their original biological-context qualifiers. The 118 source rows
+yield **115 accepted rows / 114 unique full InChIKeys**. The user explicitly
+skipped o-Coumarin, Acetic acid (salts) and Propionic acid (salts), and corrected
+Samphene to **camphene**, key `CRPUJAZIXJMDBK-UHFFFAOYSA-N`.
+
+All 115 in-scope rows now have resolved representations, positive Model 1
+labels and inclusion in the fitted artifact. Fifty rows already represented
+49 positive identities; **65 identities gain positive training eligibility**:
+49 existed elsewhere in the evidence ledger and 16 are new to that ledger.
+Cinnamic acid and trans-cinnamic acid share one full key and one training row.
+Model 1 now contains **144 positives / 89 commercial comparators**, 233 cohort
+identities and 231 feature-supported training structures. Its two pre-existing
+unsupported multicomponent comparators retain feature abstention. No in-scope
+book entry abstains. Model 2 targets and its frozen fitted artifacts are unchanged.
+
+The preceding local book release is
+`experiments/data_acquisition/book-review-2026-12-09/model1-v2/`:
+
+- `membership_audit.csv`: all 118 original rows, actions, names, locators,
+  identity rationales, three user skips and positive targets.
+- `candidate_evidence.json`, `evidence_ledger.csv`, `compound_labels.csv`:
+  all 5,539 preceding evidence records unchanged plus 115 membership records.
+- `source_review.md`, `identity_review.json`, `label_policy.json`: source copy,
+  pinned identity mappings/snapshots and policy v3. The mapping input is
+  `../identity_review_v2.json`; acquisition responses and figure transcriptions
+  remain under `../raw/`. The early `model1-v1/` is superseded.
+- `model_1_raw_development_candidate.pkl` and its JSON metadata: refit of the
+  existing `lr-combined-balanced` profile, with exact training keys and hash.
+  Load only this trusted local pickle. No new calibration, threshold,
+  comparative performance estimate or independent qualification is asserted.
+
+Membership uses the user's verification, recorded as the new **S1** route under
+[policy v3](../resources/allelochemical_classification_policy_v3.json). This
+implements the source-based acceptance rule for this import without relabeling
+historical P1/P2 evidence; subsequent source reassessment is recorded above. Identity mappings
+reuse documented standard names, explicit identifiers and source figures;
+they do not certify tested-lot stereochemistry. The uncommon ursane derivative
+was transcribed from Tuyen 2018 Figure 1. The acetylbrachycarpone derivative was
+transcribed from a numbered published figure and its complete derived key matches
+PubChem CID 21592399. Earlier conflicting methyl-jasmonate name lookups are retained;
+the import uses the C13 methyl jasmonate and NIST-supported epi-jasmonate mappings.
+See [source details](compound_sources.md#user-verified-book-review-tables--2026-12-09).
+
+Run from the repository root with the existing locked analysis environment:
+
+```bash
+# Optional: prepare an offline identity-review template for a new review.
+uv run --project analysis --locked --offline python analysis/allelochemical_book_import.py \
+  inventory notes/ALLELOPATHIC_REVIEW.md \
+  experiments/data_acquisition/model1-expansion-2026-12-09/eligible-reviewed-v1 \
+  NEW_INVENTORY_DIRECTORY
+
+# Reproduce the accepted import into a fresh directory.
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+uv run --project analysis --locked --offline python analysis/allelochemical_book_import.py \
+  import notes/ALLELOPATHIC_REVIEW.md \
+  experiments/data_acquisition/model1-expansion-2026-12-09/eligible-reviewed-v1 \
+  experiments/data_acquisition/book-review-2026-12-09/identity_review_v2.json \
+  NEW_MODEL1_DIRECTORY --reviewed-at 2026-12-09
+```
+
+The reviewed identity JSON must match the source hash and account for every row.
+Each mapping carries the original name, SMILES/full key or an explicit unresolved
+reason, and a rationale. An explicit user skip carries `skip: true` and
+`skip_reason`; corrected names can use `resolved_name`. Provider snapshot hashes
+are verified before import. Molecular graphs must reproduce their full keys.
+Unresolved verified entries remain accepted membership claims with representation
+abstention; this run has none. Outputs never overwrite an existing release.
+Reimporting the same mappings on the new release adds no duplicate evidence or
+training structures. A changed source/mapping requires a fresh successor built
+from the preceding base, preserving the frozen earlier version.
+
+Verification for this import: **721 analysis tests pass**, including nine focused
+import tests, and analysis Ruff passes. All final release input/product, code
+and lockfile hashes match. The audit covers 118/118 rows; every in-scope full key
+is present in the actual fitted pickle. Reimport retains exactly the same
+evidence and produces a byte-identical refit. No pipeline code changed.
+
+## Reproducible book-import checkpoint
+
+The book importer, policy v3 and its offline regressions are now included on the
+research branch rather than depending on untracked files in the shared checkout.
+The legacy import was reproduced in the isolated locked environment into
+`experiments/data_acquisition/book-review-2026-12-09/repro-isolated-v1/` using the
+frozen `model1-v2/source_review.md`, the preceding eligible-reviewed release and
+the original v2 identity review. Its labels and 231-key fitted model are
+**byte-identical** to the frozen book release. No data or Model 1 membership changed.
+
+For a newer cumulative base, the importer now inherits that release's policy
+instead of downgrading it to v3. A regression checks that accepted v5 inorganic
+identities retain their target and feature abstention. The original v3 behavior,
+user skips, corrected names and Model 2 targets remain intact. Thirteen focused
+book/PPIS tests, all 729 tracked analysis tests and analysis Ruff pass; the owning
+source details remain below.
 
 ## Current acceptance rule
 

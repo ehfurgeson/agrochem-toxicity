@@ -326,6 +326,10 @@ The [allelochemical classification workflow](docs/allelochemical-classification.
 builds separate evidence-ledger targets for the two compound-membership tasks;
 historical biological labels and toxicity models remain unchanged.
 
+The [verified book-table importer](docs/model1-data-expansion-progress.md#reproducible-book-import-checkpoint)
+reproduces the historical reviewed-table release and preserves newer cumulative
+policies when reused. Identity reviews, user skips and source names remain explicit.
+
 To reuse the existing reviews for the two membership targets, run
 `allelochemical_reconcile.py` before constructing the labels. The
 [current reconciliation commands and per-record hold audits](docs/allelochemical-classification.md#reviewed-evidence-reconciliation-policy-v2)
