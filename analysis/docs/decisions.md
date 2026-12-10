@@ -1,5 +1,129 @@
 # Structural analysis policies
 
+## Model 1 source-based membership sniff test — 9 December 2026
+
+The user authorizes a permissive expansion threshold: one traceable source that
+states or reasonably implies membership in the desired group suffices. Record
+the citation, supporting location, explicit/inferred status and brief inference
+rationale. Primary full text, independent confirmation, quantitative assays and
+the previous strict P1/P2 package are not prerequisites. Keep source qualifiers,
+identity uncertainty, licensing, provenance, duplicate handling and positive
+precedence visible. Retain qualifying unresolved membership claims separately
+from their usable molecular representations. Model scores never filter data.
+
+The [verified book-table import](model1-data-expansion-progress.md#verified-book-review-import--current-model-1)
+implements this rule as **S1** in classification policy v3. The user's review
+supplies the membership attestation; documented source-name mappings, identifiers
+and transcribed source structures supply representations. Original row text,
+locators, qualifiers, identity rationales and hashes remain visible. S1 does not
+assert historical strict P1/P2 support or primary-assay review. Full keys
+deduplicate training; resolved S1 positives override Model 1 comparator roles.
+This scoped import leaves Model 2 targets unchanged. Explicit user skips remain
+in the audit without becoming added evidence. Unresolved verified claims can
+retain membership with representation abstention; all 115 in-scope book entries
+in the completed run have usable structures.
+
+Historical labels, holds and frozen artifacts remain unchanged. Other
+source queues require versioned reassessment under the relaxed rule;
+this book import does not automatically adopt them. The fixed-profile refit
+uses all eligible data and makes no new qualification or performance claim.
+
+## PyCaret experiments preserve protected evaluation — 9 December 2026
+
+The [Model 1 benchmark](pycaret-model1.md) separates feature exploration from model
+families. Feature choices use three protected inner folds within each frozen
+outer training set, with macro F1 primary and prespecified tie breakers. All
+models receive the same original outer evaluation cases and transitive
+study/chemistry protections. The current combined representation is retained as
+a second condition so logistic feature selection does not constrain every family.
+Imputation/scaling remain inside fitted pipelines. SVM probability calibration
+uses protected inner partitions and refits preprocessing there. Within this
+original nested procedure, no outer result chooses features, hyperparameters or
+thresholds; no data are filtered by scores.
+
+The user-requested fixed-formula follow-up is an additional exploratory condition
+after inspection of the first results. It fixes formula features for every model
+and fold, preserving earlier predictions and all other settings. It does not
+claim independent confirmation of the feature choice. Chart metrics are checked
+against all saved predictions before rendering the three-series comparison.
+Linear SVM diagnostics reproduce the existing predictions before extracting
+coefficients, generalization gaps, calibration effects and additive raw-margin
+contributions. Coefficient signs condition on correlated features; dependent-fit
+stability is not statistical significance or a causal atom-level design rule.
+
+Published PyCaret dependencies require a separate pinned environment. Existing
+analysis/pipeline locks, evidence, Model 2 and the raw candidate stay unchanged.
+Multiple observed model rankings, reused development cases and source composition
+prevent qualification claims. Conditional group intervals omit fitting/selection
+uncertainty. Whole-cohort logistic coefficients and forest OOB permutations are
+descriptive; OOB does not protect sources/scaffolds and repeat SD is not formal
+significance. No best-scoring experiment is automatically promoted.
+
+## ChEMBL membership scope under the sniff test — 9 December 2026
+
+The [ChEMBL successor](model1-data-expansion-progress.md#chembl-source-membership-successor--current-model-1)
+accepts explicit allelochemical designations and inferred natural phytotoxin or
+plant-inhibitory contexts as S1. Low, negative or missing native assay values do
+not revoke a qualifying source membership. Eleven podolactones explicitly called
+allelochemicals retain the source's mixed natural/synthetic qualifier rather than
+being rejected for synthesis or falsely reported as all naturally occurring.
+Two named lariciresinol natural-product prototypes qualify by inferred group
+context; unnamed synthetic variants without a natural or allelochemical
+designation retain experimental context. Experimental herbicidal activity alone
+does not establish commercial use. Assay controls do not inherit the tested
+collection's positive designation.
+
+Native ChEMBL graphs and identifiers suffice for representation, with conflicts
+retained unresolved. Publication/molecule claims deduplicate repeated assays;
+all native activity contexts remain available. Verified DOI metadata joins protect
+study links without claiming primary-paper validation. This applies the existing
+policy-v5 source route and leaves Model 2 and frozen historical audits unchanged.
+
+## Source membership with unsupported molecular features, policy v5 — 9 December 2026
+
+[Policy v5](../resources/allelochemical_classification_policy_v5.json) retains
+source-supported S1/C1 identities and targets for graph/key-consistent inorganic
+or otherwise unsupported individual forms. The existing feature processor still
+abstains; no representation, counterion or descriptor is invented. Versions 1–4
+retain their previous behavior. Existing cohort targets are unchanged under the
+successor. A source-supported role and a computable feature vector remain separate.
+
+The [PPIS successor](model1-data-expansion-progress.md#ppis-sole-listed-ingredient-successor--current-model-1)
+uses sole-listed-ingredient herbicide registrations as disclosed commercial-reference
+inferences. Product categories can be noisy; these are not independently established
+pure-compound efficacy or marketing assertions. Explicit preparations and mixtures
+stay outside individual-compound targets, with their reference context retained.
+No source-qualified membership is excluded for a model score.
+
+The cumulative source importer inherits a newer policy from its base release and
+rejects an explicit downgrade, preventing later sources from losing accepted
+unsupported forms. Large provenance CSV fields remain lossless under a bounded
+16 MiB reader allowance; caller settings are restored even on failure. This fixes
+a real 163,305-character positive-ascertainment field, without truncating evidence.
+
+## General source-membership successor, policy v4 — 9 December 2026
+
+[Policy v4](../resources/allelochemical_classification_policy_v4.json) extends
+the one-source membership rule to the acquisition queue. S1 accepts source-based
+allelochemical membership; C1 accepts source-based commercial-reference membership.
+Neither asserts historical strict evidence review. Original labels/holds remain
+unchanged; separately sourced successor records document the new decision.
+
+Traceable group context, a source locator, quotation or faithful paraphrase,
+explicit/inferred status and rationale are required. A documented literal-source
+mapping suffices, including unspecified stereo and complete salts; software
+checks graph/key agreement. A concrete conflicting mapping retains accepted
+membership as `retained_membership` with representation abstention. It does not
+invent a key, constituent, salt or stereoisomer. C1 ascertainment searches all
+accepted repository positives, including S1, before assigning a comparator target.
+Exact-key positive precedence is retained. Both new tiers affect Model 1 only.
+
+The [complete Sukhoverkov import](model1-data-expansion-progress.md#complete-sukhoverkov-sniff-test-import--current-model-1)
+implements this successor and includes every feature-supported eligible identity
+in a fixed-profile refit. Worse discrimination, recall and false omission results
+are reported without excluding valid data. Qualification and deployment remain
+separate from membership acceptance. Frozen v2/v3 releases are preserved.
+
 ## Accepted-data experiments
 
 The [2 December independent review adoption](independent-evidence-review.md)

@@ -1,0 +1,41 @@
+{
+  "decision_id": "MODEL1-EXPANSION-ELIGIBILITY-2026-12-09",
+  "authority": "Explicit user instruction in this conversation on 2026-12-09",
+  "rule": "Accept every scientifically and technically training-eligible compound regardless of whether it improves, preserves or worsens model performance.",
+  "model_scores_control_data_acceptance": false,
+  "training_eligibility_policy": "analysis/resources/allelochemical_classification_policy_v2.json",
+  "requirements_preserved": [
+    "Exact full chemical identity",
+    "Existing P1/P2 and commercial evidence routes",
+    "Licensing and source provenance",
+    "Duplicate and positive-precedence rules",
+    "Feature compatibility; retain unsupported exact forms with explicit abstention",
+    "Historical reviewed claims and frozen releases"
+  ],
+  "diagnostics": "Evaluate and report the complete eligible cohort, including degradation, uncertainty and shortcuts. Do not use these results to remove eligible records.",
+  "model_qualification": "Separate; existing risk and qualification targets remain unchanged. No deployed operating rule is qualified by this decision.",
+  "accepted_expansion_training_compounds": {
+    "commercial": 29,
+    "allelochemical_positive": 2,
+    "total": 31
+  },
+  "source_reviews": {
+    "analysis/resources/sukhoverkov_2021_commercial_review.json": {
+      "sha256": "be61785a7eab0a550e1c4dbbd86c9273f6c6022a0c287c530fa7bc856b47d50c",
+      "role": "scientific eligibility review; historical performance gate superseded"
+    },
+    "analysis/resources/duke_5hiaa_p1_review.json": {
+      "sha256": "ac12ac820c35672b1853a90a2ed2b97f4e84d1f1146097ffeeaf44a1e9048189",
+      "role": "scientific eligibility review; historical performance gate superseded"
+    },
+    "analysis/resources/asparagus_2026_p1_review.json": {
+      "sha256": "9d5b48f0a5e1dfee460a1bb671f579c06d91c2f7b235aac70576a9275c550e57",
+      "role": "scientific eligibility review; historical performance gate superseded"
+    }
+  },
+  "supersedes": "Performance/non-inferiority gates in the historical model_acceptance_protocol fields of the three source reviews; earlier evidence-only commercial decision. Historical files/results remain unchanged.",
+  "accepted_evidence_release": "experiments/data_acquisition/model1-expansion-2026-12-09/eligible-reviewed-v1",
+  "accepted_labels_release": "experiments/data_acquisition/model1-expansion-2026-12-09/eligible-labels-v1",
+  "model2": "No expansion or refit; shared eligibility effects are documented separately.",
+  "source_acquisition_state": "PAUSED at user request; no new sources acquired during this correction."
+}

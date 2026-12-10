@@ -3,6 +3,11 @@
 Navigation: [December research map](ensemble-results-2026-12-02.md) ·
 [Release access and availability](../../docs/data/README.md).
 
+The [current expansion tracker](model1-data-expansion-progress.md) records Model 1's
+eligible additions, including the initial 79 positives / 89 comparators before
+later source imports. Earlier performance-gated decisions are superseded.
+The dated Tier A/B release and Model 2 results below remain frozen.
+
 The original refit used the user-selected `data_imports/model_additions_tier_a_b/`
 bundle. In the working checkout the verified dossier is available at
 `automated_data/model_additions_tier_a_b/` and can be passed directly to the importer.
@@ -149,3 +154,39 @@ current code; historical release products verify unchanged. All 417 native effec
 values and units were checked against the original claim JSON. Sixteen rendered
 figures were visually inspected. No source bundle, accepted historical label,
 dependency lockfile or frozen output was edited, and no remote push was made.
+
+## Later Model 1 expansion comparisons
+
+`allelochemical_expansion_comparison.py PREVIOUS_LABELS EXPANDED_LABELS
+ORIGINAL_VALIDATION NEW_OUTPUT` keeps the original development evaluation cases
+and their original folds. Run it in the same locked offline analysis environment.
+It fits only Model 1 and uses the seven existing canonical fixed profiles, with
+raw scores and unchanged feature processing. New compounds contribute to training
+only. Shared cases whose reference target changes are excluded from paired
+evaluation; both training conditions use the current corrected labels.
+`--include-profile PROFILE` adds an existing prespecified profile to the seven
+canonical baselines; the commercial-reference batch includes the already selected
+`lr-combined-balanced` candidate this way, without a new profile search.
+
+For later batches, pass `--evaluation-labels ORIGINAL_LABELS` with the original
+validation release. `PREVIOUS_LABELS` may then include earlier accepted additions
+that have no evaluation fold. Those additions remain in baseline training wherever
+expanded-component protection permits; they never acquire a new evaluation role.
+Both conditions are evaluated only on the unchanged original reference cases.
+Omitting this option preserves the first-batch behavior and rejects missing folds.
+
+The command recomputes transitive primary-joint chemistry/study components on the
+expanded evidence. Every original fold member, including members outside Model 1,
+protects its entire expanded component. If a new link bridges original folds,
+connected old training cases are removed in both conditions. Original evaluation
+cases never move to another fold, and linked additions never train against them.
+Missing old identities, missing folds, duplicate keys and inadequate training-class
+support fail explicitly. A row-level training/evaluation audit records exclusions.
+
+Each profile's screening rule is selected using only baseline out-of-fold scores
+and is then held fixed for expansion. This is an exploratory paired membership
+diagnostic, without new profile selection, calibration or automatic promotion.
+Development rule searches and their pointwise confidence bounds cannot establish
+independent qualification. The older membership comparison above remains the
+historical expanded-fold analysis; its folds are not substituted for this fixed
+evaluation protocol.

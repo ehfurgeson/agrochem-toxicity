@@ -1,3 +1,4 @@
+import csv
 import json
 import sys
 from pathlib import Path
@@ -7,6 +8,23 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from data_sprint import freeze_baseline, read_csv, sha256, write_csv
+
+
+def test_large_provenance_csv_fields_are_lossless_and_restore_caller_limit(tmp_path):
+    path = tmp_path / 'large-ledger.csv'
+    value = json.dumps({'evidence_ids': ['source,with\nquotes" and Unicode α'] * 6000})
+    assert len(value) > 131072
+    write_csv(path, [{'full_key': 'fixture', 'provenance': value}], ['full_key', 'provenance'])
+    previous = csv.field_size_limit()
+    try:
+        csv.field_size_limit(4096)
+        assert read_csv(path) == [{'full_key': 'fixture', 'provenance': value}]
+        assert csv.field_size_limit() == 4096
+        with pytest.raises(FileNotFoundError):
+            read_csv(tmp_path / 'missing.csv')
+        assert csv.field_size_limit() == 4096
+    finally:
+        csv.field_size_limit(previous)
 
 
 def baseline_inputs(tmp_path):

@@ -316,9 +316,25 @@ It distinguishes stability from statistical significance. The maintained
 [same-target OOB command](docs/modeled-evidence.md#same-target-forest-oob-exploration)
 rebuilds the additional diagnostic bundle; the notebook itself stays untracked.
 
+The [current Model 1 expansion](docs/model1-data-expansion-progress.md)
+uses source-based policy v5 and adds 23 ChEMBL positive memberships after the
+PPIS, Sukhoverkov, Duke and asparagus batches: 262 positives /
+634 commercial comparators, with 734 feature-supported fitted structures. Source-supported unresolved claims
+remain accepted separately; model scores do not filter data. Model 2 stays frozen.
+
+The [PyCaret Model 1 benchmark](docs/pycaret-model1.md) compares six feature sets,
+then ten model families on protected original folds, with a formula-only follow-up
+and three-series comparison chart. It uses a separate locked environment and
+preserves the accepted cohort and existing candidate. Linear SVM diagnostics
+record coefficients, calibration effects and interpretable margin contributions.
+
 The [allelochemical classification workflow](docs/allelochemical-classification.md)
 builds separate evidence-ledger targets for the two compound-membership tasks;
 historical biological labels and toxicity models remain unchanged.
+
+The [verified book-table importer](docs/model1-data-expansion-progress.md#reproducible-book-import-checkpoint)
+reproduces the historical reviewed-table release and preserves newer cumulative
+policies when reused. Identity reviews, user skips and source names remain explicit.
 
 To reuse the existing reviews for the two membership targets, run
 `allelochemical_reconcile.py` before constructing the labels. The

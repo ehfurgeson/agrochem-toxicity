@@ -34,6 +34,9 @@ def assess(row, policy=None):
         return 'retained_scope', row.get('disposition_reason') or 'confirmed_claim_without_classification_route'
     if row.get('policy_hold_reason'):
         return 'held', row['policy_hold_reason']
+    if ((policy or {}).get('schema_version', 1) >= 4 and
+            row.get('evidence_tier') in {'S1', 'C1'}):
+        return assess_membership(row)
     if row.get('identity_status') != 'exact_form_verified':
         return 'held', 'unresolved_source_identity'
     if not all(row.get(k) for k in ('source_id', 'source_locator', 'reviewer', 'review_date')):
@@ -45,6 +48,15 @@ def assess(row, policy=None):
         if not row.get('source_sha256') or sha256(path) != row['source_sha256']:
             raise ValueError(f"Source hash mismatch: {row['evidence_id']}")
     tier = row.get('evidence_tier')
+    if tier == 'S1' and (policy or {}).get('schema_version', 1) >= 3:
+        supported = (row.get('membership_verified') is True and
+                     row.get('membership_group') == 'allelochemical' and
+                     row.get('membership_assertion') in {'explicit', 'inferred'} and
+                     bool(row.get('membership_rationale')) and bool(row.get('source_quote')) and
+                     bool(row.get('identity_resolution_rationale')) and
+                     bool(row.get('source_snapshot')))
+        return ('supported', 'source_membership_supported') if supported else (
+            'held', 'incomplete_source_membership_review')
     primary = row.get('primary_status') == 'reviewed_primary'
     natural = row.get('natural_occurrence_supported') is True
     supported = row.get('experimental_inhibition_supported') is True
@@ -67,6 +79,27 @@ def assess(row, policy=None):
     return 'supported', 'reviewed_route_supported'
 
 
+def assess_membership(row):
+    """One traceable group claim suffices; representation is a separate decision."""
+    group = 'allelochemical' if row['evidence_tier'] == 'S1' else 'commercial_herbicide'
+    if not (row.get('membership_verified') is True and row.get('membership_group') == group
+            and row.get('membership_assertion') in {'explicit', 'inferred'}
+            and all(row.get(k) for k in ('source_id', 'source_locator', 'reviewer', 'review_date',
+                    'source_quote', 'membership_rationale', 'identity_resolution_rationale',
+                    'source_snapshot', 'source_sha256'))):
+        return 'held', 'incomplete_source_membership_review'
+    path = Path(row['source_snapshot'])
+    if not path.is_file():
+        return 'held', 'missing_source_snapshot'
+    if sha256(path) != row['source_sha256']:
+        raise ValueError(f"Source hash mismatch: {row['evidence_id']}")
+    if not row.get('full_key') and not row.get('canonical_smiles'):
+        return 'retained_membership', 'accepted_membership_unresolved_representation'
+    if row.get('identity_status') not in {'exact_form_verified', 'source_form_mapped'}:
+        return 'held', 'unresolved_source_identity'
+    return 'supported', 'source_membership_supported'
+
+
 def build(rows, policy=None):
     policy = policy or json.loads(POLICY.read_text())
     rows = sorted(rows, key=lambda r: r['evidence_id'])
@@ -87,13 +120,21 @@ def build(rows, policy=None):
         features = features_for(row.get('canonical_smiles'))
         status, reason = assess(row, policy)
         whole = (structure_identity(row.get('canonical_smiles')) if
-                 policy.get('schema_version', 1) >= 2 and features['structure_status'] == 'multicomponent'
+                 (policy.get('schema_version', 1) >= 2 and features['structure_status'] == 'multicomponent'
+                  or policy.get('schema_version', 1) >= 5 and
+                  features['structure_status'] == 'unsupported_chemistry')
                  else {})
-        accepted_whole_form = (row.get('identity_status') == 'exact_form_verified' and
+        mapped = (policy.get('schema_version', 1) >= 4 and
+                  row.get('identity_status') == 'source_form_mapped')
+        unsupported_source_form = (policy.get('schema_version', 1) >= 5 and
+                                   row.get('evidence_tier') in {'S1', 'C1'} and
+                                   whole.get('identity_status') == 'valid' and
+                                   features['structure_status'] == 'unsupported_chemistry')
+        accepted_whole_form = ((row.get('identity_status') == 'exact_form_verified' or mapped) and
                                whole.get('full_key') == row.get('full_key') and
-                               whole.get('identity_status') == 'multiple_components')
+                               (whole.get('identity_status') == 'multiple_components' or unsupported_source_form))
         row['feature_status'] = features['structure_status']
-        if (not accepted_whole_form and status != 'retained_scope' and (status != 'held' or reason == 'unresolved_source_identity')
+        if (not accepted_whole_form and status not in {'retained_scope', 'retained_membership'} and (status != 'held' or reason == 'unresolved_source_identity')
                 and (features['structure_status'] != 'valid' or
                      features['structure_inchikey'] != row.get('full_key'))):
             status, reason = 'held', 'structure_identity_mismatch_or_unavailable'
@@ -118,11 +159,16 @@ def build(rows, policy=None):
                          r['canonical_smiles'])['structure_inchikey'] == key), evidence[0])
         target = {k: valid.get(k) for k in ('canonical_smiles', 'connectivity', 'scaffold')}
         positive = bool(set(tiers) & set(policy['main_positive_tiers']))
-        permissive = bool(set(tiers) & set(policy['permissive_positive_tiers']))
         for task in ('model_1', 'model_2'):
+            task_tiers = policy.get('task_positive_tiers', {}).get(task, {})
+            task_positive = bool(set(tiers) & set(task_tiers.get(
+                'main', policy['main_positive_tiers'])))
+            permissive = bool(set(tiers) & set(task_tiers.get(
+                'permissive', policy['permissive_positive_tiers'])))
             negative = any(r['evidence_tier'] in policy['negative_tiers'][task] and
                            ascertained(r) for r in supported)
-            target[task + '_target'] = None if conflict else 1 if positive else 0 if negative else None
+            target[task + '_target'] = (None if conflict else 1 if task_positive
+                                       else 0 if negative else None)
             target[task + '_permissive_target'] = (None if conflict else 1 if permissive
                                                   else 0 if negative else None)
         targets.append({**target, 'full_key': key, 'supported_evidence_tiers': tiers,
@@ -130,7 +176,8 @@ def build(rows, policy=None):
                         'source_lineage_ids': sorted({r['source_lineage_id'] for r in evidence
                                                      if r.get('lineage_verified') is True and
                                                      r.get('source_lineage_id')}),
-                        'positive_precedence_applied': positive and any(t.startswith('N') for t in tiers),
+                        'positive_precedence_applied': positive and any(
+                            t in set().union(*map(set, policy['negative_tiers'].values())) for t in tiers),
                         'contradiction_status': 'held' if conflict else 'none',
                         'label_policy_id': policy['policy_id'],
                         'evidence_ids': [r['evidence_id'] for r in evidence],

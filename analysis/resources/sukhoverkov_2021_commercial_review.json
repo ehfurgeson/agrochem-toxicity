@@ -1,0 +1,539 @@
+{
+  "source_id": "doi:10.1039/D1RA00914A:dataset-1",
+  "source_sha256": "af65fe7b56f26376f07ddb6924eaf2b5223bfd93109763d16b2c36678a186e85",
+  "source_version": "RSC Advances 2021 supplementary Dataset 1, PMC8695207 s002",
+  "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8695207/supplementaryFiles",
+  "license": "CC BY 3.0",
+  "attribution": "Sukhoverkov et al. (2021), RSC Advances 11, 8459-8467, DOI 10.1039/D1RA00914A. PubChem identity crosschecks from NIH/NLM.",
+  "reviewed_at": "2026-12-09",
+  "reviewer": "Codex source review; not a human attestation",
+  "selection": "Initial bounded batch spanning published mechanisms, chosen before model results. Unreviewed source rows remain candidates.",
+  "compounds": [
+    {
+      "Name": "acifluorfen",
+      "CAS RN": "50594-66-6",
+      "SMILES": "OC(=O)C1=CC(OC2=CC=C(C=C2Cl)C(F)(F)F)=CC=C1[N+]([O-])=O",
+      "full_key": "NUFNQYOELLVIPL-UHFFFAOYSA-N",
+      "source_row": 10,
+      "identity_rationale": "Literal source SMILES and formula describe the free carboxylic acid, retaining the nitro and trifluoromethyl diphenyl ether; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "acifluorfen is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 44073,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/e21860fd35d0624f00f00b70091d428571f776c2986614888fa96ddf03589198.json",
+        "sha256": "629622b7495b9ffad824f3a7fa5691a8d7e549423ed94a670571049d9750c8c6",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/44073/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "50594-66-6"
+      }
+    },
+    {
+      "Name": "aminocyclopyrachlor",
+      "CAS RN": "858956-08-8",
+      "SMILES": "NC1=NC(=NC(C(O)=O)=C1Cl)C1CC1",
+      "full_key": "KWAIHLIXESXTJL-UHFFFAOYSA-N",
+      "source_row": 18,
+      "identity_rationale": "Literal source SMILES and formula describe the free aminopyrimidine carboxylic acid, retaining the cyclopropyl substituent; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "aminocyclopyrachlor is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 17747875,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/daa4c52bd5b92d623f25168d4a031922027b87a8cebc5d44af32c57bb86ce944.json",
+        "sha256": "40dbf00acba5f364f8b2323a3d2b1dca216a0357cceb1c3700391060d17476a4",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/17747875/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "858956-08-8"
+      }
+    },
+    {
+      "Name": "azimsulfuron",
+      "CAS RN": "120162-55-2",
+      "SMILES": "COC1=CC(OC)=NC(NC(=O)NS(=O)(=O)C2=C(C=NN2C)C2=NN(C)N=N2)=N1",
+      "full_key": "MAHPNPYYQAIOJN-UHFFFAOYSA-N",
+      "source_row": 26,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral sulfonylurea with the named pyrazole/tetrazole substituents; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "azimsulfuron is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 86355,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/4fc4a33144e920d4205d544fd5d10f578ab9975da47769afeb572f55957f6379.json",
+        "sha256": "d12f8f2ba2b4b1c6378fdfe5c35b58bee8f9427988841e77c885f6af20153a59",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/86355/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "120162-55-2"
+      }
+    },
+    {
+      "Name": "benfuresate",
+      "CAS RN": "68505-69-1",
+      "SMILES": "CCS(=O)(=O)OC1=CC2=C(OCC2(C)C)C=C1",
+      "full_key": "QGQSRQPXXMTJCM-UHFFFAOYSA-N",
+      "source_row": 31,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral benzofuran ethylsulfonate ester; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "benfuresate is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 3034378,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/d6919f1d3b6f16bce75b2000bf0e642854c2f05aef12b1e4b59ecf6c4c275e55.json",
+        "sha256": "c8f75db8728ff5707f3244df4895df41600732f5ec9d855042983d1544a48819",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/3034378/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "68505-69-1"
+      }
+    },
+    {
+      "Name": "benzofenap",
+      "CAS RN": "82692-44-2",
+      "SMILES": "CN1N=C(C)C(C(=O)C2=C(Cl)C(C)=C(Cl)C=C2)=C1OCC(=O)C1=CC=C(C)C=C1",
+      "full_key": "JDWQITFHZOBBFE-UHFFFAOYSA-N",
+      "source_row": 38,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral pyrazole bearing both benzoyl and phenacyl ether substituents; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "benzofenap is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 94686,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/91a0d68b2c86fcb822f4258c731657d2837aa8c7c545c09dfdd6d2032ee63a68.json",
+        "sha256": "72c82cebbe3484c5434d94f390ee65a896adfde9ec384f70c18af49dcdcb725b",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/94686/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "82692-44-2"
+      }
+    },
+    {
+      "Name": "chloramben",
+      "CAS RN": "133-90-4",
+      "SMILES": "NC1=CC(Cl)=CC(C(O)=O)=C1Cl",
+      "full_key": "HSSBORCLYSCBJR-UHFFFAOYSA-N",
+      "source_row": 58,
+      "identity_rationale": "Literal source SMILES and formula describe the free amino-dichlorobenzoic acid; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "chloramben is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 8630,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/9ca216469076510eb73c52e7afe89c150284fb52412ec0ecddc61bcf4c7d0a0e.json",
+        "sha256": "7f9641235adf0399b1fc13da9e49e4c60cfaf53841946b8f74c111dfd528b9ae",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/8630/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "133-90-4"
+      }
+    },
+    {
+      "Name": "clopyralid",
+      "CAS RN": "1702-17-6",
+      "SMILES": "OC(=O)C1=C(Cl)C=CC(Cl)=N1",
+      "full_key": "HUBANNPOLNYSAD-UHFFFAOYSA-N",
+      "source_row": 77,
+      "identity_rationale": "Literal source SMILES and formula describe the free dichloropicolinic acid; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "clopyralid is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 15553,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/a301204c6862a8cf3e54fd1ecb0a22f3e6f02655fffa0173438bf58256372dbd.json",
+        "sha256": "4ded2e03c2bb4adbc5d8a26dc528097f5f3b05748c375986e84af4f6339bb597",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/15553/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "1702-17-6"
+      }
+    },
+    {
+      "Name": "cyanazine",
+      "CAS RN": "21725-46-2",
+      "SMILES": "CCNC1=NC(NC(C)(C)C#N)=NC(Cl)=N1",
+      "full_key": "MZZBPDKVEFVLFF-UHFFFAOYSA-N",
+      "source_row": 80,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral chloro-s-triazine with the nitrile-bearing side chain; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "cyanazine is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 30773,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/bd04498346cfecdf5b131b2ee24e69517b300a13a65dfc1f198f018b87a27a53.json",
+        "sha256": "9aaa42f3e55629bc1b1d7982e87df7f8009c6edf81ef5a7ec9426c0a9d0ab85a",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/30773/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "21725-46-2"
+      }
+    },
+    {
+      "Name": "cycloate",
+      "CAS RN": "1134-23-2",
+      "SMILES": "CCSC(=O)N(CC)C1CCCCC1",
+      "full_key": "DFCAFRGABIXSDS-UHFFFAOYSA-N",
+      "source_row": 81,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral ethyl cyclohexylethylthiocarbamate; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "cycloate is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 14337,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/5ed0044cf7e3968636dcb9bef900afa139b55e8a782a700517be0b007f93521e.json",
+        "sha256": "3d5fc5aa7116a6c2590f3d5444e2eb0353bc3e411eecaad3051a8aa919ac788d",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/14337/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "1134-23-2"
+      }
+    },
+    {
+      "Name": "desmedipham",
+      "CAS RN": "13684-56-5",
+      "SMILES": "CCOC(=O)NC1=CC=CC(OC(=O)NC2=CC=CC=C2)=C1",
+      "full_key": "WZJZMXBKUWKXTQ-UHFFFAOYSA-N",
+      "source_row": 87,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral bis-carbamate retaining the ethyl ester; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "desmedipham is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 24743,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/a27e630508e4ae9b0c83d67c7df853fc3ff024a113502f364c331a774bfb6268.json",
+        "sha256": "5a731c30b1e09e7b00f063bdd9d8b696257af625ed37a9422f909d46e6927ac8",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/24743/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "13684-56-5"
+      }
+    },
+    {
+      "Name": "diclosulam",
+      "CAS RN": "145701-21-9",
+      "SMILES": "CCOC1=NC(F)=CC2=NC(=NN12)S(=O)(=O)NC1=C(Cl)C=CC=C1Cl",
+      "full_key": "QNXAVFXEJCPCJO-UHFFFAOYSA-N",
+      "source_row": 94,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral triazolopyrimidine sulfonamide with dichlorophenyl substituent; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "diclosulam is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 3081304,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/2292219d8ed4c725112ccf4a105c8e4e293db339b89df4a0ec34fc8a9d141c6c.json",
+        "sha256": "d21dae8874c03e40014875c99ae341be823c0459b6461d1a3ece4b6e4793c84a",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/3081304/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "145701-21-9"
+      }
+    },
+    {
+      "Name": "dimethachlor",
+      "CAS RN": "50563-36-5",
+      "SMILES": "COCCN(C(=O)CCl)C1=C(C)C=CC=C1C",
+      "full_key": "SCCDDNKJYDZXMM-UHFFFAOYSA-N",
+      "source_row": 101,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral chloroacetanilide with methoxyethyl and dimethylphenyl substituents; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "dimethachlor is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 39722,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/0b31b83cc6200241f30fa6bf37ff6a9daf21ae5f5f91c2c2e2534f7b0af99e69.json",
+        "sha256": "a4ed96c3446eb0272c7ed7fc01bea4d187057496709eced9bbb20c593de8bf77",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/39722/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "50563-36-5"
+      }
+    },
+    {
+      "Name": "dinitramine",
+      "CAS RN": "29091-05-2",
+      "SMILES": "CCN(CC)C1=C(C(N)=C(C=C1[N+]([O-])=O)C(F)(F)F)[N+]([O-])=O",
+      "full_key": "OFDYMSKSGFSLLM-UHFFFAOYSA-N",
+      "source_row": 104,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral dinitroaniline with the additional amino substituent; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "dinitramine is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 34468,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/1b82881fb43db24a6e26bf5e6d224f660a4bb234d0d7db00e465f3635dab3245.json",
+        "sha256": "2d1f1133022cf8f43e396719448bb69aee466e84a27f50d99e339d7c1df5a611",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/34468/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "29091-05-2"
+      }
+    },
+    {
+      "Name": "dinoterb",
+      "CAS RN": "1420-07-1",
+      "SMILES": "CC(C)(C)C1=C(O)C(=CC(=C1)[N+]([O-])=O)[N+]([O-])=O",
+      "full_key": "IIPZYDQGBIWLBU-UHFFFAOYSA-N",
+      "source_row": 106,
+      "identity_rationale": "Literal source SMILES and formula describe the free dinitro-tert-butylphenol; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "dinoterb is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 14994,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/5229d503d6779c31f109d1d5abc19993dfa5ca3ad379cb2719f4d281281d12ee.json",
+        "sha256": "e05b5a347fdb99f21226adb26b97984fb790138f11a6cb6245af1c4670d06108",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/14994/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "1420-07-1"
+      }
+    },
+    {
+      "Name": "flazasulfuron",
+      "CAS RN": "104040-78-0",
+      "SMILES": "COC1=CC(OC)=NC(NC(=O)NS(=O)(=O)C2=NC=CC=C2C(F)(F)F)=N1",
+      "full_key": "HWATZEJQIXKWQS-UHFFFAOYSA-N",
+      "source_row": 131,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral sulfonylurea bearing trifluoromethylpyridine; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "flazasulfuron is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 93539,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/a02bd11f457d442e7679c1491a4e77b1cf7615df606ce265016b9ea659a8d2a5.json",
+        "sha256": "23da983c6440252271adaf1be33063f899ba52e4a54a2cfca6bb01f5b3c76a5f",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/93539/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "104040-78-0"
+      }
+    },
+    {
+      "Name": "florasulam",
+      "CAS RN": "145701-23-1",
+      "SMILES": "COC1=NC=C(F)C2=NC(=NN12)S(=O)(=O)NC1=C(F)C=CC=C1F",
+      "full_key": "QZXATCCPQKOEIH-UHFFFAOYSA-N",
+      "source_row": 132,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral fluorinated triazolopyrimidine sulfonamide; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "florasulam is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 11700495,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/409bd0578424d0aee2666182f4d5def7bc6542fcf8684cdc97f1df6fc0a2d411.json",
+        "sha256": "418c43c2e83a4b6e272f173aff541aba04aae95b0b98637ca0cd06703656052c",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/11700495/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "145701-23-1"
+      }
+    },
+    {
+      "Name": "flupoxam",
+      "CAS RN": "119126-15-7",
+      "SMILES": "NC(=O)C1=NN(C(=N1)C1=CC=CC=C1)C1=CC=C(Cl)C(COCC(F)(F)C(F)(F)F)=C1",
+      "full_key": "AOQMRUTZEYVDIL-UHFFFAOYSA-N",
+      "source_row": 146,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral triazole carboxamide with the fluorinated ether side chain; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "flupoxam is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 86353,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/32b7a330966c47c1f618f640e2b272fc240da94576e7b27c02d206a4bc959d75.json",
+        "sha256": "74532b0108e2dca86efb9c650991f7ef7e7baa4ae31abfd3e3384edb5028f945",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/86353/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "119126-15-7"
+      }
+    },
+    {
+      "Name": "isoxaben",
+      "CAS RN": "82558-50-7",
+      "SMILES": "CCC(C)(CC)C1=NOC(NC(=O)C2=C(OC)C=CC=C2OC)=C1",
+      "full_key": "PMHURSZHKKJGBM-UHFFFAOYSA-N",
+      "source_row": 180,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral isoxazole benzamide with symmetric ethyl substituents; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "isoxaben is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 73672,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/211f1612ef03aff4b60f09c0c344161c81601ecbbc86ba293412692f690adf80.json",
+        "sha256": "0bc5dc39359da2886558fed65d408fbbee5c06db71431a9cc31c27f17439193b",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/73672/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "82558-50-7"
+      }
+    },
+    {
+      "Name": "metamitron",
+      "CAS RN": "41394-05-2",
+      "SMILES": "CC1=NN=C(C(=O)N1N)C1=CC=CC=C1",
+      "full_key": "VHCNQEUWZYOAEV-UHFFFAOYSA-N",
+      "source_row": 197,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral amino-methyl-phenyl triazinone; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "metamitron is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 38854,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/e178711d26d1488439ab6b742c470e431f4da793d90eec2c2bbffaf0bb3595c5.json",
+        "sha256": "6c48aa31326090e22b1078ce44d205eea2676db171f18ab0e9ae5b60b0a9781f",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/38854/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "41394-05-2"
+      }
+    },
+    {
+      "Name": "metazachlor",
+      "CAS RN": "67129-08-2",
+      "SMILES": "CC1=CC=CC(C)=C1N(CN1C=CC=N1)C(=O)CCl",
+      "full_key": "STEPQTYSZVCJPV-UHFFFAOYSA-N",
+      "source_row": 198,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral chloroacetanilide with the pyrazolylmethyl substituent; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "metazachlor is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 49384,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/8c99a86d3e05b5f5cbd0aad4e153187245882486732c6467c90eda4bd265ccb3.json",
+        "sha256": "b1c7e8fe70c11e084c74418b28ae6b7fec8c06e7d6a5b5048cf82a20949892f1",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/49384/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "67129-08-2"
+      }
+    },
+    {
+      "Name": "oxadiargyl",
+      "CAS RN": "39807-15-3",
+      "SMILES": "CC(C)(C)C1=NN(C(=O)O1)C1=C(Cl)C=C(Cl)C(OCC#C)=C1",
+      "full_key": "DVOODWOZJVJKQR-UHFFFAOYSA-N",
+      "source_row": 229,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral tert-butyl oxadiazolone retaining the propargyl ether; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "oxadiargyl is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 94498,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/cac9189bf065edad75aa091977f481290c2e972179529cfedb0cadea9a854a9c.json",
+        "sha256": "525da308c115278061e14806a178c35658805fa17ded2956cbe9d3aeceb42dd3",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/94498/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "39807-15-3"
+      }
+    },
+    {
+      "Name": "picloram",
+      "CAS RN": "1918-02-1",
+      "SMILES": "NC1=C(Cl)C(Cl)=NC(C(O)=O)=C1Cl",
+      "full_key": "NQQVFXUMIDALNH-UHFFFAOYSA-N",
+      "source_row": 244,
+      "identity_rationale": "Literal source SMILES and formula describe the free amino-trichloropicolinic acid; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "picloram is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 15965,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/6df2494a4981407b65889a5a2a049133611bd420962f1b2b8c696262c2317533.json",
+        "sha256": "6b4fdd20e202db6442d0623205cbf0f18a45aeb8846d28fe1c5cd1e86e9a3e6b",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/15965/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "1918-02-1"
+      }
+    },
+    {
+      "Name": "picolinafen",
+      "CAS RN": "137641-05-5",
+      "SMILES": "FC1=CC=C(NC(=O)C2=NC(OC3=CC=CC(=C3)C(F)(F)F)=CC=C2)C=C1",
+      "full_key": "CWKFPEBMTGKLKX-UHFFFAOYSA-N",
+      "source_row": 245,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral fluorinated phenoxypicolinamide; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "picolinafen is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 3294375,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/8652b7ea5e2f539e0291c41e649bcd833da1148e54af8409a3363a93b442d25d.json",
+        "sha256": "603f236929e23fe5d51aa47ffb72d3451e1e68e651595a783138507bef622866",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/3294375/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "137641-05-5"
+      }
+    },
+    {
+      "Name": "prosulfocarb",
+      "CAS RN": "52888-80-9",
+      "SMILES": "CCCN(CCC)C(=O)SCC1=CC=CC=C1",
+      "full_key": "NQLVQOSNDJXLKG-UHFFFAOYSA-N",
+      "source_row": 265,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral S-benzyl dipropylthiocarbamate; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "prosulfocarb is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 62020,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/09624d3b75f51c92dc79bd827bab1b126c3ce546cf59aaa5d97bcd7d20874b60.json",
+        "sha256": "9918ea7f480a1ff12f5ebcec70c74945e2cfebb414baaa9cbd71a71da7eddd52",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/62020/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "52888-80-9"
+      }
+    },
+    {
+      "Name": "pyroxsulam",
+      "CAS RN": "422556-08-9",
+      "SMILES": "COC1=NC2=NC(NS(=O)(=O)C3=C(C=CN=C3OC)C(F)(F)F)=NN2C(OC)=C1",
+      "full_key": "GLBLPMUBLHYFCW-UHFFFAOYSA-N",
+      "source_row": 283,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral substituted triazolopyrimidine sulfonamide; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "pyroxsulam is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 11571555,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/80471213c5f37e2b736da79baaf8b632cc96032c594b51d1457b4548ded22702.json",
+        "sha256": "21a5d3214360b843f74461d600649202b6808daf4a61d07d2fdb80bd4d237104",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/11571555/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "422556-08-9"
+      }
+    },
+    {
+      "Name": "quinoclamine",
+      "CAS RN": "2797-51-5",
+      "SMILES": "NC1=C(Cl)C(=O)C2=C(C=CC=C2)C1=O",
+      "full_key": "OBLNWSCLAYSJJR-UHFFFAOYSA-N",
+      "source_row": 286,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral amino-chloronaphthoquinone; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "quinoclamine is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 17748,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/ed73f01c49e8a4a4b9f7199a5e1d3e9194b221b8e3f53a72ede76142224b0822.json",
+        "sha256": "61f453c5d281be841384b630950bea4661f9f799ad7fe5e308e08a118c264a5e",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/17748/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "2797-51-5"
+      }
+    },
+    {
+      "Name": "tebuthiuron",
+      "CAS RN": "34014-18-1",
+      "SMILES": "CNC(=O)N(C)C1=NN=C(S1)C(C)(C)C",
+      "full_key": "HBPDKDSFLXWOAE-UHFFFAOYSA-N",
+      "source_row": 305,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral dimethylurea with tert-butylthiadiazole; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "tebuthiuron is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 5383,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/45b739a4b70bfaa468a50e9eb25cea73360e01610d24a254f58038efe324e514.json",
+        "sha256": "63f4c49c7803e89d0c887402cc6705901e857eae25a3344fff7d364e1fd7d430",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5383/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "34014-18-1"
+      }
+    },
+    {
+      "Name": "triallate",
+      "CAS RN": "2303-17-5",
+      "SMILES": "CC(C)N(C(C)C)C(=O)SCC(Cl)=C(Cl)Cl",
+      "full_key": "MWBPRDONLNQCFV-UHFFFAOYSA-N",
+      "source_row": 323,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral trichloroallyl diisopropylthiocarbamate; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "triallate is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 5543,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/6c81023d3a493952a5af6535a8a3c060a26a04d18bc3cca4b0f7e2c432a98efc.json",
+        "sha256": "faa4d14fda1a5965626f62b02633c879eb640d2d0ba3efa153e364394a2ed032",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5543/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "2303-17-5"
+      }
+    },
+    {
+      "Name": "bixlozone",
+      "CAS RN": "81777-95-9",
+      "SMILES": "Clc2cc(Cl)c(CN1OCC(C)(C)C1=O)cc2",
+      "full_key": "FHUKASKVKWSLCY-UHFFFAOYSA-N",
+      "source_row": 361,
+      "identity_rationale": "Literal source SMILES and formula describe the neutral dichlorobenzyl dimethylisoxazolidinone; the CAS-linked PubChem full InChIKey and formula agree. No parent, salt, ester or stereochemical substitution. No unassigned potential stereochemistry.",
+      "commercial_rationale": "bixlozone is an individually named entry in Dataset 1, explicitly described in the article methods as the updated commercial herbicide reference collection. This supports historical commercial-reference membership of the depicted form; current registration is not asserted.",
+      "identity_crosscheck": {
+        "pubchem_cid": 15056663,
+        "snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-commercial-cas/ffb613d1c8ace4a208f96790631ada962e55828009d7e6c9b8ed3f8d3c24e65b.json",
+        "sha256": "e02066cf4be7e92a0a246e22170e12866ae58e42eaf8e5e68a145d377669639d",
+        "properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/15056663/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName/JSON",
+        "resolution_query": "81777-95-9"
+      }
+    }
+  ],
+  "held_crosschecks": [
+    {
+      "name": "vernolate",
+      "source_row": 334,
+      "cas": "1929-77-7",
+      "cid": 25246088,
+      "source_key": "OKUGPJPKMAEJOE-UHFFFAOYSA-N",
+      "pubchem_key": "CCPPLLJZDQAOHD-FLIBITNWSA-M",
+      "agrees": false,
+      "formula_agrees": false
+    }
+  ],
+  "model_acceptance_protocol": {
+    "current_candidate": "lr-combined-balanced",
+    "evaluation": "frozen original primary-joint cases and folds; expanded-component protection",
+    "gate": "Evidence remains separately accepted. Cohort promotion requires paired 95% protected-group intervals excluding deterioration exceeding 0.02 in AUROC and balanced accuracy and 0.02 increase in Brier, with no greater than 5% observed FOR at the baseline-selected fixed rule. This is a conservative development gate, not a formal noninferiority or qualification claim.",
+    "qualification": "NOT_RUN",
+    "frozen_before_provisional_results": true
+  },
+  "unreviewed_source_anomalies": [
+    {
+      "compound_names": [
+        "cyclopyrimorate",
+        "tiafenaci"
+      ],
+      "issue": "Different source names share an identical source-derived full key; neither is accepted in this batch."
+    },
+    {
+      "compound_names": [
+        "tioclorim",
+        "tolpyralate"
+      ],
+      "issue": "Different source names share an identical source-derived full key; neither is accepted in this batch."
+    },
+    {
+      "compound_names": [
+        "oleic acid"
+      ],
+      "issue": "Source name/CAS denotes cis oleic acid, while source SMILES depicts trans geometry; not accepted."
+    },
+    {
+      "compound_names": [
+        "flupropanate"
+      ],
+      "issue": "Source SMILES-derived molecular formula disagrees with source formula; not accepted."
+    },
+    {
+      "compound_names": [
+        "trifludimoxazin"
+      ],
+      "issue": "Source CAS RN is truncated and fails syntax validation; not accepted."
+    },
+    {
+      "compound_names": [
+        "vernolate"
+      ],
+      "issue": "CAS lookup resolves a different PubChem key and formula; retained unresolved rather than choosing another identity."
+    }
+  ],
+  "publication_snapshot": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/sukhoverkov-complete.xml",
+  "publication_sha256": "e4d4bad2368752f8885dd1ddcad3944203727fb4c0eb4b365646b639d60121a7",
+  "publication_locator": "Materials and methods, Assembling a database of commercial herbicides; permissions/license/license_ref"
+}

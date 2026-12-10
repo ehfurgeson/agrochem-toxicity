@@ -1,5 +1,215 @@
 # Seven-endpoint analysis checkpoint
 
+## Formula-only model follow-up, 9 December 2026
+
+The [updated PyCaret comparison](docs/pycaret-model1.md) adds formula-only fits for
+all ten model families on the same protected original folds and 135 scored keys.
+Formula improves macro F1 over combined features for six of nine learned models.
+Linear SVM reaches **0.954227**, practically tied on this panel with combined
+XGBoost **0.954453**: both have six errors, with SVM one missed positive / five
+false positives and XGBoost two / four. Formula SVM AUROC is lower (0.942454 versus
+0.960815); matching threshold F1 does not establish equivalent ranking ability.
+
+Refits reproduce all prior probabilities exactly. The combined SVM has median
+training / inner-held F1 1.000 / 0.843, versus formula 0.917 / 0.902. Reduced
+dimensionality and broad compositional separation plausibly improve transfer;
+fixed regularization and rare-bit scaling remain hypotheses, not isolated causes.
+Stable formula weights indicate greater element diversity/chlorine favors the
+commercial class, with important correlated-feature and source-composition limits.
+The guide records calibration effects, 15-fit coefficient summaries and additive
+per-case margin explanations. The updated chart has three series / 30 conditions.
+SVM's descriptive FOR upper bound is still 8.49%; no qualification or promotion.
+
+## PyCaret feature and model comparison, 9 December 2026
+
+The [two-stage benchmark](docs/pycaret-model1.md) uses the unchanged ChEMBL Model 1
+cohort, 734 feature-supported structures and the same original protected folds:
+137 evaluation cases, 135 scored. Six logistic feature comparisons precede ten
+model families under training-selected and current combined representations.
+Protected inner CV chooses features; no outer outcomes tune feature choices,
+hyperparameters or thresholds. The existing candidate and Model 2 remain unchanged.
+
+Formula logistic improves observed macro F1 **0.822134 → 0.922840** versus current
+combined logistic. Inner selection chooses formula in four folds and combined
+in one. **Combined XGBoost has the highest observed macro F1, 0.954453**, with
+AUROC 0.960815, recall 0.974026 and Brier 0.044337. Training-selected random forest
+has macro F1 0.946734. Combined RBF SVM has highest AUROC, 0.989476, but recall
+0.896104. All 20 conditions score the same 135 keys; the logistic reference
+reproduces previous classifications and AUROC exactly across environments.
+
+XGBoost has two false negatives / four false positives and FOR 2/56 = 3.57%,
+but the descriptive upper bound is 10.82%, above the 5% target. Its conditional
+paired-group macro-F1 change interval [−0.0164, 0.1840] includes no improvement.
+Multiple comparisons, prior cohort use and collection composition limit inference.
+Formula coefficients and separate forest OOB permutations indicate reliance on
+composition, including element diversity/chlorine. No qualification or promotion.
+
+## ChEMBL source-membership successor, 9 December 2026
+
+The [ChEMBL successor](docs/model1-data-expansion-progress.md#chembl-source-membership-successor--current-model-1)
+reviews 22 complete assays and 201 activities, accepting 23 mapped S1 claims
+across five publications. Explicit natural/synthetic podolactone designations
+and inferred natural phytotoxin contexts remain distinct; low or missing assay
+values do not filter membership. Model 1 reaches **262 positives / 634 commercial
+comparators**, with all **734** supported structures fitted and 162 feature
+abstentions. All previous evidence and Model 2 targets remain unchanged.
+
+On the original protected cases, matched AUROC changes **0.901702 → 0.907971**,
+recall **0.753247 → 0.740260** and Brier **0.144843 → 0.145861**. Added DOI study
+edges protect linked training rows in both conditions, so this matched PPIS
+baseline differs from the earlier report. The original fixed rule has **20/74
+false omissions**, observed FOR **27.03%** and descriptive upper bound **36.80%**,
+above the 5% target. Full-source stress leaves only one comparator for training.
+These development diagnostics neither filter valid additions nor qualify a rule.
+The recovered two assay endpoints no longer require an export from the user.
+
+## PPIS regulatory-reference successor, 9 December 2026
+
+The [PPIS successor](docs/model1-data-expansion-progress.md#ppis-sole-listed-ingredient-successor--current-model-1)
+reviews 526 sole-listed-ingredient contexts, accepts 487 inferred compound claims
+and retains 39 preparations without constituent targets. It adds 270 eligible
+comparators, giving **239 positives / 634 commercial comparators**. All **711**
+feature-supported structures are fitted; 162 known identities abstain and 17
+new representation claims remain unresolved. Policy v5 retains known inorganic
+forms without altering the feature calculator or Model 2. Regulatory-category
+noise and other pesticide roles remain explicit limits on these inferences.
+
+On original protected development cases, AUROC deteriorates **0.946932 → 0.897895**,
+recall **0.883117 → 0.766234** and Brier **0.095270 → 0.142189**. The original fixed
+rule has **18/71 false omissions**: observed FOR **25.35%**, descriptive one-sided
+95% upper bound **35.24%**, above the 5% target. Source-stress recall is 0.746411
+with only one comparator left for training. Valid data remain included regardless
+of scores; no qualified operating rule is promoted.
+
+## Asparagus source-table successor, 9 December 2026
+
+The [complete autotoxic-table import](docs/model1-data-expansion-progress.md#asparagus-source-table-successor--current-model-1)
+accepts all seven claims and maps every representation, adding four positive
+identities after Duke. Model 1 now has **239 positives / 364 commercial comparators**,
+with all **589** feature-supported structures fitted and 14 multicomponent feature
+abstentions. Source spelling, generic stereo and the documented iso-agatharesinol
+provider synonym remain visible. Model 2 and previous evidence stay unchanged.
+
+On the original protected development cases, AUROC is **0.946932**, Brier
+**0.095270**, balanced accuracy **0.881214** and recall **0.883117**. At the original
+fixed rule, **9/60 false omissions** still imply observed FOR 15% and a descriptive
+95% upper bound of 24.72%, exceeding the 5% target. Source-stress recall is
+0.694175. These diagnostics do not filter eligible data or qualify deployment.
+
+## Duke source-category expansion, 9 December 2026
+
+The [Duke successor](docs/model1-data-expansion-progress.md#duke-source-category-import--current-model-1)
+accepts 139 phytochemical plant-activity claims, adding 91 positive training
+identities. Explicit Allelopathic and inferred Herbicide/Phytotoxic memberships
+remain distinct. Twenty-two claims have unresolved representations. The cumulative
+cohort now has **235 positives / 364 commercial comparators**, with all 585
+feature-supported structures fitted and 14 multicomponent feature abstentions.
+Historical evidence and Model 2 targets remain unchanged.
+
+On the original protected cases/folds, fixed-profile AUROC is 0.945589, recall
+0.883117 and Brier 0.096207. At the original fixed 0.5/domain-0 rule, **9/60
+screened negatives are false omissions**: observed FOR 15%, descriptive one-sided
+95% upper bound 24.72%, above the 5% target. Paired intervals and source-transfer
+stress remain saved, including stress recall 0.698020. Data acceptance remains
+independent of scores. These are development diagnostics, not qualification.
+
+## Full Sukhoverkov membership expansion, 9 December 2026
+
+The [source-based successor](docs/model1-data-expansion-progress.md#complete-sukhoverkov-sniff-test-import--current-model-1)
+accepts all 360 commercial-reference claims: 353 have mapped representations and
+seven retain unresolved forms. The cohort gains 275 eligible identities after
+the book release, reaching **144 positives / 364 commercial comparators**. The
+fixed refit includes all 495 feature-supported structures; 13 multicomponent
+members abstain. Historical reviews and Model 2 targets remain unchanged.
+
+On the original 137 cases/folds with expanded transitive protections, fixed-profile
+AUROC deteriorates **0.974474 → 0.937976**, recall **0.987013 → 0.844156**, and
+Brier **0.053948 → 0.103379**. The fixed rule has **12/64 false omissions**,
+18.75% observed FOR and a descriptive 95% upper bound of 28.60%, exceeding the 5%
+target. Valid data remain accepted independently of these outcomes. Paired
+uncertainty, class-composition shortcuts and source-transfer stress remain saved.
+These development results do not qualify a deployment rule.
+
+## Verified book-table import into Model 1, 9 December 2026
+
+The [book-review importer](docs/model1-data-expansion-progress.md#verified-book-review-import--current-model-1)
+accounts for all 118 rows in the user's reviewed tables. After three explicit
+user skips and the confirmed camphene correction, all **115 in-scope rows /
+114 unique identities** have positive Model 1 labels and fitted-model coverage.
+Sixty-five identities gain positive eligibility, yielding **144 positives /
+89 commercial comparators**. All 5,539 preceding evidence records are preserved.
+Policy v3 records the user's verification through S1 membership evidence without
+recasting it as historical strict P1/P2 support. Documented identity mappings,
+source diagrams and provider conflicts remain visible. The local
+`book-review-2026-12-09/model1-v2/` release refits the existing balanced combined
+logistic profile on 231 feature-compatible structures; the two prior unsupported
+comparators retain abstention. No in-scope book compound abstains. Model 2 targets
+and fitted artifacts remain unchanged. Comparative performance and independent
+qualification were not run for this refit.
+
+## Complete eligible Model 1 cohort, 9 December 2026
+
+The user clarified that model scores must not filter scientifically eligible
+training data. All 29 verified commercial additions are now included alongside
+the two new positives: **79 positives/89 commercial comparators**, 168 full keys
+and 79 ring scaffolds. The [progress tracker](docs/model1-data-expansion-progress.md)
+records the superseding decision, source queue and current releases.
+On fixed original development cases, AUROC changes from 0.986565 to 0.970219,
+balanced accuracy from 0.883565 to 0.922414 and Brier from 0.063985 to 0.062467.
+The worse AUROC is retained as a diagnostic. Zero false omissions among 49
+screened negatives has a 5.93% upper bound, still above the 5% target.
+No qualified operating rule or Model 2 refit is promoted. Earlier performance-gated
+acceptance decisions below remain historical. Source acquisition is paused.
+
+## Exact trans-cinnamic P1 addition, 9 December 2026
+
+The [asparagus literature review](docs/compound_sources.md#exact-trans-cinnamic-p1-literature-designation--2026-12-09)
+supplies a separate secondary designation for exact E-cinnamic acid. Older
+generic-form holds remain unchanged. One existing identity gains training
+eligibility; six other table leads remain unaccepted. The development gate
+passes and Model 1 now contains **79 positives/60 commercial comparators**.
+On the original 137 evaluation cases/folds, cumulative AUROC changes from
+0.986565 to 0.986117, balanced accuracy stays 0.883565 and Brier changes from
+0.063985 to 0.064092. The 12.54% upper FOR bound still exceeds the 5% target.
+The raw refit is a development artifact; no calibrated rule, qualification or
+Model 2 refit is promoted. The 29 commercial additions remain evidence only.
+
+## First Duke P1 addition to Model 1, 9 December 2026
+
+The [Duke review](docs/compound_sources.md#duke-discovery-and-first-reviewed-p1-addition--2026-12-09)
+resolves 5-hydroxyindole-3-acetic acid as an exact, traceable P1 designation,
+supported by the cited Hagin 1989 publication metadata. Primary full text and
+quantitative assay support remain unavailable. Thirty-two other initial
+allelopathy leads remain unaccepted. A source-aware discovery queue separates
+139 relevant activity records, 6,412 occurrence leads and two excluded safeners.
+
+This one positive passes the prespecified conservative development comparison
+gate and enters Model 1's 78-positive/60-comparator training cohort. The original
+137 evaluation cases/folds are preserved; balanced accuracy and false omissions
+are unchanged and the AUROC difference is −0.000672. The 95% upper FOR bound
+remains 12.54%, above the 5% target. The new raw fixed-profile artifact is a
+development candidate; no calibrated operating rule or qualification is promoted.
+Model 2 is not refitted. The earlier 29 commercial additions remain evidence only.
+
+## Model 1 commercial-reference evidence, 9 December 2026
+
+The [source review](docs/compound_sources.md#sukhoverkov-commercial-reference-batch--2026-12-09)
+adds 29 verified historical commercial-reference identities from Sukhoverkov
+Dataset 1 as **evidence only**, covering 16 additional ring scaffolds. A bounded
+30-candidate CAS/structure check leaves one identity unresolved; the full
+360-row source retains further unreviewed forms and documented source errors.
+HRAC integration is separately blocked by reuse terms.
+
+The existing Model 1 baseline was reproduced exactly. On its unchanged 137
+development cases and frozen folds, adding the 29 training candidates improves
+the existing balanced logistic candidate's balanced accuracy but reduces AUROC.
+Paired uncertainty fails the prespecified conservative promotion gate. Zero
+false omissions among 49 screened negatives still has a 5.93% one-sided upper
+bound, exceeding the 5% target. The promoted 77-positive/60-comparator cohort,
+Model 2 targets and all historical releases remain unchanged; independent
+qualification remains unrun. This is a structural membership experiment, not
+evidence of natural-compound plant efficacy or safety.
+
 ## User-adopted independent review, 2 December 2026
 
 The [adoption checkpoint](docs/independent-evidence-review.md) binds 18,274 reviewed

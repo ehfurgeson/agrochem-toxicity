@@ -1,0 +1,52 @@
+{
+  "source_id": "doi:10.1039/D1RA00914A:dataset-1",
+  "review_date": "2026-12-09",
+  "workbook_sha256": "af65fe7b56f26376f07ddb6924eaf2b5223bfd93109763d16b2c36678a186e85",
+  "publication_sha256": "e4d4bad2368752f8885dd1ddcad3944203727fb4c0eb4b365646b639d60121a7",
+  "expected_rows": 360,
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "commercial_context_excerpt": "corresponding parameters of 360 commercial herbicides",
+  "acceptance_rule": "Accept every source-supported membership claim independently of model scores. Retain unresolved representations separately.",
+  "unresolved_representations": [
+    {
+      "source_row": 148,
+      "source_name": "flupropanate",
+      "reason": "Source SMILES is a deprotonated anion, whereas the literal formula and CAS refer to the acid. Retain claim without selecting acid, anion or a salt."
+    },
+    {
+      "source_row": 225,
+      "source_name": "oleic acid",
+      "reason": "Name and CAS denote oleic acid but source SMILES and IUPAC specify the trans form. Retain claim without selecting an isomer."
+    },
+    {
+      "source_row": 334,
+      "source_name": "vernolate",
+      "reason": "Previously cached CAS lookup disagrees with the source depicted full key. Preserve that earlier concrete conflict; source membership still qualifies."
+    },
+    {
+      "source_row": 340,
+      "source_name": "cyclopyrimorate",
+      "reason": "Shares the complete source SMILES and IUPAC with tiafenaci, despite different names and CAS. Both claims retained pending mapping resolution."
+    },
+    {
+      "source_row": 356,
+      "source_name": "tiafenaci",
+      "reason": "Shares cyclopyrimorate depiction and IUPAC despite different names/CAS; article spells this tiafenacil. Do not silently assign the other compound."
+    },
+    {
+      "source_row": 357,
+      "source_name": "tioclorim",
+      "reason": "Shares tolpyralate depiction and IUPAC despite different names and CAS. Do not select between conflicting identities."
+    },
+    {
+      "source_row": 358,
+      "source_name": "tolpyralate",
+      "reason": "Shares tioclorim depiction and IUPAC despite different names and CAS. Both memberships retained pending resolution."
+    }
+  ],
+  "metadata_caveats": [
+    "Trifludimoxazin row 364 has a truncated CAS; retain its internally consistent literal structure and formula with the CAS anomaly visible.",
+    "Unspecified stereochemistry does not require selecting an isomer.",
+    "The complete 360-row source replaces the old bounded 30-row review scope, without rewriting historical decisions."
+  ]
+}

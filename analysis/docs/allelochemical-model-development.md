@@ -1,6 +1,10 @@
 # Development of the two allelochemical membership models
 
-Latest release: [Tier A/B additions](allelochemical-tier-ab-additions.md) expands
+The [current Model 1 source-based expansion](model1-data-expansion-progress.md)
+uses policy v5 and preserves Model 2's frozen cohort. The earlier policy-v2
+commands, counts and validation results below reproduce their historical releases.
+
+Earlier policy-v2 release: [Tier A/B additions](allelochemical-tier-ab-additions.md) expands
 the cohorts to 77 positives / 60 commercial comparators and 77 positives / 189
 natural comparators, with refreshed models, provenance groups and matched training
 comparisons. The 53-positive development results below remain their historical

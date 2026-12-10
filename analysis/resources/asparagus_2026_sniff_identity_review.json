@@ -1,0 +1,89 @@
+{
+  "source_sha256": "2f7f6b527db76d7235a8421a8e9c9970407aaa5f3e443d58f83e0843ca9c26ce",
+  "review_date": "2026-12-09",
+  "license": "CC BY 4.0; Kato-Noguchi and Kato, Biology 2026 15(7):537",
+  "identities": {
+    "biology-15-00537-t001:row-1": {
+      "compound_name": "trans-Cinnamic acid",
+      "canonical_smiles": "O=C(O)/C=C/c1ccccc1",
+      "full_key": "WBYWAXJHAXSJNI-VOTSOKGWSA-N",
+      "mapping_evidence_id": "adopted:Plant compounds:375",
+      "rationale": "Reuse documented existing standard-name graph; source trans designation retains E geometry.",
+      "snapshots": {}
+    },
+    "biology-15-00537-t001:row-2": {
+      "compound_name": "p-Coumaric acid",
+      "canonical_smiles": "O=C(O)C=Cc1ccc(O)cc1",
+      "full_key": "NGSWKAQJJWESNS-UHFFFAOYSA-N",
+      "mapping_evidence_id": "duke:sniff-v4:AGGNO:141626",
+      "rationale": "Reuse documented existing standard-name graph; source trans designation retains E geometry. Source omits stereo; use unspecified representation without choosing an enantiomer or E/Z isomer.",
+      "snapshots": {}
+    },
+    "biology-15-00537-t001:row-3": {
+      "compound_name": "Caffeic acid",
+      "canonical_smiles": "O=C(O)C=Cc1ccc(O)c(O)c1",
+      "full_key": "QAIPRVGONGVQAS-UHFFFAOYSA-N",
+      "mapping_evidence_id": "adopted:Selected:81",
+      "rationale": "Reuse documented existing standard-name graph; source trans designation retains E geometry. Source omits stereo; use unspecified representation without choosing an enantiomer or E/Z isomer.",
+      "snapshots": {}
+    },
+    "biology-15-00537-t001:row-4": {
+      "compound_name": "Ferulic acid",
+      "canonical_smiles": "COc1cc(C=CC(=O)O)ccc1O",
+      "full_key": "KSEBMYQBYZTDHS-UHFFFAOYSA-N",
+      "mapping_evidence_id": "duke:sniff-v4:AGGNO:136404",
+      "rationale": "Reuse documented existing standard-name graph; source trans designation retains E geometry. Source omits stereo; use unspecified representation without choosing an enantiomer or E/Z isomer.",
+      "snapshots": {}
+    },
+    "biology-15-00537-t001:row-5": {
+      "compound_name": "Tryptophan",
+      "canonical_smiles": "NC(Cc1c[nH]c2ccccc12)C(=O)O",
+      "full_key": "QIVBCDIJIAJPQS-UHFFFAOYSA-N",
+      "query": "tryptophan",
+      "pubchem_cid": 6305,
+      "provider_key": "QIVBCDIJIAJPQS-VIFPVBQESA-N",
+      "provider_title": "L-Tryptophan",
+      "rationale": "Single PubChem standard-name result; source spelling/punctuation normalized as shown. No tested-lot identity assertion. Source omits stereo; use unspecified representation without choosing an enantiomer or E/Z isomer.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-asparagus-sniff/68542a420fea0839f09eb2fec6dddb5cd75098ddacd215dfca6e2df2b76726a1.json": "f45046a37c2cc3ba369facdb5503e78b45bbeab48dfbdf854da9b3c072bae0f0",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-asparagus-sniff/ca2cd686b6cb748af826ea61b2435ac670ec5225e651eab39baa1b4149af0706.json": "abf4db5977d188f85f3d322e3c481cc1053f35577b72df9a64fdd30ed92cfae9"
+      }
+    },
+    "biology-15-00537-t001:row-6": {
+      "compound_name": "3.4-Methylenedioxycinnamic acid",
+      "canonical_smiles": "O=C(O)C=Cc1ccc2c(c1)OCO2",
+      "full_key": "QFQYZMGOKIROEC-UHFFFAOYSA-N",
+      "query": "3,4-methylenedioxycinnamic acid",
+      "pubchem_cid": 643181,
+      "provider_key": "QFQYZMGOKIROEC-DUXPYHPUSA-N",
+      "provider_title": "3,4-Methylenedioxycinnamic acid",
+      "rationale": "Single PubChem standard-name result; source spelling/punctuation normalized as shown. No tested-lot identity assertion. Source omits stereo; use unspecified representation without choosing an enantiomer or E/Z isomer.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-asparagus-sniff/f7b38c5c2f9a53729977685518b384928f5fbd8979e1c3bbe41801b2afb27b27.json": "6e22fe586a040d23908e79188dee19f1e81861aa9aac854b8edc632dbc8b0608",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-asparagus-sniff/cdf81855f660786f6d78d0716c45ae372d011c701c1a55497c44dd29db64c19e.json": "f9d01d3c269bc50d48a4d429b230cbcc568913943c21e439299f36151b9af4a0"
+      }
+    },
+    "biology-15-00537-t001:row-7": {
+      "compound_name": "Iso-agatharesinol",
+      "canonical_smiles": "OC[C@@H](O)[C@@H](/C=C/c1ccc(O)cc1)c1ccc(O)cc1",
+      "full_key": "DVUXXXYVVWRAIA-UDEVJOAWSA-N",
+      "query": "isoagatharesinol",
+      "pubchem_cid": 15558522,
+      "provider_key": "DVUXXXYVVWRAIA-UDEVJOAWSA-N",
+      "provider_title": "Agatharesinol",
+      "rationale": "Single PubChem standard-name result; source spelling/punctuation normalized as shown. No tested-lot identity assertion.",
+      "snapshots": {
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-asparagus-sniff/810f4c2498bcf50f9b1993e212bbc9f6805c51e8b3a1310a2b478b57065cd57e.json": "cf3299323d7665513d8d1b6dac2dc7078de54e2006aa40121719d32f9f624b81",
+        "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-asparagus-sniff/f1019fed98dbe0a03d7c896621974d14f43b12bca659195806ee2be92ea4169a.json": "dac798f9741f65a133278565b5da774c7a1bb9e99984459acea4f40e4e330ab3"
+      }
+    }
+  },
+  "snapshots": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-asparagus-sniff/68542a420fea0839f09eb2fec6dddb5cd75098ddacd215dfca6e2df2b76726a1.json": "f45046a37c2cc3ba369facdb5503e78b45bbeab48dfbdf854da9b3c072bae0f0",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-asparagus-sniff/ca2cd686b6cb748af826ea61b2435ac670ec5225e651eab39baa1b4149af0706.json": "abf4db5977d188f85f3d322e3c481cc1053f35577b72df9a64fdd30ed92cfae9",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-asparagus-sniff/f7b38c5c2f9a53729977685518b384928f5fbd8979e1c3bbe41801b2afb27b27.json": "6e22fe586a040d23908e79188dee19f1e81861aa9aac854b8edc632dbc8b0608",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-asparagus-sniff/cdf81855f660786f6d78d0716c45ae372d011c701c1a55497c44dd29db64c19e.json": "f9d01d3c269bc50d48a4d429b230cbcc568913943c21e439299f36151b9af4a0",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-asparagus-sniff/810f4c2498bcf50f9b1993e212bbc9f6805c51e8b3a1310a2b478b57065cd57e.json": "cf3299323d7665513d8d1b6dac2dc7078de54e2006aa40121719d32f9f624b81",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/raw/pubchem-asparagus-sniff/f1019fed98dbe0a03d7c896621974d14f43b12bca659195806ee2be92ea4169a.json": "dac798f9741f65a133278565b5da774c7a1bb9e99984459acea4f40e4e330ab3"
+  }
+}

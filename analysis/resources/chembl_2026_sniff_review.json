@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-09",
+  "version": "ChEMBL_37",
+  "license": "ChEMBL derived data: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/; publication abstracts and supplementary provider content retain their separate rights.",
+  "attribution": "Derived membership review from ChEMBL_37, EMBL-EBI, https://www.ebi.ac.uk/chembl/. Changes: source-role review, publication/molecule deduplication and full-key derivation; no raw export redistribution.",
+  "activity_count": 201,
+  "assays": [
+    {
+      "path": "analysis/outputs/chembl-2026-10-28/raw/chembl/CHEMBL3047330.json",
+      "sha256": "1254e69c8c714cfbc345805feb250b493386006591fc7202126f355be7cc8fa6",
+      "assay_id": "CHEMBL3047330"
+    },
+    {
+      "path": "analysis/outputs/chembl-2026-10-28/raw/chembl/CHEMBL3047983.json",
+      "sha256": "4f872c764810bd97e8ef4430fbd0f5ddf6162f5d006088c33039200dfe6fb898",
+      "assay_id": "CHEMBL3047983"
+    },
+    {
+      "path": "analysis/outputs/chembl-2026-10-28/raw/chembl/CHEMBL3048455.json",
+      "sha256": "d9f2d5244c1ff938eaf2947135a0a8b60b5a8264ee5da00864bdb3aad9c71ebe",
+      "assay_id": "CHEMBL3048455"
+    },
+    {
+      "path": "analysis/outputs/chembl-2026-10-28/raw/chembl/CHEMBL3049732.json",
+      "sha256": "349a45dee134f7a867661d36ebd0dfc2968a788f974ce1574c5e717f26af55e6",
+      "assay_id": "CHEMBL3049732"
+    },
+    {
+      "path": "analysis/outputs/chembl-2026-10-28/raw/chembl/CHEMBL3050086.json",
+      "sha256": "17d7f449709a96d3cf4abbc44abfe23aed4198a69a63949aa3c98de8744eb12b",
+      "assay_id": "CHEMBL3050086"
+    },
+    {
+      "path": "analysis/outputs/chembl-2026-10-28/raw/chembl/CHEMBL3050227.json",
+      "sha256": "34d83321e466bc2e84f27ec85ca94cf5363550bba22efaf934e3ab958b34b611",
+      "assay_id": "CHEMBL3050227"
+    },
+    {
+      "path": "analysis/outputs/chembl-2026-10-28/raw/chembl/CHEMBL3050362.json",
+      "sha256": "499b0bb2472440cd7ff260fa3b5d3a0fc0377075762c1509d7cbfee35820c306",
+      "assay_id": "CHEMBL3050362"
+    },
+    {
+      "path": "analysis/outputs/chembl-2026-10-28/raw/chembl/CHEMBL3050580.json",
+      "sha256": "90fabc53184ee38fa87c0f8e8afe042dcf07ce93ede97621275a10e42c284de1",
+      "assay_id": "CHEMBL3050580"
+    },
+    {
+      "path": "analysis/outputs/chembl-2026-10-28/raw/chembl/CHEMBL3051568.json",
+      "sha256": "cf8fcbebb3bcc9e400736388dca4f270ce9e4f507709e65e8b1f907812600fff",
+      "assay_id": "CHEMBL3051568"
+    },
+    {
+      "path": "analysis/outputs/chembl-2026-10-28/raw/chembl/CHEMBL3053086.json",
+      "sha256": "801bc47d9e542e1f966795bbcab5acb30b626b61f206c3a8faa642d4151dc5c0",
+      "assay_id": "CHEMBL3053086"
+    },
+    {
+      "path": "analysis/outputs/chembl-2026-10-28/raw/chembl/CHEMBL3066645.json",
+      "sha256": "7cf65ca59aba80013d6a3afde42c71fd18d9689901205cfb93102f2170e9b9ee",
+      "assay_id": "CHEMBL3066645"
+    },
+    {
+      "path": "analysis/outputs/chembl-2026-10-28/raw/chembl/CHEMBL3066743.json",
+      "sha256": "07f75786b551fe7872c8aa37f3776b7179cfb937daeb1bb07d71e5d63a0aec6a",
+      "assay_id": "CHEMBL3066743"
+    },
+    {
+      "path": "analysis/outputs/chembl-2026-10-28/raw/chembl/CHEMBL3079324.json",
+      "sha256": "3791bc73be0df91bbdc9be972ef4a58a643d72e29020b234a7e2ff41749e73c1",
+      "assay_id": "CHEMBL3079324"
+    },
+    {
+      "path": "analysis/outputs/chembl-2026-10-28/raw/chembl/CHEMBL970505.json",
+      "sha256": "117b0c1bed8844dcbca2d7f90bffc1b4ea381d1167ba1e39c416abe412226c45",
+      "assay_id": "CHEMBL970505"
+    },
+    {
+      "path": "experiments/data_acquisition/2026-11-17-data-sprint/chembl-assays-v1/raw/chembl/CHEMBL3059576.json",
+      "sha256": "1fb8b92650a1a6ecdacbe44755e13ddaa096fa76088b6f73042268c625f72dc9",
+      "assay_id": "CHEMBL3059576"
+    },
+    {
+      "path": "experiments/data_acquisition/2026-11-17-data-sprint/chembl-assays-v1/raw/chembl/CHEMBL3066094.json",
+      "sha256": "057d5440be28ba1147c49532bb82b1346699dad6b72235aa3fbdad2df5d229f2",
+      "assay_id": "CHEMBL3066094"
+    },
+    {
+      "path": "experiments/data_acquisition/2026-11-17-data-sprint/chembl-assays-v1/raw/chembl/CHEMBL3067596.json",
+      "sha256": "08b78dfd491dee8d8bc7b788dbb968612fcc2311da3e67106bf0657a1407caa7",
+      "assay_id": "CHEMBL3067596"
+    },
+    {
+      "path": "experiments/data_acquisition/2026-11-17-data-sprint/chembl-assays-v1/raw/chembl/CHEMBL3082481.json",
+      "sha256": "c8027d8816dc504b018aea60df67beb49bd2019774a812bf5e49f35d7d541204",
+      "assay_id": "CHEMBL3082481"
+    },
+    {
+      "path": "experiments/data_acquisition/2026-11-17-data-sprint/chembl-assays-v1/raw/chembl/CHEMBL3082987.json",
+      "sha256": "24507ad4f90f0549b3ff247491abfafc37a3cca5355c8eb424a251760d751179",
+      "assay_id": "CHEMBL3082987"
+    },
+    {
+      "path": "experiments/data_acquisition/2026-11-17-data-sprint/chembl-assays-v1/raw/chembl/CHEMBL997531.json",
+      "sha256": "33a9e827b35182266b791e67c02c67e2bf7bc9070ee376329129bbb3ac955180",
+      "assay_id": "CHEMBL997531"
+    },
+    {
+      "path": "experiments/data_acquisition/model1-expansion-2026-12-09/chembl-sniff-complete-v1/raw/chembl/CHEMBL4235789.json",
+      "sha256": "e2568a262403661b6c2021941163b00bb015b98fb6e2086694e8ca91dcbeffb2",
+      "assay_id": "CHEMBL4235789"
+    },
+    {
+      "path": "experiments/data_acquisition/model1-expansion-2026-12-09/chembl-sniff-complete-v1/raw/chembl/CHEMBL4235790.json",
+      "sha256": "dd85829a23995894a942ef5b49fc0c55bd7ce777f26f37650a61e39c7c63ec51",
+      "assay_id": "CHEMBL4235790"
+    }
+  ],
+  "documents": {
+    "CHEMBL3046355": {
+      "doi": "10.1021/jf902541w",
+      "source_title": "Design, synthesis, and herbicidal activities of novel 2-cyanoacrylates containing isoxazole moieties.",
+      "accepted_molecules": [],
+      "context_rationale": "Synthetic herbicide-discovery/plant-growth series and reference controls. Testing or inhibition alone does not assert natural allelochemical membership or commercial use for new experimental compounds; existing accepted roles are retained."
+    },
+    "CHEMBL3045046": {
+      "doi": "10.1021/jf072851x",
+      "source_title": "Synthesis, herbicidal activities, and 3D-QSAR of 2-cyanoacrylates containing aromatic methylamine moieties.",
+      "accepted_molecules": [],
+      "context_rationale": "Synthetic herbicide-discovery/plant-growth series and reference controls. Testing or inhibition alone does not assert natural allelochemical membership or commercial use for new experimental compounds; existing accepted roles are retained."
+    },
+    "CHEMBL3046679": {
+      "doi": "10.1021/jf203383s",
+      "source_title": "Design, synthesis, and biological activities of arylmethylamine substituted chlorotriazine and methylthiotriazine compounds.",
+      "accepted_molecules": [],
+      "context_rationale": "Synthetic herbicide-discovery/plant-growth series and reference controls. Testing or inhibition alone does not assert natural allelochemical membership or commercial use for new experimental compounds; existing accepted roles are retained."
+    },
+    "CHEMBL3045880": {
+      "doi": "10.1021/jf200616y",
+      "source_title": "Design and syntheses of novel N-(benzothiazol-5-yl)-4,5,6,7-tetrahydro-1H-isoindole-1,3(2H)-dione and N-(benzothiazol-5-yl)isoindoline-1,3-dione as potent protoporphyrinogen oxidase inhibitors.",
+      "accepted_molecules": [],
+      "context_rationale": "Synthetic herbicide-discovery/plant-growth series and reference controls. Testing or inhibition alone does not assert natural allelochemical membership or commercial use for new experimental compounds; existing accepted roles are retained."
+    },
+    "CHEMBL3044653": {
+      "doi": "10.1021/jf301829m",
+      "source_title": "Synthesis and herbicidal activity of 2-(substituted phenoxyacetoxy)alkyl-5,5-dimethyl-1,3,2-dioxaphosphinan-2-one.",
+      "accepted_molecules": [],
+      "context_rationale": "Synthetic herbicide-discovery/plant-growth series and reference controls. Testing or inhibition alone does not assert natural allelochemical membership or commercial use for new experimental compounds; existing accepted roles are retained."
+    },
+    "CHEMBL3045650": {
+      "doi": "10.1021/jf9026298",
+      "source_title": "Design, synthesis, and 3D-QSAR analysis of novel 1,3,4-oxadiazol-2(3H)-ones as protoporphyrinogen oxidase inhibitors.",
+      "accepted_molecules": [],
+      "context_rationale": "Synthetic herbicide-discovery/plant-growth series and reference controls. Testing or inhibition alone does not assert natural allelochemical membership or commercial use for new experimental compounds; existing accepted roles are retained."
+    },
+    "CHEMBL3045592": {
+      "doi": "10.1021/jf104247w",
+      "source_title": "Studies of O,O-dimethyl \u03b1-(2,4-dichlorophenoxyacetoxy)ethylphosphonate (HW02) as a new herbicide. 1. Synthesis and herbicidal activity of HW02 and analogues as novel inhibitors of pyruvate dehydrogenase complex.",
+      "accepted_molecules": [],
+      "context_rationale": "Synthetic herbicide-discovery/plant-growth series and reference controls. Testing or inhibition alone does not assert natural allelochemical membership or commercial use for new experimental compounds; existing accepted roles are retained."
+    },
+    "CHEMBL3046106": {
+      "doi": "10.1021/jf2039444",
+      "source_title": "Synthesis and herbicidal activity of diphenyl ether derivatives containing unsaturated carboxylates.",
+      "accepted_molecules": [],
+      "context_rationale": "Synthetic herbicide-discovery/plant-growth series and reference controls. Testing or inhibition alone does not assert natural allelochemical membership or commercial use for new experimental compounds; existing accepted roles are retained."
+    },
+    "CHEMBL3045368": {
+      "doi": "10.1021/jf803632t",
+      "source_title": "Design, synthesis, and biological activities of novel 2-cyanoacrylates containing oxazole, oxadiazole, or quinoline moieties.",
+      "accepted_molecules": [],
+      "context_rationale": "Synthetic herbicide-discovery/plant-growth series and reference controls. Testing or inhibition alone does not assert natural allelochemical membership or commercial use for new experimental compounds; existing accepted roles are retained."
+    },
+    "CHEMBL3046406": {
+      "doi": "10.1021/jf052843l",
+      "source_title": "Herbicidal potential of ophiobolins produced by Drechslera gigantea.",
+      "accepted_molecules": [
+        "CHEMBL469706",
+        "CHEMBL522808",
+        "CHEMBL2252910",
+        "CHEMBL2393053"
+      ],
+      "assertion": "inferred",
+      "supporting_paraphrase": "The fungus produced four identified ophiobolins, compared as phytotoxic metabolites on detached weed leaves and proposed as natural herbicide leads.",
+      "membership_rationale": "The four named fungal phytotoxins and their weed-leaf context reasonably imply allelochemical membership; missing necrosis values do not negate that source claim.",
+      "source_qualifiers": "Fungal culture metabolites; no independent tested-lot verification. Native 6-EPI-OHPIOBOLIN A spelling retained.",
+      "context_rationale": "All four source-identified fungal phytotoxins qualify; no numerical-response threshold."
+    },
+    "CHEMBL3046448": {
+      "doi": "10.1021/jf061976j",
+      "source_title": "Design and syntheses of novel phthalazin-1(2H)-one derivatives as acetohydroxyacid synthase inhibitors.",
+      "accepted_molecules": [],
+      "context_rationale": "Synthetic herbicide-discovery/plant-growth series and reference controls. Testing or inhibition alone does not assert natural allelochemical membership or commercial use for new experimental compounds; existing accepted roles are retained."
+    },
+    "CHEMBL3046176": {
+      "doi": "10.1021/jf0636519",
+      "source_title": "Synthesis, crystal structure, and biological activities of 2-cyanoacrylates containing furan or tetrahydrofuran moieties.",
+      "accepted_molecules": [],
+      "context_rationale": "Synthetic herbicide-discovery/plant-growth series and reference controls. Testing or inhibition alone does not assert natural allelochemical membership or commercial use for new experimental compounds; existing accepted roles are retained."
+    },
+    "CHEMBL3046648": {
+      "doi": "10.1271/bbb1961.55.2737",
+      "source_title": "Herbicidally Active N-(1-Arylethenyl)-2-chloroacetamides Bearing an Alkyloxyalkyl Moiety.",
+      "accepted_molecules": [],
+      "context_rationale": "Synthetic herbicide-discovery/plant-growth series and reference controls. Testing or inhibition alone does not assert natural allelochemical membership or commercial use for new experimental compounds; existing accepted roles are retained."
+    },
+    "CHEMBL1136896": {
+      "doi": "10.1016/j.bmcl.2009.04.048",
+      "source_title": "Synthesis and biological evaluation of arylhydrazinocyanoacrylates and N-aryl pyrazolecarboxylates.",
+      "accepted_molecules": [],
+      "context_rationale": "Synthetic herbicide-discovery/plant-growth series and reference controls. Testing or inhibition alone does not assert natural allelochemical membership or commercial use for new experimental compounds; existing accepted roles are retained."
+    },
+    "CHEMBL3044763": {
+      "doi": "10.1271/bbb.60.1368",
+      "source_title": "Inhibitory Activities of Rhodanine Derivatives on Plant Growth",
+      "accepted_molecules": [],
+      "context_rationale": "Aminorhodanine appears in a plant-growth rhodanine-derivative study; the title and assay alone do not assert natural allelochemical membership or commercial use."
+    },
+    "CHEMBL3044720": {
+      "doi": "10.1021/jf072548w",
+      "source_title": "Phytotoxic Eremophilanes from Ligularia macrophylla.",
+      "accepted_molecules": [
+        "CHEMBL2252623"
+      ],
+      "assertion": "inferred",
+      "supporting_paraphrase": "Bioassay-guided root fractionation yielded four phytotoxic eremophilanes; the isolated eremophilanes inhibited bentgrass and were tested against duckweed.",
+      "membership_rationale": "The native eremophilane molecule record joins the natural phytotoxic class identified by the publication. The source molecule ID and graph suffice without inventing a common name.",
+      "source_qualifiers": "CHEMBL2252623 retained as source name. Linoleic and linolenic acids are described as antifungal and are not newly assigned this role solely because they were assayed.",
+      "context_rationale": "The eremophilane has phytotoxic isolation context. Two fatty acids have antifungal context, with missing activity values; existing other-source roles remain unchanged."
+    },
+    "CHEMBL3045252": {
+      "doi": "10.1021/jf203222w",
+      "source_title": "Stereoselective syntheses of all stereoisomers of lariciresinol and their plant growth inhibitory activities.",
+      "accepted_molecules": [
+        "CHEMBL518421",
+        "CHEMBL487997"
+      ],
+      "assertion": "inferred",
+      "supporting_paraphrase": "The study synthesized lariciresinol stereoisomers and examined plant growth inhibition; activity varied with stereochemistry and plant species.",
+      "membership_rationale": "The two named lariciresinol natural-product prototypes have plant-growth-inhibitory study context. Optional provider context resolves the prototype versus experimental-stereoisomer distinction; it is not an added confirmation requirement.",
+      "source_qualifiers": "Test materials were synthesized. Only the two named natural-product prototypes are assigned this inferred role; five unnamed experimental stereo variants retain context without a natural or explicit allelochemical designation. Native negative GI values remain unchanged.",
+      "context_rationale": "Two named natural-product prototypes qualify by combined source context; the five unnamed synthesized stereo variants are experimental context, not evidence of commercial use or an explicit allelochemical designation.",
+      "supporting_context": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/332427",
+          "locator": "ChEBI Record Description; PUG properties",
+          "paraphrase": "The plus enantiomer is a plant metabolite; its full key matches CHEMBL518421."
+        },
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/23815394",
+          "locator": "LOTUS Record Description; PUG properties",
+          "paraphrase": "The minus enantiomer is reported in plants; its full key matches CHEMBL487997. LOTUS attribution and CC0 occurrence terms are preserved in the pinned response."
+        }
+      ]
+    },
+    "CHEMBL3046208": {
+      "doi": "10.1021/jf990321y",
+      "source_title": "Natural and synthetic podolactones with potential use as natural herbicide models.",
+      "accepted_molecules": [
+        "CHEMBL2269807",
+        "CHEMBL480480",
+        "CHEMBL446029",
+        "CHEMBL2269808",
+        "CHEMBL2269809",
+        "CHEMBL2269810",
+        "CHEMBL2269811",
+        "CHEMBL2269812",
+        "CHEMBL2269813",
+        "CHEMBL2269814",
+        "CHEMBL2269815"
+      ],
+      "assertion": "explicit",
+      "supporting_paraphrase": "The authors describe eleven natural and synthetic podolactones as tested allelochemicals and discuss their use as natural herbicide models.",
+      "membership_rationale": "The explicit author designation suffices for all eleven members, including synthetic members. This does not assert that every member occurs naturally or meets old primary-assay criteria.",
+      "source_qualifiers": "Mixed natural/synthetic collection, not individually disambiguated. Both cached assays describe the same eleven molecules; one claim per publication/molecule retains both assays. LOGRAN is a reference control outside that eleven-member designation.",
+      "context_rationale": "Eleven source-designated allelochemicals qualify, with mixed natural/synthetic qualifiers; LOGRAN control rows do not inherit the positive designation."
+    },
+    "CHEMBL1148223": {
+      "doi": "10.1021/np049857q",
+      "source_title": "Isolation and phytotoxicity of apocarotenoids from Chenopodium album.",
+      "accepted_molecules": [
+        "CHEMBL458038",
+        "CHEMBL458039",
+        "CHEMBL458254",
+        "CHEMBL458125",
+        "CHEMBL458255"
+      ],
+      "assertion": "inferred",
+      "supporting_paraphrase": "Apocarotenoids isolated from Chenopodium album were investigated for effects on lettuce germination and growth; some were previously known only from synthesis.",
+      "membership_rationale": "Natural apocarotenoid isolation, the phytotoxicity study and germination-reduction assay context imply the five source molecules belong to the positive group. Low or missing individual responses do not filter this membership.",
+      "source_qualifiers": "Native molecule IDs name the five records. No assignment of publication compound numbers without a verified crosswalk; generic Activity values are not converted to percent inhibition.",
+      "context_rationale": "All five cached natural-apocarotenoid records qualify through source context, including the record with no numeric response."
+    },
+    "CHEMBL4229520": {
+      "doi": "10.1016/j.bmcl.2018.06.001",
+      "source_title": "Design and synthesis of C10 modified and ring-truncated canthin-6-one analogues as effective membrane-active antibacterial agents.",
+      "accepted_molecules": [],
+      "context_rationale": "Recovered complete assays measure germination rates for a synthetic antibacterial canthin analogue and glyphosate. The assay title alone does not establish natural allelochemical membership; germination is not automatically percent inhibition."
+    }
+  },
+  "context_snapshots": [
+    {
+      "path": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/chembl-sniff-lariciresinol/23815394-description-request.json",
+      "sha256": "06952516d3121c466420d52bef119c8d89fd2081bbbbfce7454bc198d2bb2b7e"
+    },
+    {
+      "path": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/chembl-sniff-lariciresinol/23815394-description.json",
+      "sha256": "359fd4978d1a1d4259490a046d679a23d132363a6892964b251470024b6d620b"
+    },
+    {
+      "path": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/chembl-sniff-lariciresinol/23815394-properties.json",
+      "sha256": "213853e76d5997df7cdb7f381838187f8774daa52a3d3d2ad4a66d305b33e1f8"
+    },
+    {
+      "path": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/chembl-sniff-lariciresinol/23815394-record-description-request.json",
+      "sha256": "88e03a777a9c1a763cfc62311706c593742b94aaa07232aa6f2fe04d80ba86a7"
+    },
+    {
+      "path": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/chembl-sniff-lariciresinol/23815394-record-description.json",
+      "sha256": "b5fefb66a85c7e5f1d2d564833a8e86fd67083bda2f3a9be49aec3491b024b8d"
+    },
+    {
+      "path": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/chembl-sniff-lariciresinol/332427-description-request.json",
+      "sha256": "3d5b7b6f45f5f052da043e2356b483314bafeb6b6129771b5b92864df591f7f4"
+    },
+    {
+      "path": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/chembl-sniff-lariciresinol/332427-description.json",
+      "sha256": "f541680533f785e4aebf8d59cedb38c7d3176fae305fc879422cdc2d86a9d512"
+    },
+    {
+      "path": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/chembl-sniff-lariciresinol/332427-properties.json",
+      "sha256": "030d08055a4ac078407b4eca5aec0c5695061d239732ea3c913061bc1bd7e30b"
+    }
+  ]
+}

@@ -6,6 +6,120 @@ quantitative plant path. Its [claim index](data/claims.csv), [model register](da
 and [access register](data/README.md) link each result to a release.
 Historical reports below retain their original cohorts and decisions.
 
+The [formula-only follow-up](../analysis/docs/pycaret-model1.md#why-formula-features-suit-this-linear-svm)
+adds ten fixed-formula models and an updated three-series chart, retaining all
+earlier predictions. Formula linear SVM nearly ties combined XGBoost on macro F1
+(0.954227 versus 0.954453), both with six errors on the same 135 cases. SVM has
+one false negative / five false positives, but lower AUROC than XGBoost. The
+`formula-models-v1`, `report-formula-v1` and `linear-svm-diagnostics-v1` bundles
+under `model1-pycaret-2026-12-09/` retain the added fits, all 30 chart conditions,
+coefficients and calibration/overfitting/source-composition diagnostics.
+
+The initial [PyCaret Model 1 benchmark](../analysis/docs/pycaret-model1.md) adds research
+comparisons without changing the accepted cohort or candidate: six feature sets,
+then ten model families under two feature strategies, on the same 135 scored
+original cases. Combined XGBoost has the highest observed macro F1 (0.954453),
+with AUROC 0.960815 and recall 0.974026. Its descriptive FOR upper bound is 10.82%,
+above the 5% target; uncertainty and source shortcuts remain material. Local
+`model1-pycaret-2026-12-09/` bundles (export/features/models/interpret v1, report v2)
+retain partitions, predictions, metrics, coefficients, OOB diagnostics and figures.
+The separate locked PyCaret environment leaves main dependencies and Model 2 unchanged.
+
+The [ChEMBL source-membership successor](../analysis/docs/model1-data-expansion-progress.md#chembl-source-membership-successor--current-model-1)
+is the current Model 1 refit: **262 positives / 634 commercial comparators**, 734
+fitted structures and 162 feature abstentions. It accepts 23 mapped S1 claims
+from five publications after reassessing 22 complete assays / 201 activities.
+Local releases `chembl-sniff-v1`, `chembl-sniff-comparison-v1` and
+`chembl-sniff-diagnostics-v1` retain complete evidence, original-fold comparisons,
+fixed-rule risks, intervals and source stress. Matched AUROC rises slightly while
+recall falls and Brier worsens. The original fixed rule has 20/74 false omissions
+and a 36.80% descriptive upper bound. All eligible additions remain included;
+Model 2 stays frozen and qualification is unrun. Source qualifiers and ChEMBL
+CC BY-SA attribution remain explicit.
+
+The [PPIS sole-listed-ingredient successor](../analysis/docs/model1-data-expansion-progress.md#ppis-sole-listed-ingredient-successor--current-model-1)
+is the preceding Model 1 refit: **239 positives / 634 commercial comparators**, 711
+fitted structures and 162 feature abstentions. It accepts 487 inferred compound
+claims, including 17 unresolved representations, and retains 39 preparations as
+context without constituent labels. Local expansion releases `ppis-sniff-v3`,
+`ppis-sniff-comparison-v1` and `ppis-sniff-diagnostics-v1` retain complete evidence,
+labels, original-fold comparisons, fixed-rule risks and source/chemistry stress.
+AUROC and recall deteriorate; the fixed-rule FOR is 25.35% with a 35.24%
+descriptive upper bound. No valid data are filtered by performance and Model 2
+stays frozen. Regulatory-category noise remains explicit; qualification is unrun.
+
+The [asparagus source-table successor](../analysis/docs/model1-data-expansion-progress.md#asparagus-source-table-successor--current-model-1)
+is the preceding Model 1 refit: **239 positives / 364 commercial comparators**, 589
+fitted structures and 14 feature abstentions. All seven autotoxic-table entries
+are accepted and mapped; four gain positive eligibility after Duke. Under the
+local expansion root, `asparagus-sniff-v2`, `asparagus-sniff-comparison-v2` and
+`asparagus-sniff-diagnostics-v2` retain the complete cohort, fixed original-fold
+comparison, original-rule risks and source/chemistry stress. The fixed rule still
+has 9/60 false omissions and a 24.72% descriptive upper bound; no qualified rule
+is promoted. Model 2 stays frozen and data acceptance is independent of scores.
+
+The [Duke source-category successor](../analysis/docs/model1-data-expansion-progress.md#duke-source-category-import--current-model-1)
+is the preceding Model 1 refit: **235 positives / 364 commercial comparators**, 585
+feature-supported training structures and 14 feature abstentions. It accepts all
+139 plant-activity membership claims; 22 retain unresolved representations.
+Local expansion releases `duke-sniff-v1`, `duke-sniff-comparison-v1` and
+`duke-sniff-diagnostics-v2` retain the cumulative cohort, original protected cases,
+fixed original screening-rule diagnostics and source-transfer stress. Observed
+FOR remains 15% with a 24.72% descriptive upper bound. Model 2 stays frozen;
+valid data remain accepted and independent qualification is unrun.
+
+The [complete Sukhoverkov source import](../analysis/docs/model1-data-expansion-progress.md#complete-sukhoverkov-sniff-test-import--current-model-1)
+supplies the preceding Model 1 refit: 144 positives / 364 commercial comparators,
+495 feature-supported training structures and 13 feature abstentions. All 360
+source memberships are accepted; seven retain unresolved representations. Under
+`experiments/data_acquisition/model1-expansion-2026-12-09/`, releases
+`sukhoverkov-sniff-v1`, `sukhoverkov-sniff-comparison-v1` and
+`sukhoverkov-sniff-diagnostics-v1` preserve cumulative evidence, labels, refit,
+original-fold comparisons and source/chemistry stress. Worse validation results
+remain reported without filtering data. Model 2 stays frozen; qualification is
+unrun and source acquisition is active.
+
+The [verified book-table import](../analysis/docs/model1-data-expansion-progress.md#verified-book-review-import--current-model-1)
+is the preceding Model 1 refit. The local
+`experiments/data_acquisition/book-review-2026-12-09/model1-v2/` release contains
+the complete table audit, 115 accepted membership records, policy-v3 labels and
+the fixed-profile raw candidate. All 115 in-scope entries enter its 144-positive /
+89-comparator cohort; three rows were skipped at the user's request. Full-key
+deduplication yields 114 reviewed identities. Source/identity snapshots and
+transcriptions are pinned. Model 2 stays frozen; no new qualification or
+comparative performance estimate is asserted.
+
+The [current expansion progress tracker](../analysis/docs/model1-data-expansion-progress.md)
+records the user's eligibility-only data acceptance instruction. All 29 verified
+commercial additions and both new positives are included (79/89). Under the local
+expansion root, `eligible-reviewed-v1`, `eligible-labels-v1`,
+`eligible-cumulative-comparison-v1` and `eligible-development-v1` retain the complete
+cohort, fixed original evaluation and raw refit. Lower AUROC is reported without
+filtering valid data; qualification remains separate. Earlier decisions below
+are historical. Model 2 stays frozen; these pre-book artifacts are historical.
+
+The [9 December exact trans-cinnamic designation](../analysis/docs/compound_sources.md#exact-trans-cinnamic-p1-literature-designation--2026-12-09)
+adds a second positive to Model 1's development cohort (79/60), preserving older
+generic-form holds. The local expansion root contains `asparagus-reviewed-v1`,
+`asparagus-labels-v1`, `asparagus-comparison-v1`, `asparagus-cumulative-comparison-v1`,
+`asparagus-acceptance-v1` and `asparagus-source-stress-v1`. Original evaluation
+cases/folds stay fixed; qualification remains unrun and Model 2 stays frozen.
+
+The [9 December Duke P1 review](../analysis/docs/compound_sources.md#duke-discovery-and-first-reviewed-p1-addition--2026-12-09)
+adds one positive to Model 1's development training cohort. Under the local
+`experiments/data_acquisition/model1-expansion-2026-12-09/` root,
+`duke-reviewed-v2`, `duke-labels-v2`, `duke-comparison-v2` and `duke-acceptance-v1`
+retain the source claim, 78/60 cohort, fixed original-fold comparison and raw
+development candidate. `duke-source-stress-v1` retains its source/chemistry holdout.
+Model 2 and all dated historical releases remain unchanged.
+
+The [9 December Model 1 commercial-reference review](../analysis/docs/compound_sources.md#sukhoverkov-commercial-reference-batch--2026-12-09)
+retains 29 exact commercial forms as evidence only. Local source, provisional
+labels, matched original-fold comparisons and diagnostics live under
+`experiments/data_acquisition/model1-expansion-2026-12-09/` in the
+`sukhoverkov-reviewed-v2`, `sukhoverkov-labels-v2`, `sukhoverkov-comparison-v2` and
+`sukhoverkov-evaluation-v2` releases. Those 29 commercial forms are not promoted.
+
 The [2 December human-review adoption](../analysis/docs/independent-evidence-review.md)
 at `experiments/data_acquisition/2026-12-02-human-review/adopted-v1/` publishes
 scoped confirmed subsets and held/excluded ledgers for all 18,274 review claims.
