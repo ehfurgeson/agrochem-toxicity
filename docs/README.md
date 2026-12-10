@@ -55,3 +55,5 @@ these local files are not clean-clone prerequisites. See [data](data.md)
 for acquisition dependencies and ignored input requirements.
 
 Experimental regression data acquisition and reproduction: [toxicity expansion](../analysis/docs/toxicity-expansion-progress.md).
+
+Formula inputs across current and legacy toxicity models: [PyCaret comparison and reproduction](../analysis/docs/toxicity-formula-pycaret.md).

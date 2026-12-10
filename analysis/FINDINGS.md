@@ -1443,3 +1443,15 @@ is promoted or replaced. The [source inventory, endpoint counts, reproduction
 commands and matched metrics](docs/toxicity-expansion-progress.md) define the
 cohorts and limits. Local manifests live under
 `experiments/data_acquisition/toxicity-expansion-2026-12-09/`.
+
+## Formula inputs across current and legacy toxicity models — 10 December 2026
+
+The [formula/PyCaret benchmark](docs/toxicity-formula-pycaret.md) tests the classifier's exact 27 formula
+features on all 15 historically fitted toxicity targets (22 current/legacy
+cohort versions). It reuses the classifier environment, protects original test
+cases and saves 1,122 successful fits with no failures. Matched forests improve
+MAE for six current mammalian regressions but worsen nominal Daphnia joint-fold
+MAE; classifier macro F1 improves for four targets and declines for four.
+Original and expanded cohorts, all fixed profiles and explicit unfitted cases
+are retained in the local release. Formula inputs cannot distinguish isomers;
+profile rankings are descriptive and no accepted model is replaced.

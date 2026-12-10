@@ -704,3 +704,15 @@ aquatic evidence/results are in `aquatic-v2/` and `aquatic-models-v2/`.
 verification. These are experimental additions; historical accepted models and
 result manifests remain unchanged. Raw inputs and generated results are ignored
 and require the local source bundle for reproduction.
+
+## Formula inputs across current and legacy toxicity models — 10 December 2026
+
+The [formula/PyCaret benchmark](../analysis/docs/toxicity-formula-pycaret.md) tests the classifier's exact 27 formula
+features on all 15 historically fitted toxicity targets (22 current/legacy
+cohort versions). It reuses the classifier environment, protects original test
+cases and saves 1,122 successful fits with no failures. Matched forests improve
+MAE for six current mammalian regressions but worsen nominal Daphnia joint-fold
+MAE; classifier macro F1 improves for four targets and declines for four.
+Original and expanded cohorts, all fixed profiles and explicit unfitted cases
+are retained in the local release. Formula inputs cannot distinguish isomers;
+profile rankings are descriptive and no accepted model is replaced.
