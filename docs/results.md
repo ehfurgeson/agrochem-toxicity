@@ -6,7 +6,16 @@ quantitative plant path. Its [claim index](data/claims.csv), [model register](da
 and [access register](data/README.md) link each result to a release.
 Historical reports below retain their original cohorts and decisions.
 
-The [PyCaret Model 1 benchmark](../analysis/docs/pycaret-model1.md) adds research
+The [formula-only follow-up](../analysis/docs/pycaret-model1.md#why-formula-features-suit-this-linear-svm)
+adds ten fixed-formula models and an updated three-series chart, retaining all
+earlier predictions. Formula linear SVM nearly ties combined XGBoost on macro F1
+(0.954227 versus 0.954453), both with six errors on the same 135 cases. SVM has
+one false negative / five false positives, but lower AUROC than XGBoost. The
+`formula-models-v1`, `report-formula-v1` and `linear-svm-diagnostics-v1` bundles
+under `model1-pycaret-2026-12-09/` retain the added fits, all 30 chart conditions,
+coefficients and calibration/overfitting/source-composition diagnostics.
+
+The initial [PyCaret Model 1 benchmark](../analysis/docs/pycaret-model1.md) adds research
 comparisons without changing the accepted cohort or candidate: six feature sets,
 then ten model families under two feature strategies, on the same 135 scored
 original cases. Combined XGBoost has the highest observed macro F1 (0.954453),

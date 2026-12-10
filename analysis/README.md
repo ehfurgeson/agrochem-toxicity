@@ -323,8 +323,10 @@ PPIS, Sukhoverkov, Duke and asparagus batches: 262 positives /
 remain accepted separately; model scores do not filter data. Model 2 stays frozen.
 
 The [PyCaret Model 1 benchmark](docs/pycaret-model1.md) compares six feature sets,
-then ten model families on protected original folds, using a separate locked
-environment. It preserves the accepted cohort and existing candidate.
+then ten model families on protected original folds, with a formula-only follow-up
+and three-series comparison chart. It uses a separate locked environment and
+preserves the accepted cohort and existing candidate. Linear SVM diagnostics
+record coefficients, calibration effects and interpretable margin contributions.
 
 The [allelochemical classification workflow](docs/allelochemical-classification.md)
 builds separate evidence-ledger targets for the two compound-membership tasks;

@@ -9,7 +9,9 @@ They do not replace the existing raw logistic candidate.
 ## Main results
 
 **XGBoost with the current combined features has the highest observed macro F1,
-0.954453.** Random forest with training-selected features has macro F1 0.946734.
+0.954453.** The formula-only follow-up nearly matches it with linear SVM:
+**macro F1 0.954227**, with the same six total errors. Random forest with
+training-selected or fixed formula features has macro F1 0.946734.
 RBF SVM with combined features has the highest AUROC, 0.989476, while its
 threshold-0.5 recall is lower than the best tree models. No hyperparameters or
 thresholds were searched. All results are exploratory development comparisons.
@@ -47,24 +49,26 @@ never choose a feature set.
 
 ### Model families after feature selection
 
-Each model is tested twice: with the training-selected representation and with
-the fixed current combined representation. This allows tree models to benefit
-from fingerprints even when logistic feature selection prefers formula features.
+Each model is now tested under three conditions: training-selected features,
+fixed current combined features, and **fixed formula-only features in every fold**.
+The third condition is the user-requested follow-up after inspecting the first
+feature results; it does not redo the original inner selection or earlier fits.
+All model settings, protected folds and SVM calibration remain the same.
 Macro F1 is the primary comparison metric; the highest observed entry is a
 development result, not a model-selection or deployment certification.
 
-| Model | Macro F1, training-selected features | Macro F1, combined | AUROC, combined | Recall, combined | Brier, combined |
+| Model | Macro F1, training-selected | Macro F1, combined | Macro F1, formula only | AUROC, formula only | Recall, formula only |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Logistic regression | 0.915859 | 0.822134 | 0.907971 | 0.740260 | 0.145861 |
-| Random forest | **0.946734** | 0.938969 | 0.966413 | 0.974026 | 0.075660 |
-| Extra trees | 0.923712 | 0.924089 | 0.963054 | 0.948052 | 0.086546 |
-| XGBoost | 0.931158 | **0.954453** | 0.960815 | **0.974026** | **0.044337** |
-| LightGBM | 0.931158 | 0.946985 | 0.966861 | 0.961039 | 0.047512 |
-| RBF SVM | 0.931837 | 0.925233 | **0.989476** | 0.896104 | 0.065517 |
-| Linear SVM | 0.909315 | 0.700930 | 0.888043 | 0.532468 | 0.179369 |
-| Five nearest neighbors | 0.886878 | 0.438405 | 0.574116 | 0.298701 | 0.303162 |
-| Gaussian naïve Bayes | 0.819487 | 0.630468 | 0.669055 | 0.441558 | 0.362963 |
-| Training-prior dummy | 0.300518 | 0.300518 | 0.326691 | 0.000000 | 0.304740 |
+| Logistic regression | 0.915859 | 0.822134 | 0.922840 | 0.954098 | 0.987013 |
+| Random forest | 0.946734 | 0.938969 | 0.946734 | 0.956113 | 0.974026 |
+| Extra trees | 0.923712 | 0.924089 | 0.915380 | 0.962159 | 0.974026 |
+| XGBoost | 0.931158 | 0.954453 | 0.923295 | 0.954769 | 0.974026 |
+| LightGBM | 0.931158 | 0.946985 | 0.923295 | 0.948948 | 0.974026 |
+| RBF SVM | 0.931837 | 0.925233 | 0.946734 | 0.959472 | 0.974026 |
+| Linear SVM | 0.909315 | 0.700930 | 0.954227 | 0.942454 | 0.987013 |
+| Five nearest neighbors | 0.886878 | 0.438405 | 0.938636 | 0.946149 | 0.987013 |
+| Gaussian naïve Bayes | 0.819487 | 0.630468 | 0.822198 | 0.827810 | 0.987013 |
+| Training-prior dummy | 0.300518 | 0.300518 | 0.300518 | 0.326691 | 0.000000 |
 
 The dummy predicts the training-fold prior, which varies across the uneven
 protected folds; pooled OOF AUROC therefore need not equal 0.5. Its balanced
@@ -76,6 +80,26 @@ XGBoost combined makes **two false negatives and four false positives**:
 but the pointwise descriptive one-sided 95% upper bound is **10.82%**. The
 5% upper-bound target remains unmet. This bound also does not account for trying
 multiple models, historical development-set use or unverified independence.
+
+Formula-only improves macro F1 over combined features for **six of nine learned
+model families**, especially linear SVM (0.700930 → 0.954227) and neighbors
+(0.438405 → 0.938636). Extra trees, XGBoost and LightGBM retain better macro F1
+with combined features. Formula-only is therefore a useful representation, not a
+universal replacement for fingerprints.
+
+Formula linear SVM makes **one false negative / five false positives**,
+`[[53,5],[1,76]]`, versus combined XGBoost's two / four. Both have 95.56% accuracy;
+their macro F1 differs by only 0.00023 on these cases. Formula SVM recall is
+98.70%, precision 93.83%, AUROC 0.942454 and Brier 0.066310. Its FOR is
+1/54 = 1.85%, descriptive upper bound 8.49%, still above the 5% upper-bound target.
+Matching F1 does not mean matching ranking: combined XGBoost's AUROC is higher.
+
+The updated three-series chart and all 30 conditions' metrics are in
+`report-formula-v1/`. Original plots and predictions remain frozen. All 50 added
+fits use the same 27 formula columns, scoring the identical 135 original keys.
+Formula logistic reproduces all previous formula probabilities exactly; the
+1,140 predictions shared with training-selected formula fits in folds 0–3 also
+reproduce exactly.
 
 ## Fixed protocol and limitations
 
@@ -120,7 +144,7 @@ and source compositions. Formula's strong result can reflect collection
 composition: supported comparator halogen prevalence is 64.90%, versus 0.38%
 among positives. Model scores establish membership discrimination in this cohort,
 not field efficacy, safety, mechanism or generalization to new natural compounds.
-The best of 20 observed conditions remains subject to selection optimism.
+The best of 30 observed conditions remains subject to selection optimism.
 
 The local report includes 500-draw paired protected-group intervals against the
 same-environment combined logistic reference. They condition on frozen OOF
@@ -129,6 +153,79 @@ contrasts chosen after seeing results. Across 54 protected evaluation groups,
 the XGBoost combined macro-F1 change has an interval of [−0.0164, 0.1840]; even
 its large point improvement is uncertain under group resampling. They are descriptive, not significance
 tests or independent qualification. No operating threshold or candidate is promoted.
+
+## Why formula features suit this linear SVM
+
+The diagnostic bundle `linear-svm-diagnostics-v1/` reproduces the formula and
+combined SVM probabilities exactly before extracting their 15 fitted inner
+estimators per representation. It changes no settings or predictions.
+
+**The combined representation shows a much larger generalization gap.** Across
+these dependent fits, median raw-margin training / protected inner-validation
+macro F1 is **1.000 / 0.843** for combined features, versus **0.917 / 0.902** for
+formula. Median active dimensions are **1,728 versus 23**, with only **449**
+compounds in each underlying fitting subset. This supports overfitting to the
+larger representation as an explanation. It is not proof that fingerprints are
+intrinsically unsuitable for SVMs: C=1 was fixed, and changing feature geometry
+can require different regularization. See [the SVM guide](https://scikit-learn.org/1.4/modules/svm.html)
+and [LinearSVC's regularization parameter](https://scikit-learn.org/1.4/modules/generated/sklearn.svm.LinearSVC.html).
+All fits converged before the 10,000-iteration limit; no solver-limit failure
+explains the poor combined result.
+
+**Rare-bit scaling is a plausible contributor.** A median 1,182 active Morgan
+bits occur in at most five fitting compounds. Standardization puts features at
+unit variance, so a present rare bit can have a standardized value around 21
+in these fits. Such bits allow highly specific separating rules. The model can
+then exploit rare structures rather than the broad compositional signal. This
+is a mechanism suggested by the measured geometry, not a separately established
+cause: no rare-bit filter, alternate scaling or C search was performed.
+[StandardScaler definition](https://scikit-learn.org/1.4/modules/generated/sklearn.preprocessing.StandardScaler.html).
+
+**The class distinction has a strong, simple compositional signal.** Among the
+469 comparators / 260 positives with finite formula features, C/H/O-only formulas
+occur in **3.4% / 80.4%**, chlorine in **51.2% / 0.38%**, and the mean number of
+distinct elements is **4.84 / 3.12**. Four other supported comparators and one
+positive have missing formula values and receive training-only imputation.
+A linear boundary can use these broad differences without detailed substructure
+patterns. This is also a source-composition limitation: the classifier can learn
+what distinguishes the curated collections rather than transferable herbicidal
+properties.
+
+**Calibration changes threshold results too.** For formula SVM, the mean raw
+margin at zero has macro F1 0.922840; the protected sigmoid ensemble at probability
+0.5 has 0.954227, removing four false positives. For combined SVM, the analogous
+scores are 0.762846 and 0.700930; calibration increases missed positives from 27
+to 36 at the fixed rule. The feature advantage remains before calibration, so
+calibration alone does not explain it. The mean-margin rule is a diagnostic,
+not a newly selected operating threshold.
+
+### Interpretable SVM results
+
+Each underlying SVM has the additive pre-calibration score
+`intercept + sum(weight × standardized formula feature)`. Positive contributions
+favor allelochemical membership. The table summarizes standardized-margin
+coefficients across 15 dependent inner fits, not log-odds or causal effects:
+
+| Formula feature | Median coefficient | Direction | Sign agreement |
+| --- | ---: | --- | ---: |
+| Hydrogen count | +0.929 | Allelochemical | 15/15 |
+| Distinct element count | −0.867 | Commercial comparator | 15/15 |
+| Carbon count | −0.773 | Commercial comparator, conditional on other columns | 15/15 |
+| Chlorine count | −0.600 | Commercial comparator | 15/15 |
+| Oxygen fraction | +0.339 | Allelochemical | 14/15 |
+
+Carbon/hydrogen counts, size and elemental fractions are correlated. Individual
+signs must be read conditionally; they do not mean adding or removing an atom
+would cause a change in biological activity. Fifteen fits share data, so sign
+agreement is stability, not a significance test. Formula also cannot distinguish
+isomers or identify a mechanism of action.
+
+The diagnostic saves all coefficients, class-composition summaries, fit/holdout
+scores, and per-compound positive/negative margin contributions. Reconstructed
+intercepts plus contributions match all mean margins within 1e-10. The final
+probability averages three sigmoid-calibrated SVMs and is not a single additive
+probability model. These are useful auditable membership explanations, not a
+validated design rule for new herbicides.
 
 ## Coefficients and forest OOB diagnostics
 
@@ -177,6 +274,20 @@ uv run --project analysis/pycaret_benchmark --locked --offline \
   python analysis/pycaret_benchmark/interpret_benchmark.py NEW_EXPORT NEW_INTERPRETATION
 ```
 
+The formula-only follow-up and updated chart use the same export and earlier
+model results, with fresh output directories:
+
+```bash
+PYCARET_CUSTOM_LOGGING_PATH=YOUR_IGNORED_LOG OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+uv run --project analysis/pycaret_benchmark --locked --offline \
+  python analysis/pycaret_benchmark/formula_benchmark.py fit NEW_EXPORT NEW_FORMULA_RESULTS
+
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+uv run --project analysis/pycaret_benchmark --locked --offline \
+  python analysis/pycaret_benchmark/formula_benchmark.py chart \
+  NEW_EXPORT NEW_MODEL_RESULTS NEW_FORMULA_RESULTS NEW_THREE_SERIES_REPORT
+```
+
 The completed outputs are under the existing ignored experiments root:
 `experiments/data_acquisition/model1-pycaret-2026-12-09/`.
 
@@ -187,11 +298,15 @@ The completed outputs are under the existing ignored experiments root:
 | `models-v1/` | Twenty model/feature conditions, 2,700 OOF predictions, pooled/fold metrics, 100 fit-support records and estimator settings |
 | `interpret-v1/` | Formula/combined logistic coefficients, formula-forest OOB probabilities, permutation drops and explicit scope |
 | `report-v2/` | Feature/model PNG and SVG comparisons, conditional paired intervals and the report design; pinned local driver `make_report_v2.py` |
+| `formula-models-v1/` | Ten fixed formula-only models, 1,350 predictions, 50 fit-support records, metrics and unchanged model settings |
+| `report-formula-v1/` | Current three-series PNG/SVG model chart and all 30 conditions' metrics; prior 20 conditions are reused without refitting |
+| `linear-svm-diagnostics-v1/` | Coefficients, fit/holdout geometry, margin versus probability results, source composition and per-case explanations; pinned driver `diagnose_linear_formula.py` |
 
 All releases refuse existing output directories, verify consumed products and
-pin code, input and isolated lock hashes. All 20 conditions score exactly the
+pin code, input and isolated lock hashes. All 30 conditions score exactly the
 same 135 unique original keys. The original label release remains unchanged.
-**740 main analysis tests, seven isolated PyCaret integration tests and analysis
-Ruff pass.** Tests cover source hashes, inner/outer leakage, abstentions, a real
+**Eight isolated PyCaret integration tests and analysis Ruff pass for the follow-up.**
+The preceding main-analysis baseline remains 740 tests; its code is unchanged. Tests cover source hashes, inner/outer leakage, abstentions, a real
 PyCaret counterfactual proving held-out outcomes do not choose features, all model
-families, and OOB scope. Acquisition is not part of ordinary tests.
+families, OOB scope, formula-only fitting, preservation of prior conditions, and
+chart metrics independently reconstructed from saved predictions. Acquisition is not part of ordinary tests.

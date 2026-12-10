@@ -10,7 +10,50 @@ research bundles are linked to their existing locations; main analysis/pipeline
 lockfiles are unchanged. The optional PyCaret benchmark has its own separate lock.
 Detailed provenance and source limitations live in [compound sources](compound_sources.md).
 
-## PyCaret feature and model experiments — 9 December 2026
+## Formula-only follow-up and linear SVM interpretation — 9 December 2026
+
+The user-requested formula-only sweep is complete: **ten models, 50 fits, 27
+fixed formula columns and 1,350 added predictions** on the same 135 scored keys.
+The [updated benchmark guide](pycaret-model1.md) and three-series chart in
+`model1-pycaret-2026-12-09/report-formula-v1/` compare **30 conditions**. Earlier
+20-condition predictions and all accepted labels remain unchanged. The new
+`formula-models-v1/` records all settings, support and fold/pooled metrics.
+
+Formula-only improves macro F1 over combined features in six of nine learned
+families. Formula linear SVM has **macro F1 0.954227**, recall **0.987013**, precision
+**0.938272**, AUROC **0.942454** and Brier **0.066310**. It makes one false negative /
+five false positives, versus two / four for combined XGBoost (macro F1 0.954453).
+Both have six errors and 95.56% accuracy; their F1 difference is only 0.00023.
+The SVM's descriptive FOR upper bound is 8.49%, still above 5%. Combined XGBoost
+retains higher ranking AUROC. Formula is not universally better: extra trees,
+XGBoost and LightGBM have higher F1 with combined features.
+
+`linear-svm-diagnostics-v1/` reproduces both SVM representations' probabilities
+exactly. Across 15 dependent inner fits, combined raw-margin median training /
+protected-validation F1 is **1.000 / 0.843**, versus **0.917 / 0.902** for formula.
+Median active dimensions are 1,728 versus 23 for a median 449 training compounds.
+Rare scaled bits and fixed C=1 are plausible contributors; no controlled scaling,
+filter or regularization search establishes a unique cause. All fits converge.
+Calibration also changes the fixed-threshold results, as the guide records.
+
+Among 469 comparators / 260 positives with finite formula values, C/H/O-only
+prevalence is 3.4% / 80.4%, and chlorine prevalence 51.2% / 0.38%. Four comparator
+and one positive formula vectors require training-only imputation. Formula SVM
+weights for hydrogen count, distinct-element count and chlorine count have
+consistent signs in all 15 dependent fits. These are interpretable collection
+membership patterns, with correlated-feature and source-composition limitations,
+not causal herbicide design rules. Per-case margin contributions reconstruct
+exactly; the calibrated ensemble probability remains nonlinear in those margins.
+The pinned local diagnostic driver is `diagnose_linear_formula.py`.
+
+All prior overlapping formula predictions reproduce exactly, including the full
+logistic formula reference. Chart metrics are independently recomputed from all
+30 conditions' saved predictions before plotting. **Eight isolated PyCaret tests
+and analysis Ruff pass.** Main analysis/pipeline code and all dependency locks are
+unchanged. Product/input hashes are verified. No model is promoted and Model 2
+is unchanged. The initial benchmark and acquisition queue below are preserved.
+
+## PyCaret feature and model experiments — initial sweep, 9 December 2026
 
 The user's requested [two-stage PyCaret experiment](pycaret-model1.md) is complete:
 six feature representations first, then ten model families under both

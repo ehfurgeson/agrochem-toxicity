@@ -1,5 +1,25 @@
 # Seven-endpoint analysis checkpoint
 
+## Formula-only model follow-up, 9 December 2026
+
+The [updated PyCaret comparison](docs/pycaret-model1.md) adds formula-only fits for
+all ten model families on the same protected original folds and 135 scored keys.
+Formula improves macro F1 over combined features for six of nine learned models.
+Linear SVM reaches **0.954227**, practically tied on this panel with combined
+XGBoost **0.954453**: both have six errors, with SVM one missed positive / five
+false positives and XGBoost two / four. Formula SVM AUROC is lower (0.942454 versus
+0.960815); matching threshold F1 does not establish equivalent ranking ability.
+
+Refits reproduce all prior probabilities exactly. The combined SVM has median
+training / inner-held F1 1.000 / 0.843, versus formula 0.917 / 0.902. Reduced
+dimensionality and broad compositional separation plausibly improve transfer;
+fixed regularization and rare-bit scaling remain hypotheses, not isolated causes.
+Stable formula weights indicate greater element diversity/chlorine favors the
+commercial class, with important correlated-feature and source-composition limits.
+The guide records calibration effects, 15-fit coefficient summaries and additive
+per-case margin explanations. The updated chart has three series / 30 conditions.
+SVM's descriptive FOR upper bound is still 8.49%; no qualification or promotion.
+
 ## PyCaret feature and model comparison, 9 December 2026
 
 The [two-stage benchmark](docs/pycaret-model1.md) uses the unchanged ChEMBL Model 1

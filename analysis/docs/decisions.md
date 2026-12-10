@@ -37,8 +37,19 @@ models receive the same original outer evaluation cases and transitive
 study/chemistry protections. The current combined representation is retained as
 a second condition so logistic feature selection does not constrain every family.
 Imputation/scaling remain inside fitted pipelines. SVM probability calibration
-uses protected inner partitions and refits preprocessing there. No outer result
-chooses features, hyperparameters or thresholds; no data are filtered by scores.
+uses protected inner partitions and refits preprocessing there. Within this
+original nested procedure, no outer result chooses features, hyperparameters or
+thresholds; no data are filtered by scores.
+
+The user-requested fixed-formula follow-up is an additional exploratory condition
+after inspection of the first results. It fixes formula features for every model
+and fold, preserving earlier predictions and all other settings. It does not
+claim independent confirmation of the feature choice. Chart metrics are checked
+against all saved predictions before rendering the three-series comparison.
+Linear SVM diagnostics reproduce the existing predictions before extracting
+coefficients, generalization gaps, calibration effects and additive raw-margin
+contributions. Coefficient signs condition on correlated features; dependent-fit
+stability is not statistical significance or a causal atom-level design rule.
 
 Published PyCaret dependencies require a separate pinned environment. Existing
 analysis/pipeline locks, evidence, Model 2 and the raw candidate stay unchanged.
