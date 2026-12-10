@@ -5,6 +5,7 @@ import csv
 import io
 import json
 import math
+import re
 from collections import Counter, defaultdict
 from functools import cache
 from pathlib import Path
@@ -138,27 +139,36 @@ def fingerprint(row):
 
 
 def deduplicate(rows):
-    seen_ids, seen_values = set(), {}
+    seen_ids, seen_values, physical_values = set(), {}, set()
     accepted, audit = [], []
     for source in rows:
         row = dict(source)
         if row['status'] != 'exact':
             audit.append(row)
             continue
+        toxref = re.search(r'ToxRefDB.*?ID\s*=\s*(\d+)', row.get('reference', ''), re.IGNORECASE)
+        if toxref:
+            row['study'] = 'toxref:' + toxref[1]
         record = (row['source'], row['source_locator'])
         token = fingerprint(row)
+        physical = (row['endpoint'], row['full_key'], row['qualifier'],
+                    format(float(row['value']), '.6g'))
         # Unknown lineage + identical numerical value is retained once, never claimed
         # as another independent study. Known distinct study IDs remain distinguishable.
         lineage = row.get('study') or row.get('reference') or ''
         previous = seen_values.get(token, [])
         duplicate = record in seen_ids or any(
             not lineage or not prior or lineage == prior or row['source'].startswith('TOXRIC')
-            for prior in previous)
+            or prior_source.startswith('TOXRIC') for prior, prior_source in previous)
+        secondary_overlap = row['source'].startswith('EnviroTox') and physical in physical_values
         seen_ids.add(record)
-        if duplicate:
-            audit.append({**row, 'status': 'duplicate', 'reason': 'copied_record_or_value'})
+        if duplicate or secondary_overlap:
+            audit.append({**row, 'status': 'duplicate', 'reason':
+                          'unresolved_secondary_overlap_same_value' if secondary_overlap else
+                          'copied_record_or_value'})
         else:
-            seen_values.setdefault(token, []).append(lineage)
+            seen_values.setdefault(token, []).append((lineage, row['source']))
+            physical_values.add(physical)
             accepted.append(row)
     return accepted, audit
 
@@ -181,15 +191,21 @@ def aggregate(rows):
 
 
 def run(output, *, nice=None, toxric=None, evidence=(), xia=None, toxref_pod=None,
-        toxval=(), ecotox=None, identity_cache=None):
+        toxval=(), ecotox=None, envirotox=None, identity_cache=None):
     inputs, rows = [], []
-    from toxicity_expansion_sources import ecotox_rows, toxref_rows, toxval_rows, xia_rows
+    from toxicity_expansion_sources import (
+        ecotox_rows,
+        envirotox_rows,
+        toxref_rows,
+        toxval_rows,
+        xia_rows,
+    )
 
     mappings = json.loads(Path(identity_cache).read_text()) if identity_cache else None
     if identity_cache:
         inputs.append(Path(identity_cache))
     for source, reader, required in [(xia, xia_rows, True), (toxref_pod, toxref_rows, True),
-                                      (ecotox, ecotox_rows, True),
+                                      (ecotox, ecotox_rows, True), (envirotox, envirotox_rows, False),
                                       *((p, toxval_rows, True) for p in toxval)]:
         if not source:
             continue
@@ -245,6 +261,7 @@ if __name__ == '__main__':
     parser.add_argument('--toxref-pod', type=Path)
     parser.add_argument('--toxval', type=Path, action='append', default=[])
     parser.add_argument('--ecotox', type=Path)
+    parser.add_argument('--envirotox', type=Path)
     parser.add_argument('--identity-cache', type=Path)
     args = parser.parse_args()
     print(json.dumps(run(**vars(args)), indent=2))

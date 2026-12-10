@@ -276,3 +276,23 @@ and rabbit MAE do not remove evidence or replace accepted models. Conversion
 samples, target domains and duplicate weighting were checked without finding an
 obvious technical error. These comparisons do not rerun the historical Morgan
 ridge or descriptor-plus-Morgan models.
+
+## B01 EnviroTox evidence
+
+The public Daphnia search/export returned 11,670 test rows. Of 702 explicitly
+matching 48-hour immobilization EC50 candidates, 504 passed exact-form/value
+checks; original-CAS mismatches and unresolved aquatic identities remain held.
+The export does not report concentration basis, so these enter an explicit
+unknown-basis evidence cohort. They are not pooled into nominal/measured fitting.
+Canonical tested structures are used, never the separate desalted structures.
+
+Reproduce with `analysis/toxicity_expansion.py --envirotox
+"$RUN/raw/envirotox-daphnia.xlsx" --identity-cache "$RUN/identity-cache-v3.json"
+--output "$RUN/envirotox-v1"` in the locked analysis environment, using a fresh
+output directory. Cumulative aquatic construction holds 70 numerically
+overlapping secondary records in its audit. Known ToxRefDB study identifiers
+are also aligned across providers during cumulative duplicate handling.
+
+Focused regressions cover effect selection, unit conversion, censoring, missing
+basis, tested-form mismatch and secondary overlap. Source bytes and provenance
+are retained locally; this export does not establish new independent studies.

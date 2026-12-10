@@ -169,3 +169,41 @@ def test_toxval_respects_four_hour_duration_and_mass_concentration(tmp_path):
     assert result[0]['value'] == pytest.approx(.1)
     assert result[0]['status'] == 'exact'
     assert result[1]['status'] == 'excluded'
+
+
+def test_envirotox_requires_immobilization_and_does_not_desalt_or_guess_basis(monkeypatch):
+    import toxicity_expansion_sources as sources
+
+    def workbook(path, sheet):
+        if sheet == 'substance':
+            return iter([(2, {'CAS': '1', 'Canonical SMILES': 'CCO'})])
+        common = {'CAS': '1', 'original CAS': '1', 'Latin name': 'Daphnia magna',
+                  'Test statistic': 'EC50', 'Duration (hours)': '48', 'Effect': 'Immobile',
+                  'Effect value': '>100', 'Unit': 'ug/L', 'Source': 'original study'}
+        return iter(enumerate([common, {**common, 'Effect': 'Mortality'},
+                               {**common, 'original CAS': 'different salt'}], 2))
+
+    monkeypatch.setattr(sources, 'workbook_rows', workbook)
+    result = list(sources.envirotox_rows('source.xlsx'))
+    assert len(result) == 2
+    assert result[0]['value'] == pytest.approx(.1)
+    assert result[0]['status'] == 'censored'
+    assert result[0]['basis'] == 'unknown'
+    assert result[1]['status'] == 'excluded'
+
+
+def test_known_toxref_copies_and_unresolved_secondary_overlap_do_not_add_votes():
+    from toxicity_expansion import DAPHNIA
+
+    nice = observation('rat_fetal_malformation_loel', 'CCO', 10, 'mg/kg/day', 'NICE:dart', '1',
+                       reference='ToxRefDB v2 , ID =  10')
+    toxref = observation('rat_fetal_malformation_loel', 'CCO', 10, 'mg/kg/day', 'ToxRefDB:3.0', '2',
+                         study='toxref:10', reference='Full original citation')
+    primary = observation(DAPHNIA, 'CO', 1, 'mg/L', 'ECOTOX', '3',
+                          study='original', basis='nominal')
+    secondary = observation(DAPHNIA, 'CO', 1, 'mg/L', 'EnviroTox:2.0', '4',
+                            study='unmatched citation', basis='unknown')
+    accepted, audit = deduplicate([nice, toxref, primary, secondary])
+    assert len(accepted) == 2
+    assert len(audit) == 2
+    assert audit[1]['reason'] == 'unresolved_secondary_overlap_same_value'

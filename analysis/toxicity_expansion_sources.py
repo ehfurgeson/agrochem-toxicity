@@ -2,6 +2,7 @@
 
 import csv
 import json
+import re
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -12,6 +13,37 @@ from daphnia_transfer import POLICIES, POLICY, _identity
 from evidence_release import number, workbook_rows
 from sprint_report import compressed_rows
 from toxicity_expansion import DAPHNIA, DERMAL, INHALATION, ORAL, identity, observation
+
+
+def envirotox_rows(path, mappings=None):
+    chemicals = {}
+    for _, row in workbook_rows(path, 'substance'):
+        chemicals.setdefault(row['CAS'], set()).add(row.get('Canonical SMILES') or '')
+    for ordinal, row in workbook_rows(path, 'test'):
+        if (row['Latin name'] != 'Daphnia magna' or row['Test statistic'] != 'EC50'
+                or number(row['Duration (hours)']) != 48
+                or 'immob' not in (row['Effect'] or '').lower()):
+            continue
+        forms = chemicals.get(row['CAS'], set())
+        smiles = next(iter(forms)) if len(forms) == 1 else ''
+        if not smiles and not forms and mappings:
+            smiles = mappings['cas'].get(row['CAS'], '')
+        match = re.fullmatch(r'\s*([<>]=?|=)?\s*(\d*\.?\d+(?:[eE][+-]?\d+)?)\s*',
+                             row['Effect value'] or '')
+        value = number(match[2]) if match else None
+        factor = {'mg/L': 1., 'ug/L': .001, 'µg/L': .001}.get(row['Unit'])
+        result = observation(
+            DAPHNIA, smiles, value * factor if value is not None and factor else None,
+            'mg/L' if factor else row['Unit'], 'EnviroTox:2.0', f'{path}:test!row{ordinal}',
+            qualifier=(match[1] or '=') if match else 'unknown', reference=row['Source'],
+            study='citation:' + ' '.join((row['Source'] or '').lower().split()), basis='unknown',
+            original_value=row['Effect value'], original_unit=row['Unit'],
+            conversion='ug/L / 1000' if factor == .001 else 'identity',
+            cas=row['CAS'], original_cas=row['original CAS'], effect=row['Effect'],
+            exposure='not reported', concentration_basis='not reported')
+        if (row['CAS'] != row['original CAS'] or _identity(smiles) is None):
+            result.update(status='excluded', reason='tested_form_or_aquatic_identity_unresolved')
+        yield result
 
 
 def xia_rows(folder, mappings):
