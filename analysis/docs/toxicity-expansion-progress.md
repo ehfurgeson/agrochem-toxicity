@@ -136,3 +136,84 @@ dermal cohorts. Source conversion is tested against a synthetic archive, includi
 opposite toxicity direction and non-rat endpoint exclusion. The descriptor forest
 is a reproduced fixed diagnostic; the historical descriptor-plus-Morgan dermal
 winner and oral Morgan ridge have not been rerun in this boundary.
+
+## A02 full ECOTOX and A03 Xia 2026 aquatic expansion
+
+**Integrated**, with concentration bases kept separate. The complete official
+September 15, 2026 ASCII archive was already local at
+`experiments/data/raw/ecotox/2026-09-15/source.zip` (SHA-256
+`6aba4def7d6e405e8f9f44173e4fe132013f3657bb4b5491f1fcc660fd1454b1`).
+The [official homepage](https://cfpub.epa.gov/ecotox/) confirms that release.
+The importer joins species, chemicals, tests, results, references and provider code
+dictionaries using existing `agrotox` readers/normalization. It selects D. magna,
+48-hour EC50, `ITX/IMBL`, freshwater and static aqueous exposure. Explicit
+formulations and incompatible concentration types remain excluded; unreported
+formulation/type metadata is retained under the source's single-chemical scope.
+Unknown analytical basis remains `unknown`. Publication DOI and date are optional;
+missing DOI no longer prevents numerical evidence entering the expanded cohort.
+
+The full archive yielded 5,190 candidate concentration slots, 345 exact retained
+records and 78 censored records. These exact records form 234 study–compound–basis
+series (the early source manifest's `compounds` field counted series; the combined
+manifest and inventory explicitly distinguish unique structures from series).
+
+The [Xia article](https://doi.org/10.1093/etojnl/vgag299) supplies the actual
+`vgag299_Supplementary_Data` ZIP link. It contains Tables S1–S3 and a methods
+supplement. Table S1 supplies PTX IDs/CAS; Table S2's `bmd50` is the experimentally
+fitted 48-hour immobilization EC50 in µM, as defined by the article, despite the
+column name. Table S3 comparison values and predicted baseline toxicity are not
+imported. Nominal concentrations are explicitly unverified analytically; the
+wild-type LRV_01 assay used four-day juveniles. Both facts remain in source context.
+`µM * exact-form RDKit molecular weight / 1000` gives mg/L. Existing aquatic
+single-organic-structure/stereochemistry rules retain 103 measurements. Of 200
+source chemical slots, 53 lack finite quantitative results and 44 additional
+values have unresolved/multicomponent or unsupported aquatic identities. The source
+has 147 numerical results, not 200 exact training values. CC BY 4.0 applies.
+
+```sh
+uv run --project analysis --locked python analysis/toxicity_expansion_identity.py \
+  --evidence "$RUN/nice-v1/observations.csv" --evidence "$RUN/nice-v1/audit.csv" \
+  --table "$RUN/raw/Table S1.xlsx" --cache "$RUN/identity-cache.json"
+uv run --project analysis --locked python analysis/toxicity_expansion_identity.py \
+  --seed "$RUN/identity-cache.json" \
+  --catalog analysis/outputs/separate-evidence-2026-11-12-v2/B_predictions.csv \
+  --cache "$RUN/identity-cache-v3.json"
+uv run --project analysis --locked python analysis/toxicity_expansion.py \
+  --xia "$RUN/raw" --identity-cache "$RUN/identity-cache.json" --output "$RUN/xia-v1"
+uv run --project analysis --locked python analysis/toxicity_expansion.py \
+  --ecotox experiments/data/raw/ecotox/2026-09-15/source.zip \
+  --identity-cache "$RUN/identity-cache-v3.json" --output "$RUN/ecotox-rebuild"
+uv run --project analysis --locked python analysis/toxicity_expansion.py \
+  --evidence "$RUN/xia-v1/observations.csv" --evidence "$RUN/ecotox-v2/observations.csv" \
+  --output "$RUN/aquatic-v1"
+uv run --project analysis --locked python analysis/toxicity_expansion_aquatic.py \
+  --cohorts "$RUN/aquatic-v1/cohorts.csv" --output "$RUN/aquatic-models-v1"
+```
+
+Identity lookups use local NICE/OPERA mappings first, then the existing paced
+PubChem client. Successful properties, CIDs and failed CAS queries are cached.
+The first cache has 83 PubChem resolutions and six failed/ambiguous CAS strings.
+The enriched cache has 50,937 CAS and 50,392 DTXSID mappings. No desalted structure
+is substituted for a tested salt. Each source manifest hashes the cache snapshot.
+
+| Aquatic basis | Original series / structures | Expanded series / structures |
+| --- | --- | --- |
+| Nominal | 45 / 44 | 184 / 168 |
+| Measured | 3 / 3 | 26 / 26 |
+| Unknown | 0 / 0 | 128 / 128 |
+
+Study–compound series use the median of distinct log10 concentrations within each
+study and basis. Frozen targets/series IDs and existing joint-fold memberships are
+preserved. `daphnia_transfer._fit` supplies the existing median, ridge, ridge+logP
+and forest+logP models and inverse-compound weighting. Both study IDs and
+transitive scaffold/connectivity groups are excluded for each frozen evaluation;
+the external study is also protected from every fit. This adds external protection
+to the internal baseline diagnostic, so label it newly reproduced rather than
+asserting equality with historical metrics. Unknown basis is evidence-only and
+is not silently pooled into nominal or measured training. Small historical
+measured folds may remain no-fit; per-fold support records that explicitly.
+
+Seven focused tests pass, including µM conversion, exact endpoint selection,
+study-series/basis separation and joint study/chemical protection. All compatible
+rows generated finite descriptors; nominal frozen-joint and external-study
+comparisons completed. Full source/mammalian checks remain pending.

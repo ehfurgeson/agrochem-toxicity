@@ -76,3 +76,44 @@ def test_toxric_uses_negative_log_moles_and_only_rat_routes(tmp_path):
     assert {r['endpoint'] for r in rows} == {ORAL, DERMAL}
     assert rows[0]['value'] == pytest.approx(identity('CCO')['molecular_weight'])
     assert rows[1]['value'] == pytest.approx(identity('CCO')['molecular_weight'] / 10)
+
+
+def test_xia_import_converts_experimental_values_and_preserves_basis(monkeypatch, tmp_path):
+    import toxicity_expansion_sources as sources
+
+    def workbook(path, sheet):
+        if path.name == 'Table S1.xlsx':
+            return iter([(2, {'PTX_code': 'P1', 'CAS': '64175', 'Chemicals': 'Ethanol'})])
+        return iter([(2, {'compound_id': 'P1', 'organism': 'Daphnia_magna',
+                          'endpoint': 'IMM', 'bmd50': '1000'}),
+                     (3, {'compound_id': 'P1', 'organism': 'Fish',
+                          'endpoint': 'IMM', 'bmd50': '100'})])
+
+    monkeypatch.setattr(sources, 'workbook_rows', workbook)
+    rows = list(sources.xia_rows(tmp_path, {'cas': {'64175': 'CCO'}}))
+    assert len(rows) == 1
+    assert rows[0]['value'] == pytest.approx(46.069)
+    assert rows[0]['basis'] == 'nominal'
+    assert rows[0]['original_unit'] == 'uM'
+    assert rows[0]['study'] == '10.1093/etojnl/vgag299'
+
+
+def test_aquatic_series_remain_separate_and_protect_studies():
+    from toxicity_expansion import DAPHNIA
+    from toxicity_expansion_aquatic import protect
+
+    records = [observation(DAPHNIA, 'CCO', 10, 'mg/L', 'a', str(i),
+                           study=study, basis=basis)
+               for i, (study, basis) in enumerate([('one', 'nominal'), ('two', 'nominal'),
+                                                   ('one', 'measured')])]
+    cohort = aggregate(records)
+    assert len(cohort) == 3
+    test = [{'full_key': 'x', 'connectivity': 'cx', 'scaffold': 'sx',
+             'source_lineage_id': 'one'}]
+    train = [{'full_key': 'y', 'connectivity': 'cy', 'scaffold': 'sy',
+              'source_lineage_id': 'one'},
+             {'full_key': 'z', 'connectivity': 'cz', 'scaffold': 'sx',
+              'source_lineage_id': 'two'},
+             {'full_key': 'w', 'connectivity': 'cw', 'scaffold': 'sw',
+              'source_lineage_id': 'three'}]
+    assert [r['full_key'] for r in protect(train, test)] == ['w']

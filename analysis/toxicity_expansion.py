@@ -134,7 +134,7 @@ def toxric_rows(path):
 def fingerprint(row):
     """Suppress copies with equivalent converted labels, keeping lineage on audit rows."""
     return (row['endpoint'], row['full_key'], row.get('basis', ''), row['qualifier'],
-            format(float(row['value']), '.6g'))
+            row.get('study', '') if row['endpoint'] == DAPHNIA else '', format(float(row['value']), '.6g'))
 
 
 def deduplicate(rows):
@@ -167,20 +167,39 @@ def aggregate(rows):
     grouped = defaultdict(list)
     for row in rows:
         if row['status'] == 'exact':
-            grouped[row['endpoint'], row['full_key'], row.get('basis', '')].append(row)
+            grouped[row['endpoint'], row['full_key'], row.get('basis', ''),
+                    row.get('study', '') if row['endpoint'] == DAPHNIA else ''].append(row)
     cohorts = []
-    for (endpoint, key, basis), records in sorted(grouped.items()):
+    for (endpoint, key, basis, study), records in sorted(grouped.items()):
         chem = {k: records[0][k] for k in ['smiles', 'connectivity', 'scaffold', *FEATURES]}
         values = {float(r['value']) for r in records}
         cohorts.append({**chem, 'endpoint': endpoint, 'full_key': key, 'basis': basis,
-                        'unit': UNITS[endpoint], 'target': median(map(math.log10, values)),
+                        'study': study, 'unit': UNITS[endpoint], 'target': median(map(math.log10, values)),
                         'observations': len(records), 'distinct_values': len(values),
                         'sources': ';'.join(sorted({r['source'] for r in records}))})
     return cohorts
 
 
-def run(output, *, nice=None, toxric=None, evidence=()):
+def run(output, *, nice=None, toxric=None, evidence=(), xia=None, toxref_pod=None,
+        toxval=(), ecotox=None, identity_cache=None):
     inputs, rows = [], []
+    from toxicity_expansion_sources import ecotox_rows, toxref_rows, toxval_rows, xia_rows
+
+    mappings = json.loads(Path(identity_cache).read_text()) if identity_cache else None
+    if identity_cache:
+        inputs.append(Path(identity_cache))
+    for source, reader, required in [(xia, xia_rows, True), (toxref_pod, toxref_rows, True),
+                                      (ecotox, ecotox_rows, True),
+                                      *((p, toxval_rows, True) for p in toxval)]:
+        if not source:
+            continue
+        if required and mappings is None:
+            raise ValueError("Provide --identity-cache for identifier-based sources")
+        source = Path(source)
+        inputs.extend([source / n for n in ["Table S1.xlsx", "Table S2.xlsx"]]
+                      if reader == xia_rows else [source / "toxval_observations_all.csv.gz"]
+                      if reader == toxval_rows else [source])
+        rows.extend(reader(source, mappings))
     if nice:
         inputs.extend(Path(nice) / (n + '.xlsx') for n in [
             'acute_oral', 'acute_inhalation', 'acute_dermal', 'skin_sensitization', 'dart'])
@@ -202,7 +221,8 @@ def run(output, *, nice=None, toxric=None, evidence=()):
     result = {'inputs': {str(p): sha256(p) for p in inputs},
               'raw_compatible_rows': len(rows), 'accepted_records': len(accepted),
               'audit_status': dict(Counter(r['status'] for r in audit)),
-              'models': {e: {'compounds': sum(r['endpoint'] == e for r in cohorts),
+              'models': {e: {'compounds': len({r['full_key'] for r in cohorts if r['endpoint'] == e}),
+                             'training_rows': sum(r['endpoint'] == e for r in cohorts),
                              'observations': sum(r['endpoint'] == e for r in accepted),
                              'connectivity_groups': len({r['connectivity'] for r in cohorts
                                                          if r['endpoint'] == e})}
@@ -221,5 +241,10 @@ if __name__ == '__main__':
     parser.add_argument('--nice', type=Path)
     parser.add_argument('--toxric', type=Path)
     parser.add_argument('--evidence', type=Path, action='append', default=[])
+    parser.add_argument('--xia', type=Path)
+    parser.add_argument('--toxref-pod', type=Path)
+    parser.add_argument('--toxval', type=Path, action='append', default=[])
+    parser.add_argument('--ecotox', type=Path)
+    parser.add_argument('--identity-cache', type=Path)
     args = parser.parse_args()
     print(json.dumps(run(**vars(args)), indent=2))
