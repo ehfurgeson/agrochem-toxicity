@@ -101,3 +101,38 @@ unit mismatch, invalid values, salt handling, copied transformed values, distinc
 studies, frozen targets and transitive evaluation leakage. All six mammalian
 cohorts loaded, generated finite descriptor matrices and completed frozen-fold
 median/forest evaluations. Broader suites remain pending.
+
+## A08 TOXRIC 59-endpoint compilation
+
+**Integrated** for rat oral and dermal LD50. Figshare article 27195339 metadata
+provided the actual archive URL `https://ndownloader.figshare.com/files/49697235`.
+Its documented `-log10(mol/kg)` values become `10**(-x) * RDKit MolWt * 1000`
+in mg/kg. Only `rat_oral_LD50` and `rat_skin_LD50` are selected. No inhalation,
+other species, LDLo or TDLo labels enter these models. The 564 MB descriptor file
+was unnecessary: the 4.8 MB endpoint archive already contains SMILES and identities.
+Source SHA-256: `c1f82c1908d4311d6e85b700ff61c12e9a7795d33992003e41dd2e63103187f7`.
+Provider metadata does not establish a reusable license; raw data remain local.
+
+11,025 candidate values yielded 11,015 usable records: 10,181 oral and 834 dermal,
+with ten invalid/multicomponent identities excluded. Combining NICE first and
+TOXRIC second suppressed 4,371 equivalent copied values. The combined evidence
+has 11,002 oral structures; adding the preserved historical dermal cohort gives
+894 dermal structures (513 above its 381 baseline). Oral gain above frozen A is
+6,768 structures; TOXRIC's gain beyond NICE is 5,587. The expansion retains source
+uncertainty and does not claim every source row is an independent study.
+
+```sh
+uv run --project analysis --locked python analysis/toxicity_expansion.py \
+  --toxric "$RUN/raw/multiple_endpoint_acute_toxicity_dataset.zip" --output "$RUN/toxric-v1"
+uv run --project analysis --locked python analysis/toxicity_expansion.py \
+  --evidence "$RUN/nice-v1/observations.csv" --evidence "$RUN/toxric-v1/observations.csv" \
+  --output "$RUN/combined-v1"
+uv run --project analysis --locked python analysis/toxicity_expansion_models.py \
+  --cohorts "$RUN/combined-v1/cohorts.csv" --output "$RUN/toxric-models-v1" --train
+```
+
+All six frozen mammalian evaluations completed, including the enlarged oral and
+dermal cohorts. Source conversion is tested against a synthetic archive, including
+opposite toxicity direction and non-rat endpoint exclusion. The descriptor forest
+is a reproduced fixed diagnostic; the historical descriptor-plus-Morgan dermal
+winner and oral Morgan ridge have not been rerun in this boundary.

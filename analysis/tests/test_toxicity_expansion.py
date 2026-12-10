@@ -59,3 +59,20 @@ def test_new_bridges_cannot_leak_into_frozen_evaluation():
     wider = expand(frozen, additions)
     assert wider[0]['target'] == frozen[0]['target'] == 1
     assert [wider[i]['full_key'] for i in protected_training(frozen, wider, {'a'})] == ['safe']
+
+
+def test_toxric_uses_negative_log_moles_and_only_rat_routes(tmp_path):
+    from zipfile import ZipFile
+
+    from toxicity_expansion import identity, toxric_rows
+
+    path = tmp_path / 'source.zip'
+    with ZipFile(path, 'w') as archive:
+        archive.writestr(
+            'multiple_endpoint_acute_toxicity_dataset/multiple_endpoint_acute_toxicity_dataset.txt',
+            'RTECS_ID,SMILES,rat_oral_LD50,rat_skin_LD50,mouse_oral_LD50\n'
+            '1,CCO,3,4,8\n')
+    rows = list(toxric_rows(path))
+    assert {r['endpoint'] for r in rows} == {ORAL, DERMAL}
+    assert rows[0]['value'] == pytest.approx(identity('CCO')['molecular_weight'])
+    assert rows[1]['value'] == pytest.approx(identity('CCO')['molecular_weight'] / 10)
