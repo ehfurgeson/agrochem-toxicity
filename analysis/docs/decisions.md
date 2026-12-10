@@ -28,6 +28,26 @@ source queues require versioned reassessment under the relaxed rule;
 this book import does not automatically adopt them. The fixed-profile refit
 uses all eligible data and makes no new qualification or performance claim.
 
+## PyCaret experiments preserve protected evaluation — 9 December 2026
+
+The [Model 1 benchmark](pycaret-model1.md) separates feature exploration from model
+families. Feature choices use three protected inner folds within each frozen
+outer training set, with macro F1 primary and prespecified tie breakers. All
+models receive the same original outer evaluation cases and transitive
+study/chemistry protections. The current combined representation is retained as
+a second condition so logistic feature selection does not constrain every family.
+Imputation/scaling remain inside fitted pipelines. SVM probability calibration
+uses protected inner partitions and refits preprocessing there. No outer result
+chooses features, hyperparameters or thresholds; no data are filtered by scores.
+
+Published PyCaret dependencies require a separate pinned environment. Existing
+analysis/pipeline locks, evidence, Model 2 and the raw candidate stay unchanged.
+Multiple observed model rankings, reused development cases and source composition
+prevent qualification claims. Conditional group intervals omit fitting/selection
+uncertainty. Whole-cohort logistic coefficients and forest OOB permutations are
+descriptive; OOB does not protect sources/scaffolds and repeat SD is not formal
+significance. No best-scoring experiment is automatically promoted.
+
 ## ChEMBL membership scope under the sniff test — 9 December 2026
 
 The [ChEMBL successor](model1-data-expansion-progress.md#chembl-source-membership-successor--current-model-1)

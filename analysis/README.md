@@ -322,6 +322,10 @@ PPIS, Sukhoverkov, Duke and asparagus batches: 262 positives /
 634 commercial comparators, with 734 feature-supported fitted structures. Source-supported unresolved claims
 remain accepted separately; model scores do not filter data. Model 2 stays frozen.
 
+The [PyCaret Model 1 benchmark](docs/pycaret-model1.md) compares six feature sets,
+then ten model families on protected original folds, using a separate locked
+environment. It preserves the accepted cohort and existing candidate.
+
 The [allelochemical classification workflow](docs/allelochemical-classification.md)
 builds separate evidence-ledger targets for the two compound-membership tasks;
 historical biological labels and toxicity models remain unchanged.

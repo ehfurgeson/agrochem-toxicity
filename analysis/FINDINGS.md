@@ -1,5 +1,29 @@
 # Seven-endpoint analysis checkpoint
 
+## PyCaret feature and model comparison, 9 December 2026
+
+The [two-stage benchmark](docs/pycaret-model1.md) uses the unchanged ChEMBL Model 1
+cohort, 734 feature-supported structures and the same original protected folds:
+137 evaluation cases, 135 scored. Six logistic feature comparisons precede ten
+model families under training-selected and current combined representations.
+Protected inner CV chooses features; no outer outcomes tune feature choices,
+hyperparameters or thresholds. The existing candidate and Model 2 remain unchanged.
+
+Formula logistic improves observed macro F1 **0.822134 → 0.922840** versus current
+combined logistic. Inner selection chooses formula in four folds and combined
+in one. **Combined XGBoost has the highest observed macro F1, 0.954453**, with
+AUROC 0.960815, recall 0.974026 and Brier 0.044337. Training-selected random forest
+has macro F1 0.946734. Combined RBF SVM has highest AUROC, 0.989476, but recall
+0.896104. All 20 conditions score the same 135 keys; the logistic reference
+reproduces previous classifications and AUROC exactly across environments.
+
+XGBoost has two false negatives / four false positives and FOR 2/56 = 3.57%,
+but the descriptive upper bound is 10.82%, above the 5% target. Its conditional
+paired-group macro-F1 change interval [−0.0164, 0.1840] includes no improvement.
+Multiple comparisons, prior cohort use and collection composition limit inference.
+Formula coefficients and separate forest OOB permutations indicate reliance on
+composition, including element diversity/chlorine. No qualification or promotion.
+
 ## ChEMBL source-membership successor, 9 December 2026
 
 The [ChEMBL successor](docs/model1-data-expansion-progress.md#chembl-source-membership-successor--current-model-1)

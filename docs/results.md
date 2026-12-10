@@ -6,6 +6,16 @@ quantitative plant path. Its [claim index](data/claims.csv), [model register](da
 and [access register](data/README.md) link each result to a release.
 Historical reports below retain their original cohorts and decisions.
 
+The [PyCaret Model 1 benchmark](../analysis/docs/pycaret-model1.md) adds research
+comparisons without changing the accepted cohort or candidate: six feature sets,
+then ten model families under two feature strategies, on the same 135 scored
+original cases. Combined XGBoost has the highest observed macro F1 (0.954453),
+with AUROC 0.960815 and recall 0.974026. Its descriptive FOR upper bound is 10.82%,
+above the 5% target; uncertainty and source shortcuts remain material. Local
+`model1-pycaret-2026-12-09/` bundles (export/features/models/interpret v1, report v2)
+retain partitions, predictions, metrics, coefficients, OOB diagnostics and figures.
+The separate locked PyCaret environment leaves main dependencies and Model 2 unchanged.
+
 The [ChEMBL source-membership successor](../analysis/docs/model1-data-expansion-progress.md#chembl-source-membership-successor--current-model-1)
 is the current Model 1 refit: **262 positives / 634 commercial comparators**, 734
 fitted structures and 162 feature abstentions. It accepts 23 mapped S1 claims

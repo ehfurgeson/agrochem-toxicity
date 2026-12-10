@@ -6,8 +6,51 @@ Branch: `research/model1-dataset-expansion`, isolated at
 work switched the shared checkout to the toxicity branch. PPIS is preserved on
 this research branch as `ad5380e`; the shared checkout's original `9551816` is
 left intact. No history was rewritten and no commits were pushed. The ignored
-research bundles are linked to their existing locations; lockfiles are unchanged.
+research bundles are linked to their existing locations; main analysis/pipeline
+lockfiles are unchanged. The optional PyCaret benchmark has its own separate lock.
 Detailed provenance and source limitations live in [compound sources](compound_sources.md).
+
+## PyCaret feature and model experiments — 9 December 2026
+
+The user's requested [two-stage PyCaret experiment](pycaret-model1.md) is complete:
+six feature representations first, then ten model families under both
+training-selected and current combined features. The unchanged accepted cohort
+has 262 positives / 634 comparators, with 734 feature-supported structures. Every
+condition retains the same 137 original cases/folds and scores the same 135 keys.
+Protected inner folds choose features; held-out outcomes do not choose features,
+hyperparameters or thresholds. No labels, admission decisions or Model 2 change.
+
+Formula-only balanced logistic has macro F1 **0.922840**, versus **0.822134** for
+the current combined logistic reference. Inner selection chooses formula in four
+outer folds and combined in one. Among the 20 model/feature conditions, combined
+XGBoost has the highest observed macro F1 **0.954453**, AUROC **0.960815**, recall
+**0.974026**, precision **0.949367** and Brier **0.044337**. It makes two false
+negatives / four false positives. Training-selected random forest has macro F1
+0.946734. Combined RBF SVM has the highest AUROC, 0.989476, with recall 0.896104.
+
+XGBoost's observed FOR is **2/56 = 3.57%**, descriptive upper bound **10.82%**,
+still exceeding the 5% upper-bound target. A 500-draw paired bootstrap across 54
+protected evaluation groups gives its macro-F1 change versus combined logistic
+an interval [−0.0164, 0.1840]. This conditions on fixed predictions and omits
+refitting/model selection uncertainty. Source composition remains a major limit,
+including the strong halogen imbalance. No experimental model is promoted; the
+accepted raw candidate below remains unchanged.
+
+Local outputs under `experiments/data_acquisition/model1-pycaret-2026-12-09/` are
+`export-v1`, `features-v1`, `models-v1`, `interpret-v1` and `report-v2`. They retain
+explicit inner/outer memberships, all feature/model predictions, fit support,
+coefficients, tree-specific OOB permutations, comparison figures and conditional
+intervals. OOB is a separate descriptive check, not protected validation or a
+formal significance test. All products/consumed input hashes match; all 20
+conditions score exactly the same 135 unique original keys. The current logistic
+reference reproduces classifications/AUROC exactly, with maximum probability
+difference 8.66e-8 across the isolated dependency versions.
+
+**740 main analysis tests, seven isolated PyCaret integration tests and Ruff pass.**
+The isolated Python 3.11 / PyCaret 3.3.2 environment leaves both main lockfiles
+unchanged. Reproduction commands, all model metrics, fixed settings and material
+limits live in the [benchmark guide](pycaret-model1.md). Source acquisition's
+remaining queue below is preserved.
 
 ## ChEMBL source-membership successor — current Model 1
 
