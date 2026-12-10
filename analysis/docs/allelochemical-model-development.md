@@ -1,7 +1,7 @@
 # Development of the two allelochemical membership models
 
 The [current Model 1 source-based expansion](model1-data-expansion-progress.md)
-uses policy v4 and preserves Model 2's frozen cohort. The earlier policy-v2
+uses policy v5 and preserves Model 2's frozen cohort. The earlier policy-v2
 commands, counts and validation results below reproduce their historical releases.
 
 Earlier policy-v2 release: [Tier A/B additions](allelochemical-tier-ab-additions.md) expands

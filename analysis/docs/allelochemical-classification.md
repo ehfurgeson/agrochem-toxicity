@@ -1,7 +1,7 @@
 # Allelochemical membership and conservative screening
 
 The [current Model 1 source-based expansion](model1-data-expansion-progress.md)
-uses policy v4 and preserves Model 2's frozen cohort. The earlier policy-v2
+uses policy v5 and preserves Model 2's frozen cohort. The earlier policy-v2
 commands, counts and validation results below reproduce their historical releases.
 
 The [Tier A/B integration](allelochemical-tier-ab-additions.md) is the preceding policy-v2

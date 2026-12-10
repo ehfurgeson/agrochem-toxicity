@@ -1,5 +1,23 @@
 # Seven-endpoint analysis checkpoint
 
+## PPIS regulatory-reference successor, 9 December 2026
+
+The [PPIS successor](docs/model1-data-expansion-progress.md#ppis-sole-listed-ingredient-successor--current-model-1)
+reviews 526 sole-listed-ingredient contexts, accepts 487 inferred compound claims
+and retains 39 preparations without constituent targets. It adds 270 eligible
+comparators, giving **239 positives / 634 commercial comparators**. All **711**
+feature-supported structures are fitted; 162 known identities abstain and 17
+new representation claims remain unresolved. Policy v5 retains known inorganic
+forms without altering the feature calculator or Model 2. Regulatory-category
+noise and other pesticide roles remain explicit limits on these inferences.
+
+On original protected development cases, AUROC deteriorates **0.946932 → 0.897895**,
+recall **0.883117 → 0.766234** and Brier **0.095270 → 0.142189**. The original fixed
+rule has **18/71 false omissions**: observed FOR **25.35%**, descriptive one-sided
+95% upper bound **35.24%**, above the 5% target. Source-stress recall is 0.746411
+with only one comparator left for training. Valid data remain included regardless
+of scores; no qualified operating rule is promoted.
+
 ## Asparagus source-table successor, 9 December 2026
 
 The [complete autotoxic-table import](docs/model1-data-expansion-progress.md#asparagus-source-table-successor--current-model-1)

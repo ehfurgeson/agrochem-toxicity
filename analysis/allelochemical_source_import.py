@@ -63,7 +63,7 @@ def prepare(prior, records, policy, reviewed_at, corpus):
     return list(prior) + additions
 
 
-def publish(base, records, audit, output, reviewed_at, inputs, source_summary):
+def publish(base, records, audit, output, reviewed_at, inputs, source_summary, policy_path=None):
     """Include every usable accepted member in a fixed-profile research refit."""
     date.fromisoformat(reviewed_at)
     base, output = Path(base).resolve(), Path(output).resolve()
@@ -71,10 +71,19 @@ def publish(base, records, audit, output, reviewed_at, inputs, source_summary):
         raise FileExistsError(output)
     verify_products(base)
     prior = json.loads((base / 'candidate_evidence.json').read_text())
-    policy = json.loads(POLICY.read_text())
+    base_policy_path = base / 'label_policy.json'
+    base_version = (json.loads(base_policy_path.read_text())['schema_version']
+                    if base_policy_path.exists() else 1)
+    if policy_path is None:
+        default_version = json.loads(POLICY.read_text())['schema_version']
+        policy_path = base_policy_path if base_version > default_version else POLICY
+    policy_path = Path(policy_path)
+    policy = json.loads(policy_path.read_text())
+    if policy['schema_version'] < base_version:
+        raise ValueError('Cannot downgrade the cumulative source-membership policy')
     _, previous = build(prior, policy)
     old = {r['full_key']: r for r in previous}
-    inputs = [base / 'manifest.json', base / 'candidate_evidence.json', POLICY, *inputs]
+    inputs = [base / 'manifest.json', base / 'candidate_evidence.json', policy_path, *inputs]
     evidence = prepare(prior, records, policy, reviewed_at, inputs)
     ledger, targets = build(evidence, policy)
     by_id = {r['evidence_id']: r for r in ledger}
