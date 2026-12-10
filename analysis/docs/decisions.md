@@ -28,6 +28,26 @@ source queues require versioned reassessment under the relaxed rule;
 this book import does not automatically adopt them. The fixed-profile refit
 uses all eligible data and makes no new qualification or performance claim.
 
+## ChEMBL membership scope under the sniff test — 9 December 2026
+
+The [ChEMBL successor](model1-data-expansion-progress.md#chembl-source-membership-successor--current-model-1)
+accepts explicit allelochemical designations and inferred natural phytotoxin or
+plant-inhibitory contexts as S1. Low, negative or missing native assay values do
+not revoke a qualifying source membership. Eleven podolactones explicitly called
+allelochemicals retain the source's mixed natural/synthetic qualifier rather than
+being rejected for synthesis or falsely reported as all naturally occurring.
+Two named lariciresinol natural-product prototypes qualify by inferred group
+context; unnamed synthetic variants without a natural or allelochemical
+designation retain experimental context. Experimental herbicidal activity alone
+does not establish commercial use. Assay controls do not inherit the tested
+collection's positive designation.
+
+Native ChEMBL graphs and identifiers suffice for representation, with conflicts
+retained unresolved. Publication/molecule claims deduplicate repeated assays;
+all native activity contexts remain available. Verified DOI metadata joins protect
+study links without claiming primary-paper validation. This applies the existing
+policy-v5 source route and leaves Model 2 and frozen historical audits unchanged.
+
 ## Source membership with unsupported molecular features, policy v5 — 9 December 2026
 
 [Policy v5](../resources/allelochemical_classification_policy_v5.json) retains

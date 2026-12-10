@@ -1,5 +1,24 @@
 # Seven-endpoint analysis checkpoint
 
+## ChEMBL source-membership successor, 9 December 2026
+
+The [ChEMBL successor](docs/model1-data-expansion-progress.md#chembl-source-membership-successor--current-model-1)
+reviews 22 complete assays and 201 activities, accepting 23 mapped S1 claims
+across five publications. Explicit natural/synthetic podolactone designations
+and inferred natural phytotoxin contexts remain distinct; low or missing assay
+values do not filter membership. Model 1 reaches **262 positives / 634 commercial
+comparators**, with all **734** supported structures fitted and 162 feature
+abstentions. All previous evidence and Model 2 targets remain unchanged.
+
+On the original protected cases, matched AUROC changes **0.901702 → 0.907971**,
+recall **0.753247 → 0.740260** and Brier **0.144843 → 0.145861**. Added DOI study
+edges protect linked training rows in both conditions, so this matched PPIS
+baseline differs from the earlier report. The original fixed rule has **20/74
+false omissions**, observed FOR **27.03%** and descriptive upper bound **36.80%**,
+above the 5% target. Full-source stress leaves only one comparator for training.
+These development diagnostics neither filter valid additions nor qualify a rule.
+The recovered two assay endpoints no longer require an export from the user.
+
 ## PPIS regulatory-reference successor, 9 December 2026
 
 The [PPIS successor](docs/model1-data-expansion-progress.md#ppis-sole-listed-ingredient-successor--current-model-1)

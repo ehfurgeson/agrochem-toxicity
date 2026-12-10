@@ -6,6 +6,65 @@ unreviewed database membership supplies activity ground truth. The present
 
 ## Herbicide identities
 
+### ChEMBL source-membership successor — 2026-12-09
+
+The [curated review](../resources/chembl_2026_sniff_review.json) reassesses every
+cached activity under the current sniff test. The previously failing endpoints
+recovered: complete `CHEMBL4235789` and `CHEMBL4235790` bundles now contain two
+activities each, with terminal pagination. Together with the 20 existing bundles,
+the review covers **22 assays, 201 unique activities, 183 molecule IDs and 20
+publications**, all retrieved under ChEMBL_37. Earlier failures and the old strict
+audit below remain frozen historical evidence, not current access blockers.
+
+Five publications support **23 S1 membership claims**, all directly mapped from
+native molecule graphs without a separate CAS or identity-provider prerequisite:
+
+- [Fungal ophiobolins](https://doi.org/10.1021/jf052843l): all four named fungal
+  phytotoxins, including the two without numeric necrosis values.
+- [Ligularia eremophilanes](https://doi.org/10.1021/jf072548w): the cached
+  eremophilane record `CHEMBL2252623`. Two fatty acids have antifungal context;
+  this source does not newly assign their positive role solely from testing.
+- [Chenopodium apocarotenoids](https://doi.org/10.1021/np049857q): all five cached
+  natural-apocarotenoid records, including low and missing responses. Source
+  molecule IDs suffice as names; publication compound numbers are not invented.
+- [Lariciresinol stereoisomers](https://doi.org/10.1021/jf203222w): the two named
+  natural-product prototypes, with an inferred plant-inhibitory role. Test materials
+  were synthesized. Optional [plus](https://pubchem.ncbi.nlm.nih.gov/compound/332427)
+  and [minus](https://pubchem.ncbi.nlm.nih.gov/compound/23815394) provider context
+  resolves the natural-prototype versus experimental-stereoisomer distinction,
+  with matching full keys. The five unnamed synthetic variants retain experimental
+  context without a natural or explicit allelochemical designation.
+- [Natural and synthetic podolactones](https://doi.org/10.1021/jf990321y): all
+  eleven explicitly described as allelochemicals. That designation suffices even
+  for synthetic members; it does not assert all eleven occur naturally. The two
+  assays join one claim per publication/molecule. LOGRAN controls do not inherit
+  the eleven-member positive designation.
+
+The newly recovered canthin-analogue assays describe germination rates for a
+synthetic antibacterial compound and glyphosate. Their assay title alone does
+not establish natural allelochemical membership, and germination is not converted
+to percent inhibition. The remaining synthetic discovery series and assay controls
+retain source context and existing roles. Every one of the 201 native activity
+records is retained in the release summary with its reviewed membership scope.
+No quantitative response, primary full text or independent natural-occurrence
+confirmation is required after a source membership qualifies.
+
+`allelochemical_chembl_sniff.py` checks hashes, complete pagination, unique activity
+IDs, version and assay/document/DOI joins. It keeps native endpoints, values,
+stereo and names, with no counterion, parent or constituent substitution. Missing
+or conflicting graphs would retain accepted membership as unresolved. DOI study
+edges remain protected in primary-joint validation; verified metadata joins do
+not claim independent primary-study review. ChEMBL's catalog edge is separately
+protected in the full-source sensitivity.
+
+The cumulative cohort gains **23 positive identities**, reaching **262 positives /
+634 commercial comparators**, with all **734** feature-supported structures fitted
+and 162 feature abstentions. Previous evidence, accepted unresolved claims and
+Model 2 targets remain unchanged. The [progress tracker](model1-data-expansion-progress.md#chembl-source-membership-successor--current-model-1)
+owns current releases and matched diagnostics. The derived review and membership
+records retain ChEMBL attribution and CC BY-SA 3.0 terms; publication abstracts
+and supplementary provider content retain separate rights. Raw exports stay ignored.
+
 ### PPIS sole-listed-ingredient membership successor — 2026-12-09
 
 The [EPA PPIS downloads](https://www.epa.gov/ingredients-used-pesticide-products/ppis-download-product-information-data)
@@ -218,6 +277,8 @@ current releases, source queue, commits, checks and unfavorable diagnostics.
 Source acquisition is active under the current user instruction.
 
 ### Targeted ChEMBL expansion check — 2026-12-09
+
+Historical strict/access checkpoint, superseded by the [source-membership successor](#chembl-source-membership-successor--2026-12-09) above. Its failed responses and old decisions remain frozen.
 
 **New complete-assay acquisition: `BLOCKED_ACCESS`; cached evidence eligibility:
 `INCONCLUSIVE`. Zero new verified identities or training additions.** Local

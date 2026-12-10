@@ -9,7 +9,99 @@ left intact. No history was rewritten and no commits were pushed. The ignored
 research bundles are linked to their existing locations; lockfiles are unchanged.
 Detailed provenance and source limitations live in [compound sources](compound_sources.md).
 
-## PPIS sole-listed-ingredient successor — current Model 1
+## ChEMBL source-membership successor — current Model 1
+
+The previously failing ChEMBL endpoints recovered. Complete bundles for
+`CHEMBL4235789` and `CHEMBL4235790` contain two activities each. With the 20 cached
+assays, the successor reviews **22 complete assays, 201 unique activities, 183
+source molecule IDs and 20 publications**, under ChEMBL_37. Earlier access failures
+and strict holds remain historical artifacts; no accessible export is currently
+needed from the user for those two assays.
+
+**23 S1 claims across five publications are accepted and mapped**, adding 23
+positive identities: four fungal ophiobolins, one Ligularia eremophilane, five
+Chenopodium apocarotenoids, two named lariciresinol natural-product prototypes,
+and eleven podolactones explicitly designated allelochemicals. The
+[source review](compound_sources.md#chembl-source-membership-successor--2026-12-09)
+records DOI citations, membership scope, explicit/inferred status and qualifiers.
+The podolactone collection includes natural and synthetic members; its explicit
+designation suffices without falsely asserting all are natural. Synthesized
+lariciresinol test materials and optional provider context remain explicit.
+
+Low, negative or missing assay values do not filter qualifying memberships. Both
+podolactone assays attach to one claim per publication/molecule, avoiding duplicate
+training examples. Source molecule IDs suffice as names when native names are
+absent. All 201 native activity contexts are retained, including controls and
+experimental series without a new membership assignment. The two recovered
+assays contain a synthetic antibacterial analogue and glyphosate; an assay name
+alone does not make those allelochemicals. Source values remain unnormalized.
+
+The cumulative cohort is **262 positives / 634 commercial comparators**, **896**
+full keys, 864 connectivity groups and 309 ring scaffolds. All **734**
+feature-supported structures are fitted. **162** known identities retain feature
+abstention (155 multicomponent and seven unsupported inorganic/noncarbon forms).
+The preceding 46 unresolved membership claims remain accepted separately; no new
+ChEMBL claim is unresolved. All **6,647** previous evidence records remain unchanged,
+followed by 23 S1 claims, giving **6,670** records. Model 2 targets are unchanged.
+Policy v5 is inherited from the PPIS base; no feature or label policy changes.
+
+Current local outputs under
+`experiments/data_acquisition/model1-expansion-2026-12-09/`:
+
+- `chembl-sniff-v1/`: cumulative evidence/labels, 23-row membership audit,
+  201 native activity contexts in the summary, and the raw refit with all 734
+  training keys and 162 feature-abstention keys.
+- `chembl-sniff-comparison-v1/`: same original 137 cases/folds, 135 scored,
+  preceding PPIS versus expanded membership, fixed `lr-combined-balanced` profile.
+- `chembl-sniff-diagnostics-v1/`: 500-draw paired protected-group intervals,
+  fixed original threshold-0.5/domain-0 risks, composition and full-source stress.
+  The pinned local driver is `diagnose_chembl_sniff.py`.
+- `chembl-sniff-complete-v1/raw/chembl/`: the two recovered complete bundles.
+  Earlier failed responses are preserved in the acquisition history.
+
+The comparison protects the expanded primary-study/chemistry components in both
+conditions. Added DOI edges remove linked training rows in both arms, so its
+matched PPIS baseline differs from the earlier PPIS-only report; original
+evaluation cases and folds remain fixed. AUROC **0.901702 → 0.907971**, balanced
+accuracy **0.842141 → 0.835647**, recall **0.753247 → 0.740260**, and Brier
+**0.144843 → 0.145861**. Expanded confusion is `[[54,4],[20,57]]`.
+At the original fixed rule, false omissions increase **19/73 → 20/74**, observed
+FOR **27.03%**, descriptive one-sided 95% upper bound **36.80%**. The 5% target
+remains unmet; no threshold, calibration or deployment rule is promoted.
+
+Paired 95% intervals for changes are AUROC [−0.001260, 0.010438], balanced
+accuracy [−0.046200, 0.000000] and Brier [−0.003797, 0.007337]. These intervals
+condition on fixed development predictions and omit refitting/selection
+uncertainty. Halogen prevalence remains 64.90% among feature-supported comparators
+versus 0.38% among positives. Full-source/chemistry protection leaves only 29
+positives / one comparator for training and holds 866 identities (704 scored).
+The fixed profile has stress AUROC 0.903812 and recall 0.762931; this extreme
+imbalance does not establish independent qualification. All eligible data remain
+included regardless of score changes.
+
+Reproduce from the isolated research repository root into a fresh directory:
+
+```bash
+BASE=experiments/data_acquisition/model1-expansion-2026-12-09
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+uv run --project analysis --locked --offline python analysis/allelochemical_chembl_sniff.py \
+  "$BASE/ppis-sniff-v3" analysis/resources/chembl_2026_sniff_review.json NEW_MODEL1_DIRECTORY
+```
+
+The [review input](../resources/chembl_2026_sniff_review.json) pins all assay and
+supplementary-context snapshots. Native graph/key mappings preserve stereo and
+whole forms. Missing/conflicting graphs retain an unresolved accepted claim.
+Pagination, activity uniqueness, foreign keys, DOI joins and membership scope are
+checked offline. DOI lineage verification means a native metadata join, not
+primary-paper validation; study edges remain protected. ChEMBL derived records
+retain attribution and CC BY-SA 3.0 terms; publication/provider rights remain
+separate. Raw exports remain ignored. **738 analysis tests and analysis Ruff pass.**
+Actual corpus preservation, Model 2 equality, exact fit keys and release
+input/code/lockfile hashes are checked. No pipeline implementation changed.
+
+<a id="ppis-sole-listed-ingredient-successor--current-model-1"></a>
+
+## PPIS sole-listed-ingredient successor — preceding Model 1
 
 The pinned Section 3 inventory has **659** ingredient PC codes; **526** occur as
 the sole listed ingredient of at least one herbicide-coded registration. The
@@ -509,7 +601,7 @@ review/parsing remains agent work and does not require user intervention.
 | EPA PPIS | 102,952 Section 3 products; **526 sole-ingredient PC codes reviewed** | **487 inferred compound claims; 470 mapped/17 unresolved; 270 newly eligible comparator identities. 39 preparations retained as context** | Section 24(c), 133 multi-ingredient-only role leads and 17 mappings | **No routine user action needed:** regulatory context suffices with its uncertainty disclosed. The agent can parse further exports. You can help supply a source form for an unresolved mapping; membership is already retained. | `ppis-sniff-v3/`; earlier 15 registration assertions preserved |
 | Asparagus literature batch | **All seven table entries** | **Seven accepted/resolved claims; four newly positive identities after Duke** | Complete for this table; pursue additional literature separately | **No user action needed:** source autotoxic designations suffice. All representations are mapped with source spelling, generic stereo and PubChem synonym assumptions retained. | `asparagus-sniff-v2/`; prior P1 review preserved |
 | Agroscope TPPT | 1,586 compounds; 6,268 occurrence links | Discovery inventory; `INCONCLUSIVE` | Reassess 50 bibliographic compound leads and context | **Partly:** a citation/location linking an individual compound to plant-inhibitory or allelopathic effects can suffice; no new pure-compound experiment is required. The agent can inspect the existing leads. General plant-derived toxicity includes animal toxicity, so membership in this broad database alone does not necessarily imply the intended group. You can supply a relevant passage if it is inaccessible. | `8aec7d3` |
-| ChEMBL | 197 cached activities/182 structures; 2 new assay metadata records | No new labels; cache `INCONCLUSIVE`, complete new assays `BLOCKED_ACCESS` | Reassess cached contexts; retrieve two complete assays | **Partly:** provide an accessible export for `CHEMBL4235789`/`CHEMBL4235790` or their linked document `CHEMBL4229520`, if available. You cannot directly repair the provider's server failures; the agent can retry later. Existing accessible source claims may pass the sniff test without primary-paper access, but two assay metadata records do not identify all tested compounds. | `13cde91` |
+| ChEMBL | 22 complete assays, 201 activities / 183 molecule IDs, 20 publications | 23 S1 claims accepted and mapped; +23 positive identities | Current `chembl-sniff-v1`; broader targeted discovery and scope/representation leads remain separate | **No current user action needed:** both formerly blocked assay bundles are complete. All cached contexts are reassessed under the sniff test; qualifying natural/source-designated compounds are included without primary-full-text or response thresholds. | `chembl-sniff-v1/`; old strict audit preserved |
 | cropCSM experimental | 4,513 rows: 997 active/3,516 inactive | Inventory only, outside supervised membership training | Keep assay activity and commercial/natural membership distinct | **No user action needed to retain this as experimental data.** You can help by providing a source/location stating or implying natural allelochemical or commercial membership for particular entries. Experimental activity by itself does not imply either origin or marketing status, and an inactive assay result is not a commercial-comparator label. The agent can reassess annotated entries and evaluation use. | `c821f6a` |
 | EPA ECOTOX | Not newly processed in this loop | Queued; earlier holdings exist | Target compound/context review | **No current user blocker:** the agent can inspect local holdings on resumption. You can help with an inaccessible export or a cited natural-compound/group context. Plant toxicity records can support an implication when linked to the intended group; unrelated exposure endpoints do not automatically do so. | Queue item 9 |
 | WSSA resources | Not processed in this loop | Queued | Locate usable list and check access/reuse | **No established blocker yet:** the agent must inspect the source first. If access or reuse is restricted, you can provide an authorized export or permission. A relevant herbicide-list entry can satisfy the membership sniff test without extra marketing verification. | Queue item 10 |
@@ -580,8 +672,11 @@ Acquisition is active:
    reviewed. Continue PPIS Section 24(c), 133 multi-ingredient-only role leads,
    and representation resolution without score-based exclusions.
 3. Resolve Duke representation leads and follow TPPT/literature contexts, including
-   the two Impatiens naphthoquinones and ChEMBL natural-compound publications.
-4. Retry the two explicit ChEMBL assay IDs when endpoints recover.
+   the two Impatiens naphthoquinones. The five cached ChEMBL natural/source-designated
+   publication groups are now imported.
+4. The two explicit ChEMBL assay IDs are complete and no longer access blockers.
+   Preserve experimental/control contexts and pursue further group-specific discovery
+   rather than reimposing the old strict paper-review holds.
 5. Continue the ordered queue with targeted ECOTOX (9), WSSA (10), NPASS (11),
    and cropCSM experimental evaluation review (12).
 6. Keep LOTUS, COCONUT, Natural Products Atlas and KNApSAcK (13–16) in their

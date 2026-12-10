@@ -6,8 +6,20 @@ quantitative plant path. Its [claim index](data/claims.csv), [model register](da
 and [access register](data/README.md) link each result to a release.
 Historical reports below retain their original cohorts and decisions.
 
+The [ChEMBL source-membership successor](../analysis/docs/model1-data-expansion-progress.md#chembl-source-membership-successor--current-model-1)
+is the current Model 1 refit: **262 positives / 634 commercial comparators**, 734
+fitted structures and 162 feature abstentions. It accepts 23 mapped S1 claims
+from five publications after reassessing 22 complete assays / 201 activities.
+Local releases `chembl-sniff-v1`, `chembl-sniff-comparison-v1` and
+`chembl-sniff-diagnostics-v1` retain complete evidence, original-fold comparisons,
+fixed-rule risks, intervals and source stress. Matched AUROC rises slightly while
+recall falls and Brier worsens. The original fixed rule has 20/74 false omissions
+and a 36.80% descriptive upper bound. All eligible additions remain included;
+Model 2 stays frozen and qualification is unrun. Source qualifiers and ChEMBL
+CC BY-SA attribution remain explicit.
+
 The [PPIS sole-listed-ingredient successor](../analysis/docs/model1-data-expansion-progress.md#ppis-sole-listed-ingredient-successor--current-model-1)
-is the current Model 1 refit: **239 positives / 634 commercial comparators**, 711
+is the preceding Model 1 refit: **239 positives / 634 commercial comparators**, 711
 fitted structures and 162 feature abstentions. It accepts 487 inferred compound
 claims, including 17 unresolved representations, and retains 39 preparations as
 context without constituent labels. Local expansion releases `ppis-sniff-v3`,
