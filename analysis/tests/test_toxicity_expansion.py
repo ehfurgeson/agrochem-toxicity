@@ -117,3 +117,55 @@ def test_aquatic_series_remain_separate_and_protect_studies():
              {'full_key': 'w', 'connectivity': 'cw', 'scaffold': 'sw',
               'source_lineage_id': 'three'}]
     assert [r['full_key'] for r in protect(train, test)] == ['w']
+
+
+def test_toxref_never_substitutes_maternal_or_no_effect_levels(tmp_path):
+    import csv
+
+    from toxicity_expansion_sources import toxref_rows
+
+    common = {'study_type': 'DEV', 'species': 'rat', 'admin_route': 'Oral',
+              'calc_pod_type': 'LOAEL', 'toxval_effect_list': 'developmental malformation-bone',
+              'toxval_study_source_id': 'studyid1_Fetal_Fetal_MF_developmental',
+              'dsstox_substance_id': 'D1', 'mg_kg_day_value': '10', 'qualifier': '=',
+              'study_citation': 'study', 'study_id': '1'}
+    rows = [common, {**common, 'calc_pod_type': 'NOAEL'},
+            {**common, 'toxval_study_source_id': 'studyid1_Adult_F0_F'},
+            {**common, 'toxval_effect_list': 'fetal body weight decrease'},
+            {**common, 'species': 'rabbit', 'qualifier': '>'}]
+    path = tmp_path / 'pod.csv'
+    with path.open('w') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(common))
+        writer.writeheader()
+        writer.writerows(rows)
+    result = list(toxref_rows(path, {'dtxsid': {'D1': 'CCO'}}))
+    assert len(result) == 2
+    assert result[0]['endpoint'] == 'rat_fetal_malformation_loel'
+    assert result[1]['endpoint'] == 'rabbit_fetal_malformation_loel'
+    assert result[1]['status'] == 'censored'
+
+
+def test_toxval_respects_four_hour_duration_and_mass_concentration(tmp_path):
+    import csv
+    import gzip
+    import json
+
+    from toxicity_expansion_sources import toxval_rows
+
+    raw = {'STUDY_TYPE': 'acute', 'QC_STATUS': 'pass'}
+    row = {'test_species': 'Rat', 'endpoint': 'LC50', 'test_route': 'inhalation',
+           'source_record_json': json.dumps({'toxval': raw}), 'value': '100', 'unit': 'mg/m3',
+           'exposure_duration': '4', 'exposure_duration_unit': 'hours',
+           'original_compound_id': 'D1', 'source_table': 'test', 'source_locator': '1',
+           'qualifier': '=', 'citation': 'study', 'source_url': '', 'source_study_id': 's1',
+           'measurement_type': 'experimental', 'source_record_id': '1'}
+    with gzip.open(tmp_path / 'toxval_observations_all.csv.gz', 'wt') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(row))
+        writer.writeheader()
+        writer.writerows([row, {**row, 'exposure_duration': '1'},
+                          {**row, 'measurement_type': 'predicted'}])
+    result = list(toxval_rows(tmp_path, {'dtxsid': {'D1': 'CCO'}}))
+    assert len(result) == 2
+    assert result[0]['value'] == pytest.approx(.1)
+    assert result[0]['status'] == 'exact'
+    assert result[1]['status'] == 'excluded'

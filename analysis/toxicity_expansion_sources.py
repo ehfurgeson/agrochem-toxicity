@@ -77,7 +77,8 @@ def toxval_rows(folder, mappings):
         factor = 1.
         if endpoint == INHALATION:
             duration = number(row['exposure_duration'])
-            if (duration, row['exposure_duration_unit']) not in {(4., 'h'), (4., 'hr')}:
+            if duration != 4 or row['exposure_duration_unit'].lower() not in {
+                    'h', 'hr', 'hrs', 'hour', 'hours'}:
                 continue
             if unit in {'mg/m3', 'mg/m^3'}:
                 unit, factor = 'mg/L', .001

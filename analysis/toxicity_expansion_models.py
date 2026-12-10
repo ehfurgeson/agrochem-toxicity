@@ -99,7 +99,8 @@ def evaluate(frozen, expanded, fold_map):
                     raise ValueError('No training chemistry after protection')
                 profiles = {'median': DummyRegressor(strategy='median'),
                             'forest': RandomForestRegressor(n_estimators=200, min_samples_leaf=5,
-                                                            random_state=20261112, n_jobs=2)}
+                                                            random_state=20261117 if endpoint == ORAL else 20261112,
+                                                            n_jobs=2)}
                 for name, model in profiles.items():
                     model.fit(x[train], targets[train])
                     held_predictions[name][te] = model.predict(test_x[te])

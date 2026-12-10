@@ -217,3 +217,62 @@ Seven focused tests pass, including µM conversion, exact endpoint selection,
 study-series/basis separation and joint study/chemical protection. All compatible
 rows generated finite descriptors; nominal frozen-joint and external-study
 comparisons completed. Full source/mammalian checks remain pending.
+
+## A04 ToxRefDB v3 and A06 ToxValDB v9.7 mammalian expansion
+
+**Integrated** for explicit compatible subsets; broader database coverage remains
+partial. The official ToxRefDB README links the POD export, study summary and
+PostgreSQL dump; all three downloaded successfully. The 42,435-row POD CSV avoids
+restoring a database merely to obtain already curated effect levels. Select DEV,
+rat/rabbit, Oral, fetal groups, provider-labeled developmental malformation and
+LEL/LOAEL; NEL/NOAEL, maternal effects and other developmental effects are excluded.
+794 compatible candidates yield 374 exact records after 267 repeated study/value
+representations and 153 unresolved/invalid identities. Known NICE ToxRefDB study
+IDs are aligned with v3 IDs during cumulative duplicate handling. The provider's
+malformation categorization is accepted; no pathology re-adjudication is required.
+No acute LD50, LC50 or EC3 values occur in this POD export.
+
+ToxValDB reuses 197,857 already downloaded normalized source-stage records from
+`toxval-public` and `toxval-more`, both v9.7.0. Explicit rat route/endpoint pairs,
+acute context, exact positive values, compatible units and local exact-form DTXSID
+mappings select 31,072 candidates. Experimental and provider-undetermined acute
+measurements are accepted under the source sniff test; explicitly non-experimental
+records and QC failures are excluded. Four-hour inhalation accepts the actual
+source vocabulary `hours` as well as `h`/`hr`, converting mg/m³ to mg/L. Unknown
+durations remain unresolved in the original normalized export. The result is
+9,799 exact records, 5,687 censored records, 15,387 exclusions and 199 copies:
+9,335 oral, 458 dermal and six inhalation records. The current harmonized package
+was located through the official release metadata but not restored; these results
+cover the available source families, not all 74 source tables.
+
+```sh
+uv run --project analysis --locked python analysis/toxicity_expansion.py \
+  --toxref-pod "$RUN/raw/toxref-pod.csv" --identity-cache "$RUN/identity-cache-v3.json" \
+  --output "$RUN/toxref-v2"
+uv run --project analysis --locked python analysis/toxicity_expansion.py \
+  --toxval experiments/import-expansion/toxval-public \
+  --toxval experiments/import-expansion/toxval-more \
+  --identity-cache "$RUN/identity-cache-v3.json" --output "$RUN/toxval-v3"
+uv run --project analysis --locked python analysis/toxicity_expansion.py \
+  --evidence "$RUN/nice-v1/observations.csv" --evidence "$RUN/toxric-v1/observations.csv" \
+  --evidence "$RUN/toxref-v2/observations.csv" --evidence "$RUN/toxval-v3/observations.csv" \
+  --output "$RUN/mammalian-v2"
+uv run --project analysis --locked python analysis/toxicity_expansion_models.py \
+  --cohorts "$RUN/mammalian-v2/cohorts.csv" --output "$RUN/mammalian-models-v2" --train
+```
+
+Cumulative mammalian structures are 11,602 oral, 922 dermal, 594 inhalation,
+213 rat malformation, 108 rabbit malformation and 315 LLNA. Frozen target labels
+and all historical test cases remain unchanged. The oral descriptor forest now
+uses its original seed 20261117; other endpoints use their original seed 20261112.
+The earlier NICE/TOXRIC runs used the latter seed for the oral diagnostic, so use
+`mammalian-models-v2` for the final matched descriptor comparison.
+
+Nine focused tests pass, including fetal/maternal effect separation, species,
+NOAEL exclusion, censoring, source duration vocabulary and inhalation conversion.
+Both full suites passed (742 analysis, 1,078 pipeline). Median and descriptor
+forest comparisons completed for all six mammalian targets. Declines in dermal
+and rabbit MAE do not remove evidence or replace accepted models. Conversion
+samples, target domains and duplicate weighting were checked without finding an
+obvious technical error. These comparisons do not rerun the historical Morgan
+ridge or descriptor-plus-Morgan models.
