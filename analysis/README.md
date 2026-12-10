@@ -1,5 +1,9 @@
 # Professor presentation: herbicides and natural compounds
 
+[PCA and UMAP exploration of Model 1 and Model 2](docs/dimensionality-reduction.md)
+provides class-colored fingerprint, descriptor and combined-feature plots, with
+interactive exports and a reproducible command using the accepted local cohorts.
+
 ## December research map and portable examples
 
 [See the results](docs/ensemble-results-2026-12-02.md),
@@ -325,6 +329,11 @@ remain accepted separately; model scores do not filter data. Model 2 stays froze
 The [allelochemical classification workflow](docs/allelochemical-classification.md)
 builds separate evidence-ledger targets for the two compound-membership tasks;
 historical biological labels and toxicity models remain unchanged.
+
+The [verified book-table importer](docs/model1-data-expansion-progress.md#verified-book-review-import--current-model-1)
+adds the user's reviewed compounds to Model 1 with full-key deduplication,
+source/identity audits and a fixed-profile refit. Its preceding policy-v3 cohort
+contains 144 positives and 89 commercial comparators; Model 2 stays frozen.
 
 To reuse the existing reviews for the two membership targets, run
 `allelochemical_reconcile.py` before constructing the labels. The

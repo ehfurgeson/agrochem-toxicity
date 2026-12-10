@@ -48,12 +48,22 @@ original-fold comparisons and source/chemistry stress. Worse validation results
 remain reported without filtering data. Model 2 stays frozen; qualification is
 unrun and source acquisition is active.
 
+The [verified book-table import](../analysis/docs/model1-data-expansion-progress.md#verified-book-review-import--current-model-1)
+is the preceding Model 1 refit. The local
+`experiments/data_acquisition/book-review-2026-12-09/model1-v2/` release contains
+the complete table audit, 115 accepted membership records, policy-v3 labels and
+the fixed-profile raw candidate. All 115 in-scope entries enter its 144-positive /
+89-comparator cohort; three rows were skipped at the user's request. Full-key
+deduplication yields 114 reviewed identities. Source/identity snapshots and
+transcriptions are pinned. Model 2 stays frozen; no new qualification or
+comparative performance estimate is asserted.
+
 The [current expansion progress tracker](../analysis/docs/model1-data-expansion-progress.md)
 records the user's eligibility-only data acceptance instruction. All 29 verified
 commercial additions and both new positives are included (79/89). Under the local
 expansion root, `eligible-reviewed-v1`, `eligible-labels-v1`,
 `eligible-cumulative-comparison-v1` and `eligible-development-v1` retain the complete
-cohort, fixed original evaluation and raw refit. Lower AUROC is reported without
+pre-book cohort, fixed original evaluation and raw refit. Lower AUROC is reported without
 filtering valid data; qualification remains separate. Earlier decisions below
 are historical. Model 2 stays frozen; these pre-book artifacts are historical.
 

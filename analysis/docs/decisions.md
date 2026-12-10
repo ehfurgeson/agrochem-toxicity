@@ -11,11 +11,22 @@ identity uncertainty, licensing, provenance, duplicate handling and positive
 precedence visible. Retain qualifying unresolved membership claims separately
 from their usable molecular representations. Model scores never filter data.
 
-This instruction supersedes the earlier threshold for future expansion. The
-[progress tracker](model1-data-expansion-progress.md) distinguishes the new rule
-from the last built 168-compound, policy-v2 cohort and records actionable source
-blockers. Implementation/reassessment requires a versioned successor; this
-documentation update does not relabel historical records or rebuild models.
+The [verified book-table import](model1-data-expansion-progress.md#verified-book-review-import--current-model-1)
+implements this rule as **S1** in classification policy v3. The user's review
+supplies the membership attestation; documented source-name mappings, identifiers
+and transcribed source structures supply representations. Original row text,
+locators, qualifiers, identity rationales and hashes remain visible. S1 does not
+assert historical strict P1/P2 support or primary-assay review. Full keys
+deduplicate training; resolved S1 positives override Model 1 comparator roles.
+This scoped import leaves Model 2 targets unchanged. Explicit user skips remain
+in the audit without becoming added evidence. Unresolved verified claims can
+retain membership with representation abstention; all 115 in-scope book entries
+in the completed run have usable structures.
+
+Historical labels, holds and frozen artifacts remain unchanged. Other
+source queues require versioned reassessment under the relaxed rule;
+this book import does not automatically adopt them. The fixed-profile refit
+uses all eligible data and makes no new qualification or performance claim.
 
 ## Source membership with unsupported molecular features, policy v5 — 9 December 2026
 

@@ -67,6 +67,23 @@ target. Valid data remain accepted independently of these outcomes. Paired
 uncertainty, class-composition shortcuts and source-transfer stress remain saved.
 These development results do not qualify a deployment rule.
 
+## Verified book-table import into Model 1, 9 December 2026
+
+The [book-review importer](docs/model1-data-expansion-progress.md#verified-book-review-import--current-model-1)
+accounts for all 118 rows in the user's reviewed tables. After three explicit
+user skips and the confirmed camphene correction, all **115 in-scope rows /
+114 unique identities** have positive Model 1 labels and fitted-model coverage.
+Sixty-five identities gain positive eligibility, yielding **144 positives /
+89 commercial comparators**. All 5,539 preceding evidence records are preserved.
+Policy v3 records the user's verification through S1 membership evidence without
+recasting it as historical strict P1/P2 support. Documented identity mappings,
+source diagrams and provider conflicts remain visible. The local
+`book-review-2026-12-09/model1-v2/` release refits the existing balanced combined
+logistic profile on 231 feature-compatible structures; the two prior unsupported
+comparators retain abstention. No in-scope book compound abstains. Model 2 targets
+and fitted artifacts remain unchanged. Comparative performance and independent
+qualification were not run for this refit.
+
 ## Complete eligible Model 1 cohort, 9 December 2026
 
 The user clarified that model scores must not filter scientifically eligible

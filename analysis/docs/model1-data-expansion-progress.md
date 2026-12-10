@@ -1,10 +1,106 @@
 # Model 1 data expansion progress
 
-Updated: 2026-12-09. **Acquisition resumed under the source-based sniff test.**
-Branch: `research/model1-dataset-expansion`. No commits have been pushed.
-Detailed provenance and source limitations live in [compound sources](compound_sources.md).
+Updated: 2026-12-09. **Acquisition continues under the source-based sniff test.**
+Model 1 work now lives on `research/model1-dataset-expansion` in the isolated sibling
+`/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity-model1` worktree. The original
+checkout has concurrent toxicity/embedding work, which is preserved. No commits
+have been pushed and no history has been rewritten.
 
-## PPIS sole-listed-ingredient successor — current Model 1
+## Formula-only follow-up and SVM interpretation — completed 9 December 2026
+
+Local research commit `057ee73` adds formula-only fits for all ten models and the
+[updated three-series chart](../../../agrochem-toxicity/experiments/data_acquisition/model1-pycaret-2026-12-09/report-formula-v1/model_comparison.png).
+The [full explanation](../../../agrochem-toxicity-model1/analysis/docs/pycaret-model1.md#why-formula-features-suit-this-linear-svm)
+records the same 135 scored original cases and all 30 conditions. Earlier
+predictions, accepted labels, Model 2 and all dependency locks remain unchanged.
+
+Formula linear SVM has macro F1 **0.954227**, recall **98.70%**, AUROC **0.942454**,
+and one false negative / five false positives. Combined XGBoost has macro F1
+0.954453 and two / four errors. Both make six errors. Formula improves F1 over
+combined features for six of nine learned model families. SVM's descriptive
+FOR upper bound remains 8.49%, above the 5% target; no model is promoted.
+
+Coefficient/geometry diagnostics reproduce all SVM probabilities exactly.
+Combined SVM median raw-margin training / protected-inner F1 is 1.000 / 0.843,
+versus formula 0.917 / 0.902, supporting overfitting as a plausible explanation.
+Broad CHO/halogen and element-diversity differences distinguish the curated
+collections. Stable SVM signs and per-compound additive margins are interpretable
+membership explanations, conditional on correlated features; they do not establish
+causal atom-level design rules or herbicidal efficacy. Calibration effects,
+regularization/scaling hypotheses and source limitations are explicit.
+
+New ignored bundles under `model1-pycaret-2026-12-09/`: `formula-models-v1`,
+`report-formula-v1`, `linear-svm-diagnostics-v1`. All consumed/product hashes and
+reference predictions verify. **Eight isolated PyCaret tests and analysis Ruff
+pass.** Main analysis/pipeline code is unchanged; its preceding baseline was
+740 tests. Detailed reproduction and source references live in the linked guide.
+
+## PyCaret feature and model experiments — completed 9 December 2026
+
+The requested [full benchmark](../../../agrochem-toxicity-model1/analysis/docs/pycaret-model1.md)
+is saved as local research commit `9a4a4c5`: six feature sets first, then ten model
+families under training-selected and current combined features. Protected inner
+folds choose features; all twenty conditions score the same 135 original keys
+from the 137 frozen evaluation cases. The 262/634 accepted labels, 734 supported
+structures, Model 2 and existing raw candidate remain unchanged.
+
+Formula-only logistic has macro F1 0.922840 versus current combined logistic
+0.822134. Inner selection chooses formula in four outer folds and combined in
+one. Combined XGBoost has the highest observed macro F1, **0.954453**, with AUROC
+0.960815, positive recall 0.974026 and Brier 0.044337. It makes two false negatives
+and four false positives. Training-selected random forest has macro F1 0.946734;
+combined RBF SVM has highest AUROC, 0.989476, with lower recall 0.896104.
+
+These are exploratory comparisons. XGBoost's observed FOR is 2/56 = 3.57%, but
+its descriptive upper bound is 10.82%, above the 5% target. Its conditional
+paired-group macro-F1 change interval includes zero. No experimental model is
+promoted. The linked report records coefficients, forest OOB diagnostics, source
+composition limits and complete fixed settings.
+
+Ignored outputs under `experiments/data_acquisition/model1-pycaret-2026-12-09/`:
+`export-v1`, `features-v1`, `models-v1`, `interpret-v1`, `report-v2`. All release
+products and pinned inputs are verified. **740 main analysis tests, seven isolated
+PyCaret integration tests and Ruff pass.** A separate Python 3.11 / PyCaret 3.3.2
+lock leaves the main analysis/pipeline dependencies unchanged.
+
+## Current continuation — isolated research worktree
+
+The [detailed current tracker](../../../agrochem-toxicity-model1/analysis/docs/model1-data-expansion-progress.md)
+records local commits `ad5380e` (PPIS), `4000226` (reproducible book importer) and
+`5c1ee17` (ChEMBL source-membership successor). This original file retains the
+preceding reviews below; the linked research tracker owns the latest executable
+commands, source review and complete remaining queue.
+
+The ChEMBL successor reassesses **22 complete assays, 201 activities, 183 molecule
+IDs and 20 publications**, accepting **23 mapped positive memberships** from five
+publications. The two previously failing assay endpoints recovered and no export
+is needed from the user. Natural/synthetic qualifiers, native values, source
+locators and DOI study protection remain explicit. Low or missing responses do
+not filter source-supported membership.
+
+Current Model 1: **262 positives / 634 commercial comparators**, with all **734**
+feature-supported structures fitted and 162 explicit feature abstentions. All
+6,647 prior evidence records and Model 2 targets remain unchanged; cumulative
+evidence is 6,670 records. The 46 preceding unresolved claims remain accepted
+separately. Releases `chembl-sniff-v1`, `chembl-sniff-comparison-v1` and
+`chembl-sniff-diagnostics-v1` live under the existing ignored expansion root.
+
+On the same original evaluation cases/folds, with expanded study/chemistry
+protection in both arms, AUROC changes 0.901702 → 0.907971, recall
+0.753247 → 0.740260 and Brier 0.144843 → 0.145861. The original fixed rule has
+20/74 false omissions, observed FOR 27.03% and descriptive upper bound 36.80%.
+The 5% target is unmet; all eligible data remain included and qualification is
+unrun. **738 analysis tests and Ruff pass.** All three release product/input/code/
+lockfile hashes, exact training keys, prior evidence and Model 2 equality are
+checked. TPPT literature, remaining PPIS contexts and the other source queues
+remain open; see the detailed tracker.
+
+Detailed historical provenance and source limitations remain in
+[compound sources](compound_sources.md).
+
+<a id="ppis-sole-listed-ingredient-successor--current-model-1"></a>
+
+## PPIS sole-listed-ingredient successor — preceding Model 1
 
 The pinned Section 3 inventory has **659** ingredient PC codes; **526** occur as
 the sole listed ingredient of at least one herbicide-coded registration. The
@@ -319,6 +415,90 @@ Verification: 725 analysis tests pass, including four new importer regressions;
 analysis Ruff passes. No pipeline code changed. See the source section in
 [compound sources](compound_sources.md#complete-sukhoverkov-source-membership--2026-12-09).
 
+<a id="verified-book-review-import--current-model-1"></a>
+
+## Verified book-review import — preceding Model 1
+
+`analysis/allelochemical_book_import.py` processes every Compound table in the
+user-reviewed `notes/ALLELOPATHIC_REVIEW.md`, including bibliography-derived
+entries and their original biological-context qualifiers. The 118 source rows
+yield **115 accepted rows / 114 unique full InChIKeys**. The user explicitly
+skipped o-Coumarin, Acetic acid (salts) and Propionic acid (salts), and corrected
+Samphene to **camphene**, key `CRPUJAZIXJMDBK-UHFFFAOYSA-N`.
+
+All 115 in-scope rows now have resolved representations, positive Model 1
+labels and inclusion in the fitted artifact. Fifty rows already represented
+49 positive identities; **65 identities gain positive training eligibility**:
+49 existed elsewhere in the evidence ledger and 16 are new to that ledger.
+Cinnamic acid and trans-cinnamic acid share one full key and one training row.
+Model 1 now contains **144 positives / 89 commercial comparators**, 233 cohort
+identities and 231 feature-supported training structures. Its two pre-existing
+unsupported multicomponent comparators retain feature abstention. No in-scope
+book entry abstains. Model 2 targets and its frozen fitted artifacts are unchanged.
+
+The preceding local book release is
+`experiments/data_acquisition/book-review-2026-12-09/model1-v2/`:
+
+- `membership_audit.csv`: all 118 original rows, actions, names, locators,
+  identity rationales, three user skips and positive targets.
+- `candidate_evidence.json`, `evidence_ledger.csv`, `compound_labels.csv`:
+  all 5,539 preceding evidence records unchanged plus 115 membership records.
+- `source_review.md`, `identity_review.json`, `label_policy.json`: source copy,
+  pinned identity mappings/snapshots and policy v3. The mapping input is
+  `../identity_review_v2.json`; acquisition responses and figure transcriptions
+  remain under `../raw/`. The early `model1-v1/` is superseded.
+- `model_1_raw_development_candidate.pkl` and its JSON metadata: refit of the
+  existing `lr-combined-balanced` profile, with exact training keys and hash.
+  Load only this trusted local pickle. No new calibration, threshold,
+  comparative performance estimate or independent qualification is asserted.
+
+Membership uses the user's verification, recorded as the new **S1** route under
+[policy v3](../resources/allelochemical_classification_policy_v3.json). This
+implements the source-based acceptance rule for this import without relabeling
+historical P1/P2 evidence; subsequent source reassessment is recorded above. Identity mappings
+reuse documented standard names, explicit identifiers and source figures;
+they do not certify tested-lot stereochemistry. The uncommon ursane derivative
+was transcribed from Tuyen 2018 Figure 1. The acetylbrachycarpone derivative was
+transcribed from a numbered published figure and its complete derived key matches
+PubChem CID 21592399. Earlier conflicting methyl-jasmonate name lookups are retained;
+the import uses the C13 methyl jasmonate and NIST-supported epi-jasmonate mappings.
+See [source details](compound_sources.md#user-verified-book-review-tables--2026-12-09).
+
+Run from the repository root with the existing locked analysis environment:
+
+```bash
+# Optional: prepare an offline identity-review template for a new review.
+uv run --project analysis --locked --offline python analysis/allelochemical_book_import.py \
+  inventory notes/ALLELOPATHIC_REVIEW.md \
+  experiments/data_acquisition/model1-expansion-2026-12-09/eligible-reviewed-v1 \
+  NEW_INVENTORY_DIRECTORY
+
+# Reproduce the accepted import into a fresh directory.
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+uv run --project analysis --locked --offline python analysis/allelochemical_book_import.py \
+  import notes/ALLELOPATHIC_REVIEW.md \
+  experiments/data_acquisition/model1-expansion-2026-12-09/eligible-reviewed-v1 \
+  experiments/data_acquisition/book-review-2026-12-09/identity_review_v2.json \
+  NEW_MODEL1_DIRECTORY --reviewed-at 2026-12-09
+```
+
+The reviewed identity JSON must match the source hash and account for every row.
+Each mapping carries the original name, SMILES/full key or an explicit unresolved
+reason, and a rationale. An explicit user skip carries `skip: true` and
+`skip_reason`; corrected names can use `resolved_name`. Provider snapshot hashes
+are verified before import. Molecular graphs must reproduce their full keys.
+Unresolved verified entries remain accepted membership claims with representation
+abstention; this run has none. Outputs never overwrite an existing release.
+Reimporting the same mappings on the new release adds no duplicate evidence or
+training structures. A changed source/mapping requires a fresh successor built
+from the preceding base, preserving the frozen earlier version.
+
+Verification for this import: **721 analysis tests pass**, including nine focused
+import tests, and analysis Ruff passes. All final release input/product, code
+and lockfile hashes match. The audit covers 118/118 rows; every in-scope full key
+is present in the actual fitted pickle. Reimport retains exactly the same
+evidence and produces a byte-identical refit. No pipeline code changed.
+
 ## Current acceptance rule
 
 **Use the user's source-based “sniff test”: one traceable source that states or
@@ -403,7 +583,7 @@ review/parsing remains agent work and does not require user intervention.
 | EPA PPIS | 102,952 Section 3 products; **526 sole-ingredient PC codes reviewed** | **487 inferred compound claims; 470 mapped/17 unresolved; 270 newly eligible comparator identities. 39 preparations retained as context** | Section 24(c), 133 multi-ingredient-only role leads and 17 mappings | **No routine user action needed:** regulatory context suffices with its uncertainty disclosed. The agent can parse further exports. You can help supply a source form for an unresolved mapping; membership is already retained. | `ppis-sniff-v3/`; earlier 15 registration assertions preserved |
 | Asparagus literature batch | **All seven table entries** | **Seven accepted/resolved claims; four newly positive identities after Duke** | Complete for this table; pursue additional literature separately | **No user action needed:** source autotoxic designations suffice. All representations are mapped with source spelling, generic stereo and PubChem synonym assumptions retained. | `asparagus-sniff-v2/`; prior P1 review preserved |
 | Agroscope TPPT | 1,586 compounds; 6,268 occurrence links | Discovery inventory; `INCONCLUSIVE` | Reassess 50 bibliographic compound leads and context | **Partly:** a citation/location linking an individual compound to plant-inhibitory or allelopathic effects can suffice; no new pure-compound experiment is required. The agent can inspect the existing leads. General plant-derived toxicity includes animal toxicity, so membership in this broad database alone does not necessarily imply the intended group. You can supply a relevant passage if it is inaccessible. | `8aec7d3` |
-| ChEMBL | 197 cached activities/182 structures; 2 new assay metadata records | No new labels; cache `INCONCLUSIVE`, complete new assays `BLOCKED_ACCESS` | Reassess cached contexts; retrieve two complete assays | **Partly:** provide an accessible export for `CHEMBL4235789`/`CHEMBL4235790` or their linked document `CHEMBL4229520`, if available. You cannot directly repair the provider's server failures; the agent can retry later. Existing accessible source claims may pass the sniff test without primary-paper access, but two assay metadata records do not identify all tested compounds. | `13cde91` |
+| ChEMBL | 22 complete assays, 201 activities / 183 molecule IDs, 20 publications | 23 mapped S1 claims accepted; +23 positive identities | Current `chembl-sniff-v1` in the isolated research worktree | **No current user action needed:** the two previously blocked complete bundles are acquired, and cached contexts are reassessed under the sniff test. See the linked current tracker above. | `5c1ee17`; old strict audit preserved |
 | cropCSM experimental | 4,513 rows: 997 active/3,516 inactive | Inventory only, outside supervised membership training | Keep assay activity and commercial/natural membership distinct | **No user action needed to retain this as experimental data.** You can help by providing a source/location stating or implying natural allelochemical or commercial membership for particular entries. Experimental activity by itself does not imply either origin or marketing status, and an inactive assay result is not a commercial-comparator label. The agent can reassess annotated entries and evaluation use. | `c821f6a` |
 | EPA ECOTOX | Not newly processed in this loop | Queued; earlier holdings exist | Target compound/context review | **No current user blocker:** the agent can inspect local holdings on resumption. You can help with an inaccessible export or a cited natural-compound/group context. Plant toxicity records can support an implication when linked to the intended group; unrelated exposure endpoints do not automatically do so. | Queue item 9 |
 | WSSA resources | Not processed in this loop | Queued | Locate usable list and check access/reuse | **No established blocker yet:** the agent must inspect the source first. If access or reuse is restricted, you can provide an authorized export or permission. A relevant herbicide-list entry can satisfy the membership sniff test without extra marketing verification. | Queue item 10 |

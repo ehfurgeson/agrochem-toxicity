@@ -139,6 +139,65 @@ artifacts and verification are maintained in the
 Historical crosschecking results and performance gates below describe earlier
 releases and are not requirements for source-based membership.
 
+### User-verified book-review tables — 2026-12-09
+
+The user reviewed all chapters, tables and bibliographies of *Allelopathy:
+Potential for Green Agriculture* (Mushtaq, Siddiqui and Hakeem, 2020),
+[book DOI](https://doi.org/10.1007/978-3-030-40807-7), and verified the compounds
+in local `notes/ALLELOPATHIC_REVIEW.md` as allelopathic. That attestation supplies
+membership for every in-scope row, including bibliography-derived entries.
+The EMA diatom qualifier remains visible. The user subsequently skipped
+o-Coumarin and both acid/salt entries and identified Samphene as camphene with
+an explicit full key.
+
+The [current import and reproduction contract](model1-data-expansion-progress.md#verified-book-review-import--current-model-1)
+records 115 accepted rows, full-key deduplication, 65 positive additions,
+policy v3 and the fixed Model 1 refit. The ignored bundle
+`experiments/data_acquisition/book-review-2026-12-09/` retains provider responses,
+failed/conflicting lookups, source XML/images, identity mappings, transcription
+scripts and hashes. The user's review supplies membership; the sources below
+resolve particular molecular representations:
+
+- Standard named graphs use PubChem property snapshots and full-key checks.
+  Generic names retain stereochemical limits. No connectivity-only matching,
+  inferred salt counterion or enumeration of extra isomer examples is used.
+- [OPSIN](https://opsin.ch.cam.ac.uk/) resolves the systematic LNA and bicyclic
+  dimethanol names. Its flavone graph agrees with PubChem ombuin CID 5320287.
+  The explicitly named 3-O-sulfate uses the hydrogen sulfate ester, with its
+  oxygen attachment documented.
+- [SpectraBase C2CMctE6v51](https://spectrabase.com/compound/C2CMctE6v51) supplies
+  beta-davanone-2-ol's InChI. [TCM-ID ingredient TCMC7207](https://bidd.group/TCMID/herb.php?herb=TCMH1466)
+  links Hamanasic Acid A to the cited Flourensia publication and PubChem
+  CID 101678943; the named neutral acid is retained. These direct requests did
+  not expose complete pages, so retained web-extracted identity fields are
+  explicitly distinguished from raw full-page snapshots.
+- [ANPDB Mol_01080](https://phabidb.vm.uni-freiburg.de/anpdb/compound_card/?comp_id=Mol_01080)
+  identifies the spelling variant 17alpha-hydroxycabralealactone and PubChem
+  CID 102066396: the hydroxy-ketolactone, rather than reduced or unhydroxylated
+  relatives.
+- [Tuyen et al. 2018, Figure 1](https://doi.org/10.3390/molecules23020345) gives
+  the numbered 2alpha,3beta,7beta,23-tetrahydroxyurs-12-ene-28-oic acid structure.
+  Transcription adds only C7 beta hydroxylation to the asiatic-acid skeleton,
+  retaining ring stereochemistry and matching C30H48O6. Its reverse
+  transformation reproduces the exact parent key. Source and rendered graph
+  were visually compared; the mapping is a documented transcription.
+- [El-Ayouty et al. 2024, Figure 1 compound 4](https://doi.org/10.1039/D4RA04496G)
+  resolves the acetylbrachycarpone derivative. Numbered C11 O-acetyl, C22=C23
+  and C1 stereochemistry were transcribed; C31H44O8 agrees with compound 5 in
+  Ladhari 2013. The derived complete key `CNJHAUNKFRJISW-DVAMAWJFSA-N`
+  matches PubChem CID 21592399. The figure draws acetoxy despite its abbreviated
+  acetyl name.
+- Earlier methyl-jasmonate name lookups returned a C12 carboxylate skeleton
+  and a conflicting epi-jasmonate side-chain isomer. Those inventory records
+  remain unchanged and unpromoted. The import uses C13 methyl jasmonate
+  CID 5281929 and epi-jasmonate CID 6427970, the latter agreeing with
+  [NIST WebBook R600507](https://webbook.nist.gov/cgi/cbook.cgi?ID=R600507).
+
+These documented source-name mappings do not independently re-identify tested
+lots or measure optical rotations. Papers and database responses retain their
+respective rights/attribution; raw snapshots and research inputs remain ignored
+local files. Source acquisition has resumed; the full Sukhoverkov reassessment is recorded above.
+
 ### Current acceptance and progress — 2026-12-09
 
 The latest user instruction adopts a **one-source membership sniff test**:
@@ -149,9 +208,10 @@ quantitative assays and independent confirmation are not prerequisites. See the
 and [progress tracker](model1-data-expansion-progress.md) for the rule, implementation
 status and source-by-source user-action explanations. Earlier performance gates
 are already superseded by the [preceding acceptance decision](../resources/model1_expansion_acceptance_2026_12_09.json).
-All 29 verified Sukhoverkov commercial forms now join the two new positives:
-**79 positives/89 commercial comparators**, 168 full keys and 79 ring scaffolds
-in the last built cohort. It has not yet been reassessed under the new sniff test.
+Before the book import above, all 29 verified Sukhoverkov commercial forms joined
+the two new positives: **79 positives/89 commercial comparators**, 168 full keys
+and 79 ring scaffolds. That cohort remains frozen. The complete Sukhoverkov successor above now uses
+the sniff test; Duke now also has a source-based successor above; remaining queues await reassessment.
 Licensing, provenance, duplicate handling and positive precedence still apply.
 Scores diagnose the complete cohort; they do not filter it. Qualification stays
 separate. The [progress tracker](model1-data-expansion-progress.md) records the
