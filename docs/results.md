@@ -94,7 +94,7 @@ records the user's eligibility-only data acceptance instruction. All 29 verified
 commercial additions and both new positives are included (79/89). Under the local
 expansion root, `eligible-reviewed-v1`, `eligible-labels-v1`,
 `eligible-cumulative-comparison-v1` and `eligible-development-v1` retain the complete
-cohort, fixed original evaluation and raw refit. Lower AUROC is reported without
+pre-book cohort, fixed original evaluation and raw refit. Lower AUROC is reported without
 filtering valid data; qualification remains separate. Earlier decisions below
 are historical. Model 2 stays frozen; these pre-book artifacts are historical.
 
@@ -690,3 +690,17 @@ Neither task has an independent 5% FOR qualification. The report includes all
 fixed-profile and nested results, source/policy stress, 16 figures, matched
 training-membership comparisons and retained failures. Prior labels, models,
 source holds and dataset snapshots remain unchanged. No remote push was made.
+
+## Experimental quantitative toxicity expansion — 9 December 2026
+
+The [toxicity expansion record](../analysis/docs/toxicity-expansion-progress.md)
+and [source inventory](../analysis/resources/toxicity_expansion_sources.json)
+cover all attempted acquisition sources, exact/censored/held evidence, frozen
+evaluation protection and mixed performance outcomes. The local bundle is
+`experiments/data_acquisition/toxicity-expansion-2026-12-09/`: final mammalian
+cohorts/results are in `mammalian-final-v1/` and `mammalian-final-models-v1/`;
+aquatic evidence/results are in `aquatic-v2/` and `aquatic-models-v2/`.
+`final-verification.json` records input/product checks and frozen-label/identity
+verification. These are experimental additions; historical accepted models and
+result manifests remain unchanged. Raw inputs and generated results are ignored
+and require the local source bundle for reproduction.

@@ -1,5 +1,9 @@
 # Professor presentation: herbicides and natural compounds
 
+[PCA and UMAP exploration of Model 1 and Model 2](docs/dimensionality-reduction.md)
+provides class-colored fingerprint, descriptor and combined-feature plots, with
+interactive exports and a reproducible command using the accepted local cohorts.
+
 ## December research map and portable examples
 
 [See the results](docs/ensemble-results-2026-12-02.md),
@@ -333,8 +337,10 @@ builds separate evidence-ledger targets for the two compound-membership tasks;
 historical biological labels and toxicity models remain unchanged.
 
 The [verified book-table importer](docs/model1-data-expansion-progress.md#reproducible-book-import-checkpoint)
-reproduces the historical reviewed-table release and preserves newer cumulative
-policies when reused. Identity reviews, user skips and source names remain explicit.
+reproduces the historical reviewed-table release of 144 positives and 89 commercial
+comparators with full-key deduplication, source and identity audits, and a
+fixed-profile refit. It preserves newer cumulative policies when reused. Identity
+reviews, user skips and source names remain explicit.
 
 To reuse the existing reviews for the two membership targets, run
 `allelochemical_reconcile.py` before constructing the labels. The

@@ -267,9 +267,10 @@ quantitative assays and independent confirmation are not prerequisites. See the
 and [progress tracker](model1-data-expansion-progress.md) for the rule, implementation
 status and source-by-source user-action explanations. Earlier performance gates
 are already superseded by the [preceding acceptance decision](../resources/model1_expansion_acceptance_2026_12_09.json).
-All 29 verified Sukhoverkov commercial forms now join the two new positives:
-**79 positives/89 commercial comparators**, 168 full keys and 79 ring scaffolds
-in the last built cohort. It has not yet been reassessed under the new sniff test.
+Before the book import above, all 29 verified Sukhoverkov commercial forms joined
+the two new positives: **79 positives/89 commercial comparators**, 168 full keys
+and 79 ring scaffolds. That cohort remains frozen. The complete Sukhoverkov successor above now uses
+the sniff test; Duke now also has a source-based successor above; remaining queues await reassessment.
 Licensing, provenance, duplicate handling and positive precedence still apply.
 Scores diagnose the complete cohort; they do not filter it. Qualification stays
 separate. The [progress tracker](model1-data-expansion-progress.md) records the

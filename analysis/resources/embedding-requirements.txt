@@ -1,0 +1,9 @@
+# Isolated uv overlay for the PCA/UMAP exploration; analysis/uv.lock stays unchanged.
+umap-learn==0.5.12
+numba==0.64.0
+llvmlite==0.46.0
+pynndescent==0.8.0
+numpy==2.3.5
+scipy==1.18.1
+scikit-learn==1.9.1
+# RDKit, Altair and vl-convert-python are inherited from analysis/uv.lock.

@@ -1,13 +1,10 @@
 # Model 1 data expansion progress
 
 Updated: 2026-12-09. **Acquisition resumed under the source-based sniff test.**
-Branch: `research/model1-dataset-expansion`, isolated at
-`/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity-model1` after concurrent
-work switched the shared checkout to the toxicity branch. PPIS is preserved on
-this research branch as `ad5380e`; the shared checkout's original `9551816` is
-left intact. No history was rewritten and no commits were pushed. The ignored
-research bundles are linked to their existing locations; main analysis/pipeline
-lockfiles are unchanged. The optional PyCaret benchmark has its own separate lock.
+This tracker includes the work from `research/model1-dataset-expansion` now merged
+into local `main`. The two PPIS commits, `ad5380e` and `9551816`, remain in the
+history. The ignored research bundles remain in their existing locations. The
+optional PyCaret benchmark uses its own lockfile.
 Detailed provenance and source limitations live in [compound sources](compound_sources.md).
 
 ## Formula-only follow-up and linear SVM interpretation — 9 December 2026
