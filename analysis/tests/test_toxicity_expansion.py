@@ -192,6 +192,28 @@ def test_envirotox_requires_immobilization_and_does_not_desalt_or_guess_basis(mo
     assert result[1]['status'] == 'excluded'
 
 
+def test_pubchem_cache_retains_experimental_annotations_and_excludes_predictions(tmp_path):
+    import json
+
+    from toxicity_expansion_sources import pubchem_rows
+
+    folder = tmp_path / '702'
+    folder.mkdir()
+    (folder / 'properties.json').write_text(json.dumps({
+        'PropertyTable': {'Properties': [{'SMILES': 'CCO'}]}}))
+    information = [{'Value': {'StringWithMarkup': [{'String': text}]}} for text in [
+        'LD50 Rat oral 100 mg/kg', 'Predicted LD50 Rat oral 10 mg/kg',
+        'LD50 Mouse oral 50 mg/kg']]
+    (folder / 'toxicity.json').write_text(json.dumps({
+        'Record': {'RecordTitle': 'Ethanol', 'Section': [
+            {'TOCHeading': 'Toxicity', 'Information': information}]}}))
+    rows = list(pubchem_rows(tmp_path))
+    assert len(rows) == 2
+    assert rows[0]['status'] == 'exact'
+    assert rows[0]['value'] == 100
+    assert rows[1]['status'] == 'excluded'
+
+
 def test_known_toxref_copies_and_unresolved_secondary_overlap_do_not_add_votes():
     from toxicity_expansion import DAPHNIA
 

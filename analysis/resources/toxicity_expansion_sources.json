@@ -1,0 +1,1024 @@
+{
+  "as_of": "2026-12-09",
+  "initial_commit": "6f830576d7897738bf3c9d9c3db447e4979de544",
+  "branch": "feat/experimental-toxicity-expansion",
+  "implementation_sha256": {
+    "analysis/toxicity_expansion_aquatic.py": "e13042d31995a1962aa5d59b8073fbf169870861fda98475dd2a3ba66ab9fec8",
+    "analysis/toxicity_expansion_identity.py": "f9b7d695f05945f062308a390ecc98ef91b0c421a9de9ea05e1197839ff7445f",
+    "analysis/toxicity_expansion_models.py": "80eeecf1a56e38280eeb209ada24c1449ae6151e8d0d99775a4168f9fbb2d7be",
+    "analysis/toxicity_expansion_sources.py": "4b573ed8badeff5c3f90338943ac8ac45560bfdc15eea27b18523bad63b4054b",
+    "analysis/toxicity_expansion.py": "c23394c4276b478503c8207da855e151c9ac27d8a2d8c53e0eb5d82fcd1d2be0"
+  },
+  "notes": "Raw files, caches and generated models remain ignored/local. Null means unknown. Standalone source gains overlap and must not be summed. Baseline accepted target labels are immutable.",
+  "sources": [
+    {
+      "source_id": "A01",
+      "source_name": "NICE acute inhalation",
+      "source_version": null,
+      "source_url": "https://ice.ntp.niehs.nih.gov/downloads/DataonNICE/",
+      "status": "integrated",
+      "affected_models": [
+        "rat_inhalation_lc50_4h"
+      ],
+      "raw_record_count": 5505,
+      "compatible_record_count": 1695,
+      "accepted_record_count": 985,
+      "new_compound_count": 0,
+      "new_compound_count_by_model": {
+        "rat_inhalation_lc50_4h": 0
+      },
+      "new_observation_count": 1,
+      "new_numerical_values_by_model": {
+        "rat_inhalation_lc50_4h": 1
+      },
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Ingestion, finite exact targets, identity/features, duplicates and frozen protected model construction checked.",
+      "material_limitations": "Same 591 structures; compatible mass-unit variants retained. Alternate downloads returned HTML.",
+      "artifacts": [
+        {
+          "path": "data_imports/NICE/acute_inhalation.xlsx",
+          "sha256": "eb15638111e19911321770e0233e2d7bbcb06b28eb3af8685b4d80d5a9e8ca7f",
+          "bytes": 939393,
+          "retrieval_date": null,
+          "download_url": null,
+          "resolved_download_url": null,
+          "acquisition_note": "Existing local source; original retrieval date and resolved redirect were not recorded here."
+        }
+      ],
+      "license_information": null
+    },
+    {
+      "source_id": "A02",
+      "source_name": "Full EPA ECOTOX",
+      "source_version": "2026-09-15",
+      "source_url": "https://cfpub.epa.gov/ecotox/",
+      "status": "partially_integrated",
+      "affected_models": [
+        "daphnia_immobilization_ec50_48h"
+      ],
+      "raw_record_count": null,
+      "compatible_record_count": 5190,
+      "accepted_record_count": 345,
+      "new_compound_count": 165,
+      "new_compound_count_by_model": {
+        "daphnia_immobilization_ec50_48h": 165
+      },
+      "new_observation_count": 288,
+      "new_numerical_values_by_model": {
+        "daphnia_immobilization_ec50_48h": 288
+      },
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Ingestion, finite exact targets, identity/features, duplicates and frozen protected model construction checked.",
+      "material_limitations": "Static aqueous model context. Unknown analytical basis separated; missing identities and incompatible contexts retained in audit.",
+      "artifacts": [
+        {
+          "path": "experiments/data/raw/ecotox/2026-09-15/source.zip",
+          "sha256": "6aba4def7d6e405e8f9f44173e4fe132013f3657bb4b5491f1fcc660fd1454b1",
+          "bytes": 143255418,
+          "retrieval_date": null,
+          "download_url": null,
+          "resolved_download_url": null,
+          "acquisition_note": "Existing local source; original retrieval date and resolved redirect were not recorded here."
+        }
+      ],
+      "license_information": "EPA open data; retain original reference attribution"
+    },
+    {
+      "source_id": "A03",
+      "source_name": "Xia et al. 2026",
+      "source_version": "2026-11-19",
+      "source_url": "https://doi.org/10.1093/etojnl/vgag299",
+      "status": "partially_integrated",
+      "affected_models": [
+        "daphnia_immobilization_ec50_48h"
+      ],
+      "raw_record_count": 200,
+      "compatible_record_count": 200,
+      "accepted_record_count": 103,
+      "new_compound_count": 97,
+      "new_compound_count_by_model": {
+        "daphnia_immobilization_ec50_48h": 97
+      },
+      "new_observation_count": 103,
+      "new_numerical_values_by_model": {
+        "daphnia_immobilization_ec50_48h": 103
+      },
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Ingestion, finite exact targets, identity/features, duplicates and frozen protected model construction checked.",
+      "material_limitations": "147 finite experimental results; 103 meet existing aquatic identity policy. Four-day juveniles; nominal unverified concentrations; comparisons/predictions excluded.",
+      "artifacts": [
+        {
+          "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/xia-supplement.zip",
+          "sha256": "a18648fd3ddbd31ef6ec6c6ddeade271e0d90bf4315d0b33534ec4697eff33bd",
+          "bytes": 5130386,
+          "retrieval_date": "2026-12-09",
+          "download_url": "https://doi.org/10.1093/etojnl/vgag299",
+          "resolved_download_url": null,
+          "acquisition_note": "Provider URL and raw hash retained; expiring publisher redirects are rediscovered from the landing page."
+        },
+        {
+          "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/Table S1.xlsx",
+          "sha256": "6297b06dccdbbe2cd2b530fefad9343054d90d2fae3cdbb15bb000c7814040ee",
+          "bytes": 19012,
+          "retrieval_date": "2026-12-09",
+          "download_url": null,
+          "resolved_download_url": null,
+          "acquisition_note": "Provider URL and raw hash retained; expiring publisher redirects are rediscovered from the landing page."
+        },
+        {
+          "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/Table S2.xlsx",
+          "sha256": "bb6b5d05aae9db3a35cbd77e53120bbca76734281e24cd54bf2ff10b21b4b8f6",
+          "bytes": 14608,
+          "retrieval_date": "2026-12-09",
+          "download_url": null,
+          "resolved_download_url": null,
+          "acquisition_note": "Provider URL and raw hash retained; expiring publisher redirects are rediscovered from the landing page."
+        }
+      ],
+      "license_information": "CC BY 4.0"
+    },
+    {
+      "source_id": "A04",
+      "source_name": "EPA ToxRefDB",
+      "source_version": "3.0",
+      "source_url": "https://github.com/USEPA/CompTox-ToxRefDB",
+      "status": "partially_integrated",
+      "affected_models": [
+        "rat_fetal_malformation_loel",
+        "rabbit_fetal_malformation_loel"
+      ],
+      "raw_record_count": 42435,
+      "compatible_record_count": 794,
+      "accepted_record_count": 374,
+      "new_compound_count": 52,
+      "new_compound_count_by_model": {
+        "rat_fetal_malformation_loel": 33,
+        "rabbit_fetal_malformation_loel": 19
+      },
+      "new_observation_count": 105,
+      "new_numerical_values_by_model": {
+        "rat_fetal_malformation_loel": 76,
+        "rabbit_fetal_malformation_loel": 29
+      },
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Ingestion, finite exact targets, identity/features, duplicates and frozen protected model construction checked.",
+      "material_limitations": "POD-level fetal malformation LEL/LOAEL only; unresolved identities remain in audit. No acute or EC3 values in the POD export.",
+      "artifacts": [
+        {
+          "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/toxref-pod.csv",
+          "sha256": "69dd2da06ffc6a98a1bed684c347d8b2f31e6d35d607d4f2f83ebb6845a708d5",
+          "bytes": 27730838,
+          "retrieval_date": "2026-12-09",
+          "download_url": "https://clowder.edap-cluster.com/api/files/688cbadae4b02565bc3f8c07/blob",
+          "resolved_download_url": null,
+          "acquisition_note": "Provider URL and raw hash retained; expiring publisher redirects are rediscovered from the landing page."
+        },
+        {
+          "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/toxref-studies.xlsx",
+          "sha256": "55a21431fcd5b2864eaa51822f94b4c26797a230b552c12da2a30421531b7918",
+          "bytes": 1975486,
+          "retrieval_date": "2026-12-09",
+          "download_url": "https://clowder.edap-cluster.com/api/files/689c9b5fe4b025654d12f40c/blob",
+          "resolved_download_url": null,
+          "acquisition_note": "Provider URL and raw hash retained; expiring publisher redirects are rediscovered from the landing page."
+        },
+        {
+          "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/toxref-dump",
+          "sha256": "dac5f9eeda6d1ac157b788d4c3dc37d8220dfe54753c561066906f93794880bc",
+          "bytes": 62937530,
+          "retrieval_date": "2026-12-09",
+          "download_url": "https://clowder.edap-cluster.com/api/files/688cbadde4b02565bc3f8c53/blob",
+          "resolved_download_url": null,
+          "acquisition_note": "Provider URL and raw hash retained; expiring publisher redirects are rediscovered from the landing page."
+        }
+      ],
+      "license_information": "EPA open data; retain original reference attribution"
+    },
+    {
+      "source_id": "A05",
+      "source_name": "NICE sensitization",
+      "source_version": null,
+      "source_url": "https://ice.ntp.niehs.nih.gov/downloads/DataonNICE/",
+      "status": "redundant",
+      "affected_models": [
+        "mouse_llna_ec3"
+      ],
+      "raw_record_count": 13945,
+      "compatible_record_count": 750,
+      "accepted_record_count": 583,
+      "new_compound_count": 0,
+      "new_compound_count_by_model": {
+        "mouse_llna_ec3": 0
+      },
+      "new_observation_count": 0,
+      "new_numerical_values_by_model": {
+        "mouse_llna_ec3": 0
+      },
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Ingestion, finite exact targets, identity/features, duplicates and frozen protected model construction checked.",
+      "material_limitations": "Same 315 structures; finite mouse LLNA EC3 only.",
+      "artifacts": [
+        {
+          "path": "data_imports/NICE/skin_sensitization.xlsx",
+          "sha256": "1fde74eef72f4130a7fa51e059aa4523ec841de93d154df25c674547b44ca487",
+          "bytes": 3557335,
+          "retrieval_date": null,
+          "download_url": null,
+          "resolved_download_url": null,
+          "acquisition_note": "Existing local source; original retrieval date and resolved redirect were not recorded here."
+        }
+      ],
+      "license_information": null
+    },
+    {
+      "source_id": "A06",
+      "source_name": "EPA ToxValDB",
+      "source_version": "9.7.0",
+      "source_url": "https://doi.org/10.23645/epacomptox.20394501",
+      "status": "partially_integrated",
+      "affected_models": [
+        "rat_oral_ld50",
+        "rat_dermal_ld50",
+        "rat_inhalation_lc50_4h"
+      ],
+      "raw_record_count": 197857,
+      "compatible_record_count": 31072,
+      "accepted_record_count": 9799,
+      "new_compound_count": 3209,
+      "new_compound_count_by_model": {
+        "rat_oral_ld50": 3158,
+        "rat_dermal_ld50": 48,
+        "rat_inhalation_lc50_4h": 3
+      },
+      "new_observation_count": 4461,
+      "new_numerical_values_by_model": {
+        "rat_oral_ld50": 4407,
+        "rat_dermal_ld50": 49,
+        "rat_inhalation_lc50_4h": 5
+      },
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Ingestion, finite exact targets, identity/features, duplicates and frozen protected model construction checked.",
+      "material_limitations": "Existing source-stage families reused; full harmonized package not restored. Missing inhalation duration unresolved. Provider-undetermined acute measurements admitted; predictions/QC failures excluded.",
+      "artifacts": [
+        {
+          "path": "experiments/import-expansion/toxval-public/toxval_observations_all.csv.gz",
+          "sha256": "c5d3398732101b4127442aeefbca21568691d611b07115164957adbeb0cca976",
+          "bytes": 19192518,
+          "retrieval_date": null,
+          "download_url": null,
+          "resolved_download_url": null,
+          "acquisition_note": "Existing local source; original retrieval date and resolved redirect were not recorded here."
+        },
+        {
+          "path": "experiments/import-expansion/toxval-more/toxval_observations_all.csv.gz",
+          "sha256": "3736d84a1118e25beea0ed04f05522e277e7ea4b11745a01409b76e293154233",
+          "bytes": 14149526,
+          "retrieval_date": null,
+          "download_url": null,
+          "resolved_download_url": null,
+          "acquisition_note": "Existing local source; original retrieval date and resolved redirect were not recorded here."
+        }
+      ],
+      "license_information": "EPA open data; retain upstream source restrictions"
+    },
+    {
+      "source_id": "A07",
+      "source_name": "NICE acute dermal",
+      "source_version": null,
+      "source_url": "https://ice.ntp.niehs.nih.gov/downloads/DataonNICE/",
+      "status": "incompatible",
+      "affected_models": [
+        "rat_dermal_ld50"
+      ],
+      "raw_record_count": 2692,
+      "compatible_record_count": 895,
+      "accepted_record_count": 0,
+      "new_compound_count": 0,
+      "new_compound_count_by_model": {},
+      "new_observation_count": 0,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Ingestion, finite exact targets, identity/features, duplicates and frozen protected model construction checked.",
+      "material_limitations": "All 895 LD50 rows explicitly marked mixtures.",
+      "artifacts": [
+        {
+          "path": "data_imports/NICE/acute_dermal.xlsx",
+          "sha256": "8e2ba020b50326e3623c12fcb8ec2be4d353c9e465e494137db6a87b14da4e09",
+          "bytes": 366220,
+          "retrieval_date": null,
+          "download_url": null,
+          "resolved_download_url": null,
+          "acquisition_note": "Existing local source; original retrieval date and resolved redirect were not recorded here."
+        }
+      ],
+      "license_information": null
+    },
+    {
+      "source_id": "A08",
+      "source_name": "TOXRIC-derived 59-endpoint matrix",
+      "source_version": "59-endpoint archive, metadata snapshot 2026-12-09",
+      "source_url": "https://figshare.com/articles/dataset/27195339",
+      "status": "integrated",
+      "affected_models": [
+        "rat_oral_ld50",
+        "rat_dermal_ld50"
+      ],
+      "raw_record_count": 80081,
+      "compatible_record_count": 11025,
+      "accepted_record_count": 11015,
+      "new_compound_count": 7109,
+      "new_compound_count_by_model": {
+        "rat_oral_ld50": 6596,
+        "rat_dermal_ld50": 513
+      },
+      "new_observation_count": 7325,
+      "new_numerical_values_by_model": {
+        "rat_oral_ld50": 6804,
+        "rat_dermal_ld50": 521
+      },
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Ingestion, finite exact targets, identity/features, duplicates and frozen protected model construction checked.",
+      "material_limitations": "Secondary compilation, overlapping original studies and incomplete lineage. Explicit -log10(mol/kg) converted with exact-form molecular weight. License unspecified; raw data local.",
+      "artifacts": [
+        {
+          "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/multiple_endpoint_acute_toxicity_dataset.zip",
+          "sha256": "c1f82c1908d4311d6e85b700ff61c12e9a7795d33992003e41dd2e63103187f7",
+          "bytes": 4802087,
+          "retrieval_date": "2026-12-09",
+          "download_url": "https://ndownloader.figshare.com/files/49697235",
+          "resolved_download_url": null,
+          "acquisition_note": "Provider URL and raw hash retained; expiring publisher redirects are rediscovered from the landing page."
+        },
+        {
+          "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/toxric-metadata.json",
+          "sha256": "036e9e521a8aacbb28d3acc60cc300c8c80ee831a276b71ec78e9a400b51e966",
+          "bytes": 7355,
+          "retrieval_date": "2026-12-09",
+          "download_url": "https://api.figshare.com/v2/articles/27195339",
+          "resolved_download_url": null,
+          "acquisition_note": "Provider URL and raw hash retained; expiring publisher redirects are rediscovered from the landing page."
+        }
+      ],
+      "license_information": null
+    },
+    {
+      "source_id": "A09",
+      "source_name": "NICE oral / CATMoS experimental compilation",
+      "source_version": null,
+      "source_url": "https://ice.ntp.niehs.nih.gov/downloads/DataonNICE/",
+      "status": "integrated",
+      "affected_models": [
+        "rat_oral_ld50"
+      ],
+      "raw_record_count": 16694,
+      "compatible_record_count": 13509,
+      "accepted_record_count": 7198,
+      "new_compound_count": 1181,
+      "new_compound_count_by_model": {
+        "rat_oral_ld50": 1181
+      },
+      "new_observation_count": 1280,
+      "new_numerical_values_by_model": {
+        "rat_oral_ld50": 1280
+      },
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Ingestion, finite exact targets, identity/features, duplicates and frozen protected model construction checked.",
+      "material_limitations": "Recovers existing local source evidence beyond frozen A; some broader historical experiments already used it. Predictions excluded.",
+      "artifacts": [
+        {
+          "path": "data_imports/NICE/acute_oral.xlsx",
+          "sha256": "8eb81395116624208ee38cdde79097f5b5785c96f133d8fd4350febbdce50b1e",
+          "bytes": 2927630,
+          "retrieval_date": null,
+          "download_url": null,
+          "resolved_download_url": null,
+          "acquisition_note": "Existing local source; original retrieval date and resolved redirect were not recorded here."
+        }
+      ],
+      "license_information": null
+    },
+    {
+      "source_id": "A10",
+      "source_name": "NPASS quantitative toxicity",
+      "source_version": "3.0",
+      "source_url": "https://doi.org/10.1093/nar/gkaf1196",
+      "status": "blocked_schema",
+      "affected_models": [
+        "rat_oral_ld50",
+        "rat_dermal_ld50",
+        "rat_inhalation_lc50_4h"
+      ],
+      "raw_record_count": 34975,
+      "compatible_record_count": null,
+      "accepted_record_count": 0,
+      "new_compound_count": null,
+      "new_compound_count_by_model": {},
+      "new_observation_count": null,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Bounded source/schema/access inspection; no new exact training rows.",
+      "material_limitations": "All 34,975 normalized records lack route. No new oral/dermal labels inferred. Earlier route-assumed sensitivity bundle preserved.",
+      "artifacts": [
+        {
+          "path": "experiments/import-expansion/npass-public/npass_toxicity_all.csv.gz",
+          "sha256": "a075f9cd9a1657f29aea50bb7767c60a85c2a973c5acd09d45df97246f48940e",
+          "bytes": 914518,
+          "retrieval_date": null,
+          "download_url": null,
+          "resolved_download_url": null,
+          "acquisition_note": "Existing local source; original retrieval date and resolved redirect were not recorded here."
+        }
+      ],
+      "license_information": null
+    },
+    {
+      "source_id": "A11",
+      "source_name": "EFSA OpenFoodTox",
+      "source_version": "3.0",
+      "source_url": "https://zenodo.org/records/19388272",
+      "status": "deferred",
+      "affected_models": [
+        "rat_oral_ld50",
+        "rat_dermal_ld50",
+        "rat_inhalation_lc50_4h",
+        "mouse_llna_ec3",
+        "rat_fetal_malformation_loel",
+        "rabbit_fetal_malformation_loel",
+        "daphnia_immobilization_ec50_48h"
+      ],
+      "raw_record_count": null,
+      "compatible_record_count": null,
+      "accepted_record_count": 0,
+      "new_compound_count": null,
+      "new_compound_count_by_model": {},
+      "new_observation_count": null,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Bounded source/schema/access inspection; no new exact training rows.",
+      "material_limitations": "22.6 MB structured export acquired. UUID-linked IUCLID tables with unheaded index columns and mixed effect/reference-point types need a dedicated mapping. No regulatory reference values substituted.",
+      "artifacts": [
+        {
+          "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/OFT3.0 export repository.xlsx",
+          "sha256": "5181661e921651d4087b544981e1e5a63b99532844eac0112732806a00a85eda",
+          "bytes": 22595502,
+          "retrieval_date": "2026-12-09",
+          "download_url": "https://zenodo.org/api/records/19388272/files/OFT3.0%20export%20repository.xlsx/content",
+          "resolved_download_url": null,
+          "acquisition_note": "Provider URL and raw hash retained; expiring publisher redirects are rediscovered from the landing page."
+        },
+        {
+          "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/openfoodtox-metadata.json",
+          "sha256": "fdaa2c256fe3d53a65eb6783939bd2b45222d5c366d1fa806d5a66fc3e20120a",
+          "bytes": 21730,
+          "retrieval_date": "2026-12-09",
+          "download_url": "https://zenodo.org/api/records/19388272",
+          "resolved_download_url": null,
+          "acquisition_note": "Provider URL and raw hash retained; expiring publisher redirects are rediscovered from the landing page."
+        }
+      ],
+      "license_information": {
+        "id": "cc-by-nd-4.0"
+      }
+    },
+    {
+      "source_id": "A12",
+      "source_name": "NICE DART",
+      "source_version": null,
+      "source_url": "https://ice.ntp.niehs.nih.gov/downloads/DataonNICE/",
+      "status": "redundant",
+      "affected_models": [
+        "rat_fetal_malformation_loel",
+        "rabbit_fetal_malformation_loel"
+      ],
+      "raw_record_count": 138326,
+      "compatible_record_count": 1358,
+      "accepted_record_count": 297,
+      "new_compound_count": 0,
+      "new_compound_count_by_model": {
+        "rabbit_fetal_malformation_loel": 0,
+        "rat_fetal_malformation_loel": 0
+      },
+      "new_observation_count": 0,
+      "new_numerical_values_by_model": {
+        "rabbit_fetal_malformation_loel": 0,
+        "rat_fetal_malformation_loel": 0
+      },
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Ingestion, finite exact targets, identity/features, duplicates and frozen protected model construction checked.",
+      "material_limitations": "Same 180 rat / 89 rabbit malformation structures.",
+      "artifacts": [
+        {
+          "path": "data_imports/NICE/dart.xlsx",
+          "sha256": "88cdb4df9bfe81a97a3d8cabb9db0a032451d125f30dd87d506bb0aa54beac6e",
+          "bytes": 14395458,
+          "retrieval_date": null,
+          "download_url": null,
+          "resolved_download_url": null,
+          "acquisition_note": "Existing local source; original retrieval date and resolved redirect were not recorded here."
+        }
+      ],
+      "license_information": null
+    },
+    {
+      "source_id": "B01",
+      "source_name": "EnviroTox",
+      "source_version": "2.0.0",
+      "source_url": "https://envirotoxdatabase.org/",
+      "status": "partially_integrated",
+      "affected_models": [
+        "daphnia_immobilization_ec50_48h"
+      ],
+      "raw_record_count": 11670,
+      "compatible_record_count": 702,
+      "accepted_record_count": 504,
+      "new_compound_count": 304,
+      "new_compound_count_by_model": {
+        "daphnia_immobilization_ec50_48h": 304
+      },
+      "new_observation_count": 481,
+      "new_numerical_values_by_model": {
+        "daphnia_immobilization_ec50_48h": 481
+      },
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Ingestion, finite exact targets, identity/features, duplicates and frozen protected model construction checked.",
+      "material_limitations": "702 explicitly immobilization 48h EC50 candidates, 504 accepted. All basis unknown; not pooled with nominal/measured models. Canonical, not desalted structures; mismatched original CAS held.",
+      "artifacts": [
+        {
+          "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/envirotox-daphnia.xlsx",
+          "sha256": "82a61146a72d15c927c6b07e875f5cd5467a4e70336f8228e643c686a7f726a4",
+          "bytes": 1172965,
+          "retrieval_date": "2026-12-09",
+          "download_url": "https://envirotoxdatabase.org/index.php/home/downloadExcelPython",
+          "resolved_download_url": null,
+          "acquisition_note": "Provider URL and raw hash retained; expiring publisher redirects are rediscovered from the landing page."
+        },
+        {
+          "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/envirotox-search.json",
+          "sha256": "92ec7d783a3f8a3267c7c60c2ccb6f143ff4d766a8d63534be56f9dfa75cd26c",
+          "bytes": 105950,
+          "retrieval_date": "2026-12-09",
+          "download_url": "https://envirotoxdatabase.org/index.php/home/getIdsMCondition",
+          "resolved_download_url": null,
+          "acquisition_note": "Provider URL and raw hash retained; expiring publisher redirects are rediscovered from the landing page."
+        }
+      ],
+      "license_information": "HESI copyright; publicly exposed export used locally, no raw redistribution"
+    },
+    {
+      "source_id": "B02",
+      "source_name": "USGS CERC acute database",
+      "source_version": null,
+      "source_url": "https://www.cerc.usgs.gov/data/acute/acute.html",
+      "status": "blocked_schema",
+      "affected_models": [
+        "daphnia_immobilization_ec50_48h"
+      ],
+      "raw_record_count": 4905,
+      "compatible_record_count": null,
+      "accepted_record_count": 0,
+      "new_compound_count": null,
+      "new_compound_count_by_model": {},
+      "new_observation_count": null,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Bounded source/schema/access inspection; no new exact training rows.",
+      "material_limitations": "ID and result CSVs acquired; 112 Daphnia rows, 109 EC. Metadata supports nominal no-movement response. MG/UG/NG fields lack explicit denominator in accessible metadata; formulation rows also require separation. No dimensional conversion guessed.",
+      "artifacts": [
+        {
+          "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/usgs-id.csv",
+          "sha256": "a77855fce61f52c385b32252acb552418ea545e34ceb1e8aae518bcf0de891ea",
+          "bytes": 18327,
+          "retrieval_date": "2026-12-09",
+          "download_url": "https://www.cerc.usgs.gov/data/acute/id.csv",
+          "resolved_download_url": null,
+          "acquisition_note": "Provider URL and raw hash retained; expiring publisher redirects are rediscovered from the landing page."
+        },
+        {
+          "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/usgs-total.csv",
+          "sha256": "9e336639e87a9ae5cad3049303589c8b9a180ecec1cfd5d4430d2100d8b42cf0",
+          "bytes": 562033,
+          "retrieval_date": "2026-12-09",
+          "download_url": "https://www.cerc.usgs.gov/data/acute/total.csv",
+          "resolved_download_url": null,
+          "acquisition_note": "Provider URL and raw hash retained; expiring publisher redirects are rediscovered from the landing page."
+        }
+      ],
+      "license_information": "USGS CERC acknowledgement required"
+    },
+    {
+      "source_id": "B03",
+      "source_name": "Japan MOE / KATE experimental references",
+      "source_version": null,
+      "source_url": "https://kate.nies.go.jp/KATE2025-en.html",
+      "status": "deferred",
+      "affected_models": [
+        "daphnia_immobilization_ec50_48h"
+      ],
+      "raw_record_count": null,
+      "compatible_record_count": null,
+      "accepted_record_count": 0,
+      "new_compound_count": null,
+      "new_compound_count_by_model": {},
+      "new_observation_count": null,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Bounded source/schema/access inspection; no new exact training rows.",
+      "material_limitations": "Official QSAR interface/documentation inspected; no straightforward bulk experimental reference export located. KATE predictions excluded.",
+      "artifacts": [],
+      "license_information": null
+    },
+    {
+      "source_id": "B04",
+      "source_name": "SkinSensDB",
+      "source_version": null,
+      "source_url": "https://doi.org/10.1186/s13321-017-0194-2",
+      "status": "blocked_access",
+      "affected_models": [
+        "mouse_llna_ec3"
+      ],
+      "raw_record_count": null,
+      "compatible_record_count": null,
+      "accepted_record_count": 0,
+      "new_compound_count": null,
+      "new_compound_count_by_model": {},
+      "new_observation_count": null,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Bounded source/schema/access inspection; no new exact training rows.",
+      "material_limitations": "Original cwtung.kmu.edu.tw server timed out; publication offers no direct bulk supplement. LLNA lineage is NICEATM, already represented locally.",
+      "artifacts": [],
+      "license_information": null
+    },
+    {
+      "source_id": "B05",
+      "source_name": "Gerberick historical LLNA",
+      "source_version": "2005",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/16536334/",
+      "status": "redundant",
+      "affected_models": [
+        "mouse_llna_ec3"
+      ],
+      "raw_record_count": 211,
+      "compatible_record_count": null,
+      "accepted_record_count": 150,
+      "new_compound_count": 0,
+      "new_compound_count_by_model": {},
+      "new_observation_count": 0,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "150 existing exact NICE records explicitly cite Gerberick 2005; no new independent table rows ingested.",
+      "material_limitations": "150 exact local NICE records explicitly cite Gerberick 2005. Historical source already integrated; no new independent table transcribed. Full row-level equivalence not re-adjudicated.",
+      "artifacts": [],
+      "license_information": null
+    },
+    {
+      "source_id": "B06",
+      "source_name": "Cosmetics Europe reference collection",
+      "source_version": "2018",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/29474128/",
+      "status": "blocked_access",
+      "affected_models": [
+        "mouse_llna_ec3"
+      ],
+      "raw_record_count": 128,
+      "compatible_record_count": null,
+      "accepted_record_count": 0,
+      "new_compound_count": null,
+      "new_compound_count_by_model": {},
+      "new_observation_count": null,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Bounded source/schema/access inspection; no new exact training rows.",
+      "material_limitations": "Original publication located; publisher DOI/supplement route inaccessible to tool. No binary/non-animal endpoints substituted.",
+      "artifacts": [],
+      "license_information": null
+    },
+    {
+      "source_id": "B07",
+      "source_name": "OECD TG497 supporting references",
+      "source_version": "2026 guideline",
+      "source_url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/07/guideline-no-497-defined-approaches-on-skin-sensitisation_30b1718f/b92879a4-en.pdf",
+      "status": "deferred",
+      "affected_models": [
+        "mouse_llna_ec3"
+      ],
+      "raw_record_count": null,
+      "compatible_record_count": null,
+      "accepted_record_count": 0,
+      "new_compound_count": null,
+      "new_compound_count_by_model": {},
+      "new_observation_count": null,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Bounded source/schema/access inspection; no new exact training rows.",
+      "material_limitations": "Supporting Annex 12 routes located; spreadsheet mixes experimental references and defined-approach PoD predictions, requiring separate reference-table mapping.",
+      "artifacts": [],
+      "license_information": null
+    },
+    {
+      "source_id": "B08",
+      "source_name": "NTP CEBS prenatal studies",
+      "source_version": null,
+      "source_url": "https://cebs-ext.niehs.nih.gov/cebs/data/publication/DART-07",
+      "status": "deferred",
+      "affected_models": [
+        "rat_fetal_malformation_loel",
+        "rabbit_fetal_malformation_loel"
+      ],
+      "raw_record_count": null,
+      "compatible_record_count": null,
+      "accepted_record_count": 0,
+      "new_compound_count": null,
+      "new_compound_count_by_model": {},
+      "new_observation_count": null,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Bounded source/schema/access inspection; no new exact training rows.",
+      "material_limitations": "Rat/rabbit dose-group and individual-animal exports located. Deriving treatment-related malformation LOEL needs study interpretation; source-reported ToxRefDB levels used first. Historical controls excluded.",
+      "artifacts": [],
+      "license_information": null
+    },
+    {
+      "source_id": "B09",
+      "source_name": "Cached PubChem toxicity annotations",
+      "source_version": null,
+      "source_url": "https://pubchem.ncbi.nlm.nih.gov/docs/pug-view",
+      "status": "integrated",
+      "affected_models": [
+        "rat_oral_ld50",
+        "rat_dermal_ld50",
+        "rat_inhalation_lc50_4h"
+      ],
+      "raw_record_count": null,
+      "compatible_record_count": 139,
+      "accepted_record_count": 63,
+      "new_compound_count": 17,
+      "new_compound_count_by_model": {
+        "rat_oral_ld50": 16,
+        "rat_dermal_ld50": 0,
+        "rat_inhalation_lc50_4h": 1
+      },
+      "new_observation_count": 26,
+      "new_numerical_values_by_model": {
+        "rat_oral_ld50": 25,
+        "rat_dermal_ld50": 0,
+        "rat_inhalation_lc50_4h": 1
+      },
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Ingestion, finite exact targets, identity/features, duplicates and frozen protected model construction checked.",
+      "material_limitations": "Bounded existing cache only; existing flatten/context/normalization reused. Original depositor retained. Ambiguous prose, mixtures and explicit predictions excluded.",
+      "artifacts": [],
+      "license_information": "Depositor-specific terms retained in annotation reference JSON"
+    },
+    {
+      "source_id": "B10",
+      "source_name": "Experimental datasets underlying TEST / QSAR",
+      "source_version": "1.0 (2019)",
+      "source_url": "https://zenodo.org/records/3300664",
+      "status": "deferred",
+      "affected_models": [
+        "rat_oral_ld50"
+      ],
+      "raw_record_count": 13680,
+      "compatible_record_count": null,
+      "accepted_record_count": 0,
+      "new_compound_count": null,
+      "new_compound_count_by_model": {},
+      "new_observation_count": null,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Bounded source/schema/access inspection; no new exact training rows.",
+      "material_limitations": "Existing LD50_PublicCollectedData workbook and official author landing inspected. pLD50 scale/lineage remains unresolved, so no conversion guessed; other TEST model predictions excluded.",
+      "artifacts": [
+        {
+          "path": "experiments/external-evidence-2026-11-12-run1/sources/zenodo-ld50.xlsx",
+          "sha256": "9dcf212d924308f78af864aa691171a09c7b26279dabcf8c9ce69492ec5e42c7",
+          "bytes": 712288,
+          "retrieval_date": null,
+          "download_url": null,
+          "resolved_download_url": null,
+          "acquisition_note": "Existing local source; original retrieval date and resolved redirect were not recorded here."
+        }
+      ],
+      "license_information": "CC BY 4.0"
+    },
+    {
+      "source_id": "C01",
+      "source_name": "ECHA CHEM / REACH studies",
+      "source_version": null,
+      "source_url": "https://chem.echa.europa.eu/",
+      "status": "blocked_access",
+      "affected_models": [
+        "rat_oral_ld50",
+        "rat_dermal_ld50",
+        "rat_inhalation_lc50_4h",
+        "mouse_llna_ec3",
+        "rat_fetal_malformation_loel",
+        "rabbit_fetal_malformation_loel",
+        "daphnia_immobilization_ec50_48h"
+      ],
+      "raw_record_count": null,
+      "compatible_record_count": null,
+      "accepted_record_count": 0,
+      "new_compound_count": null,
+      "new_compound_count_by_model": {},
+      "new_observation_count": null,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Bounded source/schema/access inspection; no new exact training rows.",
+      "material_limitations": "Official portal inaccessible to web tool; no additional local authorized bulk export found. Existing ECHA ToxVal source-stage records reused.",
+      "artifacts": [],
+      "license_information": null
+    },
+    {
+      "source_id": "C02",
+      "source_name": "OECD eChemPortal",
+      "source_version": null,
+      "source_url": "https://www.echemportal.org/echemportal/page/1",
+      "status": "deferred",
+      "affected_models": [
+        "rat_oral_ld50",
+        "rat_dermal_ld50",
+        "rat_inhalation_lc50_4h",
+        "mouse_llna_ec3",
+        "rat_fetal_malformation_loel",
+        "rabbit_fetal_malformation_loel",
+        "daphnia_immobilization_ec50_48h"
+      ],
+      "raw_record_count": null,
+      "compatible_record_count": null,
+      "accepted_record_count": 0,
+      "new_compound_count": null,
+      "new_compound_count_by_model": {},
+      "new_observation_count": null,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Bounded source/schema/access inspection; no new exact training rows.",
+      "material_limitations": "Provider-discovery portal, not independent observations. Original-provider structured sources prioritized; no bulk study payload located.",
+      "artifacts": [],
+      "license_information": null
+    },
+    {
+      "source_id": "C03",
+      "source_name": "Japan NITE J-CHECK",
+      "source_version": null,
+      "source_url": "https://www.nite.go.jp/chem/jcheck/top.action?request_locale=en",
+      "status": "deferred",
+      "affected_models": [
+        "rat_oral_ld50",
+        "rat_dermal_ld50",
+        "rat_inhalation_lc50_4h",
+        "mouse_llna_ec3",
+        "rat_fetal_malformation_loel",
+        "rabbit_fetal_malformation_loel",
+        "daphnia_immobilization_ec50_48h"
+      ],
+      "raw_record_count": null,
+      "compatible_record_count": null,
+      "accepted_record_count": 0,
+      "new_compound_count": null,
+      "new_compound_count_by_model": {},
+      "new_observation_count": null,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Bounded source/schema/access inspection; no new exact training rows.",
+      "material_limitations": "Public search and per-chemical Japanese study reports located; no practical structured bulk route established.",
+      "artifacts": [],
+      "license_information": null
+    },
+    {
+      "source_id": "C04",
+      "source_name": "PPDB",
+      "source_version": null,
+      "source_url": "https://sitem.herts.ac.uk/aeru/ppdb/en/",
+      "status": "blocked_licensing",
+      "affected_models": [
+        "rat_oral_ld50",
+        "rat_dermal_ld50",
+        "daphnia_immobilization_ec50_48h"
+      ],
+      "raw_record_count": null,
+      "compatible_record_count": null,
+      "accepted_record_count": 0,
+      "new_compound_count": null,
+      "new_compound_count_by_model": {},
+      "new_observation_count": null,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Bounded source/schema/access inspection; no new exact training rows.",
+      "material_limitations": "Offline structured database requires license; website terms restrict copying/downloads. No authorized local PPDB bundle found.",
+      "artifacts": [],
+      "license_information": null
+    },
+    {
+      "source_id": "C05",
+      "source_name": "Agroscope TPPT",
+      "source_version": null,
+      "source_url": "https://www.agroscope.admin.ch/",
+      "status": "blocked_schema",
+      "affected_models": [
+        "rat_oral_ld50"
+      ],
+      "raw_record_count": 318,
+      "compatible_record_count": null,
+      "accepted_record_count": 0,
+      "new_compound_count": null,
+      "new_compound_count_by_model": {},
+      "new_observation_count": null,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Bounded source/schema/access inspection; no new exact training rows.",
+      "material_limitations": "Local SQLite Toxicity_data inspected: 37 rat p.o. rows. Generic Dose lacks endpoint/units in the native table. ProTox/ECOSAR predictions excluded; no unverified LD50 conversion.",
+      "artifacts": [
+        {
+          "path": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/tppt-native/tppt-db.db",
+          "sha256": "6c32630af478dda1ad4365200b1fcffe9c377e757b75d8d09e78f07ac39cef05",
+          "bytes": 3624960,
+          "retrieval_date": null,
+          "download_url": null,
+          "resolved_download_url": null,
+          "acquisition_note": "Existing local source; original retrieval date and resolved redirect were not recorded here."
+        }
+      ],
+      "license_information": null
+    },
+    {
+      "source_id": "C06",
+      "source_name": "Additional pesticide registration studies",
+      "source_version": null,
+      "source_url": "https://www.epa.gov/pesticides",
+      "status": "deferred",
+      "affected_models": [
+        "rat_oral_ld50",
+        "rat_dermal_ld50",
+        "rat_inhalation_lc50_4h",
+        "mouse_llna_ec3",
+        "rat_fetal_malformation_loel",
+        "rabbit_fetal_malformation_loel",
+        "daphnia_immobilization_ec50_48h"
+      ],
+      "raw_record_count": null,
+      "compatible_record_count": null,
+      "accepted_record_count": 0,
+      "new_compound_count": null,
+      "new_compound_count_by_model": {},
+      "new_observation_count": null,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Bounded source/schema/access inspection; no new exact training rows.",
+      "material_limitations": "Structured regulatory compilations handled through ToxRefDB/ToxValDB. Additional dossier-by-dossier manual extraction deferred.",
+      "artifacts": [],
+      "license_information": null
+    },
+    {
+      "source_id": "C07",
+      "source_name": "Other endpoint-specific publications",
+      "source_version": null,
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/",
+      "status": "deferred",
+      "affected_models": [
+        "rat_oral_ld50",
+        "rat_dermal_ld50",
+        "rat_inhalation_lc50_4h",
+        "mouse_llna_ec3",
+        "rat_fetal_malformation_loel",
+        "rabbit_fetal_malformation_loel",
+        "daphnia_immobilization_ec50_48h"
+      ],
+      "raw_record_count": null,
+      "compatible_record_count": null,
+      "accepted_record_count": 0,
+      "new_compound_count": null,
+      "new_compound_count_by_model": {},
+      "new_observation_count": null,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Bounded source/schema/access inspection; no new exact training rows.",
+      "material_limitations": "Bounded endpoint searches completed. Generic developmental LOEL, historical controls and predictions excluded. One additional inhalation archive queued as D01.",
+      "artifacts": [],
+      "license_information": null
+    },
+    {
+      "source_id": "D01",
+      "source_name": "Bhhatarai / Gramatica fluorinated inhalation dataset",
+      "source_version": "2010 publication",
+      "source_url": "https://qsardb.org/repository/handle/10967/179?show=full",
+      "status": "deferred",
+      "affected_models": [
+        "rat_inhalation_lc50_4h"
+      ],
+      "raw_record_count": null,
+      "compatible_record_count": null,
+      "accepted_record_count": 0,
+      "new_compound_count": null,
+      "new_compound_count_by_model": {},
+      "new_observation_count": null,
+      "new_numerical_values_by_model": {},
+      "comparison": "Standalone source versus historical frozen evidence; model-compound pairs and distinct numerical values, not independent studies. Source gains are not additive.",
+      "verification_summary": "Bounded source/schema/access inspection; no new exact training rows.",
+      "material_limitations": "Experimental pLC50rat endpoint located, but four-hour exposure compatibility not established in the landing metadata. No arbitrary duration normalization.",
+      "artifacts": [],
+      "license_information": null
+    }
+  ]
+}

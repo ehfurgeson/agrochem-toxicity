@@ -191,11 +191,12 @@ def aggregate(rows):
 
 
 def run(output, *, nice=None, toxric=None, evidence=(), xia=None, toxref_pod=None,
-        toxval=(), ecotox=None, envirotox=None, identity_cache=None):
+        toxval=(), ecotox=None, envirotox=None, pubchem_cache=None, identity_cache=None):
     inputs, rows = [], []
     from toxicity_expansion_sources import (
         ecotox_rows,
         envirotox_rows,
+        pubchem_rows,
         toxref_rows,
         toxval_rows,
         xia_rows,
@@ -206,6 +207,7 @@ def run(output, *, nice=None, toxric=None, evidence=(), xia=None, toxref_pod=Non
         inputs.append(Path(identity_cache))
     for source, reader, required in [(xia, xia_rows, True), (toxref_pod, toxref_rows, True),
                                       (ecotox, ecotox_rows, True), (envirotox, envirotox_rows, False),
+                                      (pubchem_cache, pubchem_rows, False),
                                       *((p, toxval_rows, True) for p in toxval)]:
         if not source:
             continue
@@ -215,6 +217,10 @@ def run(output, *, nice=None, toxric=None, evidence=(), xia=None, toxref_pod=Non
         inputs.extend([source / n for n in ["Table S1.xlsx", "Table S2.xlsx"]]
                       if reader == xia_rows else [source / "toxval_observations_all.csv.gz"]
                       if reader == toxval_rows else [source])
+        if reader == pubchem_rows:
+            inputs.pop()
+            inputs.extend(sorted(source.glob("*/toxicity.json")))
+            inputs.extend(sorted(source.glob("*/properties.json")))
         rows.extend(reader(source, mappings))
     if nice:
         inputs.extend(Path(nice) / (n + '.xlsx') for n in [
@@ -261,6 +267,7 @@ if __name__ == '__main__':
     parser.add_argument('--toxref-pod', type=Path)
     parser.add_argument('--toxval', type=Path, action='append', default=[])
     parser.add_argument('--ecotox', type=Path)
+    parser.add_argument('--pubchem-cache', type=Path)
     parser.add_argument('--envirotox', type=Path)
     parser.add_argument('--identity-cache', type=Path)
     args = parser.parse_args()

@@ -8,11 +8,49 @@ from zipfile import ZipFile
 
 from agrotox.ecotox_inventory import REQUIRED, keyed, members, rows
 from agrotox.ecotox_selected import DICTIONARIES, normalize, policies_from, policy_reasons
+from agrotox.normalize import normalize_annotation
+from agrotox.parsers.pubchem import flatten_sections
 
 from daphnia_transfer import POLICIES, POLICY, _identity
 from evidence_release import number, workbook_rows
 from sprint_report import compressed_rows
 from toxicity_expansion import DAPHNIA, DERMAL, INHALATION, ORAL, identity, observation
+
+
+def pubchem_rows(folder, mappings=None):
+    for path in sorted(Path(folder).glob('*/toxicity.json')):
+        payload = json.loads(path.read_text())
+        if not isinstance(payload.get('Record'), dict):
+            continue  # Cached provider fault/no-data envelopes contain no observations.
+        properties = path.with_name('properties.json')
+        chemical = json.loads(properties.read_text()) if properties.exists() else {}
+        properties = chemical.get('PropertyTable', {}).get('Properties', [{}])[0]
+        smiles = properties.get('SMILES') or properties.get('IsomericSMILES') or ''
+        for annotation in flatten_sections(payload, cid=int(path.parent.name), raw_file=str(path),
+                                           retrieved_at='unknown_cached'):
+            row = normalize_annotation(annotation)
+            if row['species'] != 'rat':
+                continue
+            endpoint = {('LD50', 'oral'): ORAL, ('LD50', 'dermal'): DERMAL,
+                        ('LC50', 'inhalation'): INHALATION}.get(
+                            (row['endpoint'], row['exposure_route']))
+            if endpoint is None or (endpoint == INHALATION and row['duration_hours'] != 4):
+                continue
+            context = ' '.join([annotation['value_raw'], *annotation['section_path']])
+            references = '; '.join(s['source_url'] or s['source_name'] or ''
+                                   for s in annotation['sources'])
+            result = observation(
+                endpoint, smiles, row['value_standardized'], row['unit_standardized'],
+                'PubChem:cached', f"{path}:{row['annotation_id']}",
+                qualifier=row['qualifier'], reference=references,
+                original_value=annotation['value_raw'], original_unit=row['unit_raw'],
+                conversion='agrotox.normalize.normalize_annotation',
+                predicted=bool(re.search(r'\b(?:predict(?:ed|ions?)|QSAR|in silico|computed)\b', context,
+                                         re.IGNORECASE)), mixture=row['formulation_flag'],
+                cid=int(path.parent.name), original_annotation=annotation)
+            if row['parse_status'] != 'complete':
+                result.update(status='excluded', reason='incomplete_source_parse')
+            yield result
 
 
 def envirotox_rows(path, mappings=None):

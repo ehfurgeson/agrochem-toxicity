@@ -15,11 +15,11 @@ commands and verification are maintained here as each source boundary completes.
 
 - [x] Read expansion guide and repository working/documentation instructions.
 - [x] Inspect Git state and create dedicated branch.
-- [ ] Verify model definitions, local inputs, baselines and protected splits.
-- [ ] Process A01–A12 structured sources, one reviewable boundary at a time.
-- [ ] Attempt B01–B10 and conditional C01–C07 without prolonged acquisition.
-- [ ] Verify cumulative cohorts, features, duplicates and protected evaluations.
-- [ ] Run required relevant checks and review local commits.
+- [x] Verify model definitions, local inputs, baselines and protected splits.
+- [x] Process A01–A12 structured sources; record partial and blocked outcomes.
+- [x] Attempt B01–B10 and conditional C01–C07 without prolonged acquisition.
+- [x] Verify cumulative cohorts, features, duplicates and protected evaluations.
+- [x] Run required relevant checks and review local commits.
 
 Local NICE workbooks, NPASS and ToxVal exports are already available. Inspect
 those before requesting duplicate downloads. Counts remain unknown until inspected.
@@ -78,7 +78,7 @@ in `nice-models-v1/`. Input hash comparison passed after evaluation.
 
 | Source | Status | Compatible rows | Exact retained | Outcome / limitation |
 | --- | --- | ---: | ---: | --- |
-| A01 NICE inhalation | redundant | 1,695 | 985 | Same 591 structures; compatible mass-unit variants inspected |
+| A01 NICE inhalation | integrated | 1,695 | 985 | Same 591 structures; compatible mass-unit variants inspected |
 | A05 NICE sensitization | redundant | 750 | 583 | Same 315 EC3 structures; other assays excluded |
 | A07 NICE dermal | incompatible | 895 | 0 | All 895 LD50 records explicitly marked mixtures |
 | A09 NICE oral / CATMoS compilation | integrated | 13,509 | 7,198 | Recovers 1,181 structures beyond frozen A from existing local export |
@@ -277,22 +277,167 @@ samples, target domains and duplicate weighting were checked without finding an
 obvious technical error. These comparisons do not rerun the historical Morgan
 ridge or descriptor-plus-Morgan models.
 
-## B01 EnviroTox evidence
+## Final source outcomes and verification
 
-The public Daphnia search/export returned 11,670 test rows. Of 702 explicitly
-matching 48-hour immobilization EC50 candidates, 504 passed exact-form/value
-checks; original-CAS mismatches and unresolved aquatic identities remain held.
-The export does not report concentration basis, so these enter an explicit
-unknown-basis evidence cohort. They are not pooled into nominal/measured fitting.
-Canonical tested structures are used, never the separate desalted structures.
+The [machine-readable source inventory](../resources/toxicity_expansion_sources.json)
+records all A01–A12, B01–B10 and C01–C07 outcomes, plus the additional D01 lead.
+It retains source versions/URLs, artifact hashes, available license/retrieval
+information, counts, standalone gains and material limitations. Null means unknown.
+Standalone source gains overlap and must not be summed.
 
-Reproduce with `analysis/toxicity_expansion.py --envirotox
-"$RUN/raw/envirotox-daphnia.xlsx" --identity-cache "$RUN/identity-cache-v3.json"
---output "$RUN/envirotox-v1"` in the locked analysis environment, using a fresh
-output directory. Cumulative aquatic construction holds 70 numerically
-overlapping secondary records in its audit. Known ToxRefDB study identifiers
-are also aligned across providers during cumulative duplicate handling.
+| Dataset IDs | Outcome | Main limitation |
+| --- | --- | --- |
+| A01 NICE acute inhalation | `integrated` | Same 591 structures; compatible mass-unit variants retained. Alternate downloads returned HTML. |
+| A02 Full EPA ECOTOX | `partially_integrated` | Static aqueous model context. Unknown analytical basis separated; missing identities and incompatible contexts retained in audit. |
+| A03 Xia et al. 2026 | `partially_integrated` | 147 finite experimental results; 103 meet existing aquatic identity policy. Four-day juveniles; nominal unverified concentrations; comparisons/predictions excluded. |
+| A04 EPA ToxRefDB | `partially_integrated` | POD-level fetal malformation LEL/LOAEL only; unresolved identities remain in audit. No acute or EC3 values in the POD export. |
+| A05 NICE sensitization | `redundant` | Same 315 structures; finite mouse LLNA EC3 only. |
+| A06 EPA ToxValDB | `partially_integrated` | Existing source-stage families reused; full harmonized package not restored. Missing inhalation duration unresolved. Provider-undetermined acute measurements admitted; predictions/QC failures excluded. |
+| A07 NICE acute dermal | `incompatible` | All 895 LD50 rows explicitly marked mixtures. |
+| A08 TOXRIC-derived 59-endpoint matrix | `integrated` | Secondary compilation, overlapping original studies and incomplete lineage. Explicit -log10(mol/kg) converted with exact-form molecular weight. License unspecified; raw data local. |
+| A09 NICE oral / CATMoS experimental compilation | `integrated` | Recovers existing local source evidence beyond frozen A; some broader historical experiments already used it. Predictions excluded. |
+| A10 NPASS quantitative toxicity | `blocked_schema` | All 34,975 normalized records lack route. No new oral/dermal labels inferred. Earlier route-assumed sensitivity bundle preserved. |
+| A11 EFSA OpenFoodTox | `deferred` | 22.6 MB structured export acquired. UUID-linked IUCLID tables with unheaded index columns and mixed effect/reference-point types need a dedicated mapping. No regulatory reference values substituted. |
+| A12 NICE DART | `redundant` | Same 180 rat / 89 rabbit malformation structures. |
+| B01 EnviroTox | `partially_integrated` | 702 explicitly immobilization 48h EC50 candidates, 504 accepted. All basis unknown; not pooled with nominal/measured models. Canonical, not desalted structures; mismatched original CAS held. |
+| B02 USGS CERC acute database | `blocked_schema` | ID and result CSVs acquired; 112 Daphnia rows, 109 EC. Metadata supports nominal no-movement response. MG/UG/NG fields lack explicit denominator in accessible metadata; formulation rows also require separation. No dimensional conversion guessed. |
+| B03 Japan MOE / KATE experimental references | `deferred` | Official QSAR interface/documentation inspected; no straightforward bulk experimental reference export located. KATE predictions excluded. |
+| B04 SkinSensDB | `blocked_access` | Original cwtung.kmu.edu.tw server timed out; publication offers no direct bulk supplement. LLNA lineage is NICEATM, already represented locally. |
+| B05 Gerberick historical LLNA | `redundant` | 150 exact local NICE records explicitly cite Gerberick 2005. Historical source already integrated; no new independent table transcribed. Full row-level equivalence not re-adjudicated. |
+| B06 Cosmetics Europe reference collection | `blocked_access` | Original publication located; publisher DOI/supplement route inaccessible to tool. No binary/non-animal endpoints substituted. |
+| B07 OECD TG497 supporting references | `deferred` | Supporting Annex 12 routes located; spreadsheet mixes experimental references and defined-approach PoD predictions, requiring separate reference-table mapping. |
+| B08 NTP CEBS prenatal studies | `deferred` | Rat/rabbit dose-group and individual-animal exports located. Deriving treatment-related malformation LOEL needs study interpretation; source-reported ToxRefDB levels used first. Historical controls excluded. |
+| B09 Cached PubChem toxicity annotations | `integrated` | Bounded existing cache only; existing flatten/context/normalization reused. Original depositor retained. Ambiguous prose, mixtures and explicit predictions excluded. |
+| B10 Experimental datasets underlying TEST / QSAR | `deferred` | Existing LD50_PublicCollectedData workbook and official author landing inspected. pLD50 scale/lineage remains unresolved, so no conversion guessed; other TEST model predictions excluded. |
+| C01 ECHA CHEM / REACH studies | `blocked_access` | Official portal inaccessible to web tool; no additional local authorized bulk export found. Existing ECHA ToxVal source-stage records reused. |
+| C02 OECD eChemPortal | `deferred` | Provider-discovery portal, not independent observations. Original-provider structured sources prioritized; no bulk study payload located. |
+| C03 Japan NITE J-CHECK | `deferred` | Public search and per-chemical Japanese study reports located; no practical structured bulk route established. |
+| C04 PPDB | `blocked_licensing` | Offline structured database requires license; website terms restrict copying/downloads. No authorized local PPDB bundle found. |
+| C05 Agroscope TPPT | `blocked_schema` | Local SQLite Toxicity_data inspected: 37 rat p.o. rows. Generic Dose lacks endpoint/units in the native table. ProTox/ECOSAR predictions excluded; no unverified LD50 conversion. |
+| C06 Additional pesticide registration studies | `deferred` | Structured regulatory compilations handled through ToxRefDB/ToxValDB. Additional dossier-by-dossier manual extraction deferred. |
+| C07 Other endpoint-specific publications | `deferred` | Bounded endpoint searches completed. Generic developmental LOEL, historical controls and predictions excluded. One additional inhalation archive queued as D01. |
+| D01 Bhhatarai / Gramatica fluorinated inhalation dataset | `deferred` | Experimental pLC50rat endpoint located, but four-hour exposure compatibility not established in the landing metadata. No arbitrary duration normalization. |
 
-Focused regressions cover effect selection, unit conversion, censoring, missing
-basis, tested-form mismatch and secondary overlap. Source bytes and provenance
-are retained locally; this export does not establish new independent studies.
+The A01 final audit found one additional numerical inhalation value after unit
+normalization, despite no new structures; its final status is `integrated`.
+Earlier stage structure counts and immutable result manifests remain unchanged.
+
+B01 EnviroTox was acquired through its published public search/download form
+for Daphnia magna. Of 11,670 test rows, 702 explicitly match 48-hour immobilization
+EC50; 504 pass identity/value checks. Use canonical tested forms, never the
+separate desalted structures. Unknown concentration basis remains unknown. The
+cumulative aquatic builder conservatively holds 70 numerically overlapping
+secondary records in its audit, leaving 434 EnviroTox records in the evidence
+store. These are not asserted to be new independent experiments.
+
+B09 reuses the bounded existing PubChem cache and existing pipeline flattening,
+context and normalization. 139 compatible annotations yield 63 exact records,
+38 censored, 37 unresolved/incompatible and one duplicate. Depositor/reference
+JSON remains attached; explicit predictions and mixtures are excluded. This adds
+four oral structures and one inhalation structure beyond the preceding pass.
+
+Final mammalian source priority is ToxRefDB, NICE, cached PubChem, ToxValDB, then
+TOXRIC. Known ToxRefDB study IDs are aligned across providers. Equivalent
+TOXRIC labels are suppressed regardless of import direction. No accepted model
+or frozen target is replaced.
+
+```sh
+uv run --project analysis --locked python analysis/toxicity_expansion.py \
+  --envirotox "$RUN/raw/envirotox-daphnia.xlsx" \
+  --identity-cache "$RUN/identity-cache-v3.json" --output "$RUN/envirotox-v1"
+uv run --project analysis --locked python analysis/toxicity_expansion.py \
+  --pubchem-cache experiments/data/raw/pubchem --output "$RUN/pubchem-v1"
+uv run --project analysis --locked python analysis/toxicity_expansion.py \
+  --evidence "$RUN/toxref-v2/observations.csv" --evidence "$RUN/nice-v1/observations.csv" \
+  --evidence "$RUN/pubchem-v1/observations.csv" --evidence "$RUN/toxval-v3/observations.csv" \
+  --evidence "$RUN/toxric-v1/observations.csv" --output "$RUN/mammalian-final-v1"
+uv run --project analysis --locked python analysis/toxicity_expansion_models.py \
+  --cohorts "$RUN/mammalian-final-v1/cohorts.csv" \
+  --output "$RUN/mammalian-final-models-v1" --train
+uv run --project analysis --locked python analysis/toxicity_expansion.py \
+  --evidence "$RUN/xia-v1/observations.csv" --evidence "$RUN/ecotox-v2/observations.csv" \
+  --evidence "$RUN/envirotox-v1/observations.csv" --output "$RUN/aquatic-v2"
+uv run --project analysis --locked python analysis/toxicity_expansion_aquatic.py \
+  --cohorts "$RUN/aquatic-v2/cohorts.csv" --output "$RUN/aquatic-models-v2"
+```
+
+Final model coverage, compared with immutable original targets:
+
+| Model | Original compounds | Expanded compounds | New compounds | New numerical values | Training |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Mouse LLNA EC3 | 315 | 315 | 0 | 0 | Frozen-fold evaluated |
+| Rabbit malformation LOEL | 89 | 108 | 19 | 29 | Frozen-fold evaluated |
+| Rat dermal LD50 | 381 | 922 | 541 | 551 | Frozen-fold evaluated |
+| Rat malformation LOEL | 180 | 213 | 33 | 76 | Frozen-fold evaluated |
+| Rat inhalation LC50, 4 h | 591 | 595 | 4 | 7 | Frozen-fold evaluated |
+| Rat oral LD50 | 4,234 | 11,606 | 7,372 | 8,987 | Frozen-fold evaluated |
+| Daphnia nominal immobilization EC50 | 44 | 168 | 124 | 172 | Frozen joint / external study evaluated |
+| Daphnia measured immobilization EC50 | 3 | 26 | 23 | 57 | Cohort/features loaded; insufficient original folds |
+
+“New numerical values” counts distinct exact-form/value pairs beyond original
+observations (basis-separated for Daphnia), conservatively ignoring independence
+where lineage is incomplete. It is not the number of independent new studies.
+Nominal Daphnia has 184 series versus 45 originally; measured has 26 versus 3.
+A further 560 unknown-basis series span 422 structures and 596 new numerical
+values; they remain evidence-only. Across all aquatic bases the evidence store
+covers 554 structures, which must not be presented as nominal training coverage.
+
+Newly reproduced fixed descriptor forest comparisons (MAE/RMSE in log10 native
+units; identical historical test targets/cases for each comparison):
+
+| Model | Baseline MAE | Expanded MAE | Baseline RMSE | Expanded RMSE |
+| --- | ---: | ---: | ---: | ---: |
+| Mouse LLNA EC3 | 0.7133 | 0.7133 | 0.9807 | 0.9807 |
+| Rabbit malformation LOEL | 0.5600 | 0.5665 | 0.7323 | 0.7394 |
+| Rat dermal LD50 | 0.6406 | 0.6610 | 0.8570 | 0.9105 |
+| Rat malformation LOEL | 0.6162 | 0.5951 | 0.8346 | 0.8096 |
+| Rat inhalation LC50, 4 h | 0.8395 | 0.8379 | 1.0664 | 1.0651 |
+| Rat oral LD50 | 0.6336 | 0.6139 | 0.8312 | 0.8239 |
+| Daphnia nominal frozen joint | 2.5062 | 0.9547 | 2.8053 | 1.2952 |
+| Daphnia external study (5 cases) | 1.1140 | 2.0042 | 1.2094 | 2.2911 |
+
+These are current-run results, not claims that every historical profile was
+reproduced. Mammalian R² and Spearman, median references, predictions and training
+support remain in the CSV outputs. The stricter aquatic baseline reserves the
+external chemistry in every internal fold, leaving only 5–9 original training
+series per fold versus 81–87 expanded series. Its internal MAE therefore differs
+from the historical 1.0691. The unchanged external-study baseline reproduces
+1.1140; expanded MAE worsens to 2.0042 on only five observations. Unit-conversion
+samples at low/middle/high values and inverse-compound weights were checked; no
+obvious parsing or dimensional error was found. The new study/chemical composition
+changes training support substantially. All compatible evidence is retained.
+
+Final checks: 12 focused importer/protection tests, 745 analysis tests, 1,078
+pipeline tests, and both complete Ruff checks passed. Final input/product hash
+verification, schema/finite-value checks, frozen-label comparison, protected-group
+checks and Git review are recorded below. Accepted models, original folds,
+source exports and historical result manifests were not changed. Raw bundles are
+local; a fresh clone still needs the referenced input artifacts.
+
+The filesystem briefly ran out of space while writing the final inventory. Only
+unreferenced disposable intermediate outputs from this run were removed; raw
+downloads, source snapshots consumed by the final builds, final results and
+historical evidence were preserved. Approximately 420 MiB was available after
+cleanup. Chunk future acquisitions to avoid this local storage constraint.
+
+An unrelated classification commit, `9551816`, appeared concurrently in this shared
+checkout. It is preserved and excluded from the toxicity work/commit summary.
+Unrelated working-tree edits remain untouched. No push, merge or history rewrite
+was performed.
+
+Final artifact audit passed for 446 hashed files across source and result bundles:
+12,146 unique structures regenerate their exact InChIKeys and finite features;
+all 5,790 original mammalian labels remain identical; source locators are unique;
+protected overlap is zero and unknown aquatic basis never enters nominal/measured
+evaluation. The user subsequently freed more disk space; the final check showed
+5.3 GiB available. The original cohort inventory was also cross-checked against
+all target/unit pairs in `docs/data/models.csv`; no additional quantitative
+toxicity endpoint was omitted.
+
+Local toxicity commits before the final source/verification commit:
+`e617724` (NICE), `2deb6bc` (TOXRIC), `37c8194` (Xia/ECOTOX),
+`b5f0162` (ToxRefDB/ToxValDB), and `0d52b5a` (EnviroTox).
+The final commit adds bounded PubChem ingestion, the complete source ledger and
+final verification documentation. `9551816` is unrelated concurrent work and is
+not included in these toxicity changes. Remaining uncommitted classification work
+was not staged by this task. Nothing under `notes/` or `GOALS.md` was committed.

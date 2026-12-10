@@ -1349,3 +1349,17 @@ training-membership comparisons show improvements for some natural-task
 baselines and regressions for some commercial-task profiles. Complete outputs,
 including failures, remain in the new local release; historical releases and
 accepted source dossiers are unchanged.
+
+## Experimental quantitative toxicity expansion — 9 December 2026
+
+A separate local experimental release expands frozen-A oral coverage from 4,234
+to 11,606 exact structures and nominal Daphnia coverage from 45 series / 44
+structures to 184 series / 168 structures. Dermal, inhalation and both fetal
+malformation cohorts also expand; LLNA coverage stays unchanged. Existing
+chemical/study protections and original targets are preserved. Fixed model
+comparisons show mixed changes, including worse dermal, rabbit-malformation and
+external-study aquatic error; compatible data remain retained. No accepted model
+is promoted or replaced. The [source inventory, endpoint counts, reproduction
+commands and matched metrics](docs/toxicity-expansion-progress.md) define the
+cohorts and limits. Local manifests live under
+`experiments/data_acquisition/toxicity-expansion-2026-12-09/`.
