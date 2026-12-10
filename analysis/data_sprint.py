@@ -20,8 +20,14 @@ def sha256(path):
 
 
 def read_csv(path):
-    with Path(path).open(newline = '', encoding = 'utf-8-sig') as stream:
-        return list(csv.DictReader(stream))
+    """Read lossless provenance fields up to 16 MiB without changing caller settings."""
+    previous_limit = csv.field_size_limit()
+    try:
+        csv.field_size_limit(max(previous_limit, 16 * 1024 * 1024))
+        with Path(path).open(newline = '', encoding = 'utf-8-sig') as stream:
+            return list(csv.DictReader(stream))
+    finally:
+        csv.field_size_limit(previous_limit)
 
 
 def write_csv(path, rows, fields):

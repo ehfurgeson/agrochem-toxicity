@@ -17,6 +17,28 @@ from the last built 168-compound, policy-v2 cohort and records actionable source
 blockers. Implementation/reassessment requires a versioned successor; this
 documentation update does not relabel historical records or rebuild models.
 
+## Source membership with unsupported molecular features, policy v5 — 9 December 2026
+
+[Policy v5](../resources/allelochemical_classification_policy_v5.json) retains
+source-supported S1/C1 identities and targets for graph/key-consistent inorganic
+or otherwise unsupported individual forms. The existing feature processor still
+abstains; no representation, counterion or descriptor is invented. Versions 1–4
+retain their previous behavior. Existing cohort targets are unchanged under the
+successor. A source-supported role and a computable feature vector remain separate.
+
+The [PPIS successor](model1-data-expansion-progress.md#ppis-sole-listed-ingredient-successor--current-model-1)
+uses sole-listed-ingredient herbicide registrations as disclosed commercial-reference
+inferences. Product categories can be noisy; these are not independently established
+pure-compound efficacy or marketing assertions. Explicit preparations and mixtures
+stay outside individual-compound targets, with their reference context retained.
+No source-qualified membership is excluded for a model score.
+
+The cumulative source importer inherits a newer policy from its base release and
+rejects an explicit downgrade, preventing later sources from losing accepted
+unsupported forms. Large provenance CSV fields remain lossless under a bounded
+16 MiB reader allowance; caller settings are restored even on failure. This fixes
+a real 163,305-character positive-ascertainment field, without truncating evidence.
+
 ## General source-membership successor, policy v4 — 9 December 2026
 
 [Policy v4](../resources/allelochemical_classification_policy_v4.json) extends

@@ -120,13 +120,19 @@ def build(rows, policy=None):
         features = features_for(row.get('canonical_smiles'))
         status, reason = assess(row, policy)
         whole = (structure_identity(row.get('canonical_smiles')) if
-                 policy.get('schema_version', 1) >= 2 and features['structure_status'] == 'multicomponent'
+                 (policy.get('schema_version', 1) >= 2 and features['structure_status'] == 'multicomponent'
+                  or policy.get('schema_version', 1) >= 5 and
+                  features['structure_status'] == 'unsupported_chemistry')
                  else {})
         mapped = (policy.get('schema_version', 1) >= 4 and
                   row.get('identity_status') == 'source_form_mapped')
+        unsupported_source_form = (policy.get('schema_version', 1) >= 5 and
+                                   row.get('evidence_tier') in {'S1', 'C1'} and
+                                   whole.get('identity_status') == 'valid' and
+                                   features['structure_status'] == 'unsupported_chemistry')
         accepted_whole_form = ((row.get('identity_status') == 'exact_form_verified' or mapped) and
                                whole.get('full_key') == row.get('full_key') and
-                               whole.get('identity_status') == 'multiple_components')
+                               (whole.get('identity_status') == 'multiple_components' or unsupported_source_form))
         row['feature_status'] = features['structure_status']
         if (not accepted_whole_form and status not in {'retained_scope', 'retained_membership'} and (status != 'held' or reason == 'unresolved_source_identity')
                 and (features['structure_status'] != 'valid' or

@@ -6,8 +6,19 @@ quantitative plant path. Its [claim index](data/claims.csv), [model register](da
 and [access register](data/README.md) link each result to a release.
 Historical reports below retain their original cohorts and decisions.
 
+The [PPIS sole-listed-ingredient successor](../analysis/docs/model1-data-expansion-progress.md#ppis-sole-listed-ingredient-successor--current-model-1)
+is the current Model 1 refit: **239 positives / 634 commercial comparators**, 711
+fitted structures and 162 feature abstentions. It accepts 487 inferred compound
+claims, including 17 unresolved representations, and retains 39 preparations as
+context without constituent labels. Local expansion releases `ppis-sniff-v3`,
+`ppis-sniff-comparison-v1` and `ppis-sniff-diagnostics-v1` retain complete evidence,
+labels, original-fold comparisons, fixed-rule risks and source/chemistry stress.
+AUROC and recall deteriorate; the fixed-rule FOR is 25.35% with a 35.24%
+descriptive upper bound. No valid data are filtered by performance and Model 2
+stays frozen. Regulatory-category noise remains explicit; qualification is unrun.
+
 The [asparagus source-table successor](../analysis/docs/model1-data-expansion-progress.md#asparagus-source-table-successor--current-model-1)
-is the current Model 1 refit: **239 positives / 364 commercial comparators**, 589
+is the preceding Model 1 refit: **239 positives / 364 commercial comparators**, 589
 fitted structures and 14 feature abstentions. All seven autotoxic-table entries
 are accepted and mapped; four gain positive eligibility after Duke. Under the
 local expansion root, `asparagus-sniff-v2`, `asparagus-sniff-comparison-v2` and

@@ -4,7 +4,103 @@ Updated: 2026-12-09. **Acquisition resumed under the source-based sniff test.**
 Branch: `research/model1-dataset-expansion`. No commits have been pushed.
 Detailed provenance and source limitations live in [compound sources](compound_sources.md).
 
-## Asparagus source-table successor — current Model 1
+## PPIS sole-listed-ingredient successor — current Model 1
+
+The pinned Section 3 inventory has **659** ingredient PC codes; **526** occur as
+the sole listed ingredient of at least one herbicide-coded registration. The
+successor reviews every one of those 526 codes. **487 compound membership claims
+are accepted as C1**, inferred from that regulatory-reference context. **39**
+explicit biological preparations, mixtures or variable-composition materials
+remain reference context without constituent targets. The other **133** codes
+occur only in multi-ingredient products and remain separate role-discovery leads.
+
+PPIS product classification can be noisy, and other pesticidal roles can coexist.
+This is a disclosed membership inference, not evidence of marketed sales, a
+pure-compound assay or universal herbicidal activity. No extra consensus or
+marketing check is imposed after that source inference qualifies. All source PC
+codes, chemical aliases, CAS alternatives, formulation rows, product IDs, native
+percentages and active/cancelled buckets remain available. Of the 487 compound
+claims, representative registrations comprise 276 active and 211 cancelled records.
+
+**470 claims have mapped representations; 17 remain accepted with unresolved
+representations.** No salt parent, counterion, constituent or isomer is substituted.
+A source-ambiguous alkylamine/isooctyl form does not inherit a provider's selected
+constituent. Five mapped PPIS claims retain positive precedence: allyl
+isothiocyanate, cinnamaldehyde, EPA's vinegar/acetic-acid ingredient code, limonene
+and D-limonene. EPA PC 044001 lists both acetic acid/ethanoic acid and the display
+name Vinegar, with CAS 64-19-7; the mapping represents that declared ingredient,
+not an independently characterized whole vinegar preparation.
+
+**270 identities gain commercial-comparator eligibility**, giving **239 positives /
+634 commercial comparators**, 873 full keys, 844 connectivity groups and 298 ring
+scaffolds. The raw refit includes all **711 feature-supported structures**. **162**
+cohort identities retain feature abstention: 155 multicomponent forms and seven
+known inorganic/noncarbon forms. There are 17 new and 29 preceding unresolved
+membership claims outside numerical training. All **6,160** preceding evidence
+records remain unchanged, followed by 487 new C1 records. Model 2 is unchanged.
+
+[Policy v5](../resources/allelochemical_classification_policy_v5.json) preserves
+source-supported, graph/key-consistent inorganic forms with their exact identity
+and target while retaining feature abstention. The molecular feature calculator
+is unchanged. Versions 1–4 retain their historical behavior. Source imports
+inherit a newer policy from their base release and reject explicit downgrades,
+preventing later source batches from silently dropping accepted v5 forms.
+
+Current local outputs under
+`experiments/data_acquisition/model1-expansion-2026-12-09/`:
+
+- `ppis-sniff-v3/`: current cumulative evidence/labels, 487-row membership audit,
+  17 unresolved claims, 39 preparation contexts in the summary, and the raw refit
+  with all 711 training keys and 162 feature-abstention keys.
+- `ppis-sniff-comparison-v1/`: original 137 cases/folds, prior asparagus versus
+  expanded cohort, fixed balanced combined logistic profile and identical
+  expanded-component protections for both conditions.
+- `ppis-sniff-diagnostics-v1/`: extended metrics, 500-draw paired group intervals,
+  original threshold-0.5/domain-0 risks, composition and full-source stress. The
+  hashed local driver is `diagnose_ppis_sniff.py`.
+
+On 135 scored original cases, AUROC **0.946932 → 0.897895**, balanced accuracy
+**0.881214 → 0.840013**, Brier **0.095270 → 0.142189**, and positive recall
+**0.883117 → 0.766234**. At the fixed original screening rule, false omissions
+increase **9/60 → 18/71**: observed FOR **25.35%**, descriptive one-sided 95% upper
+bound **35.24%**. The 5% target is unmet. All eligible data remain included.
+Paired 95% intervals for changes are AUROC [−0.071046, 0.001683], balanced
+accuracy [−0.071236, 0.027664] and Brier [−0.026565, 0.071794]. These conditional
+fixed-prediction intervals omit model-refitting and selection uncertainty.
+
+Halogen prevalence is 64.90% among feature-supported commercial comparators versus
+0.42% among positives. Full source/chemistry protection leaves only 29 positives /
+one comparator for training and holds 843 identities (681 scored). The fixed
+profile has AUROC 0.900130 and recall 0.746411 on that severe, imbalanced stress.
+Collection composition, regulatory-category noise and uncertain original-study
+independence remain material limitations; no qualified operating rule is promoted.
+
+Reproduce from the repository root into a fresh directory:
+
+```bash
+BASE=experiments/data_acquisition/model1-expansion-2026-12-09
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+uv run --project analysis --locked --offline python analysis/allelochemical_ppis_sniff.py \
+  "$BASE/ppis-inventory-v4" "$BASE/asparagus-sniff-v2" \
+  analysis/resources/ppis_2026_sniff_identity_review.json NEW_MODEL1_DIRECTORY
+```
+
+The [review](../resources/ppis_2026_sniff_identity_review.json) accounts for all 526
+codes, pins provider snapshots and records failed lookups, discarded constituent
+candidates and the bounded acquisition driver. Official EPA public exports stay
+ignored; derived references retain agency attribution without asserting a CC
+license. CSV provenance fields are read losslessly up to 16 MiB, restoring the
+caller's parser setting; a 163,305-character ascertainment field exposed the
+previous default-field-limit failure. Intermediate releases v1/v2 remain frozen;
+v3 has byte-identical labels and fitted model plus the final compatibility checks.
+**733 analysis tests, 1,078 pipeline tests and analysis Ruff pass.** No pipeline
+code changed. No user action is needed for routine PPIS parsing; authoritative
+form mappings can resolve the 17 outstanding representations. Section 24(c) and
+the multi-ingredient-only role leads remain pending.
+
+<a id="asparagus-source-table-successor--current-model-1"></a>
+
+## Asparagus source-table successor — preceding Model 1
 
 All **seven** Table 1 autotoxic-substance claims in the pinned
 [asparagus review](https://doi.org/10.3390/biology15070537) are now accepted as S1,
@@ -253,9 +349,9 @@ it records the preceding checkpoint, not an implementation of the new sniff test
 The working `notes/DATA_EXPANSION.md` now explicitly defines the relaxed rule.
 It remains unstaged and uncommitted under the repository's notes rule.
 
-**Implementation status:** policy v4 now extends the one-source route beyond the
+**Implementation status:** policy v5 preserves the general source-based route beyond the
 book import: S1 for allelochemicals and C1 for commercial membership. Both affect
-Model 1 only. Sukhoverkov, Duke plant categories and asparagus Table 1 are reassessed above; other
+Model 1 only. Sukhoverkov, Duke, asparagus and the PPIS sole-ingredient scope are reassessed above; other
 historical source holds below are pending reassessment. Frozen v2/v3 artifacts
 remain unchanged. Old strict-review exclusions are not automatic rejections.
 
@@ -294,7 +390,7 @@ No Model 2 refit or expansion was performed. Shared label construction exposes
 
 ## Dataset checkpoints
 
-Counts describe each source's latest built release; Sukhoverkov, Duke and asparagus now use the sniff test. Historical holds are pending reassessment, not automatic
+Counts describe each source's latest built release; Sukhoverkov, Duke, asparagus and the PPIS successor now use the sniff test. Historical holds are pending reassessment, not automatic
 rejections under the new rule. “User can help” describes an available route; routine
 review/parsing remains agent work and does not require user intervention.
 
@@ -304,7 +400,7 @@ review/parsing remains agent work and does not require user intervention.
 | Sukhoverkov Dataset 1 | **All 360 rows reassessed** | **360 accepted claims; 353 mapped, seven unresolved; 275 newly eligible identities after book release** | Resolve seven concrete representation conflicts | **No routine user action needed:** all source-supported memberships are accepted. You can help supply a source mapping for the seven named conflicts; representation remains unresolved until then. Source salts and unspecified stereo need no additional confirmation. | `sukhoverkov-sniff-v1/`; prior reviews preserved |
 | cropCSM commercial | Reported 356; actual membership unavailable | None; `BLOCKED_ACCESS` | Locate the actual commercial membership list | **Yes, if you have access:** provide the authors' 356-compound export/supplement or request it from them. The agent can cite the collection's commercial designation once members are known. A reported total cannot reveal which four Sukhoverkov rows were omitted, so the agent cannot reconstruct the missing list reliably from counts. | `c821f6a` |
 | USDA Duke | **All 139 plant-activity records / 131 names** | **139 accepted claims; 117 mapped rows/109 names; 22 unresolved; 91 newly positive identities** | Resolve 22 source-name representations; preserve ambiguous references | **No routine user action needed:** one source category suffices; primary full text is not required. You can help supply an identifier/structure for an unresolved name. Those memberships are already retained. | `duke-sniff-v1/`; prior P1 review preserved |
-| EPA PPIS | 102,952 Section 3 products; 13,536 herbicide products | 15 existing-identity registration assertions; `ACCEPTED_EVIDENCE_ONLY` | Reassess registration context; Section 24(c) remains unparsed | **No immediate user action needed:** relevant registration/classification context can imply herbicide membership under the sniff test; individual marketing proof is no longer required. These 15 identities already overlap accepted data, so adding their citations cannot create 15 new examples. The agent can inspect further ingredients and Section 24(c). | `34f0eb2` |
+| EPA PPIS | 102,952 Section 3 products; **526 sole-ingredient PC codes reviewed** | **487 inferred compound claims; 470 mapped/17 unresolved; 270 newly eligible comparator identities. 39 preparations retained as context** | Section 24(c), 133 multi-ingredient-only role leads and 17 mappings | **No routine user action needed:** regulatory context suffices with its uncertainty disclosed. The agent can parse further exports. You can help supply a source form for an unresolved mapping; membership is already retained. | `ppis-sniff-v3/`; earlier 15 registration assertions preserved |
 | Asparagus literature batch | **All seven table entries** | **Seven accepted/resolved claims; four newly positive identities after Duke** | Complete for this table; pursue additional literature separately | **No user action needed:** source autotoxic designations suffice. All representations are mapped with source spelling, generic stereo and PubChem synonym assumptions retained. | `asparagus-sniff-v2/`; prior P1 review preserved |
 | Agroscope TPPT | 1,586 compounds; 6,268 occurrence links | Discovery inventory; `INCONCLUSIVE` | Reassess 50 bibliographic compound leads and context | **Partly:** a citation/location linking an individual compound to plant-inhibitory or allelopathic effects can suffice; no new pure-compound experiment is required. The agent can inspect the existing leads. General plant-derived toxicity includes animal toxicity, so membership in this broad database alone does not necessarily imply the intended group. You can supply a relevant passage if it is inaccessible. | `8aec7d3` |
 | ChEMBL | 197 cached activities/182 structures; 2 new assay metadata records | No new labels; cache `INCONCLUSIVE`, complete new assays `BLOCKED_ACCESS` | Reassess cached contexts; retrieve two complete assays | **Partly:** provide an accessible export for `CHEMBL4235789`/`CHEMBL4235790` or their linked document `CHEMBL4229520`, if available. You cannot directly repair the provider's server failures; the agent can retry later. Existing accessible source claims may pass the sniff test without primary-paper access, but two assay metadata records do not identify all tested compounds. | `13cde91` |
@@ -374,12 +470,9 @@ Acquisition is active:
 
 1. Policy v4 and all 360 Sukhoverkov claims are complete. Resolve its seven
    representation conflicts when suitable mappings are available.
-2. Duke category reassessment and all seven asparagus table entries are complete.
-   Continue EPA PPIS individual-herbicide registration contexts; its existing
-   ingredient inventory spans 659 PC codes and 526 with a single-code formulation
-   somewhere, including biological agents and broad chemical/mixture names. Those
-   product-context counts alone do not establish each ingredient's individual role.
-   Begin clearly named herbicide forms and preserve source ambiguity.
+2. Duke, asparagus Table 1 and all 526 PPIS sole-listed-ingredient contexts are
+   reviewed. Continue PPIS Section 24(c), 133 multi-ingredient-only role leads,
+   and representation resolution without score-based exclusions.
 3. Resolve Duke representation leads and follow TPPT/literature contexts, including
    the two Impatiens naphthoquinones and ChEMBL natural-compound publications.
 4. Retry the two explicit ChEMBL assay IDs when endpoints recover.

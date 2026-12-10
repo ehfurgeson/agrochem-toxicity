@@ -6,6 +6,45 @@ unreviewed database membership supplies activity ground truth. The present
 
 ## Herbicide identities
 
+### PPIS sole-listed-ingredient membership successor — 2026-12-09
+
+The [EPA PPIS downloads](https://www.epa.gov/ingredients-used-pesticide-products/ppis-download-product-information-data)
+provide product classification, formulation and chemical vocabularies. The
+successor reuses the unchanged 2026-12-07 Section 3 XML and accompanying ASCII
+snapshots through the verified `ppis-inventory-v4/` source joins. All 526 PC codes
+with a sole-listed-ingredient herbicide registration are reviewed: **487 compound
+membership claims qualify as C1**, while 39 explicit organisms/preparations or
+variable-composition materials retain reference context without an invented
+constituent target. The 133 codes occurring only in combinations remain separate
+role-discovery leads. No label is assigned to every coingredient by association.
+
+The sole-listed-ingredient context reasonably implies commercial-reference
+membership under the user's sniff test. Regulatory classification is a noisy
+proxy: other pesticidal roles and source errors can coexist, and active/cancelled
+buckets do not certify current marketing. Those limits remain on each record;
+no independent marketing or assay prerequisite is added. Every accepted claim
+cites the XML product ID, native formulation row and chemical-name locator.
+
+The [review](../resources/ppis_2026_sniff_identity_review.json) retains aliases,
+CAS alternatives, provider mappings, source-form conflicts and failed lookups.
+470 claims have mapped graphs and 17 remain accepted without usable identities.
+Known multicomponent and inorganic forms retain exact identities with feature
+abstention under [policy v5](../resources/allelochemical_classification_policy_v5.json).
+No salt parent or mixture constituent is selected. EPA's Vinegar display name is
+mapped through its explicit PC 044001 acetic-acid/ethanoic-acid aliases and CAS
+64-19-7; this represents the declared ingredient rather than characterizing the
+whole preparation. Five overlapping claims retain positive precedence.
+
+The cumulative cohort gains **270 comparator identities**, reaching **239 positives /
+634 commercial comparators** with 711 fitted structures and 162 feature abstentions.
+All prior evidence and Model 2 targets remain unchanged. Worse protected AUROC,
+recall and false-omission results are retained without filtering data. Commands,
+exact coverage, current `ppis-sniff-v3/` artifacts, compatibility fixes and tests
+live in the [progress tracker](model1-data-expansion-progress.md#ppis-sole-listed-ingredient-successor--current-model-1).
+Official EPA exports remain ignored; agency attribution accompanies derived
+references, without asserting a CC license. Earlier registration-only reviews
+below remain frozen historical evidence.
+
 ### Asparagus autotoxic-table membership successor — 2026-12-09
 
 All seven entries of the [Kato-Noguchi and Kato review](https://doi.org/10.3390/biology15070537),

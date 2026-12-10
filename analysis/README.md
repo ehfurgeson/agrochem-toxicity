@@ -317,9 +317,9 @@ It distinguishes stability from statistical significance. The maintained
 rebuilds the additional diagnostic bundle; the notebook itself stays untracked.
 
 The [current Model 1 expansion](docs/model1-data-expansion-progress.md)
-uses source-based policy v4 and includes complete Sukhoverkov, Duke plant-category
-and asparagus-table batches: 239 positives / 364 commercial comparators, with
-589 feature-supported fitted structures. Source-supported unresolved claims
+uses source-based policy v5 and adds PPIS regulatory-reference inferences after
+the Sukhoverkov, Duke plant-category and asparagus-table batches: 239 positives /
+634 commercial comparators, with 711 feature-supported fitted structures. Source-supported unresolved claims
 remain accepted separately; model scores do not filter data. Model 2 stays frozen.
 
 The [allelochemical classification workflow](docs/allelochemical-classification.md)
