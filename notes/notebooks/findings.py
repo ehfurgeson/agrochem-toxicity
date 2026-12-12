@@ -43,8 +43,8 @@ def _():
 def _(diagnostic_dir, dietary_dir, hashlib, json, mo, pl):
     mo.stop(
         any(not (p / "manifest.json").exists() for p in (diagnostic_dir, dietary_dir)),
-        mo.md("""The local bundles are missing. Follow `analysis/docs/diagnostics-review.md`
-        and `analysis/docs/compound_sources.md` to obtain or build the inputs.
+        mo.md("""The local bundles are missing. Follow `docs/reproducibility.md`
+        and `docs/data/sources.md` to obtain or build the inputs.
         This notebook never retrieves identities, fits models or writes research data."""),
     )
     frozen_bundle_integrity = []
@@ -105,7 +105,7 @@ def _(hashlib, json, mo, pl, root):
     triage_dir = root / "analysis/outputs/dietary-triage-2026-11-04-final"
     mo.stop(
         not (triage_dir / "manifest.json").exists(),
-        mo.md("Automated review bundle is missing; see `analysis/docs/dietary-triage.md`."),
+        mo.md("Automated review bundle is missing; see `docs/data.md`."),
     )
     triage_manifest = json.loads((triage_dir / "manifest.json").read_text())
     for _path, _hash in triage_manifest["output_hashes"].items():
@@ -132,7 +132,7 @@ def _(hashlib, json, mo, pl, root):
     release_dir = root / "analysis/outputs/verification-release-audit-2026-11-05-final"
     mo.stop(
         not (release_dir / "manifest.json").exists(),
-        mo.md("Verification-release audit is absent; see `analysis/docs/verification-release.md`."),
+        mo.md("Verification-release audit is absent; see `docs/data.md`."),
     )
     _manifest = json.loads((release_dir / "manifest.json").read_text())
     for _path, _expected in _manifest["output_hashes"].items():
@@ -162,7 +162,7 @@ def _(hashlib, json, mo, pl, root):
     food200_dir = root / "analysis/outputs/food-comparator-200-audit-2026-11-05"
     mo.stop(
         not (food200_dir / "manifest.json").exists(),
-        mo.md("The 200-compound audit is missing; see `analysis/docs/compound_sources.md`."),
+        mo.md("The 200-compound audit is missing; see `docs/data/sources.md`."),
     )
     _manifest = json.loads((food200_dir / "manifest.json").read_text())
     for _path, _expected in _manifest["output_hashes"].items():
@@ -304,13 +304,13 @@ def _(mo):
 
     An editable pack is ready at
     `analysis/outputs/manual-verification-2026-11-05/`.
-    The full instructions are in `analysis/docs/verification-checklist.md`.
+    See `docs/data.md` for data access.
     Original source files remain unchanged; no human decisions have been filled in.
 
     **New priority:** resolve Li **7b / CHEMBL2253255** first. The latest release
     reports an allyl-versus-cyclopropyl discrepancy; keep activity unknown until
     original PDF/SI and chemistry review resolve it. Then check 7w and KIH-6127
-    geometry. See `analysis/docs/verification-release.md` and the section 6c tables.
+    geometry. See `docs/data.md` and the section 6c tables.
 
     **For the Li/He plant-assay compounds:**
 
@@ -725,7 +725,7 @@ def _(mo, pl, triage_candidate, triage_leads, triage_rows, triage_text_hits):
         mo.md("""Full records and all extracted source text are retained under
         `analysis/outputs/dietary-triage-sources-2026-11-04/` and
         `analysis/outputs/dietary-triage-2026-11-04-final/`.
-        Reproduce with the commands in `analysis/docs/dietary-triage.md`.
+        See `docs/data.md` for access to the source bundles.
         Review a new versioned decision copy; do not alter the frozen outputs or
         automatically feed this queue into model training.
         """),
@@ -738,7 +738,7 @@ def _(hashlib, json, mo, pl, root):
     deeper_audit_dir = root / "analysis/outputs/deeper-review-connection-2026-11-05"
     mo.stop(
         not (deeper_audit_dir / "manifest.json").exists(),
-        mo.md("Deeper source-review integration audit is absent; see `analysis/docs/deeper-assay-review.md`."),
+        mo.md("Deeper source-review integration audit is absent; see `docs/data.md`."),
     )
     _manifest = json.loads((deeper_audit_dir / "manifest.json").read_text())
     for _path, _expected in _manifest["output_hashes"].items():
@@ -818,8 +818,7 @@ def _(
         Some copied links/access summaries are stale; use the maintained label
         guide and observation-level log. Preserve the original directory unchanged.
 
-        Full file-by-file assessment, source checks and reproduction commands:
-        `analysis/docs/deeper-assay-review.md`. The tables below are an integrity
+        For source and bundle access, see `docs/data.md`. The tables below are an integrity
         and hypothetical support audit, not newly approved biological evidence.
         """),
         mo.ui.table(deeper_support, selection = None),
@@ -906,8 +905,7 @@ def _(
         considering bounded low-response labels. Keep mixture synergy and anticancer
         endpoints separate from individual herbicidal activity.
 
-        Full file-by-file assessment, sources, reproduction command and hold-aware
-        label-check command: `analysis/docs/verification-release.md`. These findings
+        For source and bundle access, see `docs/data.md`. These findings
         supplement the dietary review; they establish neither benign high-dose
         controls nor the proposed herbicide–allelopath–benign ordering.
         """),
@@ -993,7 +991,7 @@ def _(mo):
        Preserve original inputs and save decisions in a versioned linked record.
     3. **Review actual plant assays.** Existing frozen ChEMBL material has 157
        measurements from 14 assays/publications but no accepted activity labels.
-       Start with `analysis/docs/label_review_guide.md`; review the original paper
+       Start with `docs/data.md`; review the original paper
        and assay methods. Low response in one assay is not universal inactivity.
        Keep unknown/conflicting outcomes explicit.
     4. **Then compare the three groups.** Obtain diverse reviewed herbicides,
@@ -1031,10 +1029,8 @@ def _(frozen_bundle_integrity, mo):
 
         Use `edit` instead of `run` to change the notebook. A static export is at
         `notes/notebooks/findings.html`; selectors need the live notebook.
-        Implementation/reproduction commands and input/output contracts are in
-        `analysis/docs/diagnostics-review.md` (professor follow-up) and
-        `analysis/docs/compound_sources.md` (dietary pilot). Dated scientific results
-        are in `analysis/FINDINGS.md`. Research outputs/raw snapshots remain local
+        Data access and setup instructions are in `docs/reproducibility.md` and
+        `docs/data/sources.md`. Research outputs/raw snapshots remain local
         and ignored; the requested notebook is selectively committed under notes.
         Output hashes verify integrity, not scientific validity. Historical
         manifests are preserved and current code may evolve separately.

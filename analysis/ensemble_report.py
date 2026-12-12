@@ -81,7 +81,7 @@ def run(root, output, *, comparisons=None):
             'admissible_evidence': 'policy-v2 P1/P2 vs N1 or N2/N3; positive precedence',
             'split_id': CLASS + '/validation/primary_joint_folds.csv',
             'cohort_sha256': consumed[CLASS + '/labels/compound_labels.csv'],
-            'rows': row['cases'], 'artifact_or_command': 'analysis/docs/allelochemical-tier-ab-additions.md#rebuild-commands',
+            'rows': row['cases'], 'artifact_or_command': 'analysis/allelochemical_models.py --help',
             'predictions': CLASS + '/primary-joint/' + task + '/out_of_fold.csv',
             'metrics': CLASS + '/report/model_comparison.csv',
             'metric_filter': f"task={task};profile={row['profile']};calibration={row['calibration']};weighting=compound;fold=pooled",
@@ -114,7 +114,7 @@ def run(root, output, *, comparisons=None):
                 'admissible_evidence': 'frozen_A_exact_only' if release == ORAL else 'native endpoint eligibility; inspect holds',
                 'split_id': release + '/' + split_path,
                 'cohort_sha256': consumed[release + '/' + cohort_file], 'rows': row.get('n', row.get('structures', 'unknown')),
-                'artifact_or_command': 'analysis/docs/screening-panel.md#compare-continuous-oral-representations' if release == ORAL
+                'artifact_or_command': 'analysis/oral_fingerprint_regression.py --help' if release == ORAL
                                        else 'analysis/daphnia_transfer.py --help' if release == DAPHNIA
                                        else 'BLOCKED: recover producing code and preprocessing from feat/import-coverage',
                 'predictions': release + ('/predictions.csv' if release != OTHER else '/held_out_predictions.csv'),

@@ -1,17 +1,30 @@
 reconstruction/
+# The follow-up notebook is maintained; other research notes stay local.
 notes/
+!/notes/
+/notes/*
+!/notes/notebooks/
+/notes/notebooks/*
+!/notes/notebooks/findings.py
 experiments/
 todo.md
 .DS_Store
 .venv/
+.uv-cache/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+*.egg-info/
+dist/
 results/
 complete/
 .vscode
 .env
+.env.*
+!.env.example
 # Local presentation inputs, computed products, and rendered exports
 analysis/data/
 analysis/outputs/
-analysis/.uv-cache/
 __pycache__/
 analysis/__marimo__/
 

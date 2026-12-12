@@ -35,7 +35,7 @@
   "products": {
     "ensemble-metrics.csv": "4cb3fade3ab38c58b2355c936f1ba1db586293f13aaec50eef8c6c1da55747d5",
     "ensemble-comparison.json": "bfc29368a7d17df5f710fd6ad3e324a9c1cf1c7859b3695f686d651854bdaa34",
-    "models.csv": "87c7232fc9496a8a4460e5e7e1070b6b168cfce534875fc404344756f26aefbc",
+    "models.csv": "0974d36c92dc25f4fb835eafa628321197f3642d557554f864c19a0759b083b1",
     "claims.csv": "f53a99a9dff24cca45eabda6868df1a940edbe3645c1a9e2bcf18b825c85cd3a",
     "trace.csv": "0ab3ff1315d4ceab9ead4666e6adf7bcfd50aded768be00d281acdc86d03a5a6"
   },
@@ -44,5 +44,11 @@
   "claims": 40,
   "trace_rows": 3,
   "status": "development_inventory_no_qualification",
-  "registry_sha256": "f04a293d4885b8211e66041498bd4dbf1547429505e927abf45d1cf5d12514dc"
+  "registry_sha256": "f04a293d4885b8211e66041498bd4dbf1547429505e927abf45d1cf5d12514dc",
+  "navigation_update": {
+    "file": "models.csv",
+    "field": "artifact_or_command",
+    "original_sha256": "87c7232fc9496a8a4460e5e7e1070b6b168cfce534875fc404344756f26aefbc",
+    "description": "Replaced paths to removed documentation with the corresponding script help commands; model records are unchanged."
+  }
 }

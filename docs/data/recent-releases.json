@@ -54,7 +54,7 @@
         "summary.json": "2b94b520d643cc10fe707819d0f183a597d709a726bd3ba0618b3defdb6cefb3",
         "unresolved_memberships.csv": "c82ae9192649cee855818d38afe8521fb854d1d025f5ebc24bb279a28a7e7ad7"
       },
-      "manifest_copy": "manifests/experiments__data_acquisition__model1-expansion-2026-12-09__chembl-sniff-v1__manifest.json"
+      "manifest_copy": "../../data/provenance/manifests/experiments__data_acquisition__model1-expansion-2026-12-09__chembl-sniff-v1__manifest.json"
     },
     {
       "release": "experiments/data_acquisition/model1-expansion-2026-12-09/chembl-sniff-comparison-v1",
@@ -80,7 +80,7 @@
         "matched_predictions.csv": "7dc644b1232be6ae7fbe7f76d815a47a8fc11733d2127e6e8f4acdcaec5739f8",
         "training_membership_audit.csv": "13398732d70d0b9da59815b42a2c1c378b710111b7e489f98d59cdf7db42c41a"
       },
-      "manifest_copy": "manifests/experiments__data_acquisition__model1-expansion-2026-12-09__chembl-sniff-comparison-v1__manifest.json"
+      "manifest_copy": "../../data/provenance/manifests/experiments__data_acquisition__model1-expansion-2026-12-09__chembl-sniff-comparison-v1__manifest.json"
     },
     {
       "release": "experiments/data_acquisition/model1-expansion-2026-12-09/chembl-sniff-diagnostics-v1",
@@ -103,7 +103,7 @@
         "source_stress_predictions.csv": "91f6a8d38fbab5ee60843d9acf17d7502981a2566b4858908fb1da05e116dc63",
         "source_stress_support.json": "90f7a6ea2cb2ac97b583196717ca818b957d494da056ec0d3b4d244f57515d5a"
       },
-      "manifest_copy": "manifests/experiments__data_acquisition__model1-expansion-2026-12-09__chembl-sniff-diagnostics-v1__manifest.json"
+      "manifest_copy": "../../data/provenance/manifests/experiments__data_acquisition__model1-expansion-2026-12-09__chembl-sniff-diagnostics-v1__manifest.json"
     },
     {
       "release": "experiments/data_acquisition/model1-pycaret-2026-12-09/export-v1",
@@ -126,7 +126,7 @@
         "features.npz": "3df5df06fddc162dda81686af5af2ead1eba632631fa5439f7fc022a4b7e0d94",
         "outer_membership_audit.csv": "08bae632489c5cdab9fbc3363d739179668a69989502de288c9231ebec796d98"
       },
-      "manifest_copy": "manifests/experiments__data_acquisition__model1-pycaret-2026-12-09__export-v1__manifest.json"
+      "manifest_copy": "../../data/provenance/manifests/experiments__data_acquisition__model1-pycaret-2026-12-09__export-v1__manifest.json"
     },
     {
       "release": "experiments/data_acquisition/model1-pycaret-2026-12-09/report-v2",
@@ -149,7 +149,7 @@
         "paired_intervals.csv": "dfb3315753b620df22ba5d4e736cd345babe45e4ddeba56c1b5762afcc770a36",
         "report_design.json": "39db42c62b92a8a958e83365c0062e7ed57fa525e967c45cf5078e6ee4516ed2"
       },
-      "manifest_copy": "manifests/experiments__data_acquisition__model1-pycaret-2026-12-09__report-v2__manifest.json"
+      "manifest_copy": "../../data/provenance/manifests/experiments__data_acquisition__model1-pycaret-2026-12-09__report-v2__manifest.json"
     },
     {
       "release": "experiments/data_acquisition/model1-pycaret-2026-12-09/report-formula-v1",
@@ -176,7 +176,7 @@
         "model_comparison.png": "21c831bf5be03556cd1d1ab7ce8116d8b7c7900001e5e794bc264358705a6bf2",
         "model_comparison.svg": "3728c4a4b1ab1ce948648e816ee5eff60137cb2d54f371706c5c7b2eb3be7fff"
       },
-      "manifest_copy": "manifests/experiments__data_acquisition__model1-pycaret-2026-12-09__report-formula-v1__manifest.json"
+      "manifest_copy": "../../data/provenance/manifests/experiments__data_acquisition__model1-pycaret-2026-12-09__report-formula-v1__manifest.json"
     },
     {
       "release": "experiments/data_acquisition/toxicity-expansion-2026-12-09/mammalian-final-v1",
@@ -194,7 +194,7 @@
         "audit.csv": "ca7cd7809677fb06066fd12f207c93675959ba7d13ab62dbd620ce2fd81c99a7",
         "observations.csv": "e4a5e26806deb036e1eb4dc67a472073dd5be1ec4b81fdcd1efaabca10e86b06"
       },
-      "manifest_copy": "manifests/experiments__data_acquisition__toxicity-expansion-2026-12-09__mammalian-final-v1__manifest.json"
+      "manifest_copy": "../../data/provenance/manifests/experiments__data_acquisition__toxicity-expansion-2026-12-09__mammalian-final-v1__manifest.json"
     },
     {
       "release": "experiments/data_acquisition/toxicity-expansion-2026-12-09/mammalian-final-models-v1",
@@ -216,7 +216,7 @@
         "support.csv": "e5693df3992b0c7d748179fee80f6125e7f769cffc6ba3afeda5bea6691aba3f",
         "inventory.csv": "f56cd50d51836311c51a3da69cc953cbcbf17e3dac3d4df2fc7d69e09b6b5419"
       },
-      "manifest_copy": "manifests/experiments__data_acquisition__toxicity-expansion-2026-12-09__mammalian-final-models-v1__manifest.json"
+      "manifest_copy": "../../data/provenance/manifests/experiments__data_acquisition__toxicity-expansion-2026-12-09__mammalian-final-models-v1__manifest.json"
     },
     {
       "release": "experiments/data_acquisition/toxicity-expansion-2026-12-09/aquatic-v2",
@@ -232,7 +232,7 @@
         "audit.csv": "f68df8e6e296ee18df29ffe96ff91a132159a44e35f67b53023794d2e7d1d28a",
         "observations.csv": "a9b68263a68bfb68044dfd0449bd029ad7c45654715646869bdd4898860af2ce"
       },
-      "manifest_copy": "manifests/experiments__data_acquisition__toxicity-expansion-2026-12-09__aquatic-v2__manifest.json"
+      "manifest_copy": "../../data/provenance/manifests/experiments__data_acquisition__toxicity-expansion-2026-12-09__aquatic-v2__manifest.json"
     },
     {
       "release": "experiments/data_acquisition/toxicity-expansion-2026-12-09/aquatic-models-v2",
@@ -251,7 +251,7 @@
         "support.csv": "ef8d3f9d3c49b606ecc4e66e901276e18e64aec433c2b97904f728cbb2c5e65b",
         "inventory.csv": "80e905c9991026e4c7039d21855720908c6b1819b03b4e560781fae8c7e6e739"
       },
-      "manifest_copy": "manifests/experiments__data_acquisition__toxicity-expansion-2026-12-09__aquatic-models-v2__manifest.json"
+      "manifest_copy": "../../data/provenance/manifests/experiments__data_acquisition__toxicity-expansion-2026-12-09__aquatic-models-v2__manifest.json"
     },
     {
       "release": "experiments/data_acquisition/toxicity-formula-pycaret-2026-12-10/export-v2",
@@ -327,7 +327,7 @@
         "rat_oral_ld50_bins__legacy/design.json": "e9de511d3d4aa8ba83b4341fba15335af6fdb9635054dfdd06a90de62310df56",
         "rat_oral_ld50_bins__legacy/features.npz": "d5fc990772efe2ac5f5fe3e9b4353fccf8083c1ae9d213e184e141305fcb2e0b"
       },
-      "manifest_copy": "manifests/experiments__data_acquisition__toxicity-formula-pycaret-2026-12-10__export-v2__manifest.json"
+      "manifest_copy": "../../data/provenance/manifests/experiments__data_acquisition__toxicity-formula-pycaret-2026-12-10__export-v2__manifest.json"
     },
     {
       "release": "experiments/data_acquisition/toxicity-formula-pycaret-2026-12-10/report-v1",
@@ -457,7 +457,7 @@
         "matched_features.csv": "878c9bf138d6dcd389166cb25cce6206ed2dbb8802c10b753eb4fb6baa8e4c0b",
         "verification.json": "cc877d4e92545750eb9deae7fb8634678466336ee3779f7a70981f1ed4721d4a"
       },
-      "manifest_copy": "manifests/experiments__data_acquisition__toxicity-formula-pycaret-2026-12-10__report-v1__manifest.json"
+      "manifest_copy": "../../data/provenance/manifests/experiments__data_acquisition__toxicity-formula-pycaret-2026-12-10__report-v1__manifest.json"
     },
     {
       "release": "experiments/catalog-screen-2026-12-10",
@@ -509,7 +509,7 @@
         "polars": "2.0.0"
       },
       "manifest_format_note": "Custom catalog-screen manifest; inputs combine source_file_sha256 and model_input_sha256, and products are product_sha256.",
-      "manifest_copy": "manifests/experiments__catalog-screen-2026-12-10__manifest.json"
+      "manifest_copy": "../../data/provenance/manifests/experiments__catalog-screen-2026-12-10__manifest.json"
     }
   ]
 }

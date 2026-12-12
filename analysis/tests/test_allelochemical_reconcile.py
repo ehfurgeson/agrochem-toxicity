@@ -56,11 +56,17 @@ def test_repository_ascertainment_preserves_positive_precedence_and_scope(tmp_pa
 
 
 
-def test_secondary_name_matching_requires_actual_compound_in_passage(tmp_path):
-    book, provenance = tmp_path / 'book.md', tmp_path / 'curation.md'
+@pytest.mark.parametrize('source_format', ['markdown', 'csv'])
+def test_secondary_name_matching_requires_actual_compound_in_passage(tmp_path, source_format):
+    book, provenance = tmp_path / 'book.md', tmp_path / f'curation.{source_format}'
     book.write_text('\n' * 937 + '| plant | Allelochemical | Methanol | Author 2020 |\n')
-    provenance.write_text('| 1 | Ethanol | alcohol | allelochemical | '
-                          'Allelopathy_Potential_for_Green_Agriculture.md L938 |\n')
+    if source_format == 'csv':
+        provenance.write_text('group,compound,context,source_locations\n'
+                              'natural_product,Ethanol,allelochemical,'
+                              'Allelopathy_Potential_for_Green_Agriculture.md L938\n')
+    else:
+        provenance.write_text('| 1 | Ethanol | alcohol | allelochemical | '
+                              'Allelopathy_Potential_for_Green_Agriculture.md L938 |\n')
     selected = [{'chemical_group': 'natural product', 'query': 'Ethanol',
                  'inchikey': structure('CCO')['full_key'], 'canonical_smiles': 'CCO'}]
     records, audit = book_designations(selected, provenance, book, '2026-12-02')
@@ -70,6 +76,14 @@ def test_secondary_name_matching_requires_actual_compound_in_passage(tmp_path):
     records, _ = book_designations(selected, provenance, book, '2026-12-02')
     assert len(records) == 1
     assert records[0]['primary_status'] == 'reviewed_traceable_secondary'
+
+
+def test_source_reference_csv_requires_the_expected_columns(tmp_path):
+    book, provenance = tmp_path / 'book.txt', tmp_path / 'references.csv'
+    book.write_text('Source')
+    provenance.write_text('compound,context\nEthanol,allelochemical\n')
+    with pytest.raises(ValueError, match='Source references require'):
+        book_designations([], provenance, book, '2026-12-02')
 
 
 def test_generic_stereo_name_and_reported_significance_are_not_invented():

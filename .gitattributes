@@ -1,5 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 # These files are referenced by byte-level digests or preserved source rows.
-docs/data/manifests/*.json text eol=lf
+data/provenance/manifests/*.json text eol=lf
 docs/data/initial-selection/*.csv text eol=lf
+data/reference/*.txt text eol=lf
+data/reference/*.csv text eol=lf

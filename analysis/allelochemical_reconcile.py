@@ -108,13 +108,23 @@ def book_designations(selected, provenance_path, book_path, reviewed_at):
     lines = Path(book_path).read_text().splitlines()
     source_hash = sha256(book_path)
     provenance = []
-    for line in Path(provenance_path).read_text().splitlines():
-        if not re.match(r'\| \d+ \|', line):
-            continue
-        cells = [c.strip() for c in line.strip('|').split('|')]
+    provenance_path = Path(provenance_path)
+    if provenance_path.suffix.lower() == '.csv':
+        rows = read_csv(provenance_path)
+        required = {'group', 'compound', 'context', 'source_locations'}
+        if not rows or not required.issubset(rows[0]):
+            raise ValueError('Source references require group, compound, context and source_locations')
+        entries = ((row['compound'], row['context'], row['source_locations'])
+                   for row in rows if row['group'] == 'natural_product')
+    else:
+        # Retain support for the original source table in existing bundles.
+        entries = ((cells[1], cells[3], cells[4]) for line in provenance_path.read_text().splitlines()
+                   if re.match(r'\| \d+ \|', line)
+                   for cells in [[c.strip() for c in line.strip('|').split('|')]])
+    for compound, context, source_locations in entries:
         refs = sorted({int(n) for n in re.findall(
-            r'Allelopathy_Potential_for_Green_Agriculture.md L(\d+)', cells[4])})
-        provenance.append((cells[1], cells[3], refs))
+            r'Allelopathy_Potential_for_Green_Agriculture\.md L(\d+)', source_locations)})
+        provenance.append((compound, context, refs))
     output, decisions = [], []
     for row in selected:
         if row['chemical_group'] == 'herbicide':

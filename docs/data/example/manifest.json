@@ -4,7 +4,7 @@
   "inputs": {},
   "products": {
     "PMC9143748.1.xml": "3c26edb30056c3c1e0809addf903d231098b86dafdeb0f9636114908d4b9d1a6",
-    "README.md": "74df8d0e27872dd01c1db5bfcf82b311defece764cee6a514763694c555dc44b",
+    "README.md": "08171a20e34d5ffd50401d0d6c16dd98e5a255c22cbbc70b56f44e947dd6b854",
     "candidate_cards.json": "bb89fefc64c80f30985415991ea5aeb3ce569421e7fa61e0376e4385ef1693ab",
     "identities.csv": "a6d00ecba28eafabf11e95ea974f556e0df58e12f03419de216b29503a607c78",
     "observations.csv": "36cf2bf910d36daa94038b659aa47009e6d4224f94c38ac1cb43cd27fd425274",
@@ -14,7 +14,7 @@
   },
   "sizes": {
     "PMC9143748.1.xml": 125382,
-    "README.md": 3553,
+    "README.md": 859,
     "candidate_cards.json": 19661,
     "identities.csv": 374,
     "observations.csv": 475,
@@ -27,5 +27,6 @@
     "pulegone-table.csv": "Derived Table 2 extraction; CC BY 4.0; key annotations added",
     "synthetic_tables": "Generated wiring examples; no source biological observations"
   },
-  "limits": "Only the pulegone source and table are real biological data. All integration estimates are synthetic."
+  "limits": "Only the pulegone source and table are real biological data. All integration estimates are synthetic.",
+  "documentation_change": "The example guide was simplified; the source and example data are unchanged."
 }

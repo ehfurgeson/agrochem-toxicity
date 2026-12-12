@@ -246,7 +246,7 @@ and `uncertainty-v1` predate the log10-median refit and are not the current metr
 `plant-v1`, `plant-models-v2`, `integrated-screen-v2`, and `results-v2` are the
 retracted 120-structure run. `plant-v4` is the prior INC-as-stimulation release
 and is superseded by `plant-v5`. `results-v4` quoted the pre-refit forests.
-The maintained workflow is `analysis/docs/accepted-sprint.md`.
+See `analysis/README.md` for the analysis entry points.
 No teacher-derived B values entered the experimental outcome targets.
 '''
     (output / 'RESULTS.md').write_text(text)

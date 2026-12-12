@@ -12,7 +12,7 @@ analysis/outputs/separate-evidence-comparison-2026-11-12-v3/manifest.json,analys
 analysis/outputs/separate-evidence-models-2026-11-12-v3/manifest.json,analysis__outputs__separate-evidence-models-2026-11-12-v3__manifest.json,b41ee8d3ef9ad59eaeaaae4ac8a217e4a8efcf72d195bf2473b1a39a33db5ff4,2581
 analysis/outputs/structure-2026-10-28-stress-baseline/manifest.json,analysis__outputs__structure-2026-10-28-stress-baseline__manifest.json,246a93b401c1c8c7031b24f8770dec1287fd1b05e34c3ed823ad8cfb71e07b04,11923
 analysis/outputs/weekly-toxicity-2026-11-10/manifest.json,analysis__outputs__weekly-toxicity-2026-11-10__manifest.json,fd2248e11af947fd90ed0f39bf8b459d4b75bb10afc0938f3066fd23189cb2ac,3344
-data_imports/plant-v5/manifest.json,data_imports__plant-v5__manifest.json,c5217e6a2f05cf6cbf84a0eb75c1b25a92bf8ce2859c6c9010438154101a194a,3012
+data_imports/plant-v5/manifest.json,experiments__data_acquisition__2026-11-17-accepted-experiments__plant-v5__manifest.json,c5217e6a2f05cf6cbf84a0eb75c1b25a92bf8ce2859c6c9010438154101a194a,3012
 experiments/allelopathy-model-evidence-2026-11-25/angelini-benchmark-v1/manifest.json,experiments__allelopathy-model-evidence-2026-11-25__angelini-benchmark-v1__manifest.json,f47faa96fc52c3bfc6cdb2aaecfafad9b4326e5489b1b8a6095c3d19b496cf48,3330
 experiments/allelopathy-model-evidence-2026-11-25/angelini-release-v1/manifest.json,experiments__allelopathy-model-evidence-2026-11-25__angelini-release-v1__manifest.json,58d2dbfe13cb4053199bb3744445b33318edf2f04f2f1dabd95a6ad42f4be78c,3184
 experiments/allelopathy-model-evidence-2026-11-25/carvacrol-benchmark-v2/manifest.json,experiments__allelopathy-model-evidence-2026-11-25__carvacrol-benchmark-v2__manifest.json,297e5e688ac61e92863315398f242a90df47d8c9ef29e216240748f70268cfb0,3333
