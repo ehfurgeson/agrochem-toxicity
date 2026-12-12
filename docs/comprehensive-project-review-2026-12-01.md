@@ -404,7 +404,7 @@ The sibling/import-coverage workstream includes additional source files and pane
 
 The imported public-panel manifest names `analysis/resources/annona_primary_review_2026-11-18.csv` and `limonene_primary_review_2026-11-18.csv`; both are absent at the reviewed checkpoint. The natural-rescreen manifest also names the absent `natural_rescreen_evidence.csv`. Their frozen output files can be inspected, but the complete original review input chain cannot currently be replayed from those locations. Local orchestration scripts refer to additional generators absent from the maintained branch. This is a concrete reproduction limit, separate from the selected product-integrity checks.
 
-Source metadata: [bulk catalog manifest](../experiments/import-expansion/catalog-bulk-public-v1/manifest.json), [public panel manifest](../experiments/import-expansion/public-panel-reviewed-v1/manifest.json), [Parthenium manifest](../experiments/import-expansion/parthenium-review-v2/manifest.json), [natural-rescreen manifest](../experiments/import-expansion/natural-rescreen-v1/manifest.json), and [import reconstruction record](../experiments/import-expansion/reproduction_record.json).
+Source metadata: [bulk catalog manifest](data/manifests/experiments__import-expansion__catalog-bulk-public-v1__manifest.json), [public panel manifest](data/manifests/experiments__import-expansion__public-panel-reviewed-v1__manifest.json), [Parthenium manifest](data/manifests/experiments__import-expansion__parthenium-review-v2__manifest.json), [natural-rescreen manifest](data/manifests/experiments__import-expansion__natural-rescreen-v1__manifest.json), and [import reconstruction record](data/manifests/experiments__import-expansion__reproduction_record.json).
 
 ## 5. Data to model relationships
 
@@ -475,7 +475,7 @@ The descriptive group comparison retains MW, logP, TPSA, donors, acceptors, rota
 | Median rotatable bonds | 2 | 2 | 4 |
 | Structures with halogen present | 0/5 | 0/14 | 37/58 |
 
-All seven displayed features are available for these current group members. The empty natural tested-low group has no descriptor estimates and is retained explicitly in the machine-readable summary. The matched three-compound task has its own separate descriptor stratum. Source: [raw descriptor table](../analysis/outputs/goal-week-2026-11-30-v1/descriptor_raw.csv) and [summary](../analysis/outputs/goal-week-2026-11-30-v1/descriptor_summary.csv).
+All seven displayed features are available for these current group members. The empty natural tested-low group has no descriptor estimates and is retained explicitly in the machine-readable summary. The matched three-compound task has its own separate descriptor stratum. The source tables are local-only: `analysis/outputs/goal-week-2026-11-30-v1/descriptor_raw.csv` and `descriptor_summary.csv`. See the [release access guide](data/README.md).
 
 ### 6.2 Cached availability and original selection models
 
@@ -515,7 +515,7 @@ The reviewed task has **30 structures**, with 11 commercial-comparator positives
 
 The current goal-week export also derives macro-F1 and class-specific precision/recall from the saved confusion counts. For example, halogen-profile macro-F1 is 0.925, while positive F1 is 0.900. These values must not be mixed with the 171-compound balanced-accuracy comparison because both target and cohort changed.
 
-The feature findings are useful evidence of selected-cohort chemical differentiation. They do not prove that halogens cause activity, classify all natural versus synthetic compounds, or resolve the missing natural tested-low class. Grades remain **C for descriptive differentiation, D as activity predictors**. Source: [human-review contract](../analysis/docs/human-review.md), [saved reports](../analysis/outputs/reviewed-cohort-models-2026-11-11-final/reports.csv).
+The feature findings are useful evidence of selected-cohort chemical differentiation. They do not prove that halogens cause activity, classify all natural versus synthetic compounds, or resolve the missing natural tested-low class. Grades remain **C for descriptive differentiation, D as activity predictors**. Source: [human-review contract](../analysis/docs/human-review.md) and local-only `analysis/outputs/reviewed-cohort-models-2026-11-11-final/reports.csv`.
 
 ### 6.4 Group-specific oral comparison and missingness
 
@@ -528,7 +528,7 @@ The historical bounded pilot retains **43 exact and 25 censored observations**, 
 | Natural tested-low K1998 | 0 | 0 | 0 | 0 | 0 / 0 / 0 |
 | Selected commercial comparator | 58 | 26 | 10 | 22 | 9 / 9 / 8 |
 
-Only **one natural-active structure** has an exact oral summary, compared with 26 commercial comparators. Five other exact-summary structures in the full historical pilot fall outside these reviewed group definitions. Bounds and source ranges remain separate. These data support coverage and source-specific descriptive bin reporting; they do not support a population toxicity difference or a conclusion that the natural group is safer than herbicides. See [oral bin/coverage table](../analysis/outputs/goal-week-2026-11-30-v1/oral_bin_coverage.csv) and [historical compound summaries](../analysis/outputs/goal-week-2026-11-30-v1/historical_ld50_compounds.csv).
+Only **one natural-active structure** has an exact oral summary, compared with 26 commercial comparators. Five other exact-summary structures in the full historical pilot fall outside these reviewed group definitions. Bounds and source ranges remain separate. These data support coverage and source-specific descriptive bin reporting; they do not support a population toxicity difference or a conclusion that the natural group is safer than herbicides. The oral bin/coverage table and historical compound summaries are local-only files `oral_bin_coverage.csv` and `historical_ld50_compounds.csv` under `analysis/outputs/goal-week-2026-11-30-v1/`.
 
 ## 7. Plant response models
 
@@ -1030,7 +1030,7 @@ These are unresolved project decisions and evidence checks, not requests to auth
 
 ### 16.1 How to read the register
 
-The following 50 manifests were present and their declared products were rehashed for this review. Links point into local ignored scientific directories and will not resolve in a clone without the corresponding authorized data bundle. Product counts count manifest declarations, including repeated/copy declarations across releases. They establish byte integrity for the declared products, not original scientific authenticity or independence.
+The following 50 manifests were present and their declared products were rehashed for this review. Links now open [byte-for-byte manifest copies](data/manifests/README.md) included in the repository. Their referenced scientific files remain in ignored directories and require the corresponding authorized data bundle. Product counts count manifest declarations, including repeated/copy declarations across releases. They establish byte integrity for the declared products, not original scientific authenticity or independence.
 
 Namespace abbreviations:
 
@@ -1050,56 +1050,56 @@ Namespace abbreviations:
 
 | Namespace | Release manifest | Verified product declarations |
 | --- | --- | ---: |
-| A | [structure-2026-10-28-stress-baseline](../analysis/outputs/structure-2026-10-28-stress-baseline/manifest.json) | 6 |
-| A | [ablations-fixed-2026-10-29-final](../analysis/outputs/ablations-fixed-2026-10-29-final/manifest.json) | 5 |
-| A | [ablations-nested-2026-10-29-final](../analysis/outputs/ablations-nested-2026-10-29-final/manifest.json) | 5 |
-| A | [human-review-adopted-2026-11-11-final](../analysis/outputs/human-review-adopted-2026-11-11-final/manifest.json) | 22 |
-| A | [reviewed-cohort-models-2026-11-11-final](../analysis/outputs/reviewed-cohort-models-2026-11-11-final/manifest.json) | 6 |
-| A | [human-reviewed-progress-2026-11-11-verified](../analysis/outputs/human-reviewed-progress-2026-11-11-verified/manifest.json) | 11 |
-| A | [weekly-toxicity-2026-11-10](../analysis/outputs/weekly-toxicity-2026-11-10/manifest.json) | 7 |
-| A | [ecotox-approved-comparison-2026-11-11-verified](../analysis/outputs/ecotox-approved-comparison-2026-11-11-verified/manifest.json) | 10 |
-| A | [separate-evidence-2026-11-12-v2](../analysis/outputs/separate-evidence-2026-11-12-v2/manifest.json) | 22 |
-| A | [separate-evidence-models-2026-11-12-v3](../analysis/outputs/separate-evidence-models-2026-11-12-v3/manifest.json) | 18 |
-| A | [separate-evidence-comparison-2026-11-12-v3](../analysis/outputs/separate-evidence-comparison-2026-11-12-v3/manifest.json) | 14 |
-| A | [binding-structural-pilot-2026-11-12-final](../analysis/outputs/binding-structural-pilot-2026-11-12-final/manifest.json) | 3 |
-| A | [goal-week-2026-11-30-v1](../analysis/outputs/goal-week-2026-11-30-v1/manifest.json) | 89 |
-| S | [npass-v3](../experiments/data_acquisition/2026-11-17-data-sprint/npass-v3/manifest.json) | 9 |
-| S | [coconut-v2](../experiments/data_acquisition/2026-11-17-data-sprint/coconut-v2/manifest.json) | 7 |
-| S | [toxval-v2](../experiments/data_acquisition/2026-11-17-data-sprint/toxval-v2/manifest.json) | 7 |
-| S | [npass-context-v1](../experiments/data_acquisition/2026-11-17-data-sprint/npass-context-v1/manifest.json) | 6 |
-| S | [plant-inventory-v2](../experiments/data_acquisition/2026-11-17-data-sprint/plant-inventory-v2/manifest.json) | 4 |
-| S | [catalog-cross-v1](../experiments/data_acquisition/2026-11-17-data-sprint/catalog-cross-v1/manifest.json) | 1 |
-| E | [plant-v5](../experiments/data_acquisition/2026-11-17-accepted-experiments/plant-v5/manifest.json) | 4 |
-| E | [plant-models-v5](../experiments/data_acquisition/2026-11-17-accepted-experiments/plant-models-v5/manifest.json) | 9 |
-| E | [toxicity-v2](../experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/manifest.json) | 12 |
-| E | [toxicity-models-v2](../experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-models-v2/manifest.json) | 9 |
-| E | [uncertainty-v2](../experiments/data_acquisition/2026-11-17-accepted-experiments/uncertainty-v2/manifest.json) | 2 |
-| E | [integrated-screen-v5](../experiments/data_acquisition/2026-11-17-accepted-experiments/integrated-screen-v5/manifest.json) | 6 |
-| F | [pilot-v2](../experiments/data_acquisition/2026-11-17-review-followup/pilot-v2/manifest.json) | 19 |
-| P | [experiments-v3](../experiments/plant-evidence-2026-11-17/experiments-v3/manifest.json) | 21 |
-| P | [assay-regression-v1](../experiments/plant-evidence-2026-11-17/assay-regression-v1/manifest.json) | 5 |
-| L | [plant-release-v1](../experiments/allelopathy-model-evidence-2026-11-25/plant-release-v1/manifest.json) | 5 |
-| L | [angelini-release-v1](../experiments/allelopathy-model-evidence-2026-11-25/angelini-release-v1/manifest.json) | 5 |
-| L | [angelini-benchmark-v1](../experiments/allelopathy-model-evidence-2026-11-25/angelini-benchmark-v1/manifest.json) | 5 |
-| L | [carvacrol-release-v2](../experiments/allelopathy-model-evidence-2026-11-25/carvacrol-release-v2/manifest.json) | 5 |
-| L | [carvacrol-benchmark-v2](../experiments/allelopathy-model-evidence-2026-11-25/carvacrol-benchmark-v2/manifest.json) | 5 |
-| L | [momilactone-plant-v2](../experiments/allelopathy-model-evidence-2026-11-25/momilactone-plant-v2/manifest.json) | 5 |
-| L | [momilactone-germination-v1](../experiments/allelopathy-model-evidence-2026-11-25/momilactone-germination-v1/manifest.json) | 5 |
-| L | [daphnia-transfer-v2](../experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-v2/manifest.json) | 7 |
-| L | [daphnia-transfer-citations-v1](../experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-citations-v1/manifest.json) | 7 |
-| L | [daphnia-probe-v2](../experiments/allelopathy-model-evidence-2026-11-25/daphnia-probe-v2/manifest.json) | 4 |
-| W27 | [panel-v2](../experiments/screening-panel-2026-11-27/panel-v2/manifest.json) | 7 |
-| W28 | [cards-oral-v1](../experiments/screening-panel-2026-11-28/cards-oral-v1/manifest.json) | 1 |
-| W28 | [oral-fingerprint-v2](../experiments/screening-panel-2026-11-28/oral-fingerprint-v2/manifest.json) | 6 |
-| W28 | [oral-agreement-v2](../experiments/screening-panel-2026-11-28/oral-agreement-v2/manifest.json) | 5 |
-| W28 | [oral-lineage-v2](../experiments/screening-panel-2026-11-28/oral-lineage-v2/manifest.json) | 5 |
-| B | [curation-v1](../experiments/binding-pilot-2026-11-12/curation-v1/manifest.json) | 4 |
-| B | [figures-v1](../experiments/binding-pilot-2026-11-12/figures-v1/manifest.json) | 1 |
-| I | [other-toxicity-endpoints-v2](../experiments/import-expansion/other-toxicity-endpoints-v2/manifest.json) | 8 |
-| I | [nice-assay-model-v2](../experiments/import-expansion/nice-assay-model-v2/manifest.json) | 5 |
-| I | [npass-label-trusted-v2](../experiments/import-expansion/npass-label-trusted-v2/manifest.json) | 7 |
-| I | [catalog-joint-diagnostics-v1](../experiments/import-expansion/catalog-joint-diagnostics-v1/manifest.json) | 4 |
-| T | [plant-v5](../data_imports/plant-v5/manifest.json) | 4 |
+| A | [structure-2026-10-28-stress-baseline](data/manifests/analysis__outputs__structure-2026-10-28-stress-baseline__manifest.json) | 6 |
+| A | [ablations-fixed-2026-10-29-final](data/manifests/analysis__outputs__ablations-fixed-2026-10-29-final__manifest.json) | 5 |
+| A | [ablations-nested-2026-10-29-final](data/manifests/analysis__outputs__ablations-nested-2026-10-29-final__manifest.json) | 5 |
+| A | [human-review-adopted-2026-11-11-final](data/manifests/analysis__outputs__human-review-adopted-2026-11-11-final__manifest.json) | 22 |
+| A | [reviewed-cohort-models-2026-11-11-final](data/manifests/analysis__outputs__reviewed-cohort-models-2026-11-11-final__manifest.json) | 6 |
+| A | [human-reviewed-progress-2026-11-11-verified](data/manifests/analysis__outputs__human-reviewed-progress-2026-11-11-verified__manifest.json) | 11 |
+| A | [weekly-toxicity-2026-11-10](data/manifests/analysis__outputs__weekly-toxicity-2026-11-10__manifest.json) | 7 |
+| A | [ecotox-approved-comparison-2026-11-11-verified](data/manifests/analysis__outputs__ecotox-approved-comparison-2026-11-11-verified__manifest.json) | 10 |
+| A | [separate-evidence-2026-11-12-v2](data/manifests/analysis__outputs__separate-evidence-2026-11-12-v2__manifest.json) | 22 |
+| A | [separate-evidence-models-2026-11-12-v3](data/manifests/analysis__outputs__separate-evidence-models-2026-11-12-v3__manifest.json) | 18 |
+| A | [separate-evidence-comparison-2026-11-12-v3](data/manifests/analysis__outputs__separate-evidence-comparison-2026-11-12-v3__manifest.json) | 14 |
+| A | [binding-structural-pilot-2026-11-12-final](data/manifests/analysis__outputs__binding-structural-pilot-2026-11-12-final__manifest.json) | 3 |
+| A | [goal-week-2026-11-30-v1](data/manifests/analysis__outputs__goal-week-2026-11-30-v1__manifest.json) | 89 |
+| S | [npass-v3](data/manifests/experiments__data_acquisition__2026-11-17-data-sprint__npass-v3__manifest.json) | 9 |
+| S | [coconut-v2](data/manifests/experiments__data_acquisition__2026-11-17-data-sprint__coconut-v2__manifest.json) | 7 |
+| S | [toxval-v2](data/manifests/experiments__data_acquisition__2026-11-17-data-sprint__toxval-v2__manifest.json) | 7 |
+| S | [npass-context-v1](data/manifests/experiments__data_acquisition__2026-11-17-data-sprint__npass-context-v1__manifest.json) | 6 |
+| S | [plant-inventory-v2](data/manifests/experiments__data_acquisition__2026-11-17-data-sprint__plant-inventory-v2__manifest.json) | 4 |
+| S | [catalog-cross-v1](data/manifests/experiments__data_acquisition__2026-11-17-data-sprint__catalog-cross-v1__manifest.json) | 1 |
+| E | [plant-v5](data/manifests/experiments__data_acquisition__2026-11-17-accepted-experiments__plant-v5__manifest.json) | 4 |
+| E | [plant-models-v5](data/manifests/experiments__data_acquisition__2026-11-17-accepted-experiments__plant-models-v5__manifest.json) | 9 |
+| E | [toxicity-v2](data/manifests/experiments__data_acquisition__2026-11-17-accepted-experiments__toxicity-v2__manifest.json) | 12 |
+| E | [toxicity-models-v2](data/manifests/experiments__data_acquisition__2026-11-17-accepted-experiments__toxicity-models-v2__manifest.json) | 9 |
+| E | [uncertainty-v2](data/manifests/experiments__data_acquisition__2026-11-17-accepted-experiments__uncertainty-v2__manifest.json) | 2 |
+| E | [integrated-screen-v5](data/manifests/experiments__data_acquisition__2026-11-17-accepted-experiments__integrated-screen-v5__manifest.json) | 6 |
+| F | [pilot-v2](data/manifests/experiments__data_acquisition__2026-11-17-review-followup__pilot-v2__manifest.json) | 19 |
+| P | [experiments-v3](data/manifests/experiments__plant-evidence-2026-11-17__experiments-v3__manifest.json) | 21 |
+| P | [assay-regression-v1](data/manifests/experiments__plant-evidence-2026-11-17__assay-regression-v1__manifest.json) | 5 |
+| L | [plant-release-v1](data/manifests/experiments__allelopathy-model-evidence-2026-11-25__plant-release-v1__manifest.json) | 5 |
+| L | [angelini-release-v1](data/manifests/experiments__allelopathy-model-evidence-2026-11-25__angelini-release-v1__manifest.json) | 5 |
+| L | [angelini-benchmark-v1](data/manifests/experiments__allelopathy-model-evidence-2026-11-25__angelini-benchmark-v1__manifest.json) | 5 |
+| L | [carvacrol-release-v2](data/manifests/experiments__allelopathy-model-evidence-2026-11-25__carvacrol-release-v2__manifest.json) | 5 |
+| L | [carvacrol-benchmark-v2](data/manifests/experiments__allelopathy-model-evidence-2026-11-25__carvacrol-benchmark-v2__manifest.json) | 5 |
+| L | [momilactone-plant-v2](data/manifests/experiments__allelopathy-model-evidence-2026-11-25__momilactone-plant-v2__manifest.json) | 5 |
+| L | [momilactone-germination-v1](data/manifests/experiments__allelopathy-model-evidence-2026-11-25__momilactone-germination-v1__manifest.json) | 5 |
+| L | [daphnia-transfer-v2](data/manifests/experiments__allelopathy-model-evidence-2026-11-25__daphnia-transfer-v2__manifest.json) | 7 |
+| L | [daphnia-transfer-citations-v1](data/manifests/experiments__allelopathy-model-evidence-2026-11-25__daphnia-transfer-citations-v1__manifest.json) | 7 |
+| L | [daphnia-probe-v2](data/manifests/experiments__allelopathy-model-evidence-2026-11-25__daphnia-probe-v2__manifest.json) | 4 |
+| W27 | [panel-v2](data/manifests/experiments__screening-panel-2026-11-27__panel-v2__manifest.json) | 7 |
+| W28 | [cards-oral-v1](data/manifests/experiments__screening-panel-2026-11-28__cards-oral-v1__manifest.json) | 1 |
+| W28 | [oral-fingerprint-v2](data/manifests/experiments__screening-panel-2026-11-28__oral-fingerprint-v2__manifest.json) | 6 |
+| W28 | [oral-agreement-v2](data/manifests/experiments__screening-panel-2026-11-28__oral-agreement-v2__manifest.json) | 5 |
+| W28 | [oral-lineage-v2](data/manifests/experiments__screening-panel-2026-11-28__oral-lineage-v2__manifest.json) | 5 |
+| B | [curation-v1](data/manifests/experiments__binding-pilot-2026-11-12__curation-v1__manifest.json) | 4 |
+| B | [figures-v1](data/manifests/experiments__binding-pilot-2026-11-12__figures-v1__manifest.json) | 1 |
+| I | [other-toxicity-endpoints-v2](data/manifests/experiments__import-expansion__other-toxicity-endpoints-v2__manifest.json) | 8 |
+| I | [nice-assay-model-v2](data/manifests/experiments__import-expansion__nice-assay-model-v2__manifest.json) | 5 |
+| I | [npass-label-trusted-v2](data/manifests/experiments__import-expansion__npass-label-trusted-v2__manifest.json) | 7 |
+| I | [catalog-joint-diagnostics-v1](data/manifests/experiments__import-expansion__catalog-joint-diagnostics-v1__manifest.json) | 4 |
+| T | [plant-v5](data/manifests/data_imports__plant-v5__manifest.json) | 4 |
 | **Total** | **50 selected manifests** | **449** |
 
 ### 16.2 Local raw import holdings

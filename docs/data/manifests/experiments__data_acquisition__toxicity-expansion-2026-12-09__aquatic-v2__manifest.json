@@ -1,0 +1,26 @@
+{
+  "inputs": {
+    "experiments/data_acquisition/toxicity-expansion-2026-12-09/xia-v1/observations.csv": "94939840ed62722e525bcb3fe9528f6c4cfa79c597c2dbd8274e4b0a4dea96e2",
+    "experiments/data_acquisition/toxicity-expansion-2026-12-09/ecotox-v2/observations.csv": "d3e0ee7322b083848f313fa5eb0082441a6591ec60af1b1b95403f3076a790e2",
+    "experiments/data_acquisition/toxicity-expansion-2026-12-09/envirotox-v1/observations.csv": "2524da304d515349e75081c9ef1735b37686a815590a144f3af495055afdfa73"
+  },
+  "raw_compatible_rows": 952,
+  "accepted_records": 882,
+  "audit_status": {
+    "duplicate": 70
+  },
+  "models": {
+    "daphnia_immobilization_ec50_48h": {
+      "compounds": 554,
+      "training_rows": 769,
+      "observations": 882,
+      "connectivity_groups": 551
+    }
+  },
+  "policy": "Exact experimental values; median of distinct log10 physical values. Censored and excluded evidence remains in audit.csv. No performance gate. Frozen cohorts and model artifacts are never overwritten.",
+  "products": {
+    "cohorts.csv": "975ff95654a6c271f830089b361787205e379feb84c4d6e98a936bc71ec63c98",
+    "audit.csv": "f68df8e6e296ee18df29ffe96ff91a132159a44e35f67b53023794d2e7d1d28a",
+    "observations.csv": "a9b68263a68bfb68044dfd0449bd029ad7c45654715646869bdd4898860af2ce"
+  }
+}

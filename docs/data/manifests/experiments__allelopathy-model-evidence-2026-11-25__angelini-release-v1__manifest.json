@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "policy_version": "plant-evidence-v1",
+  "release": "angelini-release-v1",
+  "policy_sha256": "14fe35afbe5a36ade3a5f7c7f314e946481a3733e1ac5e2fdbb88e3e78aeaefc",
+  "git_sha": "004f674325498a16bfe7e2d9355e9fb7f4aaad7f",
+  "python": "3.12.2",
+  "polars": "2.0.0",
+  "command": [
+    "plant_evidence_release.py",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/angelini-review-v1.json",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/angelini-release-v1"
+  ],
+  "inputs": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/angelini-monoterpene.pdf": "44db6c0db359ede7814c5a045b6edf956ca1272b2e8830d277d96ca2d6cb5d1b",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/plant_evidence_release.py": "5548e546af0894905d43049137fdf77c33899e1d18709bcf3b7adfe1326106bf",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/accepted_plant.py": "2596c75f75a47308ec7e71dd56ca206efa4bcf42adac0cc4f39e5a2dc8443912",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/data_sprint.py": "dc56de380fd476695973ccf787ac8258aac269c58f587b6655e26a2d56b6bc15",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_release.py": "e727eef0dec6e323a2bf979af6e1b80d3148123b9b43d66fcb3f9e91e17886f4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/uv.lock": "55ef6348b2cddb90fb2ebdb5f2726eae4144a6238e4c1f7fa03838f5455655e6",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/pipeline/uv.lock": "61d08370d17795e7b02e23b4910fb4aa4e1996723eb31ede0fc0100ed6466528",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/angelini-review-v1.json": "f402c8b135a636bbe43794556e3e0be82d1a0277af3080e07968db3a294c13d2",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/resources/plant_evidence_policy_v1.json": "14fe35afbe5a36ade3a5f7c7f314e946481a3733e1ac5e2fdbb88e3e78aeaefc"
+  },
+  "candidate_rows": 24,
+  "accepted_rows": 18,
+  "dispositions": {
+    "accepted": 18,
+    "quarantined": 6
+  },
+  "reasons": {
+    "verified_quantitative_response": 18,
+    "scientific_review_hold": 6
+  },
+  "accepted_bands": {
+    "low": 7,
+    "high": 11
+  },
+  "accepted_structure_count": 3,
+  "accepted_lineage_count": 1,
+  "products": {
+    "plant_evidence_decisions.csv": "69934179d4f0589a464a7a03bece0c6872afb7f40094f91d558c7c53f8ffb7d2",
+    "plant_measurements.audit.csv": "6a5a3c5580f94e7c10bbfc930c0c6f86eeb4c3ca890bb5e3feecd0efe667068a",
+    "plant_measurements.parquet": "2e8cbfd22145c0d4151cdb4287fc07affb893fafb20d96a708e60ddd175406c9",
+    "plant_studies.csv": "32c0f0240f1d2adccacdc04ce5440f6905ccc588d395d091fced044dcfa7caac",
+    "source_registry.jsonl": "7b3a44afe32ddd8ee2f29f1ba886fb1f15ac3bba9d120b5ad7d22ff036a869d6"
+  },
+  "limits": "Review assertions require source adjudication. Bands describe individual assay contexts."
+}

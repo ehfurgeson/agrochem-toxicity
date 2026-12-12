@@ -1,0 +1,1946 @@
+{
+  "unique_structures": 823300,
+  "source_counts": [
+    {
+      "source": "coconut",
+      "identity_status": "canonical_round_trip_failed",
+      "len": 19
+    },
+    {
+      "source": "coconut",
+      "identity_status": "invalid_smiles",
+      "len": 4
+    },
+    {
+      "source": "coconut",
+      "identity_status": "multiple_components",
+      "len": 4247
+    },
+    {
+      "source": "coconut",
+      "identity_status": "provider_key_missing_or_conflicting",
+      "len": 20
+    },
+    {
+      "source": "coconut",
+      "identity_status": "valid",
+      "len": 734503
+    },
+    {
+      "source": "lotus",
+      "identity_status": "multiple_components",
+      "len": 175
+    },
+    {
+      "source": "lotus",
+      "identity_status": "valid",
+      "len": 276343
+    }
+  ],
+  "valid_unique_keys_by_source": [
+    {
+      "source": "coconut",
+      "unique_keys": 724214
+    },
+    {
+      "source": "lotus",
+      "unique_keys": 276324
+    }
+  ],
+  "models": [
+    {
+      "model_id": "model1",
+      "endpoint": "allelochemical_membership",
+      "task": "binary",
+      "unit": "raw_positive_class_score",
+      "input_features": [
+        "element_count",
+        "atom_count",
+        "other_atom_count",
+        "formula_C_count",
+        "formula_C_fraction",
+        "formula_H_count",
+        "formula_H_fraction",
+        "formula_N_count",
+        "formula_N_fraction",
+        "formula_O_count",
+        "formula_O_fraction",
+        "formula_P_count",
+        "formula_P_fraction",
+        "formula_S_count",
+        "formula_S_fraction",
+        "formula_F_count",
+        "formula_F_fraction",
+        "formula_Cl_count",
+        "formula_Cl_fraction",
+        "formula_Br_count",
+        "formula_Br_fraction",
+        "formula_I_count",
+        "formula_I_fraction",
+        "formula_B_count",
+        "formula_B_fraction",
+        "formula_Si_count",
+        "formula_Si_fraction",
+        "mw",
+        "logp",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_csp3",
+        "sa_score",
+        "lipinski_violations",
+        "tice_proxy_violations"
+      ],
+      "representation": "model1_morgan",
+      "training_keys": 734,
+      "source_inputs": [
+        "experiments/data_acquisition/model1-expansion-2026-12-09/chembl-sniff-v1/model_1_raw_development_candidate.pkl",
+        "experiments/data_acquisition/model1-expansion-2026-12-09/chembl-sniff-v1/model_1_raw_development_candidate.json"
+      ],
+      "estimator": "Pipeline(steps=[('simpleimputer',\n                 SimpleImputer(keep_empty_features=True, strategy='median')),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(class_weight='balanced', max_iter=2000,\n                                    random_state=20261202,\n                                    solver='liblinear'))])",
+      "scored": 822096,
+      "catalog_training_matches": 398,
+      "abstained_after_identity": 1204
+    },
+    {
+      "model_id": "mammalian_final__mouse_llna_ec3__forest",
+      "endpoint": "mouse_llna_ec3",
+      "task": "log10_regression",
+      "unit": "%",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 315,
+      "source_inputs": [
+        "experiments/data_acquisition/toxicity-expansion-2026-12-09/mammalian-final-models-v1/expanded_cohorts.csv"
+      ],
+      "estimator": "RandomForestRegressor(min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                      random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 147,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "mammalian_final__rabbit_fetal_malformation_loel__forest",
+      "endpoint": "rabbit_fetal_malformation_loel",
+      "task": "log10_regression",
+      "unit": "mg/kg/day",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 108,
+      "source_inputs": [
+        "experiments/data_acquisition/toxicity-expansion-2026-12-09/mammalian-final-models-v1/expanded_cohorts.csv"
+      ],
+      "estimator": "RandomForestRegressor(min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                      random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 56,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "mammalian_final__rat_dermal_ld50__forest",
+      "endpoint": "rat_dermal_ld50",
+      "task": "log10_regression",
+      "unit": "mg/kg",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 922,
+      "source_inputs": [
+        "experiments/data_acquisition/toxicity-expansion-2026-12-09/mammalian-final-models-v1/expanded_cohorts.csv"
+      ],
+      "estimator": "RandomForestRegressor(min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                      random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 352,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "mammalian_final__rat_fetal_malformation_loel__forest",
+      "endpoint": "rat_fetal_malformation_loel",
+      "task": "log10_regression",
+      "unit": "mg/kg/day",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 213,
+      "source_inputs": [
+        "experiments/data_acquisition/toxicity-expansion-2026-12-09/mammalian-final-models-v1/expanded_cohorts.csv"
+      ],
+      "estimator": "RandomForestRegressor(min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                      random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 114,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "mammalian_final__rat_inhalation_lc50_4h__forest",
+      "endpoint": "rat_inhalation_lc50_4h",
+      "task": "log10_regression",
+      "unit": "mg/L",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 595,
+      "source_inputs": [
+        "experiments/data_acquisition/toxicity-expansion-2026-12-09/mammalian-final-models-v1/expanded_cohorts.csv"
+      ],
+      "estimator": "RandomForestRegressor(min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                      random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 255,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "mammalian_final__rat_oral_ld50__forest",
+      "endpoint": "rat_oral_ld50",
+      "task": "log10_regression",
+      "unit": "mg/kg",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 11606,
+      "source_inputs": [
+        "experiments/data_acquisition/toxicity-expansion-2026-12-09/mammalian-final-models-v1/expanded_cohorts.csv"
+      ],
+      "estimator": "RandomForestRegressor(min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                      random_state=20261117)",
+      "scored": 823300,
+      "catalog_training_matches": 3168,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__bacterial_mutagenicity__descriptors",
+      "endpoint": "bacterial_mutagenicity",
+      "task": "binary",
+      "unit": "raw_positive_class_score",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 1495,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', max_features=1.0,\n                       min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                       random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 857,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__bacterial_mutagenicity__descriptors_morgan",
+      "endpoint": "bacterial_mutagenicity",
+      "task": "binary",
+      "unit": "raw_positive_class_score",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric_morgan",
+      "training_keys": 1495,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', min_samples_leaf=5,\n                       n_estimators=200, n_jobs=2, random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 857,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__epiderm_skin_irritation__descriptors",
+      "endpoint": "epiderm_skin_irritation",
+      "task": "binary",
+      "unit": "raw_positive_class_score",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 62,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', max_features=1.0,\n                       min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                       random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 38,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__epiderm_skin_irritation__descriptors_morgan",
+      "endpoint": "epiderm_skin_irritation",
+      "task": "binary",
+      "unit": "raw_positive_class_score",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric_morgan",
+      "training_keys": 62,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', min_samples_leaf=5,\n                       n_estimators=200, n_jobs=2, random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 38,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__human_maximization_sensitization__descriptors",
+      "endpoint": "human_maximization_sensitization",
+      "task": "binary",
+      "unit": "raw_positive_class_score",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 854,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', max_features=1.0,\n                       min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                       random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 556,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__human_maximization_sensitization__descriptors_morgan",
+      "endpoint": "human_maximization_sensitization",
+      "task": "binary",
+      "unit": "raw_positive_class_score",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric_morgan",
+      "training_keys": 854,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', min_samples_leaf=5,\n                       n_estimators=200, n_jobs=2, random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 556,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__human_repeat_patch_sensitization__descriptors",
+      "endpoint": "human_repeat_patch_sensitization",
+      "task": "binary",
+      "unit": "raw_positive_class_score",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 237,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', max_features=1.0,\n                       min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                       random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 105,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__human_repeat_patch_sensitization__descriptors_morgan",
+      "endpoint": "human_repeat_patch_sensitization",
+      "task": "binary",
+      "unit": "raw_positive_class_score",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric_morgan",
+      "training_keys": 237,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', min_samples_leaf=5,\n                       n_estimators=200, n_jobs=2, random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 105,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__mouse_llna_ec3__descriptors",
+      "endpoint": "mouse_llna_ec3",
+      "task": "log10_regression",
+      "unit": "%",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 315,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestRegressor(min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                      random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 147,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__mouse_llna_ec3__descriptors_morgan",
+      "endpoint": "mouse_llna_ec3",
+      "task": "log10_regression",
+      "unit": "%",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric_morgan",
+      "training_keys": 315,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestRegressor(max_features='sqrt', min_samples_leaf=5, n_estimators=200,\n                      n_jobs=2, random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 147,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__rabbit_eye_irritation__descriptors",
+      "endpoint": "rabbit_eye_irritation",
+      "task": "binary",
+      "unit": "raw_positive_class_score",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 134,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', max_features=1.0,\n                       min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                       random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 86,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__rabbit_eye_irritation__descriptors_morgan",
+      "endpoint": "rabbit_eye_irritation",
+      "task": "binary",
+      "unit": "raw_positive_class_score",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric_morgan",
+      "training_keys": 134,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', min_samples_leaf=5,\n                       n_estimators=200, n_jobs=2, random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 86,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__rabbit_fetal_malformation_loel__descriptors",
+      "endpoint": "rabbit_fetal_malformation_loel",
+      "task": "log10_regression",
+      "unit": "mg/kg/day",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 89,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestRegressor(min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                      random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 46,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__rabbit_fetal_malformation_loel__descriptors_morgan",
+      "endpoint": "rabbit_fetal_malformation_loel",
+      "task": "log10_regression",
+      "unit": "mg/kg/day",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric_morgan",
+      "training_keys": 89,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestRegressor(max_features='sqrt', min_samples_leaf=5, n_estimators=200,\n                      n_jobs=2, random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 46,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__rat_dermal_ld50__descriptors",
+      "endpoint": "rat_dermal_ld50",
+      "task": "log10_regression",
+      "unit": "mg/kg",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 381,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestRegressor(min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                      random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 160,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__rat_dermal_ld50__descriptors_morgan",
+      "endpoint": "rat_dermal_ld50",
+      "task": "log10_regression",
+      "unit": "mg/kg",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric_morgan",
+      "training_keys": 381,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestRegressor(max_features='sqrt', min_samples_leaf=5, n_estimators=200,\n                      n_jobs=2, random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 160,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__rat_feed_carcinogenic_activity__descriptors",
+      "endpoint": "rat_feed_carcinogenic_activity",
+      "task": "binary",
+      "unit": "raw_positive_class_score",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 109,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', max_features=1.0,\n                       min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                       random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 55,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__rat_feed_carcinogenic_activity__descriptors_morgan",
+      "endpoint": "rat_feed_carcinogenic_activity",
+      "task": "binary",
+      "unit": "raw_positive_class_score",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric_morgan",
+      "training_keys": 109,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', min_samples_leaf=5,\n                       n_estimators=200, n_jobs=2, random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 55,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__rat_fetal_malformation_loel__descriptors",
+      "endpoint": "rat_fetal_malformation_loel",
+      "task": "log10_regression",
+      "unit": "mg/kg/day",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 180,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestRegressor(min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                      random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 98,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__rat_fetal_malformation_loel__descriptors_morgan",
+      "endpoint": "rat_fetal_malformation_loel",
+      "task": "log10_regression",
+      "unit": "mg/kg/day",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric_morgan",
+      "training_keys": 180,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestRegressor(max_features='sqrt', min_samples_leaf=5, n_estimators=200,\n                      n_jobs=2, random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 98,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__rat_hershberger_antagonism__descriptors",
+      "endpoint": "rat_hershberger_antagonism",
+      "task": "binary",
+      "unit": "raw_positive_class_score",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 110,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', max_features=1.0,\n                       min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                       random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 77,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__rat_hershberger_antagonism__descriptors_morgan",
+      "endpoint": "rat_hershberger_antagonism",
+      "task": "binary",
+      "unit": "raw_positive_class_score",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric_morgan",
+      "training_keys": 110,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', min_samples_leaf=5,\n                       n_estimators=200, n_jobs=2, random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 77,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__rat_inhalation_lc50_4h__descriptors",
+      "endpoint": "rat_inhalation_lc50_4h",
+      "task": "log10_regression",
+      "unit": "mg/L",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 591,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestRegressor(min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                      random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 253,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "legacy__rat_inhalation_lc50_4h__descriptors_morgan",
+      "endpoint": "rat_inhalation_lc50_4h",
+      "task": "log10_regression",
+      "unit": "mg/L",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric_morgan",
+      "training_keys": 591,
+      "source_inputs": [
+        "experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv",
+        "experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv",
+        "experiments/import-expansion/public-cohorts-v2/chemical_identity.csv",
+        "data_imports/NICE/acute_inhalation.xlsx",
+        "data_imports/NICE/cancer.xlsx",
+        "data_imports/NICE/dart.xlsx",
+        "data_imports/NICE/endocrine.xlsx",
+        "data_imports/NICE/eye_irritation.xlsx",
+        "data_imports/NICE/skin_irritation.xlsx",
+        "data_imports/NICE/skin_sensitization.xlsx"
+      ],
+      "estimator": "RandomForestRegressor(max_features='sqrt', min_samples_leaf=5, n_estimators=200,\n                      n_jobs=2, random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 253,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_public_a__regression_ridge",
+      "endpoint": "rat_oral_ld50",
+      "task": "log10_regression",
+      "unit": "mg/kg",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 4234,
+      "source_inputs": [
+        "experiments/import-expansion/public-cohorts-v2/A_compounds.csv"
+      ],
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('ridge', Ridge(alpha=1))])",
+      "scored": 823300,
+      "catalog_training_matches": 1588,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_public_a__regression_forest",
+      "endpoint": "rat_oral_ld50",
+      "task": "log10_regression",
+      "unit": "mg/kg",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 4234,
+      "source_inputs": [
+        "experiments/import-expansion/public-cohorts-v2/A_compounds.csv"
+      ],
+      "estimator": "RandomForestRegressor(min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                      random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 1588,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_public_a__class_logistic",
+      "endpoint": "rat_oral_ld50",
+      "task": "multiclass",
+      "unit": "class_scores",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 4234,
+      "source_inputs": [
+        "experiments/import-expansion/public-cohorts-v2/A_compounds.csv"
+      ],
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(class_weight='balanced', max_iter=2000,\n                                    random_state=20261112))])",
+      "scored": 823300,
+      "catalog_training_matches": 1588,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_public_a__class_forest",
+      "endpoint": "rat_oral_ld50",
+      "task": "multiclass",
+      "unit": "class_scores",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 4234,
+      "source_inputs": [
+        "experiments/import-expansion/public-cohorts-v2/A_compounds.csv"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', max_features=1.0,\n                       min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                       random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 1588,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_public_b__regression_ridge",
+      "endpoint": "rat_oral_ld50",
+      "task": "log10_regression",
+      "unit": "mg/kg",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 43128,
+      "source_inputs": [
+        "experiments/import-expansion/public-cohorts-v2/B_compounds.csv"
+      ],
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('ridge', Ridge(alpha=1))])",
+      "scored": 823300,
+      "catalog_training_matches": 7226,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_public_b__regression_forest",
+      "endpoint": "rat_oral_ld50",
+      "task": "log10_regression",
+      "unit": "mg/kg",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 43128,
+      "source_inputs": [
+        "experiments/import-expansion/public-cohorts-v2/B_compounds.csv"
+      ],
+      "estimator": "RandomForestRegressor(min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                      random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 7226,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_public_b__class_logistic",
+      "endpoint": "rat_oral_ld50",
+      "task": "multiclass",
+      "unit": "class_scores",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 43128,
+      "source_inputs": [
+        "experiments/import-expansion/public-cohorts-v2/B_compounds.csv"
+      ],
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(class_weight='balanced', max_iter=2000,\n                                    random_state=20261112))])",
+      "scored": 823300,
+      "catalog_training_matches": 7226,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_public_b__class_forest",
+      "endpoint": "rat_oral_ld50",
+      "task": "multiclass",
+      "unit": "class_scores",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 43128,
+      "source_inputs": [
+        "experiments/import-expansion/public-cohorts-v2/B_compounds.csv"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', max_features=1.0,\n                       min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                       random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 7226,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_npass_augmented__class_forest",
+      "endpoint": "rat_oral_ld50",
+      "task": "multiclass",
+      "unit": "class_scores",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 4802,
+      "source_inputs": [
+        "experiments/import-expansion/public-cohorts-v2/A_compounds.csv",
+        "experiments/import-expansion/npass-label-trusted-v2/candidate_labels.csv"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', max_features=1.0,\n                       min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                       random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 2118,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_accepted_frozen_a__class_logistic",
+      "endpoint": "rat_oral_ld50",
+      "task": "multiclass",
+      "unit": "class_scores",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 4234,
+      "source_inputs": [
+        "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/frozen_A_compounds.csv"
+      ],
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(class_weight='balanced', max_iter=3000,\n                                    random_state=20261117))])",
+      "scored": 823300,
+      "catalog_training_matches": 1588,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_accepted_frozen_a__class_forest",
+      "endpoint": "rat_oral_ld50",
+      "task": "multiclass",
+      "unit": "class_scores",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 4234,
+      "source_inputs": [
+        "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/frozen_A_compounds.csv"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', max_features=1.0,\n                       min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                       random_state=20261117)",
+      "scored": 823300,
+      "catalog_training_matches": 1588,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_accepted_frozen_a__regression_ridge",
+      "endpoint": "rat_oral_ld50",
+      "task": "log10_regression",
+      "unit": "mg/kg",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 4234,
+      "source_inputs": [
+        "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/frozen_A_compounds.csv"
+      ],
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('ridge', Ridge(alpha=1))])",
+      "scored": 823300,
+      "catalog_training_matches": 1588,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_accepted_frozen_a__regression_forest",
+      "endpoint": "rat_oral_ld50",
+      "task": "log10_regression",
+      "unit": "mg/kg",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 4234,
+      "source_inputs": [
+        "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/frozen_A_compounds.csv"
+      ],
+      "estimator": "RandomForestRegressor(min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                      random_state=20261117)",
+      "scored": 823300,
+      "catalog_training_matches": 1588,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_accepted_frozen_a__regression_descriptor_ridge_alpha10",
+      "endpoint": "rat_oral_ld50",
+      "task": "log10_regression",
+      "unit": "mg/kg",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 4234,
+      "source_inputs": [
+        "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/frozen_A_compounds.csv"
+      ],
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('ridge', Ridge(alpha=10.0))])",
+      "scored": 823300,
+      "catalog_training_matches": 1588,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_accepted_frozen_a__regression_morgan_ridge_alpha10",
+      "endpoint": "rat_oral_ld50",
+      "task": "log10_regression",
+      "unit": "mg/kg",
+      "input_features": [],
+      "representation": "morgan",
+      "training_keys": 4234,
+      "source_inputs": [
+        "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/frozen_A_compounds.csv"
+      ],
+      "estimator": "Ridge(alpha=10.0, solver='lsqr', tol=1e-06)",
+      "scored": 823300,
+      "catalog_training_matches": 1588,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_accepted_source_asserted__class_logistic",
+      "endpoint": "rat_oral_ld50",
+      "task": "multiclass",
+      "unit": "class_scores",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 5003,
+      "source_inputs": [
+        "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/source_asserted_classification_compounds.csv"
+      ],
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(class_weight='balanced', max_iter=3000,\n                                    random_state=20261117))])",
+      "scored": 823300,
+      "catalog_training_matches": 1846,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_accepted_source_asserted__class_forest",
+      "endpoint": "rat_oral_ld50",
+      "task": "multiclass",
+      "unit": "class_scores",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 5003,
+      "source_inputs": [
+        "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/source_asserted_classification_compounds.csv"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', max_features=1.0,\n                       min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                       random_state=20261117)",
+      "scored": 823300,
+      "catalog_training_matches": 1846,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_accepted_source_asserted__regression_ridge",
+      "endpoint": "rat_oral_ld50",
+      "task": "log10_regression",
+      "unit": "mg/kg",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 4678,
+      "source_inputs": [
+        "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/source_asserted_classification_compounds.csv"
+      ],
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('ridge', Ridge(alpha=1))])",
+      "scored": 823300,
+      "catalog_training_matches": 1758,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_accepted_source_asserted__regression_forest",
+      "endpoint": "rat_oral_ld50",
+      "task": "log10_regression",
+      "unit": "mg/kg",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 4678,
+      "source_inputs": [
+        "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/source_asserted_classification_compounds.csv"
+      ],
+      "estimator": "RandomForestRegressor(min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                      random_state=20261117)",
+      "scored": 823300,
+      "catalog_training_matches": 1758,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_accepted_all_accepted__class_logistic",
+      "endpoint": "rat_oral_ld50",
+      "task": "multiclass",
+      "unit": "class_scores",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 9520,
+      "source_inputs": [
+        "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/all_accepted_classification_compounds.csv"
+      ],
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(class_weight='balanced', max_iter=3000,\n                                    random_state=20261117))])",
+      "scored": 823300,
+      "catalog_training_matches": 2985,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_accepted_all_accepted__class_forest",
+      "endpoint": "rat_oral_ld50",
+      "task": "multiclass",
+      "unit": "class_scores",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 9520,
+      "source_inputs": [
+        "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/all_accepted_classification_compounds.csv"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', max_features=1.0,\n                       min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                       random_state=20261117)",
+      "scored": 823300,
+      "catalog_training_matches": 2985,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_accepted_all_accepted__regression_ridge",
+      "endpoint": "rat_oral_ld50",
+      "task": "log10_regression",
+      "unit": "mg/kg",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 8375,
+      "source_inputs": [
+        "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/all_accepted_classification_compounds.csv"
+      ],
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('ridge', Ridge(alpha=1))])",
+      "scored": 823300,
+      "catalog_training_matches": 2593,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_accepted_all_accepted__regression_forest",
+      "endpoint": "rat_oral_ld50",
+      "task": "log10_regression",
+      "unit": "mg/kg",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 8375,
+      "source_inputs": [
+        "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/all_accepted_classification_compounds.csv"
+      ],
+      "estimator": "RandomForestRegressor(min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                      random_state=20261117)",
+      "scored": 823300,
+      "catalog_training_matches": 2593,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_accepted_all_accepted__class_chemistry_logistic",
+      "endpoint": "rat_oral_ld50",
+      "task": "multiclass",
+      "unit": "class_scores",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3",
+        "logp",
+        "fluorines",
+        "chlorines",
+        "bromines",
+        "iodines",
+        "formal_charge"
+      ],
+      "representation": "chemistry",
+      "training_keys": 9520,
+      "source_inputs": [
+        "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/all_accepted_classification_compounds.csv"
+      ],
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(C=1, class_weight='balanced', max_iter=3000,\n                                    random_state=20261117))])",
+      "scored": 823300,
+      "catalog_training_matches": 2985,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_accepted_all_accepted__class_chemistry_forest",
+      "endpoint": "rat_oral_ld50",
+      "task": "multiclass",
+      "unit": "class_scores",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3",
+        "logp",
+        "fluorines",
+        "chlorines",
+        "bromines",
+        "iodines",
+        "formal_charge"
+      ],
+      "representation": "chemistry",
+      "training_keys": 9520,
+      "source_inputs": [
+        "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/all_accepted_classification_compounds.csv"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', max_features=1.0,\n                       min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                       random_state=20261117)",
+      "scored": 823300,
+      "catalog_training_matches": 2985,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "oral_accepted_all_accepted__class_morgan_logistic",
+      "endpoint": "rat_oral_ld50",
+      "task": "multiclass",
+      "unit": "class_scores",
+      "input_features": [],
+      "representation": "morgan",
+      "training_keys": 9520,
+      "source_inputs": [
+        "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/all_accepted_classification_compounds.csv"
+      ],
+      "estimator": "LogisticRegression(C=1, class_weight='balanced', max_iter=3000,\n                   random_state=20261117)",
+      "scored": 823300,
+      "catalog_training_matches": 2985,
+      "abstained_after_identity": 0
+    },
+    {
+      "model_id": "daphnia_nominal_frozen__ridge",
+      "endpoint": "daphnia_immobilization_ec50_48h",
+      "task": "log10_regression",
+      "unit": "mg/L",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 8,
+      "source_inputs": [
+        "experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-v2/study_series.csv",
+        "experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-v2/external_holdout.csv"
+      ],
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('ridge', Ridge(alpha=1))])",
+      "scored": 822096,
+      "catalog_training_matches": 8,
+      "abstained_after_identity": 1204
+    },
+    {
+      "model_id": "daphnia_nominal_frozen__ridge_logp",
+      "endpoint": "daphnia_immobilization_ec50_48h",
+      "task": "log10_regression",
+      "unit": "mg/L",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3",
+        "logp"
+      ],
+      "representation": "numeric",
+      "training_keys": 8,
+      "source_inputs": [
+        "experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-v2/study_series.csv",
+        "experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-v2/external_holdout.csv"
+      ],
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('ridge', Ridge(alpha=1))])",
+      "scored": 822096,
+      "catalog_training_matches": 8,
+      "abstained_after_identity": 1204
+    },
+    {
+      "model_id": "daphnia_nominal_frozen__forest_logp",
+      "endpoint": "daphnia_immobilization_ec50_48h",
+      "task": "log10_regression",
+      "unit": "mg/L",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3",
+        "logp"
+      ],
+      "representation": "numeric",
+      "training_keys": 8,
+      "source_inputs": [
+        "experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-v2/study_series.csv",
+        "experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-v2/external_holdout.csv"
+      ],
+      "estimator": "RandomForestRegressor(min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                      random_state=20261112)",
+      "scored": 822096,
+      "catalog_training_matches": 8,
+      "abstained_after_identity": 1204
+    },
+    {
+      "model_id": "daphnia_nominal_expanded__ridge",
+      "endpoint": "daphnia_immobilization_ec50_48h",
+      "task": "log10_regression",
+      "unit": "mg/L",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 82,
+      "source_inputs": [
+        "experiments/data_acquisition/toxicity-expansion-2026-12-09/aquatic-models-v2/expanded_series.csv",
+        "experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-v2/external_holdout.csv"
+      ],
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('ridge', Ridge(alpha=1))])",
+      "scored": 822096,
+      "catalog_training_matches": 71,
+      "abstained_after_identity": 1204
+    },
+    {
+      "model_id": "daphnia_nominal_expanded__ridge_logp",
+      "endpoint": "daphnia_immobilization_ec50_48h",
+      "task": "log10_regression",
+      "unit": "mg/L",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3",
+        "logp"
+      ],
+      "representation": "numeric",
+      "training_keys": 82,
+      "source_inputs": [
+        "experiments/data_acquisition/toxicity-expansion-2026-12-09/aquatic-models-v2/expanded_series.csv",
+        "experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-v2/external_holdout.csv"
+      ],
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('ridge', Ridge(alpha=1))])",
+      "scored": 822096,
+      "catalog_training_matches": 71,
+      "abstained_after_identity": 1204
+    },
+    {
+      "model_id": "daphnia_nominal_expanded__forest_logp",
+      "endpoint": "daphnia_immobilization_ec50_48h",
+      "task": "log10_regression",
+      "unit": "mg/L",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3",
+        "logp"
+      ],
+      "representation": "numeric",
+      "training_keys": 82,
+      "source_inputs": [
+        "experiments/data_acquisition/toxicity-expansion-2026-12-09/aquatic-models-v2/expanded_series.csv",
+        "experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-v2/external_holdout.csv"
+      ],
+      "estimator": "RandomForestRegressor(min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                      random_state=20261112)",
+      "scored": 822096,
+      "catalog_training_matches": 71,
+      "abstained_after_identity": 1204
+    },
+    {
+      "model_id": "daphnia_nominal_monoterpene_probe__ridge_morgan",
+      "endpoint": "daphnia_immobilization_ec50_48h",
+      "task": "log10_regression",
+      "unit": "mg/L",
+      "input_features": [],
+      "representation": "daphnia_tanimoto",
+      "training_keys": 21,
+      "source_inputs": [
+        "experiments/allelopathy-model-evidence-2026-11-25/daphnia-probe-v2/training.csv"
+      ],
+      "estimator": "KernelRidge(kernel='precomputed')",
+      "scored": 822096,
+      "catalog_training_matches": 19,
+      "abstained_after_identity": 1204
+    },
+    {
+      "model_id": "oral_npass_exact__class_forest",
+      "endpoint": "rat_oral_ld50",
+      "task": "multiclass",
+      "unit": "class_scores",
+      "input_features": [
+        "molecular_weight",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rotatable_bonds",
+        "rings",
+        "fraction_sp3"
+      ],
+      "representation": "numeric",
+      "training_keys": 4595,
+      "source_inputs": [
+        "experiments/import-expansion/public-cohorts-v2/A_compounds.csv",
+        "experiments/import-expansion/npass-label-trusted-v2/candidate_labels.csv"
+      ],
+      "estimator": "RandomForestClassifier(class_weight='balanced', max_features=1.0,\n                       min_samples_leaf=5, n_estimators=200, n_jobs=2,\n                       random_state=20261112)",
+      "scored": 823300,
+      "catalog_training_matches": 1928,
+      "abstained_after_identity": 0
+    }
+  ],
+  "daphnia_identity_policy_matches": 563570,
+  "model_input_sha256": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/data_imports/NICE/acute_inhalation.xlsx": "eb15638111e19911321770e0233e2d7bbcb06b28eb3af8685b4d80d5a9e8ca7f",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/data_imports/NICE/cancer.xlsx": "0f7ced45b40ad8757d3c6d7c1b2c0872ff6b46ffb989cf3b7222f7f6b56a2ee3",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/data_imports/NICE/dart.xlsx": "88cdb4df9bfe81a97a3d8cabb9db0a032451d125f30dd87d506bb0aa54beac6e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/data_imports/NICE/endocrine.xlsx": "6e493897d827dc0653be7465dbc124dbae68f13368767a5778ca31ddd843b83e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/data_imports/NICE/eye_irritation.xlsx": "a368c1bfac179681d53812a9d13e14c5798ad954c546910367cac6ae316c2597",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/data_imports/NICE/skin_irritation.xlsx": "8737ad8237bdd27c4de76bf5c4628810f8488ddab575c0612332a4fa1df420f0",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/data_imports/NICE/skin_sensitization.xlsx": "1fde74eef72f4130a7fa51e059aa4523ec841de93d154df25c674547b44ca487",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/daphnia-probe-v2/training.csv": "1b426bbce70369a71309ba7576778325544c9598a7f9467af7031ded87bc6a0a",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-v2/external_holdout.csv": "974bbf6368d0d9388979cad23a3e7a7e18923853dc1b892f77936343a0a09322",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-v2/study_series.csv": "1557b9e2d6605e0862bc4ea50cfe54668b4a23a0f4cc62b6907814175a2bbf1e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/all_accepted_classification_compounds.csv": "1d722a0f9329fc6a3300db81765778f4c8830d970ae8f17e9b005ee6c8cebf88",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/frozen_A_compounds.csv": "8369f0bcdea4df39ebe861c7f84c1e3cf515fe30ba0523ab93d7c1b32771ef13",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/source_asserted_classification_compounds.csv": "402bc8ae6366da953ad9d686ad302b9f8dc6e81fe07fc93f2c3ffa06097dfb66",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/chembl-sniff-v1/model_1_raw_development_candidate.json": "1aedf18ccf22f5585f05a0a5f8109d61d14787ec9b4838f59ce4ff354c19d847",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-expansion-2026-12-09/chembl-sniff-v1/model_1_raw_development_candidate.pkl": "9d01fca78c246fed01c48ae389a03b0af40be0c82ca8133646b3c47a81296cb6",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/toxicity-expansion-2026-12-09/aquatic-models-v2/expanded_series.csv": "004182ca70a782093106f0f4f1aed16aa0db469f8b3ae1730c78bee751993e02",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/toxicity-expansion-2026-12-09/mammalian-final-models-v1/expanded_cohorts.csv": "c3a26cffae359bd3a6a1452892d7c67ecf6c8e0b03ccf746bc0f03f5015c2126",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/import-expansion/npass-label-trusted-v2/candidate_labels.csv": "960d6a4ee61eb51167a804d207af7fa5eb637743232d81dfa8ac57ce9aaa43b6",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/import-expansion/other-toxicity-endpoints-v2/metrics.csv": "996a365ed236bfae4fcb8c18d267f681e70193278f4e25da1846f379911a799e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/import-expansion/other-toxicity-endpoints-v2/observations.csv": "07ea9889d419370a768362e0cad017478a5ad5d855ae1f795cf267818f10a1c0",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv": "66a3f270e443452c61afe4702fe8f5408b4bda66c51d3646cbb8cdbaf06cf346",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/import-expansion/public-cohorts-v2/A_compounds.csv": "8369f0bcdea4df39ebe861c7f84c1e3cf515fe30ba0523ab93d7c1b32771ef13",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/import-expansion/public-cohorts-v2/B_compounds.csv": "eaf8492295cb607d38c71e9398e7c70d0d338d57e65a8f34dd1b598cad1e45d7",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/import-expansion/public-cohorts-v2/chemical_identity.csv": "37f5685701017d108b3c75abc5445c45ca6b37ce1b6d6a8c646fe824a21984ff"
+  },
+  "runtime": {
+    "rdkit": "2026.09.1",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.4",
+    "polars": "2.0.0"
+  },
+  "unavailable": {
+    "ar_agonist_transactivation": "insufficient grouped support in archived benchmark",
+    "measured_daphnia_48h_immobilization": "no supported frozen measured-basis fit",
+    "assay_assisted_oral": "requires measured assay inputs beyond these structure exports",
+    "provider_TEST_or_CATMoS_lookup": "provider outputs are not locally fitted estimators; local CATMoS student is included"
+  },
+  "score_policy": "Model 1 is the pinned raw ChEMBL-successor logistic fit. Toxicity estimators were refitted on their stated cohorts; training_match marks in-sample outputs. No operating threshold or combined toxicity score was applied. Class scores are raw. Numeric outputs are log10 of the model-specific native units. Daphnia uses the nominal, static, 48-hour immobilization endpoint. The frozen and expanded panels reserve K\u00fcster holdout chemistry. The monoterpene probe reserves its own holdout. Daphnia scores for supported organic molecules with unspecified stereochemistry are extrapolations flagged by daphnia_eligible=False. The published December mammalian cohort is retained, including the reviewed oral tested-form mismatch. Constant reference baselines and intermediate acquisition checkpoints are omitted from the model panel.",
+  "source_file_sha256": {
+    "experiments/data_acquisition/2026-11-17-data-sprint/acquisition-v2/raw/coconut_csv-12-2026.csv": "8956cc314c07eea6de269b2601b0e231de16858d8067d2aba9ae0718b96d5bdc",
+    "experiments/data_acquisition/2026-11-17-data-sprint/acquisition-v2/raw/LOTUS_DB.smi": "54f84e9eb6fb12466b2cf13a95d971073401d6ec777bdebd47f6c3da15de9c01"
+  },
+  "screen_code_sha256": {
+    "catalog_screen.py": "8586ed1868a882e744fb86f08412a55c058055cfce2b7ee9bdbecac3c0b837ea",
+    "catalog_screen_features.py": "97e3dacf00d6f0099ea9467341884672563986545fbf5c0c262a9ffba9fbf64a",
+    "catalog_screen_models.py": "b9626c6215e6bf7347396b406ce5c1c43d27edf0a8ed4ebccbd9129992117531",
+    "structure.py": "5381171761c4fd86b727e3f0c0ebb373423dbbbd059a8aea87db62f242f3d546",
+    "evidence_release.py": "4971bb0a2733706786f5876cf25b022e324ad54791323f32bcd527fe073b687e"
+  },
+  "product_sha256": {
+    "source_records.parquet": "918d3110e06c2aabb3b35e743242c135b7bb9458512bd1619c6a584635f5fc0f",
+    "predictions.parquet": "030a9a327fd4194ed32f50c027e3900f8a3ed6de96d1c7d6f6b94686eddec7d8"
+  },
+  "source_join": "Filter source_records.parquet to identity_status=valid and join to predictions.parquet on full_key. Each input record remains in the ledger.",
+  "abstentions": {
+    "identity": "See identity_status for each source record.",
+    "model1": "See model1_status for single-component identities.",
+    "daphnia": "Scores require supported organic chemistry. daphnia_eligible records whether the molecule also meets the frozen stereochemistry policy.",
+    "other_toxicity": "A null score indicates missing or nonfinite model features."
+  }
+}

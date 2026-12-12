@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "experiments/data_acquisition/2026-11-17-data-sprint/npass-v3/manifest.json": "136b391e41f35b33ff0dd80c8f31a5663321fe381417613f27bba17a3457fd14",
+    "experiments/data_acquisition/2026-11-17-data-sprint/coconut-v2/manifest.json": "af1bfad4ace020d45c42409b6d032fdac02e7fd86dcc1dc1cd76e0238392c395"
+  },
+  "npass_source_ids": 203389,
+  "source_id_match_counts": {
+    "exact_full_key": 173563,
+    "connectivity_only_review": 15820,
+    "identity_hold": 13746,
+    "unresolved": 260
+  },
+  "distinct_full_keys_by_tier": {
+    "exact_full_key": 173475,
+    "connectivity_only_review": 15814,
+    "identity_hold": 11895,
+    "unresolved": 260
+  },
+  "limits": "Reuses the prior all-structure provider-key verification; held COCONUT IDs are excluded. Catalog overlap adds no independent occurrence or toxicity study. Connectivity stays review-only.",
+  "code_sha256": "26900be17b001ceb4f4a985e99a23ef763d33b59e578dae87f51545bef1d205b",
+  "products": {
+    "npass_coconut_overlap.csv.gz": "8af566921ffbe755c99499c2ab50c79c5a0de43e9a1b961d8e0a4d852dd67adf"
+  }
+}

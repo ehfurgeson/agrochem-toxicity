@@ -1,0 +1,34 @@
+{
+  "screen_counts": {
+    "catalog_structures": 768439,
+    "measured_high_oral": 416,
+    "measured_high_oral_high_pooled_plant": 167,
+    "measured_high_oral_high_root_prediction": 0,
+    "measured_high_oral_quantitative_plant_high_structures": 2,
+    "measured_high_oral_reviewed_plant_structures": 6,
+    "model_only_ab_high_pooled_plant": 12321,
+    "model_only_all_three_high_pooled_plant": 11517,
+    "model_only_all_three_high_root_prediction": 0,
+    "additional_endpoints": 12,
+    "measured_oral_high_and_high_plant_score_with_observed_binary_flags": 14,
+    "measured_oral_high_and_high_plant_score_with_any_binary_flags": 165,
+    "model_only_overlap_with_any_binary_flags": 10390
+  },
+  "models_with_oob": 20,
+  "inputs": {
+    "experiments/import-expansion/catalog-joint-screen-v1/manifest.json": "16f8e2e3eefe9829884fcfcd24bff1da882d0a6150b9c3274272b2f930a78afa",
+    "experiments/import-expansion/catalog-plant-activity-v3/manifest.json": "620aa56bff36872e2eafd98db4015fc6b9927513b914ac98ebe8249c577f92dc",
+    "experiments/import-expansion/catalog-bulk-public-v1/manifest.json": "82021df02072a041a69ddab259a3172845a62a71411d9cbf4ec5b35f5213c1a2",
+    "experiments/import-expansion/public-cohorts-v2/manifest.json": "be068539c1ebc8fcc68385b63b58fdce21137ec39389e010cc6916a2bbcf15c2",
+    "experiments/import-expansion/npass-label-trusted-v2/manifest.json": "b3e9f662368d556a2b7c3d2c2085326beaff4ba9eb52cf09deec3b042f3c6540",
+    "experiments/import-expansion/other-toxicity-endpoints-v2/manifest.json": "7b72c8b57b62de34f1f15fdd13e4e1a9fa616ec04e24830e2ec5da6b508c7c9d",
+    "data_imports/plant-v5/plant_training_observations.csv": "2573d0cbf99154c83c6b4edb32b5912ab2a81cbf449eab15ecb8f1aa5b7b8e70",
+    "data_imports/plant-v5/manifest.json": "c5217e6a2f05cf6cbf84a0eb75c1b25a92bf8ce2859c6c9010438154101a194a"
+  },
+  "products": {
+    "plant_logistic_weights.csv": "7399071338056c7e9bab495805ff0edb3542621be7d8d6625376815293001e52",
+    "plant_assay_validation.csv": "18291625be0dd6245b33c4affb40cfb72955c211bfb04826e904f1f590099734",
+    "oob_importance.csv": "42cbd4e26fcdf6fa4c19c6385889affd7649eaf004e0b9e177289f828f980758",
+    "pooled_plant_validation.csv": "24043528f68755e6239c633fb572cd6078d4fa62a6d3ba66b01e7c80396adce7"
+  }
+}

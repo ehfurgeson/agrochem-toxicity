@@ -1,0 +1,32 @@
+{
+  "inputs": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity-model1/analysis/pycaret_benchmark/formula_benchmark.py": "4ef5b54c4fff7f8aa516ee5809a648e089c66633c102e7cc42c7ca1e9463b45a",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity-model1/analysis/pycaret_benchmark/pyproject.toml": "fe909f6d77e001802355ab484affe8d4906a98459f6647134373a04cc275a07a",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity-model1/analysis/pycaret_benchmark/run_benchmark.py": "8b6f68c3ea43e745a3f8275180216191643504a0434f3d097507ae1b942e9569",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity-model1/analysis/pycaret_benchmark/uv.lock": "ee6bfcc5696e51af0006ee0bd8d0ae5f09aa84e14c9a8b43ba021d7730fa3f03",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-pycaret-2026-12-09/export-v1/design.json": "9d664c82fe6f35c089bee5f5dd4e4328f1ed9e601e33e5f2df61772348ce5e5a",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-pycaret-2026-12-09/export-v1/features.npz": "3df5df06fddc162dda81686af5af2ead1eba632631fa5439f7fc022a4b7e0d94",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-pycaret-2026-12-09/export-v1/manifest.json": "34a4dbb3ffeabcf0f3d9922bd7eb691656b4dc83692c32afa65853b617657817",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-pycaret-2026-12-09/formula-models-v1/manifest.json": "20e1431e45d008f20bf3598512c770f9c18a0af3c9c55ff2c7365355875778d8",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-pycaret-2026-12-09/formula-models-v1/metrics.csv": "d68f185f57c2990d1b0950ec946e1237ef2689eb2bd39132fa86b417b3862494",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-pycaret-2026-12-09/formula-models-v1/predictions.csv": "05e89e231bb7fde2633ccb45b16bd33660380144f5c9a0dac47e916136259083",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-pycaret-2026-12-09/models-v1/manifest.json": "50204a846642faf1dcff2dbebe1fe96bcaf4b64a73c6e629fe33ab714142954e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-pycaret-2026-12-09/models-v1/metrics.csv": "c1f231a1bc5dec091fbb664f62ce74963d22fce6becce5e8f725f25b085941e6",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-pycaret-2026-12-09/models-v1/predictions.csv": "7433f4160bb604e37e95eab09f636d5889dadadd69f592ca67b8e04522e3689d"
+  },
+  "products": {
+    "comparison_design.json": "1d0dcd69b55ebd257924be901c2238cdd9b3cc1d3739487f97833d757b529ab3",
+    "metrics.csv": "af6b78c4dc190c16e4bf7fff5159c6c2cda77af60de1cada45167f10be356e2c",
+    "model_comparison.png": "21c831bf5be03556cd1d1ab7ce8116d8b7c7900001e5e794bc264358705a6bf2",
+    "model_comparison.svg": "3728c4a4b1ab1ce948648e816ee5eff60137cb2d54f371706c5c7b2eb3be7fff"
+  },
+  "python": "3.11.13",
+  "versions": {
+    "lightgbm": "4.6.0",
+    "numpy": "1.26.4",
+    "pandas": "2.1.4",
+    "pycaret": "3.3.2",
+    "scikit-learn": "1.4.2",
+    "xgboost": "2.1.4"
+  }
+}

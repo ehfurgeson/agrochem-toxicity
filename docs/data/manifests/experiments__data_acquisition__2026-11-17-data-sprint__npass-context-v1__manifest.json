@@ -1,0 +1,37 @@
+{
+  "inputs": {
+    "experiments/data_acquisition/2026-11-17-data-sprint/acquisition-v2/raw/npass-species.gz": "d8bd29218bca3dbae4d803fa9f040ec7304af610e7a48ae8f72c8173cc1d8bb1",
+    "experiments/data_acquisition/2026-11-17-data-sprint/acquisition-v2/raw/npass-occurrence.gz": "ed218f1feb2b06296b0ef82d3845fed1e9a1b79842932db68988525f809a8681",
+    "experiments/data_acquisition/2026-11-17-data-sprint/acquisition-v2/raw/npass-activity.gz": "564ebfa4dab355e8e6ef2413f35fb8e24a39158664526bb0f31d4e45d53884e9",
+    "experiments/data_acquisition/2026-11-17-data-sprint/acquisition-v2/raw/npass-target.gz": "3ef3b58746b7b38376001a311340f8b97c72ddeb5ff58bf40eb34220670e9c36",
+    "experiments/data_acquisition/2026-11-17-data-sprint/acquisition-v2/raw/npass-general.gz": "59ada520b3c8200eec590735dce30abcab21760f05a363a0410a3a5eb04f5235",
+    "experiments/data_acquisition/2026-11-17-data-sprint/npass-v3/npass_identity.csv.gz": "c9a2a594301b1e1d85a2b0e1394caa61b50144a8a4675b8279e09ee6ba795472",
+    "experiments/data_acquisition/2026-11-17-data-sprint/baseline/cohort_membership.csv": "c078d276f13712db65a14219f1b84774d51a70e045bd58960393dd3a7cccba9d"
+  },
+  "acquired_occurrence_rows": 1117269,
+  "cohort_occurrence_rows": 125086,
+  "occurrence_tiers": {
+    "taxon_and_publication_linked_unreviewed": 23294,
+    "catalog_or_incomplete_occurrence_link": 101107,
+    "identity_hold": 685
+  },
+  "cohort_taxon_publication_linked_full_keys": 1750,
+  "acquired_activity_rows": 1048756,
+  "plant_channels": {
+    "plant_protein_mechanism": 469,
+    "plant_tissue_or_other_context": 546,
+    "plant_organism_endpoint_unresolved": 2670
+  },
+  "phenotype_candidate_full_keys": 0,
+  "new_adopted_activity_labels": 0,
+  "verified_occurrence_labels_added": 0,
+  "limits": "Taxon/reference links are database assertions, not primary verified occurrence. Organism targets do not specify assay phenotype. NPASS activity values are endpoint scalars, not necessarily tested doses. Plant taxonomy is bounded by the species export, includes green algae, and excludes missing taxonomy sentinels from all joins.",
+  "products": {
+    "npass_plant_assay_leads.csv.gz": "bfb6c4e61872ab3959474cf9f1cbf73ea3b58f7e123536e8691207e97ed70a53",
+    "npass_plant_assay_registry.csv": "fc417ce750c1e4211b95e747a8d0408ac3754dd64b296d50abdaadeff91275fc",
+    "npass_occurrences.csv.gz": "1459976fba9f5f87858ab26b16f95a514ae296678baaa33649db524ff6a12757",
+    "reproduction/data_sprint.py": "dc56de380fd476695973ccf787ac8258aac269c58f587b6655e26a2d56b6bc15",
+    "reproduction/sprint_natural.py": "4687527eb387e372bfa025b8393552f0714be059e84eeee67486214788316c26",
+    "reproduction/sprint_npass_context.py": "c0c9b448bb1b13deb1640bbfea1e7d1fe1fca81392318ac2438c2cf111e7d37f"
+  }
+}

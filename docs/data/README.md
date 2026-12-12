@@ -1,6 +1,9 @@
 # Access and reproduce the December research map
 
-Start with the [offline example](example/README.md),
+Start with the [reproduction guide](../reproducibility.md),
+[data sources and citations](sources.md), [initial selection](initial-selection/README.md),
+[recent release hashes](recent-releases.json), [historical manifest copies](manifests/README.md),
+[offline example](example/README.md),
 [dated presentation view](../../analysis/docs/ensemble-results-2026-12-02.md),
 [release register](releases.csv), [file inventory](files.csv),
 [dependency findings](dependencies.csv), [model registry](models.csv) and

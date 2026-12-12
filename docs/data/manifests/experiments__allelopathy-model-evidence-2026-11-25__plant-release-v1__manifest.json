@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "policy_version": "plant-evidence-v1",
+  "release": "plant-release-v1",
+  "policy_sha256": "14fe35afbe5a36ade3a5f7c7f314e946481a3733e1ac5e2fdbb88e3e78aeaefc",
+  "git_sha": "85b1794510fc86623ed86af685d947010b50dc96",
+  "python": "3.12.2",
+  "polars": "2.0.0",
+  "command": [
+    "plant_evidence_release.py",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/plant-review-v1.json",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/plant-release-v1"
+  ],
+  "inputs": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/cache/blobs/c557bd8e3d66b7e66dc84237ebbb3d656e63461ee227c8983fe0cd8aa6c4e6a1.bin": "c557bd8e3d66b7e66dc84237ebbb3d656e63461ee227c8983fe0cd8aa6c4e6a1",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/juglone-foliar.pdf": "d4046b1f4265441994260e8448c1e443b419845e74010a440fd5f30a0afd9474",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/plant_evidence_release.py": "2d4c9653090a95c90e602a08446866d759bd7520f1be322bcb8b9c3005004ac5",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/accepted_plant.py": "2596c75f75a47308ec7e71dd56ca206efa4bcf42adac0cc4f39e5a2dc8443912",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/data_sprint.py": "dc56de380fd476695973ccf787ac8258aac269c58f587b6655e26a2d56b6bc15",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_release.py": "e727eef0dec6e323a2bf979af6e1b80d3148123b9b43d66fcb3f9e91e17886f4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/uv.lock": "55ef6348b2cddb90fb2ebdb5f2726eae4144a6238e4c1f7fa03838f5455655e6",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/pipeline/uv.lock": "61d08370d17795e7b02e23b4910fb4aa4e1996723eb31ede0fc0100ed6466528",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/plant-review-v1.json": "9b7b3c10e89b27e9fe4249d29a20f7208c1b8b2d8b0683c9257d6dc6e4d58dce",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/resources/plant_evidence_policy_v1.json": "14fe35afbe5a36ade3a5f7c7f314e946481a3733e1ac5e2fdbb88e3e78aeaefc"
+  },
+  "candidate_rows": 72,
+  "accepted_rows": 51,
+  "dispositions": {
+    "quarantined": 21,
+    "accepted": 51
+  },
+  "reasons": {
+    "scientific_review_hold": 21,
+    "verified_quantitative_response": 51
+  },
+  "accepted_bands": {
+    "high": 33,
+    "low": 11,
+    "intermediate": 7
+  },
+  "accepted_structure_count": 5,
+  "accepted_lineage_count": 2,
+  "products": {
+    "plant_evidence_decisions.csv": "aaaaeac31a635452d081cd0f13c0e5eff3aa24868bad2c4410fc201daf6d79a9",
+    "plant_measurements.audit.csv": "b11018671154143fe1a1c38d1e85b624642b37b008e6cb14e7b6f84fcae57b98",
+    "plant_measurements.parquet": "afc027502215f404bb5444a011df9b45e3b2e73e5923b832beedbabe35e458b6",
+    "plant_studies.csv": "df9c9cd0befec3a0d94f5e023197e794b3ec90223acda6e04a9fc426a454f121",
+    "source_registry.jsonl": "ae5bf2d4c8a1027726f50b55cc97cec19335c4b51a8b3da8c4b9894178d64a65"
+  },
+  "limits": "Review assertions require source adjudication. Bands describe individual assay contexts."
+}

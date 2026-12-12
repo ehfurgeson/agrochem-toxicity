@@ -1,7 +1,7 @@
 # PCA and UMAP for Model 1 and Model 2
 
-The December 9 exploration is available locally at
-[`index.html`](../outputs/allelochemical-embeddings-2026-12-09/index.html).
+The December 9 exploration is available in the local-only file
+`analysis/outputs/allelochemical-embeddings-2026-12-09/index.html`.
 Each feature representation has four panels: Model 1 PCA/UMAP above Model 2
 PCA/UMAP. Interactive HTML supports hovering for compound identities and zooming;
 PNG and SVG copies support sharing. Teal circles indicate allelochemicals,
@@ -9,7 +9,9 @@ purple triangles herbicide comparators, and orange diamonds natural comparators.
 
 ## Cohorts
 
-The two accepted development cohorts have separate explicit label sources:
+The figures use the two development snapshots listed below. The Model 1 panels
+show the earlier asparagus cohort. The subsequent classifier benchmark uses
+262 positives and 634 commercial comparators. [December 9 benchmark](pycaret-model1.md)
 
 | Task | Label release | Allelochemicals | Plotted comparators | Excluded |
 |---|---|---:|---:|---:|

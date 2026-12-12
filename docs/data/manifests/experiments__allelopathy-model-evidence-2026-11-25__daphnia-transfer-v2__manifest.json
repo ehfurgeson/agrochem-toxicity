@@ -1,0 +1,73 @@
+{
+  "endpoint": "daphnia_immobilization_ec50_48h",
+  "status": "exploratory_no_promotion",
+  "target": "log10(mg/L)",
+  "bulk_audit": {
+    "native_endpoint_rows": 5118,
+    "held_structure_identity": 1535,
+    "held_endpoint_context_or_multiple_slots": 922,
+    "held_study_identity_or_time": 2290,
+    "admitted_nominal": 54,
+    "held_nonstatic": 314,
+    "admitted_measured": 3
+  },
+  "study_series": {
+    "nominal": 45,
+    "measured": 3
+  },
+  "groups": {
+    "measured": {
+      "groups": {
+        "exact_structure": 3,
+        "scaffold_connectivity": 3,
+        "study_lineage": 2,
+        "joint": 2
+      },
+      "status": {
+        "exact_structure": "INFEASIBLE_SPLIT",
+        "scaffold_connectivity": "INFEASIBLE_SPLIT",
+        "study_lineage": "INFEASIBLE_SPLIT",
+        "joint": "INFEASIBLE_SPLIT"
+      }
+    },
+    "nominal": {
+      "groups": {
+        "exact_structure": 44,
+        "scaffold_connectivity": 11,
+        "study_lineage": 14,
+        "joint": 7
+      },
+      "status": {
+        "exact_structure": "assigned",
+        "scaffold_connectivity": "assigned",
+        "study_lineage": "assigned",
+        "joint": "assigned"
+      }
+    }
+  },
+  "external_studies": 1,
+  "external_observations": 5,
+  "inputs": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data/raw/ecotox/2026-09-15/source.zip": "6aba4def7d6e405e8f9f44173e4fe132013f3657bb4b5491f1fcc660fd1454b1",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/outputs/separate-evidence-2026-11-12-v2/B_predictions.csv": "c62246fd57478503b6b77a17034d8b897a7ee4393c2ff7243e68f9ac9015e4a4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/cache/blobs/625a55ea05331e39d9bbe42623e259e5956dc4408a688e953f975cfd5e22c056.bin": "625a55ea05331e39d9bbe42623e259e5956dc4408a688e953f975cfd5e22c056",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/pipeline/examples/ecotox_policies.yaml": "2a0d2a2d679fbce6508a5958929954a20360791555ae9deae6add52e1204d33a",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/resources/daphnia_kuster_holdout_v1.json": "b0fadc0394f792985320d692813d87f84a5048ed0786adde291a84f4fe528fac",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/daphnia_transfer.py": "c55e697e97136289635e0f33bb9e7d355d27fae0d43638c6fe97bfdee91a5c04",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/plant_splits.py": "89c5d52acdaa34fb2d8da46b08a73e09fc74b52700ef97b377dd92326c751004",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_models.py": "b8ee1eebb91a0fdb87c504c3d7663c68184f52fba2cca4db2a353429d2e5e0d0",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_release.py": "e727eef0dec6e323a2bf979af6e1b80d3148123b9b43d66fcb3f9e91e17886f4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/uv.lock": "55ef6348b2cddb90fb2ebdb5f2726eae4144a6238e4c1f7fa03838f5455655e6",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/pipeline/src/agrotox/ecotox_selected.py": "ddc0a233555ebdbaa20fe874e73ef429c07d026fe13119fdcdc554a89ca6562c",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/pipeline/src/agrotox/ecotox_inventory.py": "8c0e3584c9e4dad02e844d5b10bcaf9cefcc1fabed7d4edaabe83bdf19ec9691"
+  },
+  "products": {
+    "observations.csv": "30938556025791a6a74a4b6af2c13d144010af9398a02aec5a34ccf6fc2d6ec3",
+    "study_series.csv": "1557b9e2d6605e0862bc4ea50cfe54668b4a23a0f4cc62b6907814175a2bbf1e",
+    "external_holdout.csv": "974bbf6368d0d9388979cad23a3e7a7e18923853dc1b892f77936343a0a09322",
+    "memberships.csv": "0f4624204d30465c9cf6d84dcf3a8e95c40d5adce6605acc7679ef3452e8f398",
+    "fold_support.csv": "dc6100f9bcb1db7f93aca33e0edcf99a51dc7ce835ed9a0b507eec0c8268bc14",
+    "predictions.csv": "3891e2e72ab49ced5511de43d62db9e5be5dcb227df9ce75d8f330e2d9d3776c",
+    "metrics.csv": "a47df33ddc98d1e469d8f9650d93602a1869266fc765f80d40496f97b34c4e59"
+  }
+}

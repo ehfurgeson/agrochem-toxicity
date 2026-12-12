@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "policy_version": "plant-evidence-v1",
+  "release": "momilactone-plant-v2",
+  "policy_sha256": "14fe35afbe5a36ade3a5f7c7f314e946481a3733e1ac5e2fdbb88e3e78aeaefc",
+  "git_sha": "071ff4d58e082ce00e90d57448e00b0350d7a337",
+  "python": "3.12.2",
+  "polars": "2.0.0",
+  "command": [
+    "plant_evidence_release.py",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/momilactone-review-v2.json",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/cache",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/momilactone-plant-v2"
+  ],
+  "inputs": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/cache/blobs/23ed47e0e19dedfa727c75c97fc72fdc9cb489462ad3a453411ae643726762e6.bin": "23ed47e0e19dedfa727c75c97fc72fdc9cb489462ad3a453411ae643726762e6",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/plant_evidence_release.py": "aa925604da3bc0d2b6c848cd023d7fc25bc044b40aa1cbe908d8603eb029a346",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/accepted_plant.py": "2596c75f75a47308ec7e71dd56ca206efa4bcf42adac0cc4f39e5a2dc8443912",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/data_sprint.py": "dc56de380fd476695973ccf787ac8258aac269c58f587b6655e26a2d56b6bc15",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_release.py": "e727eef0dec6e323a2bf979af6e1b80d3148123b9b43d66fcb3f9e91e17886f4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/uv.lock": "55ef6348b2cddb90fb2ebdb5f2726eae4144a6238e4c1f7fa03838f5455655e6",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/pipeline/uv.lock": "61d08370d17795e7b02e23b4910fb4aa4e1996723eb31ede0fc0100ed6466528",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/momilactone-review-v2.json": "faaac476b554422e0be75bceff99b09eb5ac97d9f7c09f804e95fdb02569c4f8",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/resources/plant_evidence_policy_v1.json": "14fe35afbe5a36ade3a5f7c7f314e946481a3733e1ac5e2fdbb88e3e78aeaefc"
+  },
+  "candidate_rows": 31,
+  "accepted_rows": 24,
+  "dispositions": {
+    "accepted": 24,
+    "quarantined": 7
+  },
+  "reasons": {
+    "verified_quantitative_response": 24,
+    "scientific_review_hold": 7
+  },
+  "accepted_bands": {
+    "low": 6,
+    "high": 16,
+    "intermediate": 2
+  },
+  "accepted_structure_count": 4,
+  "accepted_lineage_count": 1,
+  "products": {
+    "plant_evidence_decisions.csv": "535252a9abce3170290bfe7f3a138d6e4f4a5d5ef1272c44ba048d7969a25495",
+    "plant_measurements.audit.csv": "c034081f97046ecdbae5ac9c70b4acd03079aff19bddb29ddcb38627ca32bb68",
+    "plant_measurements.parquet": "07dfcbd8bc09d5f888075214e172380f77b9f4a301464cdde9d917340b186137",
+    "plant_studies.csv": "6f5662ffb876687c60da71f0e44203ade4e9437a76cf61270f214eec883c6975",
+    "source_registry.jsonl": "fced6ee2fcb0fe8a2fc10538b427cbf5ddc6033af39047c89a25ec9666a5913f"
+  },
+  "limits": "Review assertions require source adjudication. Bands describe individual assay contexts."
+}

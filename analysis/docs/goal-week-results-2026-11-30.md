@@ -15,11 +15,11 @@ validation or successful independent model transfer.
 The ignored package is
 `analysis/outputs/goal-week-2026-11-30-v1/`. It includes:
 
-- [Results summary](../outputs/goal-week-2026-11-30-v1/results_summary.md),
-  [reproduction README](../outputs/goal-week-2026-11-30-v1/README.md), input/source
-  index and `manifest.json`.
-- [Ten-slide presentation](../outputs/goal-week-2026-11-30-v1/presentation.pdf),
-  editable local HTML, per-slide PNGs and source-linked speaker notes.
+- Local `results_summary.md`, reproduction `README.md`, input/source index and
+  `manifest.json`; a [copy of the manifest](../../docs/data/manifests/analysis__outputs__goal-week-2026-11-30-v1__manifest.json)
+  is available in the repository.
+- Local ten-slide `presentation.pdf`, editable HTML, per-slide PNGs and
+  source-linked speaker notes.
 - Exact-form group membership, explicit empty groups, raw descriptors and
   min/median/max/missingness, endpoint evidence, bounds, bins and coverage tables.
 - All 18 existing-format plant audit observations, six matched observations,

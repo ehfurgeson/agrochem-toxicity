@@ -1,0 +1,144 @@
+{
+  "inputs": {
+    "data_imports/NICE/acute_inhalation.xlsx": "eb15638111e19911321770e0233e2d7bbcb06b28eb3af8685b4d80d5a9e8ca7f",
+    "data_imports/NICE/cancer.xlsx": "0f7ced45b40ad8757d3c6d7c1b2c0872ff6b46ffb989cf3b7222f7f6b56a2ee3",
+    "data_imports/NICE/dart.xlsx": "88cdb4df9bfe81a97a3d8cabb9db0a032451d125f30dd87d506bb0aa54beac6e",
+    "data_imports/NICE/endocrine.xlsx": "6e493897d827dc0653be7465dbc124dbae68f13368767a5778ca31ddd843b83e",
+    "data_imports/NICE/eye_irritation.xlsx": "a368c1bfac179681d53812a9d13e14c5798ad954c546910367cac6ae316c2597",
+    "data_imports/NICE/skin_irritation.xlsx": "8737ad8237bdd27c4de76bf5c4628810f8488ddab575c0612332a4fa1df420f0",
+    "data_imports/NICE/skin_sensitization.xlsx": "1fde74eef72f4130a7fa51e059aa4523ec841de93d154df25c674547b44ca487",
+    "experiments/import-expansion/public-cohorts-v2/manifest.json": "be068539c1ebc8fcc68385b63b58fdce21137ec39389e010cc6916a2bbcf15c2",
+    "experiments/import-expansion/public-panel-reviewed-v1/manifest.json": "f4586cb4cadca566181b6b314ccd831f148e03fbba23f40deb4abb915ad31cc6",
+    "experiments/import-expansion/toxval-public/manifest.json": "5702e3a6eb68a25908d305a77a31302f825a9d632a49f21c2d28eb023489c636",
+    "experiments/import-expansion/toxval-more/manifest.json": "e6b499eea3024ec3af1a2f3e04f0c16f64f43773eabb1fa0f94b7764428cd6a6"
+  },
+  "products": {
+    "observations.csv": "07ea9889d419370a768362e0cad017478a5ad5d855ae1f795cf267818f10a1c0",
+    "targets.csv": "66a3f270e443452c61afe4702fe8f5408b4bda66c51d3646cbb8cdbaf06cf346",
+    "binary_conflicts.csv": "4775848272ba1480896354dfbd48e8fe972986fdd8a55f52014df24dcb7318dd",
+    "coverage.csv": "3fa99867a28445154689dcd3e5ff4f67f61739ad712465305952216409babc27",
+    "metrics.csv": "996a365ed236bfae4fcb8c18d267f681e70193278f4e25da1846f379911a799e",
+    "held_out_predictions.csv": "6907673b4008e690b5cdb6ed64512128ed88cbeb9c081a199ec0d553c7604eee",
+    "panel_screen.csv": "43b27ce47492a02ab07ec1e7bdd93da1e0beaf6da74c8a4e15fb4b9bd34c3798",
+    "reviewed_panel_screen.csv": "2d23fb5895dfdd6b767629871a002937d33c7ee39d34717de933dba910dc32b5"
+  },
+  "coverage": [
+    {
+      "endpoint": "rat_inhalation_lc50_4h",
+      "selected_endpoint_rows": 1675,
+      "unsupported_response": 564,
+      "usable_records": 996,
+      "invalid_or_multicomponent_structure": 115,
+      "target_structures": 591,
+      "status": "modeled"
+    },
+    {
+      "endpoint": "rabbit_eye_irritation",
+      "selected_endpoint_rows": 1224,
+      "mixture_or_missing_structure": 994,
+      "usable_records": 177,
+      "invalid_or_multicomponent_structure": 53,
+      "target_structures": 134,
+      "status": "modeled"
+    },
+    {
+      "endpoint": "epiderm_skin_irritation",
+      "selected_endpoint_rows": 591,
+      "mixture_or_missing_structure": 80,
+      "invalid_or_multicomponent_structure": 66,
+      "usable_records": 445,
+      "target_structures": 62,
+      "status": "modeled"
+    },
+    {
+      "endpoint": "human_maximization_sensitization",
+      "selected_endpoint_rows": 1626,
+      "usable_records": 1258,
+      "invalid_or_multicomponent_structure": 66,
+      "mixture_or_missing_structure": 302,
+      "target_structures": 854,
+      "status": "modeled"
+    },
+    {
+      "endpoint": "human_repeat_patch_sensitization",
+      "selected_endpoint_rows": 656,
+      "usable_records": 558,
+      "invalid_or_multicomponent_structure": 20,
+      "mixture_or_missing_structure": 78,
+      "target_structures": 237,
+      "status": "modeled"
+    },
+    {
+      "endpoint": "mouse_llna_ec3",
+      "selected_endpoint_rows": 750,
+      "unsupported_response": 6,
+      "mixture_or_missing_structure": 71,
+      "usable_records": 600,
+      "invalid_or_multicomponent_structure": 73,
+      "target_structures": 315,
+      "status": "modeled"
+    },
+    {
+      "endpoint": "bacterial_mutagenicity",
+      "selected_endpoint_rows": 2109,
+      "usable_records": 1501,
+      "unsupported_response": 242,
+      "invalid_or_multicomponent_structure": 261,
+      "mixture_or_missing_structure": 105,
+      "target_structures": 1495,
+      "status": "modeled"
+    },
+    {
+      "endpoint": "rat_feed_carcinogenic_activity",
+      "selected_endpoint_rows": 413,
+      "usable_records": 242,
+      "mixture_or_missing_structure": 44,
+      "invalid_or_multicomponent_structure": 65,
+      "unsupported_response": 62,
+      "target_structures": 109,
+      "status": "modeled"
+    },
+    {
+      "endpoint": "ar_agonist_transactivation",
+      "selected_endpoint_rows": 1945,
+      "usable_records": 1934,
+      "mixture_or_missing_structure": 4,
+      "invalid_or_multicomponent_structure": 7,
+      "target_structures": 104,
+      "status": "insufficient_grouped_endpoint_data"
+    },
+    {
+      "endpoint": "rat_hershberger_antagonism",
+      "selected_endpoint_rows": 332,
+      "usable_records": 319,
+      "invalid_or_multicomponent_structure": 12,
+      "mixture_or_missing_structure": 1,
+      "target_structures": 110,
+      "status": "modeled"
+    },
+    {
+      "endpoint": "rat_fetal_malformation_loel",
+      "selected_endpoint_rows": 947,
+      "usable_records": 778,
+      "invalid_or_multicomponent_structure": 169,
+      "target_structures": 180,
+      "status": "modeled"
+    },
+    {
+      "endpoint": "rabbit_fetal_malformation_loel",
+      "selected_endpoint_rows": 406,
+      "usable_records": 319,
+      "invalid_or_multicomponent_structure": 87,
+      "target_structures": 89,
+      "status": "modeled"
+    },
+    {
+      "endpoint": "rat_dermal_ld50",
+      "selected_endpoint_rows": 3649,
+      "unsupported_or_unlinked_record": 3198,
+      "usable_records": 451,
+      "target_structures": 381,
+      "status": "modeled"
+    }
+  ]
+}

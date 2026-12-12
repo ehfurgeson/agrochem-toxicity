@@ -1,0 +1,34 @@
+{
+  "inputs": {
+    "experiments/data_acquisition/2026-11-17-data-sprint/plant-inventory-v2/plant_activity_observations.csv.gz": "10a653bdb187a31ec8c98e31fc07357917f59c7e72380034f4582aeff82652fa",
+    "experiments/data_acquisition/2026-11-17-data-sprint/chembl-review-v1/plant_activity_observations.csv": "f5cc31c716ffc025136cfb2128a6e69a546516cebc0c764b52c6b83eaf9a4e35",
+    "analysis/outputs/human-review-adopted-2026-11-11-final/accepted_activity_features.csv": "02f2b960ab05fdb274a9ef851a11d8cadcc4d9f1e319f432bb68237d710414df",
+    "experiments/compatible-assays-2026-11-12/transcription-v1/observations.csv": "8437f745406c3f5fb737d693d08379643cd8b1095b89acb73d50b8982a1969fd",
+    "experiments/compatible-assays-2026-11-12/analysis-v2/compounds.csv": "a9e366252c5fb891ef123171bb52e0efb630d92a25ecc204ed086ba4bcdfbbf9",
+    "analysis/outputs/separate-evidence-2026-11-12-v2/chemical_identity.csv": "8fb006f0895e94b1be24567508f1f4d94bf0b5d1f483903dd822130bcc7f185e",
+    "analysis/outputs/separate-evidence-2026-11-12-v2/A_observations.csv": "142b312b1d43d4d9f986481fa60c84b4b91f59ca7a128774a24dd6cbfbe27ad2",
+    "analysis/outputs/separate-evidence-2026-11-12-v2/B_predictions.csv": "c62246fd57478503b6b77a17034d8b897a7ee4393c2ff7243e68f9ac9015e4a4"
+  },
+  "observations": 733,
+  "full_structures": 211,
+  "references": 76,
+  "source_counts": {
+    "AcceptedCategory": 80,
+    "ChEMBL": 24,
+    "ECOTOX": 335,
+    "Flavonoids2012": 294
+  },
+  "class_counts": {
+    "1": 207,
+    "0": 526
+  },
+  "mixed_response_structures": 32,
+  "policy": "User-accepted experimental pool: numeric inhibition >=40 high, <=20 low; compatible bound intervals; stimulation is low inhibition. Categorical accepted policies retain their original thresholds. Missing numerical responses and undocumented response scales remain unknown. Explicit percent-of-control above 100 is transformed as 100 minus response, with reversed bound qualifiers. A percent-of-control value at or below 100 keeps inhibition = 100 \u2212 response when the comment only names that scale, even if direction is INC, and when the comment records a decrease. Stimulation (\u2212response, low) applies only when the comment documents an increase or stimulation. An unresolved INC contradiction is unlabeled. Individual assay/dose/time/endpoint are retained.",
+  "limits": "Heterogeneous observed response, not universal herbicidal activity. Same chemical can have different outcomes in different contexts; these are retained as separate observations. Unit/context differences are not made comparable by acceptance.",
+  "products": {
+    "plant_training_observations.csv": "2573d0cbf99154c83c6b4edb32b5912ab2a81cbf449eab15ecb8f1aa5b7b8e70",
+    "plant_observation_audit.csv.gz": "a2e25cd70d9ff854670c6a9a7d5d4ef171d7923484aca7507069f232128ff14e",
+    "plant_source_yield.csv": "5c3e0111bf2f8fc98ec009e4fc9d0c99be01940e7f4f5af06c21c7229746a1d0",
+    "reproduction/accepted_plant.py": "2596c75f75a47308ec7e71dd56ca206efa4bcf42adac0cc4f39e5a2dc8443912"
+  }
+}

@@ -107,6 +107,10 @@ reproduce exactly.
   feature processor supports **261 / 473**, giving the same 734 usable structures;
   162 identities retain feature abstention. The 46 accepted unresolved claims
   remain outside numerical fitting.
+  Feature coverage differs by class. The pipeline supports 99.6% of positives
+  and 74.6% of comparators. Five positive-labeled structures also have commercial
+  tier C1 or N1 evidence under the positive-precedence policy. Read these scores
+  as discrimination of curated membership under that policy.
 - The original **137 evaluation cases** and five frozen folds are retained.
   **135 are scored: 77 positives / 58 comparators**; two unsupported cases abstain.
   Scored fold sizes are 10, 71, 16, 17 and 21. Expanded transitive exact-identity,

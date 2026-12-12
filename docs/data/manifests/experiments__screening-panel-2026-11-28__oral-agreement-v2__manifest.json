@@ -1,0 +1,35 @@
+{
+  "status": "oral_only_exploratory",
+  "cohort_n": 4234,
+  "review_budget": 12,
+  "chemical_groups": 1096,
+  "prediction_pearson": 0.29501996824396576,
+  "signed_error_pearson": 0.7851277405051178,
+  "absolute_error_spearman": 0.45125413195962716,
+  "either_model_low_flag_n": 3529,
+  "either_model_low_flag_recall": 0.9058606368251039,
+  "either_model_low_flag_precision": 0.5562482289600453,
+  "strict_disagreement_n": 1863,
+  "nominations": 0,
+  "inputs": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/screening-panel-2026-11-28/oral-fingerprint-v2/manifest.json": "33fb4c6504159f89dc3342a3a6b42947a950ba79ae157832f6629a3da7c50f11",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/screening-panel-2026-11-28/oral-fingerprint-v2/predictions.csv": "afd1ff56c030df852f2777d965d954f18782e839d5a54b2b4d96a5cb3f784bb6",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/resources/screening_barnyardgrass_radish_v1.json": "61ce5fafd01076bb900b8dfd4539d958cc13bf348fce0efe775d277e3cb4ab95",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/oral_agreement.py": "30e9b4c08682b988bbc01b3c9c40219226e8e9123bf7c8ec71457707cf539a86",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/accepted_uncertainty.py": "29ded5b7f190a7611ac1924c835da0aa023ea27aca489166c132f7cf18f71962",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_release.py": "e727eef0dec6e323a2bf979af6e1b80d3148123b9b43d66fcb3f9e91e17886f4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/data_sprint.py": "dc56de380fd476695973ccf787ac8258aac269c58f587b6655e26a2d56b6bc15",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/screening_protocol.py": "ce7a0c819309d6b9be1c00e59da802dd29f75cf8aa1b7cd5bf65cfce0c48de5e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/sprint_report.py": "3972cd7d730940d6259786d2cc79b98d6986b59f867a80a73ef3f3a2e1d6fe93",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/uv.lock": "55ef6348b2cddb90fb2ebdb5f2726eae4144a6238e4c1f7fa03838f5455655e6"
+  },
+  "policy": "Historical LD50 bins: low <=1080; high >3400 mg/kg. Fixed protocol review budget. Rank single high-bin predictions descending; strict rule ranks the smaller prediction among dual high-bin cases. No tuning or refitting.",
+  "limits": "Previously evaluated chemical folds with shared training labels, not an independent study test or two independent hazard votes. No calibrated applicability gate, plant response, occurrence or other required hazards. Scored-only F1 must be read with coverage and all-case hazard recall. Budget counts are descriptive and lack an independent uncertainty estimate. Disagreements remain review cases; no evidence-first comparison is possible without the matched plant and independently reviewed endpoint evidence.",
+  "products": {
+    "budget_review.csv": "db0bbc80735067e078aa42b70303e09572ec3a3df50ab363023c85580774ce83",
+    "cases.csv": "f1b256acea1001f8415d8c885863ab89638d86a2bf8c16dcd7b69c580fa7adc5",
+    "classification.csv": "c096a0e4da7cfb62685429782cd64c8776029e0c61b01f75ac4c125689be479a",
+    "selected_review.csv": "ee8f4b840c260d96a04efc000d704e8d950be7eb9a4d3651a2eaf879c812338c",
+    "summary.json": "54aab3cd48759a4900a461b2711ee0ed6f18431c71d0f68380e15f065f824138"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "inputs": {
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-models-v2/predictions.csv": "f149ce44fc0ccf59fecafc79888bcd3025a69bf5f2aea65e5e4ff7314bdc2a05",
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-models-v2/split_membership.csv": "df0b7611844c669551c3bec791339de7726a360d35a56359bb76b505d5880155"
+  },
+  "method": "Paired percentile bootstrap resampling joint scaffold/connectivity clusters of fixed held-out predictions; 2,000 draws, seed 20261117.",
+  "limits": "Conditional on these fitted models and folds. No retraining, model-selection uncertainty, study-independence correction or multiplicity-adjusted claim.",
+  "products": {
+    "paired_cluster_intervals.csv": "312da7f79123af8ec6480fa4570451f1bed06717841ad34eb051823d234f737b",
+    "reproduction/accepted_uncertainty.py": "29ded5b7f190a7611ac1924c835da0aa023ea27aca489166c132f7cf18f71962"
+  }
+}

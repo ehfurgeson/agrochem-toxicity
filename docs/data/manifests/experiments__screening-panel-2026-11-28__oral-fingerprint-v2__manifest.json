@@ -1,0 +1,41 @@
+{
+  "status": "exploratory_chemical_holdout_only",
+  "inputs": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/manifest.json": "7500f5c6195bb2ddb3b67f26025776c2a3363952871bbdc24f9890a235a96b99",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-models-v2/manifest.json": "d7c01635357b3d0a52d15dc6426ba8570d86f4ae5aa5ebd8eeb9f6d1236f752d",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/frozen_A_compounds.csv": "8369f0bcdea4df39ebe861c7f84c1e3cf515fe30ba0523ab93d7c1b32771ef13",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/all_accepted_classification_compounds.csv": "1d722a0f9329fc6a3300db81765778f4c8830d970ae8f17e9b005ee6c8cebf88",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-models-v2/split_membership.csv": "df0b7611844c669551c3bec791339de7726a360d35a56359bb76b505d5880155",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-models-v2/predictions.csv": "f149ce44fc0ccf59fecafc79888bcd3025a69bf5f2aea65e5e4ff7314bdc2a05",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/oral_fingerprint_regression.py": "dce6ac479608f3df640d8833f46fdd9b4d242e7a24a743f0359fd02c30dc1c9d",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_models.py": "b8ee1eebb91a0fdb87c504c3d7663c68184f52fba2cca4db2a353429d2e5e0d0",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_release.py": "e727eef0dec6e323a2bf979af6e1b80d3148123b9b43d66fcb3f9e91e17886f4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/collect_evidence_sources.py": "b16bc4af349835b9984c5de9d79c4116d4551818c3540f754b7e6f3253470a2f",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/plant_assay_regression.py": "f6cc023fc2fe9a59c27c3a0c8d8eddcb157eda739f44df280d72ea079d7f3d60",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/data_sprint.py": "dc56de380fd476695973ccf787ac8258aac269c58f587b6655e26a2d56b6bc15",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/sprint_report.py": "3972cd7d730940d6259786d2cc79b98d6986b59f867a80a73ef3f3a2e1d6fe93",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/uv.lock": "55ef6348b2cddb90fb2ebdb5f2726eae4144a6238e4c1f7fa03838f5455655e6"
+  },
+  "configuration": {
+    "ridge_alpha": 10.0,
+    "morgan_radius": 2,
+    "morgan_bits": 2048,
+    "include_chirality": true,
+    "fingerprint_solver": "lsqr",
+    "fingerprint_solver_tolerance": 1e-06,
+    "folds": 5,
+    "rdkit": "2026.09.1",
+    "sklearn": "1.9.1"
+  },
+  "cohort_n": 4234,
+  "training_policy": "Frozen A only; no source expansion or tuning",
+  "limits": "Existing previously evaluated chemical folds, not untouched studies. Related descriptor and fingerprint ridge fits are not independent evidence votes. Group intervals condition on these predictions; no retraining or multiplicity adjustment. Hashed bit weights have collisions and are not causal attribution. No calibration, screening threshold, candidate scoring or model promotion.",
+  "products": {
+    "fold_metrics.csv": "7397ee56c9574e9252c9861c340ae5a010078775125f7f2921f6602137ac4cf7",
+    "metrics.csv": "6bbcd153681c814d0b7e8f0451c079c967aca7fa25fb055719df2db8e1fcb72a",
+    "paired_intervals.csv": "e97506a3658c4d65fe3540c0b0291f7cb30052ee1d200fcdadf43d2371a245c8",
+    "predictions.csv": "afd1ff56c030df852f2777d965d954f18782e839d5a54b2b4d96a5cb3f784bb6",
+    "support.csv": "ecd71b49305b88ddfa8b0762a75b8da247f767772d7df819bcc4fde77d1ac685",
+    "weights.csv": "3d2ff6ace52b0dc67379509ed51cfbc91e72315a1b3fc1287c0d5f2de2ef3088"
+  }
+}

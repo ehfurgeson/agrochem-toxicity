@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "description": "Exact source files recorded by this project; a provider may change its response. A hash mismatch is not an equivalent snapshot.",
+  "files": [
+    {
+      "id": "toxref-pod",
+      "source_id": "A04",
+      "description": "EPA ToxRefDB",
+      "citation_url": "https://github.com/USEPA/CompTox-ToxRefDB",
+      "url": "https://clowder.edap-cluster.com/api/files/688cbadae4b02565bc3f8c07/blob",
+      "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/toxref-pod.csv",
+      "bytes": 27730838,
+      "sha256": "69dd2da06ffc6a98a1bed684c347d8b2f31e6d35d607d4f2f83ebb6845a708d5"
+    },
+    {
+      "id": "toxref-studies",
+      "source_id": "A04",
+      "description": "EPA ToxRefDB",
+      "citation_url": "https://github.com/USEPA/CompTox-ToxRefDB",
+      "url": "https://clowder.edap-cluster.com/api/files/689c9b5fe4b025654d12f40c/blob",
+      "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/toxref-studies.xlsx",
+      "bytes": 1975486,
+      "sha256": "55a21431fcd5b2864eaa51822f94b4c26797a230b552c12da2a30421531b7918"
+    },
+    {
+      "id": "toxref-database-dump",
+      "source_id": "A04",
+      "description": "EPA ToxRefDB",
+      "citation_url": "https://github.com/USEPA/CompTox-ToxRefDB",
+      "url": "https://clowder.edap-cluster.com/api/files/688cbadde4b02565bc3f8c53/blob",
+      "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/toxref-dump",
+      "bytes": 62937530,
+      "sha256": "dac5f9eeda6d1ac157b788d4c3dc37d8220dfe54753c561066906f93794880bc"
+    },
+    {
+      "id": "toxric-endpoints",
+      "source_id": "A08",
+      "description": "TOXRIC-derived 59-endpoint matrix",
+      "citation_url": "https://figshare.com/articles/dataset/27195339",
+      "url": "https://ndownloader.figshare.com/files/49697235",
+      "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/multiple_endpoint_acute_toxicity_dataset.zip",
+      "bytes": 4802087,
+      "sha256": "c1f82c1908d4311d6e85b700ff61c12e9a7795d33992003e41dd2e63103187f7"
+    },
+    {
+      "id": "openfoodtox-3",
+      "source_id": "A11",
+      "description": "EFSA OpenFoodTox",
+      "citation_url": "https://zenodo.org/records/19388272",
+      "url": "https://zenodo.org/api/records/19388272/files/OFT3.0%20export%20repository.xlsx/content",
+      "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/OFT3.0 export repository.xlsx",
+      "bytes": 22595502,
+      "sha256": "5181661e921651d4087b544981e1e5a63b99532844eac0112732806a00a85eda"
+    },
+    {
+      "id": "usgs-cerc-identity",
+      "source_id": "B02",
+      "description": "USGS CERC acute database",
+      "citation_url": "https://www.cerc.usgs.gov/data/acute/acute.html",
+      "url": "https://www.cerc.usgs.gov/data/acute/id.csv",
+      "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/usgs-id.csv",
+      "bytes": 18327,
+      "sha256": "a77855fce61f52c385b32252acb552418ea545e34ceb1e8aae518bcf0de891ea"
+    },
+    {
+      "id": "usgs-cerc-results",
+      "source_id": "B02",
+      "description": "USGS CERC acute database",
+      "citation_url": "https://www.cerc.usgs.gov/data/acute/acute.html",
+      "url": "https://www.cerc.usgs.gov/data/acute/total.csv",
+      "path": "experiments/data_acquisition/toxicity-expansion-2026-12-09/raw/usgs-total.csv",
+      "bytes": 562033,
+      "sha256": "9e336639e87a9ae5cad3049303589c8b9a180ecec1cfd5d4430d2100d8b42cf0"
+    },
+    {
+      "id": "duke-archive",
+      "source_id": "USDA-DUKE",
+      "description": "Dr. Duke's database",
+      "citation_url": "https://doi.org/10.15482/USDA.ADC/1239279",
+      "url": "https://ndownloader.figshare.com/files/43363335",
+      "path": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/Duke-Source-CSV.zip",
+      "bytes": 6033990,
+      "sha256": "ff325bc477c355799d12194e2d172c9e181ba44e59056c5ca97f41db595b7d19"
+    },
+    {
+      "id": "duke-dictionary",
+      "source_id": "USDA-DUKE",
+      "description": "Dr. Duke's database",
+      "citation_url": "https://doi.org/10.15482/USDA.ADC/1239279",
+      "url": "https://ndownloader.figshare.com/files/43363338",
+      "path": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/DrDukesDatabaseDataDictionary-prelim.csv",
+      "bytes": 20719,
+      "sha256": "1b211fe8785f7ae3bc6049afabae75d12cb6581f60c0f9fcf7dccb53c8db1398"
+    },
+    {
+      "id": "sukhoverkov-dataset1",
+      "source_id": "SUKHOVERKOV-2021",
+      "description": "Sukhoverkov et al. 2021 supplementary Dataset 1",
+      "citation_url": "https://doi.org/10.1039/D1RA00914A",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8695207.1/RA-011-D1RA00914A-s002.xlsx",
+      "path": "experiments/data_acquisition/model1-expansion-2026-12-09/raw/RA-011-D1RA00914A-s002.xlsx",
+      "bytes": 1427781,
+      "sha256": "af65fe7b56f26376f07ddb6924eaf2b5223bfd93109763d16b2c36678a186e85"
+    }
+  ]
+}

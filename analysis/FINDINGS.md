@@ -65,7 +65,7 @@ The recovered two assay endpoints no longer require an export from the user.
 
 ## PPIS regulatory-reference successor, 9 December 2026
 
-The [PPIS successor](docs/model1-data-expansion-progress.md#ppis-sole-listed-ingredient-successor--current-model-1)
+The [PPIS successor](docs/model1-data-expansion-progress.md#ppis-sole-listed-ingredient-successor--preceding-model-1)
 reviews 526 sole-listed-ingredient contexts, accepts 487 inferred compound claims
 and retains 39 preparations without constituent targets. It adds 270 eligible
 comparators, giving **239 positives / 634 commercial comparators**. All **711**
@@ -83,7 +83,7 @@ of scores; no qualified operating rule is promoted.
 
 ## Asparagus source-table successor, 9 December 2026
 
-The [complete autotoxic-table import](docs/model1-data-expansion-progress.md#asparagus-source-table-successor--current-model-1)
+The [complete autotoxic-table import](docs/model1-data-expansion-progress.md#asparagus-source-table-successor--preceding-model-1)
 accepts all seven claims and maps every representation, adding four positive
 identities after Duke. Model 1 now has **239 positives / 364 commercial comparators**,
 with all **589** feature-supported structures fitted and 14 multicomponent feature
@@ -98,7 +98,7 @@ fixed rule, **9/60 false omissions** still imply observed FOR 15% and a descript
 
 ## Duke source-category expansion, 9 December 2026
 
-The [Duke successor](docs/model1-data-expansion-progress.md#duke-source-category-import--current-model-1)
+The [Duke successor](docs/model1-data-expansion-progress.md#duke-source-category-import--preceding-model-1)
 accepts 139 phytochemical plant-activity claims, adding 91 positive training
 identities. Explicit Allelopathic and inferred Herbicide/Phytotoxic memberships
 remain distinct. Twenty-two claims have unresolved representations. The cumulative
@@ -115,7 +115,7 @@ independent of scores. These are development diagnostics, not qualification.
 
 ## Full Sukhoverkov membership expansion, 9 December 2026
 
-The [source-based successor](docs/model1-data-expansion-progress.md#complete-sukhoverkov-sniff-test-import--current-model-1)
+The [source-based successor](docs/model1-data-expansion-progress.md#complete-sukhoverkov-sniff-test-import--preceding-model-1)
 accepts all 360 commercial-reference claims: 353 have mapped representations and
 seven retain unresolved forms. The cohort gains 275 eligible identities after
 the book release, reaching **144 positives / 364 commercial comparators**. The
@@ -132,7 +132,7 @@ These development results do not qualify a deployment rule.
 
 ## Verified book-table import into Model 1, 9 December 2026
 
-The [book-review importer](docs/model1-data-expansion-progress.md#verified-book-review-import--current-model-1)
+The [book-review importer](docs/model1-data-expansion-progress.md#verified-book-review-import--preceding-model-1)
 accounts for all 118 rows in the user's reviewed tables. After three explicit
 user skips and the confirmed camphene correction, all **115 in-scope rows /
 114 unique identities** have positive Model 1 labels and fitted-model coverage.
@@ -1431,6 +1431,10 @@ including failures, remain in the new local release; historical releases and
 accepted source dossiers are unchanged.
 
 ## Experimental quantitative toxicity expansion — 9 December 2026
+
+The December 10 audit found tested-form mismatches in the oral evidence and
+one new training target supported solely by manufacturing-product observations.
+See the [source trace and implications](../docs/repository-review-2026-12-10.md).
 
 A separate local experimental release expands frozen-A oral coverage from 4,234
 to 11,606 exact structures and nominal Daphnia coverage from 45 series / 44

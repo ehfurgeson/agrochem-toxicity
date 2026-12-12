@@ -1,0 +1,48 @@
+{
+  "source_records": 738793,
+  "identity_status": {
+    "multiple_components": 4247,
+    "valid": 734522,
+    "provider_key_conflict": 20,
+    "invalid_or_missing_structure": 4
+  },
+  "unique_valid_full_keys": 724233,
+  "overlap": {
+    "A": {
+      "unresolved": 2469,
+      "exact_full_key": 1478,
+      "connectivity_only_review": 287
+    },
+    "B": {
+      "unresolved": 34214,
+      "connectivity_only_review": 2651,
+      "exact_full_key": 6263
+    },
+    "selection": {
+      "exact_full_key": 119,
+      "unresolved": 30,
+      "connectivity_only_review": 27
+    }
+  },
+  "new_toxicity_observations": 0,
+  "limits": "Catalog membership only. Connectivity is review-only; source/derived key disagreements are excluded. No unmatched synthetic-origin labels.",
+  "inputs": {
+    "experiments/data_acquisition/2026-11-17-data-sprint/acquisition-v2/raw/coconut-lite": "81f3edc1731f01da289fe6b84d162667863e331d52041a781565e1af2eb79939",
+    "experiments/data_acquisition/2026-11-17-data-sprint/baseline/cohort_membership.csv": "c078d276f13712db65a14219f1b84774d51a70e045bd58960393dd3a7cccba9d"
+  },
+  "code_hashes": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/sprint_natural.py": "93fa729e4e21f9261e2bcfa42220ad96bb775e461f6d171c0297ab7416c507aa",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/data_sprint.py": "dc56de380fd476695973ccf787ac8258aac269c58f587b6655e26a2d56b6bc15",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/sprint_toxval.py": "b03526fc993215c7e63c5fa363ec0725993d6bf53ea7d5581a68cba944affdb8",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_release.py": "e727eef0dec6e323a2bf979af6e1b80d3148123b9b43d66fcb3f9e91e17886f4"
+  },
+  "products": {
+    "coconut_identity_conflicts.csv.gz": "9de92fb8834f9ce28b3605819a450e8b4b0de71a5ade925ee2a770423eb3863b",
+    "coconut_overlap.csv": "121eb3e332a13c01ca6a76c097d420d73f4894e131860aaa6ddb32a084d26652",
+    "coconut_matched_identity.csv": "e0ba07785a6ba43e0393dd5057185365bf2b85ce251a0fc1d7a065e730f11cd5",
+    "reproduction/data_sprint.py": "dc56de380fd476695973ccf787ac8258aac269c58f587b6655e26a2d56b6bc15",
+    "reproduction/sprint_toxval.py": "b03526fc993215c7e63c5fa363ec0725993d6bf53ea7d5581a68cba944affdb8",
+    "reproduction/sprint_natural.py": "93fa729e4e21f9261e2bcfa42220ad96bb775e461f6d171c0297ab7416c507aa",
+    "reproduction/evidence_release.py": "e727eef0dec6e323a2bf979af6e1b80d3148123b9b43d66fcb3f9e91e17886f4"
+  }
+}

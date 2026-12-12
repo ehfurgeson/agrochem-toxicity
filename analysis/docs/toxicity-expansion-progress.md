@@ -11,6 +11,18 @@ commands and verification are maintained here as each source boundary completes.
 - Frozen inputs/results and `notes/GOALS.md` are preserved; nothing in `notes/`
   will be staged.
 
+## Tested-form review, 10 December 2026
+
+The December 9 counts and scores below describe the saved run. The cached
+PubChem importer attached five rat oral observations naming salts or an ester
+to four parent structures. Frozen target precedence preserved those four
+historical labels. Two additional observations of a diflufenzopyr manufacturing
+use product supplied the only evidence for one new parent-structure target.
+Its tested composition remains unresolved. Treat the 11,606 oral structures
+as the run inventory and hold this target for source review. Of 22,822 retained
+mammalian observations, 6,152 ToxValDB records have provider-undetermined
+experimental status. See the [review and source trace](../../docs/repository-review-2026-12-10.md).
+
 ## Progress
 
 - [x] Read expansion guide and repository working/documentation instructions.

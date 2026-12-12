@@ -9,9 +9,11 @@ qualification remains unrun.
 
 | Start here | What you can do |
 | --- | --- |
+| **[Review the December 9 models](docs/repository-review-2026-12-10.md)** | Check classifier coverage, toxicity evidence issues, reproduced metrics and review progress. |
 | **[See the results](analysis/docs/ensemble-results-2026-12-02.md)** | Read the dated classifier, oral/aquatic and quantitative plant results, with release-bound claims and held-card examples. |
 | **[Explore the tables](docs/data/README.md)** | Open the tracked offline example, browse release/model registers and find authorized access routes for local real-data tables. |
 | **[Reproduce a figure or count](docs/data/example/README.md)** | Recompute the real 18-slot pulegone table count and synthetic card accounting offline using standard Python. Follow the analysis guide for locked scientific workflows. |
+| **[Get data and reproduce analyses](docs/reproducibility.md)** | Find source citations, the initial compound selection, pinned downloads and the remaining historical-bundle requirements. |
 
 | Task | Start here |
 | --- | --- |
@@ -49,8 +51,9 @@ bundles and makes no retrieval requests.
 | `prototype/` | [Historical standalone retrieval prototype](prototype/README.md) |
 | `experiments/`, `notes/` | Ignored local preparation, provenance and research history |
 
-**A fresh clone includes a small attributed real-data example and synthetic integration rows.**
-The full real-data inputs and frozen results require authorized transfer.
+**A fresh clone includes the initial curated compound selection, a small attributed
+real-data example and synthetic integration rows.** The full real-data inputs and
+frozen results require authorized transfer; no public bundle location is recorded.
 `experiments/`, `notes/`, `analysis/data/` and `analysis/outputs/` are intentionally
 ignored. The local `notes/GOALS.md` is the unmodified research compass, not a
 clean-clone prerequisite. Read the [data guide](docs/data.md) before running

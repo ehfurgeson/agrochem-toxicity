@@ -1,0 +1,40 @@
+{
+  "inputs": {
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/all_accepted_exact_compounds.csv": "c4eb27ce9bff48675d03f57a08248924c98ceeb2d9fcec27fdb5d44208ef786d",
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/all_accepted_classification_compounds.csv": "1d722a0f9329fc6a3300db81765778f4c8830d970ae8f17e9b005ee6c8cebf88",
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/plant-v5/plant_training_observations.csv": "2573d0cbf99154c83c6b4edb32b5912ab2a81cbf449eab15ecb8f1aa5b7b8e70",
+    "experiments/data_acquisition/2026-11-17-data-sprint/baseline/cohort_membership.csv": "c078d276f13712db65a14219f1b84774d51a70e045bd58960393dd3a7cccba9d",
+    "experiments/data_acquisition/2026-11-17-data-sprint/npass-v3/npass_identity.csv.gz": "c9a2a594301b1e1d85a2b0e1394caa61b50144a8a4675b8279e09ee6ba795472",
+    "experiments/data_acquisition/2026-11-17-data-sprint/npass-context-v1/npass_plant_assay_leads.csv.gz": "bfb6c4e61872ab3959474cf9f1cbf73ea3b58f7e123536e8691207e97ed70a53",
+    "analysis/outputs/structure-2026-10-27-verified/structural_features.parquet": "46d3035986b86955403bf3f235255bb818cc1f0dc00cf028d55066de6fd8ce46",
+    "experiments/data_acquisition/2026-11-17-data-sprint/coconut-v2/manifest.json": "af1bfad4ace020d45c42409b6d032fdac02e7fd86dcc1dc1cd76e0238392c395",
+    "experiments/data_acquisition/2026-11-17-data-sprint/acquisition-v2/raw/coconut-lite": "81f3edc1731f01da289fe6b84d162667863e331d52041a781565e1af2eb79939",
+    "experiments/data_acquisition/2026-11-17-data-sprint/coconut-v2/coconut_identity_conflicts.csv.gz": "9de92fb8834f9ce28b3605819a450e8b4b0de71a5ade925ee2a770423eb3863b",
+    "analysis/outputs/separate-evidence-2026-11-12-v2/A_observations.csv": "142b312b1d43d4d9f986481fa60c84b4b91f59ca7a128774a24dd6cbfbe27ad2"
+  },
+  "candidate_structures": 2890,
+  "toxicity_bundle": "toxicity-v2",
+  "plant_bundle": "plant-v5",
+  "plant_models": "plant-models-v5",
+  "unscorable_selection_rows": 2,
+  "pareto_prediction_front": 11,
+  "exact_catalog_and_exact_toxicity": 2619,
+  "catalog_hit_excluding_selected_herbicides_and_exact_toxicity": 2596,
+  "plant_with_exact_toxicity": 69,
+  "all_three_structures": 49,
+  "all_three_selected_herbicides": 10,
+  "all_three_selected_natural_products": 4,
+  "plant_protein_records": 469,
+  "affinity_endpoint_records": 40,
+  "plant_protein_reference_count": 181,
+  "policy": "Exact catalog hit means a valid COCONUT or NPASS full key. Provider-key conflicts are excluded. Selected herbicides are not given that flag. A catalog hit is not an origin claim. The prediction Pareto front maximizes predicted LD50 and predicted high-response probability. It is a mathematical front, not a safer-herbicide or natural-product shortlist. Measured LD50 is separate from the model prediction; a connectivity sibling can supply the measured value. Full-data scores are not held-out validation.",
+  "limits": "Catalog absence is unknown origin, not proof of synthetic origin. Pooled plant transfer is weak under chemical holdout. Project LD50 bins at 1,080 and 3,400 mg/kg are tertiles, not EPA or GHS categories. Source IC50 and other target bioactivities do not become binding affinities.",
+  "products": {
+    "evidence_combinations.csv": "c668aec69f42ff8c84eaad915d58ac0fc23e10ab47c09d6dac27276f3fbb48d2",
+    "catalog_toxicity_summary.csv": "cbfe861774bd4830c28182ddae887ca920ae2619fc6ce01e3cefbf518acf146a",
+    "candidate_screen.csv": "f850dbf260b233826496b3c17769e0371953f8ac4a08ad34d065b37cef78be45",
+    "plant_protein_evidence.csv": "a80bc9b7b402aff32a29c1e258302ae64a0262c5bf0110fa766b205f21f359fd",
+    "unscorable_selection.csv": "c73ab745ff9218412021227b3fd4e2db6257cb95a91df76911e5deba3a148b6d",
+    "reproduction/accepted_screen.py": "f6d4248fd8f8d2a56b74b2b0e0f9a85f946efbe6560648d28c8ce4e552044313"
+  }
+}

@@ -1,6 +1,8 @@
 # Data, provenance and reproduction
 
-The current [release register, access routes and portable verification](data/README.md)
+Start with the [reproduction guide](reproducibility.md) and the
+[dataset citation and access catalog](data/sources.md). The
+[release register, access routes and portable verification](data/README.md)
 and [field dictionary](data/dictionary.md) cover the December research map.
 A tracked [CC BY source-table example](data/example/README.md) works offline;
 the full scientific bundles still require authorized transfer.
@@ -8,8 +10,9 @@ the full scientific bundles still require authorized transfer.
 The [plant response expansion](../analysis/docs/plant-response-modeling.md)
 records the local reviewed releases, source supplements and access status.
 
-A clone supplies code, environments, policies, synthetic tests and reference
-exports. It does **not** supply the research input bundle. `notes/`,
+A clone supplies code, environments, policies, the [initial compound selection
+and its provenance](data/initial-selection/README.md), synthetic tests and
+reference exports. It does **not** supply the complete research input bundle. `notes/`,
 `experiments/`, `analysis/data/`, `analysis/outputs/` and pipeline live-check
 artifacts are intentionally ignored. Keep each environment's lockfile.
 
@@ -71,9 +74,10 @@ Do not include `.env` or credential values in bundles or reports.
 This is a map of the original local process, not a one-command reproducibility
 claim. The local scripts below are ignored and not shipped in a clone.
 
-1. Consult the [source catalog](references.md). Local
-   `notes/CURATED_COMPOUNDS.md` records source lines, ambiguities and candidate
-   names as of 2026-10-21. `experiments/01_curate_compounds.py` reads the HRAC
+1. Consult the [source catalog](data/sources.md). The tracked
+   [initial selection guide](data/initial-selection/README.md) now includes source
+   lines, ambiguities and candidate names reviewed as of 2026-10-21. Local
+   `experiments/01_curate_compounds.py` reads the HRAC
    export and a hard-coded natural-product list, writing selection and class CSVs.
    It can overwrite the current selection: preserve reviewed inputs first.
 2. Reconcile names/CIDs and curated classes. The source candidate list, current

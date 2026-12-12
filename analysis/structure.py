@@ -28,28 +28,36 @@ def screening_rules(mw, logp, hbd, hba, rotatable_bonds):
 
 def structure_features(smiles):
     """Compute features for single-component, nonradical carbon compounds."""
-    empty = {**dict.fromkeys(DESCRIPTORS), **formula_features(None),
-             **dict.fromkeys(["derived_formula", "canonical_structure", "structure_inchikey",
-                              "fingerprint", "scaffold"])}
     if smiles is None or isinstance(smiles, str) and not smiles.strip():
-        return {**empty, "structure_status": "missing"}
+        return unavailable_features("missing")
     # RDKit can otherwise accept a trailing name after whitespace.
     if not isinstance(smiles, str) or any(c.isspace() for c in smiles.strip()):
-        return {**empty, "structure_status": "invalid_smiles"}
+        return unavailable_features("invalid_smiles")
     mol = Chem.MolFromSmiles(smiles.strip())
     if mol is None or not mol.GetNumAtoms():
-        return {**empty, "structure_status": "invalid_smiles"}
+        return unavailable_features("invalid_smiles")
+    return molecule_features(mol)
+
+
+def unavailable_features(status):
+    return {**dict.fromkeys(DESCRIPTORS), **formula_features(None),
+            **dict.fromkeys(["derived_formula", "canonical_structure", "structure_inchikey",
+                             "fingerprint", "scaffold"]), "structure_status": status}
+
+
+def molecule_features(mol, *, key=None, canonical_smiles=None):
+    """Compute the training features from an already parsed molecule."""
     if len(Chem.GetMolFrags(mol)) != 1:
-        return {**empty, "structure_status": "multicomponent"}
+        return unavailable_features("multicomponent")
     if not any(atom.GetAtomicNum() == 6 for atom in mol.GetAtoms()) or any(
         atom.GetNumRadicalElectrons() or atom.GetAtomicNum() == 0 for atom in mol.GetAtoms()
     ):
-        return {**empty, "structure_status": "unsupported_chemistry"}
+        return unavailable_features("unsupported_chemistry")
     formula = rdMolDescriptors.CalcMolFormula(mol)
     result = {
         "structure_status": "valid", "derived_formula": formula,
-        "canonical_structure": Chem.MolToSmiles(mol),
-        "structure_inchikey": Chem.MolToInchiKey(mol),
+        "canonical_structure": Chem.MolToSmiles(mol) if canonical_smiles is None else canonical_smiles,
+        "structure_inchikey": Chem.MolToInchiKey(mol) if key is None else key,
         "scaffold": MurckoScaffold.MurckoScaffoldSmiles(mol = mol) or "ACYCLIC",
         "mw": Descriptors.MolWt(mol), "logp": Crippen.MolLogP(mol),
         "tpsa": rdMolDescriptors.CalcTPSA(mol), "hbd": Lipinski.NumHDonors(mol),

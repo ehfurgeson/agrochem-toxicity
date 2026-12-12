@@ -1,0 +1,22 @@
+{
+  "inputs": {
+    "experiments/import-expansion/raw/hrac-2026.xlsx": "44f7b0727c5eb8a726a8631e5a266055b31c849e72f046795d0f94582848b1a2",
+    "analysis/resources/annona_primary_review_2026-11-18.csv": "f1cbe92819ccde6bbbca9b3e496995c3058016e412eeeb5ccbf0494ec231c625",
+    "experiments/import-expansion/parthenium-review-v2/panel.csv": "5a44664fdefa26427dd0c55b23bbcb25ec0ad5688f58573ab0d20b40fba716bc",
+    "analysis/resources/limonene_primary_review_2026-11-18.csv": "650b191256bce704081bd8ba47ccc4a122aea2e4ae61e39d4a859304c7d4c0eb",
+    "experiments/import-expansion/public-models-v2/predictions.csv": "258e10e93d7f29e0fea283fcf3c481ee6a21a0714dab0ae543ebf3bb0e8a02b2",
+    "experiments/import-expansion/public-models-v2/manifest.json": "e4f00d959a808e46fb3c74dd5562b469ab25d30667e820ff9b29c72e0775dba5",
+    "experiments/import-expansion/public-cohorts-v2/manifest.json": "be068539c1ebc8fcc68385b63b58fdce21137ec39389e010cc6916a2bbcf15c2",
+    "experiments/import-expansion/public-cohorts-v2/A_compounds.csv": "8369f0bcdea4df39ebe861c7f84c1e3cf515fe30ba0523ab93d7c1b32771ef13",
+    "experiments/import-expansion/public-cohorts-v2/B_compounds.csv": "eaf8492295cb607d38c71e9398e7c70d0d338d57e65a8f34dd1b598cad1e45d7",
+    "experiments/import-expansion/public-cohorts-v2/A_observations.csv": "142b312b1d43d4d9f986481fa60c84b4b91f59ca7a128774a24dd6cbfbe27ad2",
+    "experiments/import-expansion/public-cohorts-v2/B_predictions.csv": "c62246fd57478503b6b77a17034d8b897a7ee4393c2ff7243e68f9ac9015e4a4",
+    "data_imports/structural_features.parquet": "46d3035986b86955403bf3f235255bb818cc1f0dc00cf028d55066de6fd8ce46"
+  },
+  "products": {
+    "coverage.csv": "a763dad5027c37417e51d13c06877645d20ad714f97d6e3caaca222ee57e424d",
+    "panel.csv": "5cc6a68965d7715c9b293f6103b1927d0a6876c796de77d7197c87425fd75f45"
+  },
+  "includes_reviewed_selection": true,
+  "limits": "HRAC source-name matches require tested-form review."
+}

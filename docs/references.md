@@ -5,17 +5,23 @@
 [Allelopathy: Potential for Green Agriculture](../Allelopathy_Potential_for_Green_Agriculture.md),
 Waseem Mushtaq, Mohammad Badruzzaman Siddiqui and Khalid Rehman Hakeem,
 Springer Nature, 2020; DOI `10.1007/978-3-030-40807-7`, ebook ISBN
-`978-3-030-40807-7`. These identifiers come from the file's front matter.
+`978-3-030-40807-7`; [publisher DOI](https://doi.org/10.1007/978-3-030-40807-7).
+These identifiers come from the file's front matter.
 The Markdown states that it was converted from a supplied 75-page PDF and
 retains PDF page markers. Conversion/retrieval date is not recorded there.
 
 This is a literature source for candidate curation, not a validated compound
-activity table. Local `notes/CURATED_COMPOUNDS.md` cites its lines under `ALLEL`
-as read on 2026-10-21; `notes/archive/reports/candidate_review.md` supplies further local review.
+activity table. The tracked [initial provenance](data/initial-selection/README.md)
+cites its lines under `ALLEL` as read on 2026-10-21; local
+`notes/archive/reports/candidate_review.md` supplies further review.
 `experiments/01_curate_compounds.py` embeds selected natural-product names and
 points to that provenance rather than automatically extracting the book.
 Preserve the root path and source line numbering. Do not reflow or relocate the
-text as a cosmetic change.
+text as a cosmetic change. The transcription's front matter states an exclusive
+publisher copyright license; permission to redistribute it is not recorded here.
+
+For the database, dataset and paper citations associated with the modeling
+workflows, use the [data source catalog](data/sources.md).
 
 ## Herbicide targets
 

@@ -22,7 +22,7 @@ retain a vector of quantities, uncertainty, missingness and disagreements. They
 never multiply the two classifier probabilities or replace observations with
 predictions. Independent qualification is separately unrun.
 
-The complete [module/workflow index](data/workflows.csv) classifies tracked
+The December 2 [module/workflow index](data/workflows.csv) classifies tracked
 non-test Python modules by acquisition, identity/curation, model training,
 evaluation, screening, reporting and historical reproduction. Paths, flat imports,
 snapshot-bound script names and cross-component tests remain stable.
@@ -30,7 +30,7 @@ snapshot-bound script names and cross-component tests remain stable.
 | Workflow | Owners under `analysis/` | Current boundary |
 | --- | --- | --- |
 | Source/review | `independent_review`, `allelochemical_reconcile`, `allelochemical_additions`, source-specific plant adapters | Original decisions and later scoped eligibility are distinct. |
-| Membership | `allelochemical_labels`, `allelochemical_validation`, `allelochemical_models` | Two current policy-v2 tasks; shared positives, different comparators. |
+| Membership | `allelochemical_labels`, `allelochemical_validation`, `allelochemical_models` | The December 2 tasks share positives. The December 9 Model 1 successor uses policy v5 and a larger commercial comparison cohort. |
 | Oral / aquatic hazards | `oral_fingerprint_regression`, `oral_agreement`, `oral_lineage_audit`, `daphnia_transfer` | Endpoint/context-specific development estimates and lineage limits. |
 | Plant response | `plant_evidence_release`, `plant_context`, `plant_task_inventory`, `plant_splits`, `plant_benchmark`, `plant_abstention` | Optional strict-v2 acceptance and common full-context selector; protected no-fit records. |
 | Access / reporting | `bundle_access`, `release_registry`, `ensemble_report`, `cleanup_example` | Portable digest verification, release/model/claim indices, worked source trace. |

@@ -1,0 +1,64 @@
+{
+  "tables": {
+    "toxval-test": {
+      "acquired_rows": 1077,
+      "endpoint_eligible_exact": 663,
+      "unambiguous_structure_rows": 110,
+      "endpoint_eligible_censored": 303,
+      "excluded": 111
+    },
+    "toxval-chemid": {
+      "acquired_rows": 44277,
+      "excluded": 44277
+    },
+    "toxval-echa": {
+      "acquired_rows": 71242,
+      "excluded": 60010,
+      "endpoint_eligible_exact": 4138,
+      "unambiguous_structure_rows": 4669,
+      "endpoint_eligible_censored": 7094
+    }
+  },
+  "exclusion_reasons": {
+    "no_record_level_reference": 47,
+    "not_mg_kg": 53951,
+    "not_explicit_experimental": 44277,
+    "not_rat": 49219,
+    "not_oral": 25636,
+    "not_ld50": 53892,
+    "unsupported_qualifier": 2834,
+    "not_acute": 45712
+  },
+  "endpoint_eligible_mapped_exact_structures": 964,
+  "endpoint_eligible_mapped_censored_structures": 1344,
+  "candidate_net_new_exact_full_structures": 445,
+  "candidate_net_new_censored_only_full_structures": 884,
+  "net_new_eligible_full_structures": 0,
+  "net_new_independent_studies": null,
+  "possible_mirror_rows_against_a": 753,
+  "limits": "Endpoint-eligible candidates are not admitted labels. DTXSID links do not verify tested material or source study independence. All candidates retain form/lineage holds. ChemIDplus experimental status is undetermined; TEST experimental rows are not assumed predictions or independent of ICE.",
+  "inputs": {
+    "experiments/data_acquisition/2026-11-17-data-sprint/toxval-acquisition/raw/toxval-test": "dd4b0673c7814b93f63b30e46678db0f72194e4d7df01131014a52b3e95aef7a",
+    "experiments/data_acquisition/2026-11-17-data-sprint/toxval-acquisition/raw/toxval-chemid": "d591928271607b99134be85d66b3398be1245ca1a5b924d8f26cb6f47d38c4bf",
+    "experiments/data_acquisition/2026-11-17-data-sprint/toxval-acquisition/raw/toxval-echa": "f9e8b6063ca0ec2c1fbc8ffd847f128e1dada5aedc42bd5489c4c89ee6f3a155",
+    "experiments/data_acquisition/2026-11-17-data-sprint/baseline/cohort_membership.csv": "c078d276f13712db65a14219f1b84774d51a70e045bd58960393dd3a7cccba9d",
+    "analysis/outputs/separate-evidence-2026-11-12-v2/chemical_identity.csv": "8fb006f0895e94b1be24567508f1f4d94bf0b5d1f483903dd822130bcc7f185e",
+    "analysis/outputs/separate-evidence-2026-11-12-v2/A_observations.csv": "142b312b1d43d4d9f986481fa60c84b4b91f59ca7a128774a24dd6cbfbe27ad2",
+    "analysis/outputs/separate-evidence-2026-11-12-v2/B_predictions.csv": "c62246fd57478503b6b77a17034d8b897a7ee4393c2ff7243e68f9ac9015e4a4"
+  },
+  "code_hashes": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/sprint_natural.py": "93fa729e4e21f9261e2bcfa42220ad96bb775e461f6d171c0297ab7416c507aa",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/data_sprint.py": "dc56de380fd476695973ccf787ac8258aac269c58f587b6655e26a2d56b6bc15",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/sprint_toxval.py": "b03526fc993215c7e63c5fa363ec0725993d6bf53ea7d5581a68cba944affdb8",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_release.py": "e727eef0dec6e323a2bf979af6e1b80d3148123b9b43d66fcb3f9e91e17886f4"
+  },
+  "products": {
+    "toxval_possible_duplicate_studies.csv": "60448d1cfb86a37725dedaae702b178bddd96a9bc9610dcf1d0c6327c97c61e2",
+    "toxval_observations_all.csv.gz": "7b825d57aee0cea2c4f8f6a846a556455b6af6d565e5332b3508f1fa25f8b907",
+    "toxval_candidate_rat_oral.csv.gz": "4f90d1e1e2cb28dfa315c38df409a0377ec74f11a50eb348211a5b33e86b07a4",
+    "reproduction/data_sprint.py": "dc56de380fd476695973ccf787ac8258aac269c58f587b6655e26a2d56b6bc15",
+    "reproduction/sprint_toxval.py": "b03526fc993215c7e63c5fa363ec0725993d6bf53ea7d5581a68cba944affdb8",
+    "reproduction/sprint_natural.py": "93fa729e4e21f9261e2bcfa42220ad96bb775e461f6d171c0297ab7416c507aa",
+    "reproduction/evidence_release.py": "e727eef0dec6e323a2bf979af6e1b80d3148123b9b43d66fcb3f9e91e17886f4"
+  }
+}

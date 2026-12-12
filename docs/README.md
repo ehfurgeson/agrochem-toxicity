@@ -10,6 +10,7 @@ their test counts and results are historical observations.
 | Audience / task | Current guide |
 | --- | --- |
 | New collaborator | [Project overview](../README.md), [component architecture](architecture.md) |
+| December 9 model and repository review | [Data checks, findings and coverage](repository-review-2026-12-10.md) |
 | Scientific reviewer | [Comprehensive project review against the goals, 1 December 2026](comprehensive-project-review-2026-12-01.md) |
 | Evidence-expansion handoff | [Completed execution appendix, results and future-agent tips, 1 December 2026](AGROTOX_EXECUTION_APPENDIX_2026-12-01.md) |
 | Independent evidence review | [User-adopted decisions, corrections and current confirmed views, 2 December 2026](../analysis/docs/independent-evidence-review.md) |
@@ -27,7 +28,8 @@ their test counts and results are historical observations.
 | Protein-interaction analyst | [Experimental structural-evidence pilot](../analysis/docs/binding-evidence.md): exact ligand/form and deposited protein checks; no affinity inference |
 | Toxicity source reviewer | [Experimental rat-source checkpoint](../analysis/docs/rat-source-review-2026-11-12.md): primary result mapping, dose basis, overlap decisions and unresolved source contradictions |
 | Human label reviewer | [Researcher label guide](../analysis/docs/label_review_guide.md) |
-| Data custodian | [Data conventions and bootstrap](data.md), [source catalog](references.md), [frozen results](results.md) |
+| Data and reproducibility | [Reproduction and acquisition guide](reproducibility.md), [dataset citations and access](data/sources.md), [initial selection and provenance](data/initial-selection/README.md) |
+| Data custodian | [Data conventions and bootstrap](data.md), [literature catalog](references.md), [frozen results](results.md) |
 
 ## Scientific contracts and rationale
 

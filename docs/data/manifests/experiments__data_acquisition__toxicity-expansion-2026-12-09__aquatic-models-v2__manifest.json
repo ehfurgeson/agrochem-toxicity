@@ -1,0 +1,42 @@
+{
+  "inputs": {
+    "experiments/data_acquisition/toxicity-expansion-2026-12-09/aquatic-v2/cohorts.csv": "975ff95654a6c271f830089b361787205e379feb84c4d6e98a936bc71ec63c98",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-v2/study_series.csv": "1557b9e2d6605e0862bc4ea50cfe54668b4a23a0f4cc62b6907814175a2bbf1e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-v2/memberships.csv": "0f4624204d30465c9cf6d84dcf3a8e95c40d5adce6605acc7679ef3452e8f398",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-v2/external_holdout.csv": "974bbf6368d0d9388979cad23a3e7a7e18923853dc1b892f77936343a0a09322"
+  },
+  "inventory": [
+    {
+      "basis": "measured",
+      "original_series": 3,
+      "expanded_series": 26,
+      "original_compounds": 3,
+      "expanded_compounds": 26,
+      "new_series": 23
+    },
+    {
+      "basis": "nominal",
+      "original_series": 45,
+      "expanded_series": 184,
+      "original_compounds": 44,
+      "expanded_compounds": 168,
+      "new_series": 139
+    },
+    {
+      "basis": "unknown",
+      "original_series": 0,
+      "expanded_series": 560,
+      "original_compounds": 0,
+      "expanded_compounds": 422,
+      "new_series": 560
+    }
+  ],
+  "policy": "Frozen joint-fold and external-study targets unchanged. Existing static 48h immobilization model profiles and inverse compound weights reused. Study lineage and transitive scaffold/connectivity protected. Nominal, measured and unknown basis remain separate. No promotion.",
+  "products": {
+    "predictions.csv": "89c8d876b1385eb042fcd6a57a5c0e84bff7976b763ef9eb9929a0e4cad57259",
+    "metrics.csv": "a3272334e9c9ed1404477b7b29e28a1fcc2d3f8514dba7fe980af4114be2bc89",
+    "expanded_series.csv": "004182ca70a782093106f0f4f1aed16aa0db469f8b3ae1730c78bee751993e02",
+    "support.csv": "ef8d3f9d3c49b606ecc4e66e901276e18e64aec433c2b97904f728cbb2c5e65b",
+    "inventory.csv": "80e905c9991026e4c7039d21855720908c6b1819b03b4e560781fae8c7e6e739"
+  }
+}

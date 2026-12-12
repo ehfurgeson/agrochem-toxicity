@@ -1,0 +1,58 @@
+{
+  "inputs": {
+    "experiments/data_acquisition/toxicity-expansion-2026-12-09/toxref-v2/observations.csv": "573771edff7b5fdd5ad8de708dda8042fd54e20e79e9c0b22522255262697a5a",
+    "experiments/data_acquisition/toxicity-expansion-2026-12-09/nice-v1/observations.csv": "01e62c6a441ce38f75a77b1cec4703c9c38ea97d5215cd219597aa2fd9ecfe11",
+    "experiments/data_acquisition/toxicity-expansion-2026-12-09/pubchem-v1/observations.csv": "dbd6743891e3f86aba669129590c5849c01016032b5ed350d4e7d086bb4bbd65",
+    "experiments/data_acquisition/toxicity-expansion-2026-12-09/toxval-v3/observations.csv": "c04fadb5ec1f8c6e92b0702a0028b06c50d55edd82b1ecf06b5082450e1812b9",
+    "experiments/data_acquisition/toxicity-expansion-2026-12-09/toxric-v1/observations.csv": "e3ac47f495b3a2f0850205015dd791d7cb697a2def83b3c355a46aa58d56d3a2"
+  },
+  "raw_compatible_rows": 30314,
+  "accepted_records": 22822,
+  "audit_status": {
+    "duplicate": 7492
+  },
+  "models": {
+    "mouse_llna_ec3": {
+      "compounds": 315,
+      "training_rows": 315,
+      "observations": 583,
+      "connectivity_groups": 315
+    },
+    "rabbit_fetal_malformation_loel": {
+      "compounds": 108,
+      "training_rows": 108,
+      "observations": 129,
+      "connectivity_groups": 107
+    },
+    "rat_dermal_ld50": {
+      "compounds": 913,
+      "training_rows": 913,
+      "observations": 976,
+      "connectivity_groups": 893
+    },
+    "rat_fetal_malformation_loel": {
+      "compounds": 213,
+      "training_rows": 213,
+      "observations": 279,
+      "connectivity_groups": 211
+    },
+    "rat_inhalation_lc50_4h": {
+      "compounds": 595,
+      "training_rows": 595,
+      "observations": 992,
+      "connectivity_groups": 594
+    },
+    "rat_oral_ld50": {
+      "compounds": 11606,
+      "training_rows": 11606,
+      "observations": 19863,
+      "connectivity_groups": 11152
+    }
+  },
+  "policy": "Exact experimental values; median of distinct log10 physical values. Censored and excluded evidence remains in audit.csv. No performance gate. Frozen cohorts and model artifacts are never overwritten.",
+  "products": {
+    "cohorts.csv": "9fd5d1d0744a2ab87d5937c1f6858ab7c733cb12f7dfee85e340e449a8d1ac27",
+    "audit.csv": "ca7cd7809677fb06066fd12f207c93675959ba7d13ab62dbd620ce2fd81c99a7",
+    "observations.csv": "e4a5e26806deb036e1eb4dc67a472073dd5be1ec4b81fdcd1efaabca10e86b06"
+  }
+}

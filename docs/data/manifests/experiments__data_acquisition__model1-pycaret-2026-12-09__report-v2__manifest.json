@@ -1,0 +1,28 @@
+{
+  "inputs": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity-model1/analysis/pycaret_benchmark/run_benchmark.py": "8b6f68c3ea43e745a3f8275180216191643504a0434f3d097507ae1b942e9569",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity-model1/analysis/pycaret_benchmark/uv.lock": "ee6bfcc5696e51af0006ee0bd8d0ae5f09aa84e14c9a8b43ba021d7730fa3f03",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-pycaret-2026-12-09/export-v1/manifest.json": "34a4dbb3ffeabcf0f3d9922bd7eb691656b4dc83692c32afa65853b617657817",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-pycaret-2026-12-09/features-v1/manifest.json": "3f26638743afd87e6cdfdafc5dc3177adcd24a18e0588b0230385938c96cf8ee",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-pycaret-2026-12-09/interpret-v1/manifest.json": "33b9fee3b9efe7427ac814a35ea45c3f7a790ba8e1f0428065cf904b89baa44a",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-pycaret-2026-12-09/make_report_v2.py": "c685eea46b5dcb43fc6e27631bd30c709523a2c36199cff1e9aa302eb9738599",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/model1-pycaret-2026-12-09/models-v1/manifest.json": "50204a846642faf1dcff2dbebe1fe96bcaf4b64a73c6e629fe33ab714142954e"
+  },
+  "products": {
+    "feature_comparison.png": "57dbc3beff4841190ff4bb112414606f2b4960121a9e6e33383eab16fba363e2",
+    "feature_comparison.svg": "39703d874e5b5d5c0d7c7e8c610f1fddf4f9b6ef71456315f282abe85fb38f1b",
+    "model_comparison.png": "ae50942c844e85772deaf03617e53d2421fe2114fb2c4a8999867b9ff1bb1e85",
+    "model_comparison.svg": "9df0e028931a331ce5ccd2a281168d660228c3081fc5ab5f821d8175ef52cba8",
+    "paired_intervals.csv": "dfb3315753b620df22ba5d4e736cd345babe45e4ddeba56c1b5762afcc770a36",
+    "report_design.json": "39db42c62b92a8a958e83365c0062e7ed57fa525e967c45cf5078e6ee4516ed2"
+  },
+  "python": "3.11.13",
+  "versions": {
+    "lightgbm": "4.6.0",
+    "numpy": "1.26.4",
+    "pandas": "2.1.4",
+    "pycaret": "3.3.2",
+    "scikit-learn": "1.4.2",
+    "xgboost": "2.1.4"
+  }
+}

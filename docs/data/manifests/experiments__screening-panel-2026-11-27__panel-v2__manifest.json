@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "protocol_id": "barnyardgrass-radish-germination-development-v1",
+  "status": "development_only",
+  "input_observations": 18,
+  "matched_observations": 6,
+  "matched_contrasts": 3,
+  "observation_statuses": {
+    "excluded": 12,
+    "matched_development": 6
+  },
+  "joint_groups": 1,
+  "partition_groups": {
+    "development": 0,
+    "outer_test": 0
+  },
+  "model_comparison_support": "insufficient",
+  "support_holds": [
+    "infeasible_joint_study_chemistry_split",
+    "insufficient_development_groups",
+    "insufficient_outer_test_groups",
+    "insufficient_response_range_by_arm_and_partition"
+  ],
+  "screening_decision": "held",
+  "advancement_holds": [
+    "development_draft_protocol",
+    "no_untouched_independent_test",
+    "unresolved_hazard_thresholds",
+    "exact_form_occurrence_unreviewed",
+    "required_hazard_evidence_not_joined"
+  ],
+  "test_interpretation": "outer_test memberships are diagnostic only; input studies have already been reviewed and are not an untouched final test",
+  "historical_generator_drift": [
+    {
+      "release": "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/angelini-release-v1/manifest.json",
+      "path": "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/plant_evidence_release.py",
+      "frozen_sha256": "5548e546af0894905d43049137fdf77c33899e1d18709bcf3b7adfe1326106bf",
+      "current_sha256": "aa925604da3bc0d2b6c848cd023d7fc25bc044b40aa1cbe908d8603eb029a346"
+    }
+  ],
+  "inputs": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/resources/screening_barnyardgrass_radish_v1.json": "61ce5fafd01076bb900b8dfd4539d958cc13bf348fce0efe775d277e3cb4ab95",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/resources/plant_angelini_selectivity_v1.json": "4d3326ea83f2cb0d7bbbaa21578744ff4b0f30706ca734a4b1ea8f29b5b01ac4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/angelini-release-v1/manifest.json": "58d2dbfe13cb4053199bb3744445b33318edf2f04f2f1dabd95a6ad42f4be78c",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/angelini-release-v1/plant_evidence_decisions.csv": "69934179d4f0589a464a7a03bece0c6872afb7f40094f91d558c7c53f8ffb7d2",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/angelini-release-v1/plant_measurements.audit.csv": "6a5a3c5580f94e7c10bbfc930c0c6f86eeb4c3ca890bb5e3feecd0efe667068a",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/angelini-release-v1/plant_measurements.parquet": "2e8cbfd22145c0d4151cdb4287fc07affb893fafb20d96a708e60ddd175406c9",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/angelini-release-v1/plant_studies.csv": "32c0f0240f1d2adccacdc04ce5440f6905ccc588d395d091fced044dcfa7caac",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/angelini-release-v1/source_registry.jsonl": "7b3a44afe32ddd8ee2f29f1ba886fb1f15ac3bba9d120b5ad7d22ff036a869d6",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/angelini-monoterpene.pdf": "44db6c0db359ede7814c5a045b6edf956ca1272b2e8830d277d96ca2d6cb5d1b",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/plant_evidence_release.py": "aa925604da3bc0d2b6c848cd023d7fc25bc044b40aa1cbe908d8603eb029a346",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/accepted_plant.py": "2596c75f75a47308ec7e71dd56ca206efa4bcf42adac0cc4f39e5a2dc8443912",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/data_sprint.py": "dc56de380fd476695973ccf787ac8258aac269c58f587b6655e26a2d56b6bc15",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_release.py": "e727eef0dec6e323a2bf979af6e1b80d3148123b9b43d66fcb3f9e91e17886f4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/uv.lock": "55ef6348b2cddb90fb2ebdb5f2726eae4144a6238e4c1f7fa03838f5455655e6",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/pipeline/uv.lock": "61d08370d17795e7b02e23b4910fb4aa4e1996723eb31ede0fc0100ed6466528",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/angelini-review-v1.json": "f402c8b135a636bbe43794556e3e0be82d1a0277af3080e07968db3a294c13d2",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/resources/plant_evidence_policy_v1.json": "14fe35afbe5a36ade3a5f7c7f314e946481a3733e1ac5e2fdbb88e3e78aeaefc",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/screening_panel.py": "c1ca660cd4caf6d0a160632d8cad0b56d1eb400f7d27632bd645fff9cb3dcdbe",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/screening_protocol.py": "ce7a0c819309d6b9be1c00e59da802dd29f75cf8aa1b7cd5bf65cfce0c48de5e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/plant_selectivity.py": "c1e43f9546c37aaa71ee54c5249fdf481e3128f36f3ecce8e80275beb57d126d",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/plant_task_inventory.py": "72e67999f4a7ba46655d4790b433eb8796958ed534ed1c314a905d7289469243",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/plant_splits.py": "89c5d52acdaa34fb2d8da46b08a73e09fc74b52700ef97b377dd92326c751004",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_models.py": "b8ee1eebb91a0fdb87c504c3d7663c68184f52fba2cca4db2a353429d2e5e0d0",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/sprint_report.py": "3972cd7d730940d6259786d2cc79b98d6986b59f867a80a73ef3f3a2e1d6fe93"
+  },
+  "products": {
+    "contrasts.csv": "50baada5478df0364b80fd7a60396afdd2e310be434045524283b81bda4d7666",
+    "observation_audit.csv": "c0bd4666c2e22a846d1d9741af59d616f08868f463a6464c3d060e2c63d1f7de",
+    "protocol.json": "8cb5bd3142e0878b297202fa34e3b4d7f764dd34975d4b0aa18a6c655b044369",
+    "split_audit.json": "399fb3a57a740d1dd5cac5294a566d6153b7a3b33e5ed09735cfe946c10db377",
+    "split_membership.csv": "205d456b37505ba3b2a84cef0f2bd9d1c94e711117ede961dd6209d5ced3edcb",
+    "support.csv": "9a39ae0dcd89c17c9b2e0f38a7ffcf6119f02d6c90f65b619f36f714ec45ae56",
+    "support_summary.json": "23ce9cad903df698dcfc0f38108b8aba7a27c844f5d8719f07470fead56eef79"
+  }
+}

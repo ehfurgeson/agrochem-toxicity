@@ -1,0 +1,28 @@
+{
+  "inputs": {
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/manifest.json": "7500f5c6195bb2ddb3b67f26025776c2a3363952871bbdc24f9890a235a96b99",
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/frozen_A_compounds.csv": "8369f0bcdea4df39ebe861c7f84c1e3cf515fe30ba0523ab93d7c1b32771ef13",
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/source_asserted_classification_compounds.csv": "402bc8ae6366da953ad9d686ad302b9f8dc6e81fe07fc93f2c3ffa06097dfb66",
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/all_accepted_classification_compounds.csv": "1d722a0f9329fc6a3300db81765778f4c8830d970ae8f17e9b005ee6c8cebf88"
+  },
+  "seed": 20261117,
+  "folds": 5,
+  "cohort_sizes": {
+    "frozen_A": 4234,
+    "source_asserted": 5003,
+    "all_accepted": 9520
+  },
+  "evaluation_policy": "Same five joint scaffold/connectivity partitions on the widest accepted cohort. Frozen A outcomes never change. External evaluation uses all-accepted targets; source-asserted training targets can differ as more source values enter.",
+  "limits": "User-accepted experimental evidence; grouped chemical validation, not untouched publication validation. OOB uses low-LD50 binary target and repeat SD is stability, not a significance test.",
+  "products": {
+    "predictions.csv": "f149ce44fc0ccf59fecafc79888bcd3025a69bf5f2aea65e5e4ff7314bdc2a05",
+    "metrics.csv": "2d1009e08fefc7cd5f8708d4b65cf726c03e887b96e12b582af6c88c232abc04",
+    "oob.csv": "416e1d7d46868e65942058be45600204331c87c4e4608ba2cee93eb9b39e4785",
+    "split_membership.csv": "df0b7611844c669551c3bec791339de7726a360d35a56359bb76b505d5880155",
+    "support.csv": "daa6282c07f2f4d079f7f916328263b5e690f4c5bd052dc60d68b5eff044407e",
+    "weights.csv": "9c45ce9de5bd87ca7cc70d397c27e6784612eaaa72ef476d9cc5e86545e12fdf",
+    "reproduction/evidence_models.py": "b8ee1eebb91a0fdb87c504c3d7663c68184f52fba2cca4db2a353429d2e5e0d0",
+    "reproduction/accepted_toxicity_models.py": "39799c10d2e9f68476a3decf7dd1a165f46721407c781dd94aedad29f1bf854d",
+    "reproduction/oob.py": "da7a436a6df7c42456ac80c1362831634826502750d7136d47e95757ad2b9eda"
+  }
+}

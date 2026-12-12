@@ -39,8 +39,8 @@ def write_csv(path, rows, fields = None):
         writer.writerows(rows)
 
 
-def workbook_rows(path, sheet):
-    """Read source cells without evaluating formulas; reject duplicate/blank headers."""
+def workbook_rows(path, sheet, *, descriptive=False):
+    """Read workbook cells, optionally allowing extra fields and preserving formulas."""
     with zipfile.ZipFile(path) as archive:
         book = ET.fromstring(archive.read('xl/workbook.xml'))
         rels = ET.fromstring(archive.read('xl/_rels/workbook.xml.rels'))
@@ -61,7 +61,8 @@ def workbook_rows(path, sheet):
                     continue
                 cells = {}
                 for cell in row.findall('m:c', NS):
-                    if cell.find('m:f', NS) is not None:
+                    formula = cell.find('m:f', NS)
+                    if formula is not None and not descriptive:
                         raise ValueError('Source formulas require separate review')
                     col = re.match(r'[A-Z]+', cell.attrib['r'])[0]
                     index = 0
@@ -69,7 +70,10 @@ def workbook_rows(path, sheet):
                         index = index * 26 + ord(char) - 64
                     value = cell.find('m:v', NS)
                     value = value.text if value is not None else None
-                    if cell.attrib.get('t') == 's' and value is not None:
+                    if formula is not None:
+                        value = {'formula': formula.text, 'formula_attributes': formula.attrib,
+                                 'cached_value': value}
+                    elif cell.attrib.get('t') == 's' and value is not None:
                         value = strings[int(value)]
                     elif cell.attrib.get('t') == 'inlineStr':
                         value = ''.join(cell.find('m:is', NS).itertext())
@@ -79,9 +83,16 @@ def workbook_rows(path, sheet):
                     if not header or None in header or len(set(header)) != len(header):
                         raise ValueError('Unique populated headers required')
                 else:
+                    record = {h: cells.get(i) for i, h in enumerate(header)}
                     if cells and max(cells) >= len(header):
-                        raise ValueError('Source cell exceeds header width')
-                    yield int(row.attrib['r']), {h: cells.get(i) for i, h in enumerate(header)}
+                        if not descriptive:
+                            raise ValueError('Source cell exceeds header width')
+                        extra = {i + 1: value for i, value in cells.items()
+                                 if i >= len(header) and value is not None}
+                        if extra:
+                            record['__unheaded_cells__'] = extra
+                    if not descriptive or any(value is not None for value in record.values()):
+                        yield int(row.attrib['r']), record
                 row.clear()
 
 

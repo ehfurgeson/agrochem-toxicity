@@ -1,0 +1,25 @@
+{
+  "inputs": {
+    "data_imports/NICE/cHTS_AllDownloadFiles.zip": "977250433aca8d097e1687e625acd2ed82c242af3717b61193d108e401699dff",
+    "experiments/import-expansion/public-cohorts-v2/manifest.json": "be068539c1ebc8fcc68385b63b58fdce21137ec39389e010cc6916a2bbcf15c2",
+    "experiments/import-expansion/public-models-v2/manifest.json": "e4f00d959a808e46fb3c74dd5562b469ab25d30667e820ff9b29c72e0775dba5",
+    "experiments/import-expansion/public-models-v2/splits.csv": "d8cfa644067227e76fda140cdf6ddaff5f546a44101265bab5674f0034be669b",
+    "experiments/import-expansion/public-models-v2/predictions.csv": "258e10e93d7f29e0fea283fcf3c481ee6a21a0714dab0ae543ebf3bb0e8a02b2"
+  },
+  "products": {
+    "metrics.csv": "0ad6b0307256bc7f43dbe22c9e4d4521f22126185da2c7704d8f2be3ae07f9fb",
+    "paired_intervals.csv": "3e26590cec074da77b65bb0f29a90969237584e54e408af1322265241e6da66e",
+    "held_out_predictions.csv": "796deb105bf6a14920ebb4c284e32fb573d0a363a0bdd252321a8280a6149391",
+    "training_assays.csv": "76ecd06cfabfeff13d17f242b9e5f7ece5fa9a2e6c99fa2b198da2a9a419a55e",
+    "structure_fallback_intervals.csv": "6a452f79959be0fe01eaf3429af3b852f7b759cdf035ae7d350689a2dd46e3a7"
+  },
+  "calls": {
+    "source_call_Inactive": 227394,
+    "source_call_Active": 33205,
+    "source_call_QC-Omit": 170658,
+    "source_call_Flag-Omit": 53289,
+    "interference_omitted_rows": 11519,
+    "omitted_structure_assay_pairs": 223476,
+    "usable_structure_assay_pairs": 260253
+  }
+}

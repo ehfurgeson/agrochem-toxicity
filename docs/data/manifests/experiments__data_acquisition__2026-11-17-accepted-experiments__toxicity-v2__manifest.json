@@ -1,0 +1,79 @@
+{
+  "acceptance": {
+    "accepted_at": "2026-11-18T18:44:53.540338+00:00",
+    "instruction": "Continue working on this, assuming that all data is good. Work with full freedom assuming that all data has been accepted. Make sure that you continue to make local commits, but work with full experimental freedom.",
+    "scope": "all acquired sprint data accepted for experimental analysis",
+    "status": "user_declared_acceptance",
+    "assumptions_are_not_new_source_metadata": true,
+    "frozen_releases_unchanged": true
+  },
+  "scenarios": {
+    "source_asserted": {
+      "exact_structures": 4678,
+      "new_exact_structures": 444,
+      "classification_structures": 5003,
+      "censored_only_class_additions": 325,
+      "class_counts": {
+        "0": 2348,
+        "2": 1297,
+        "1": 1358
+      },
+      "source_conflicts": 218,
+      "new_exact_with_context_assumption": 0,
+      "wide_exact_dose_spans": 1,
+      "single_implausible_assumed_doses": 0,
+      "log_median_bin_disagreements": 5
+    },
+    "all_accepted": {
+      "exact_structures": 8375,
+      "new_exact_structures": 4141,
+      "classification_structures": 9520,
+      "censored_only_class_additions": 1145,
+      "class_counts": {
+        "0": 4397,
+        "2": 2792,
+        "1": 2331
+      },
+      "source_conflicts": 477,
+      "new_exact_with_context_assumption": 3934,
+      "wide_exact_dose_spans": 4,
+      "single_implausible_assumed_doses": 2,
+      "log_median_bin_disagreements": 10
+    }
+  },
+  "source_observations": 33918,
+  "eligible_observations": 17786,
+  "exclusions": {
+    "no_parsable_single_component_identity": 10791,
+    "endpoint_species_route_or_mass_dose_incompatible;no_parsable_single_component_identity": 2199,
+    "endpoint_species_route_or_mass_dose_incompatible": 2343,
+    "endpoint_species_route_or_mass_dose_incompatible;unsupported_qualifier": 43,
+    "endpoint_species_route_or_mass_dose_incompatible;unsupported_qualifier;no_parsable_single_component_identity": 23,
+    "unsupported_qualifier": 462,
+    "unsupported_qualifier;no_parsable_single_component_identity": 271
+  },
+  "policy": "Frozen A targets unchanged. New exact targets use the median of distinct reported doses on the log10 scale, so an even count is not the arithmetic mean of mg/kg. Spans greater than 100-fold are conflicts and do not become one exact target. A lone assumed dose below 0.05 mg/kg is the same kind of withheld point. Censored bounds never become point targets; when the exact target is withheld they can still assign a class. Source-asserted and user-assumed context stay distinguishable. Repeated copies of one value are one reported dose, not multiple studies. B structures can resolve identities; B teacher predictions are not labels. Project bins at 1,080 and 3,400 mg/kg are tertiles, not EPA or GHS categories.",
+  "inputs": {
+    "analysis/outputs/separate-evidence-2026-11-12-v2/A_compounds.csv": "8369f0bcdea4df39ebe861c7f84c1e3cf515fe30ba0523ab93d7c1b32771ef13",
+    "analysis/outputs/separate-evidence-2026-11-12-v2/B_compounds.csv": "eaf8492295cb607d38c71e9398e7c70d0d338d57e65a8f34dd1b598cad1e45d7",
+    "analysis/outputs/separate-evidence-2026-11-12-v2/chemical_identity.csv": "8fb006f0895e94b1be24567508f1f4d94bf0b5d1f483903dd822130bcc7f185e",
+    "experiments/data_acquisition/2026-11-17-data-sprint/npass-v3/npass_identity.csv.gz": "c9a2a594301b1e1d85a2b0e1394caa61b50144a8a4675b8279e09ee6ba795472",
+    "experiments/data_acquisition/2026-11-17-data-sprint/npass-v3/npass_toxicity_all.csv.gz": "8c50aa0995d7a3f8fff5e3b2bcfe3642663f6be0a83545453051f60df9f2bdb1",
+    "experiments/data_acquisition/2026-11-17-data-sprint/toxval-v2/toxval_observations_all.csv.gz": "7b825d57aee0cea2c4f8f6a846a556455b6af6d565e5332b3508f1fa25f8b907",
+    "experiments/data_acquisition/2026-11-17-data-sprint/reports-v3/cohort_overlap.csv.gz": "896210fa1433c3917d87734c2e69ff913960338df38d8d7b142ee0e6a341167d"
+  },
+  "products": {
+    "source_asserted_classification_compounds.csv": "402bc8ae6366da953ad9d686ad302b9f8dc6e81fe07fc93f2c3ffa06097dfb66",
+    "source_asserted_source_conflicts.csv": "b487d110ca57bfb3a9cb9d45e0a99c14aef722867e276ee6c2c6210da4db5444",
+    "acceptance.json": "fb8e521c50a7573bfcb87c7511ad7307eb91a1d59d9c699814839563c4138ce5",
+    "all_accepted_exact_compounds.csv": "c4eb27ce9bff48675d03f57a08248924c98ceeb2d9fcec27fdb5d44208ef786d",
+    "source_asserted_exact_compounds.csv": "49e941acff8945058bb6c90e1fe93098b010203bcec9a8d3d60ffc4e095d92cb",
+    "all_accepted_source_conflicts.csv": "60ff7914bdd5cdf9585c0ce51cb855399939284718bb467d0e0eee88da272495",
+    "accepted_natural_catalog.csv": "d490b8d04cab8de7cad7874ffd641fdf76306658d9b29cf686823b5a8f578dda",
+    "all_accepted_classification_compounds.csv": "1d722a0f9329fc6a3300db81765778f4c8830d970ae8f17e9b005ee6c8cebf88",
+    "toxicity_observations.csv.gz": "67d05a463a60a210cd233fec5898a2713297547aa93150f598bfb9d32fed5e6c",
+    "frozen_A_compounds.csv": "8369f0bcdea4df39ebe861c7f84c1e3cf515fe30ba0523ab93d7c1b32771ef13",
+    "reproduction/accepted_sprint.py": "0ebb20fa3322442df961e0524199236495009439324bf1871a312aa5d160421b",
+    "reproduction/evidence_release.py": "e727eef0dec6e323a2bf979af6e1b80d3148123b9b43d66fcb3f9e91e17886f4"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "status": "exploratory_no_promotion",
+  "target": "log10(mg/L)",
+  "train_rows": 22,
+  "train_structures": 21,
+  "external_studies": 1,
+  "test_rows": 2,
+  "morgan_radius": 2,
+  "morgan_bits": 2048,
+  "kernel_ridge_alpha": 1.0,
+  "inputs": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/daphnia-transfer-v2/study_series.csv": "1557b9e2d6605e0862bc4ea50cfe54668b4a23a0f4cc62b6907814175a2bbf1e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/yammine-2023.pdf": "4a1c34e45e62161aa4264b1a82dc880d2f4badffde75e920706673aa0258a021",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/resources/daphnia_monoterpene_probe_v1.json": "654d1030578eca0e9a238b9dc964d54b7782f5bfb243d26f2fe7e5eb0b01222d",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/daphnia_natural_probe.py": "07124273ffe857e4cc0e880140e5c67021f74b5e27bbecae8f716cdbbb586e29",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/daphnia_transfer.py": "c55e697e97136289635e0f33bb9e7d355d27fae0d43638c6fe97bfdee91a5c04",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_models.py": "b8ee1eebb91a0fdb87c504c3d7663c68184f52fba2cca4db2a353429d2e5e0d0",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/uv.lock": "55ef6348b2cddb90fb2ebdb5f2726eae4144a6238e4c1f7fa03838f5455655e6"
+  },
+  "products": {
+    "training.csv": "1b426bbce70369a71309ba7576778325544c9598a7f9467af7031ded87bc6a0a",
+    "external.csv": "c1560e1cb316a4123f988dfd2422d34f321b570dedfc0d24161882c6d23ab10b",
+    "predictions.csv": "ec0080a3d6986caef45b306ae82443a6f1e927a5f38ed8f85cdef59ba0da67ff",
+    "metrics.csv": "b56f8509f623e881ab23d514cb61ef8bdb87bc0232dac9a865271a00ffbbb282"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "inputs": {
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/plant-v5/plant_training_observations.csv": "2573d0cbf99154c83c6b4edb32b5912ab2a81cbf449eab15ecb8f1aa5b7b8e70",
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/plant-v5/manifest.json": "c5217e6a2f05cf6cbf84a0eb75c1b25a92bf8ce2859c6c9010438154101a194a"
+  },
+  "seed": 20261117,
+  "folds": 5,
+  "training_policy": "Inverse observation count per structure within each training fold; fixed balanced logistic and forest, seven descriptors.",
+  "evaluation_policy": "Compare random rows (repeat overlap expected), held-out references (chemical overlap allowed and reported), and joint scaffold/connectivity groups (chemical overlap prohibited). Metrics are both observation-weighted and equal-structure-weighted.",
+  "limits": "Accepted retrospective heterogeneous response-band labels, with different endpoints/doses/species. No universal plant inhibition or safety claim. The separate OOB forest omits inverse-frequency sample weights to retain OOB vote coverage, and can share repeated chemicals and studies.",
+  "products": {
+    "splits.csv": "610342c75181c5347d3caed635ef97fdacc0a4f02695b2fe740609e61a07db7d",
+    "predictions.csv": "c9fb9ebfd2aec4c20941c353bb5efc7235f402a0ab7701bdd8c45c19135e3c18",
+    "metrics.csv": "8717db67611c5be1125e9fac90dd536e34172a34408a43699725a408543813f1",
+    "oob.csv": "567bb687aa956b5b0997e766c3e6faa2e221c160e052f4977c740bf882a342c8",
+    "support.csv": "69c3a861fc152609af8d484187bae715323a86a1074c291a9a29f2a0a9001333",
+    "weights.csv": "ab01a4afd95335303072d80bc25fd6ed90ae00693d9c046e6680143e0670df00",
+    "reproduction/evidence_models.py": "b8ee1eebb91a0fdb87c504c3d7663c68184f52fba2cca4db2a353429d2e5e0d0",
+    "reproduction/accepted_plant_models.py": "56bfb0d02a7fdc17f3884a33f63b4a2f861f330faaa5a3af4e5b38843aa46068",
+    "reproduction/oob.py": "da7a436a6df7c42456ac80c1362831634826502750d7136d47e95757ad2b9eda"
+  }
+}

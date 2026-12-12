@@ -11,7 +11,7 @@ identity uncertainty, licensing, provenance, duplicate handling and positive
 precedence visible. Retain qualifying unresolved membership claims separately
 from their usable molecular representations. Model scores never filter data.
 
-The [verified book-table import](model1-data-expansion-progress.md#verified-book-review-import--current-model-1)
+The [verified book-table import](model1-data-expansion-progress.md#verified-book-review-import--preceding-model-1)
 implements this rule as **S1** in classification policy v3. The user's review
 supplies the membership attestation; documented source-name mappings, identifiers
 and transcribed source structures supply representations. Original row text,
@@ -88,7 +88,7 @@ abstains; no representation, counterion or descriptor is invented. Versions 1–
 retain their previous behavior. Existing cohort targets are unchanged under the
 successor. A source-supported role and a computable feature vector remain separate.
 
-The [PPIS successor](model1-data-expansion-progress.md#ppis-sole-listed-ingredient-successor--current-model-1)
+The [PPIS successor](model1-data-expansion-progress.md#ppis-sole-listed-ingredient-successor--preceding-model-1)
 uses sole-listed-ingredient herbicide registrations as disclosed commercial-reference
 inferences. Product categories can be noisy; these are not independently established
 pure-compound efficacy or marketing assertions. Explicit preparations and mixtures
@@ -118,7 +118,7 @@ invent a key, constituent, salt or stereoisomer. C1 ascertainment searches all
 accepted repository positives, including S1, before assigning a comparator target.
 Exact-key positive precedence is retained. Both new tiers affect Model 1 only.
 
-The [complete Sukhoverkov import](model1-data-expansion-progress.md#complete-sukhoverkov-sniff-test-import--current-model-1)
+The [complete Sukhoverkov import](model1-data-expansion-progress.md#complete-sukhoverkov-sniff-test-import--preceding-model-1)
 implements this successor and includes every feature-supported eligible identity
 in a fixed-profile refit. Worse discrimination, recall and false omission results
 are reported without excluding valid data. Qualification and deployment remain

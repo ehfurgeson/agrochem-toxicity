@@ -1,0 +1,44 @@
+{
+  "status": "unsupported_original_study_holdout",
+  "frozen_structures": 4234,
+  "verified_source_cells": 5935,
+  "exact_cells": 5921,
+  "censored_cells": 14,
+  "provider_reference_labels": 8,
+  "verified_primary_studies": 0,
+  "independent_study_count": null,
+  "structures_with_multiple_provider_labels": 488,
+  "structures_with_charged_source_structure": 9,
+  "source_review_compounds": 5,
+  "review_reason_counts": {
+    "both_models_high_observed_low": 1,
+    "selected_high_observed_low:forest": 1,
+    "selected_high_observed_low:morgan": 4
+  },
+  "inputs": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/manifest.json": "7500f5c6195bb2ddb3b67f26025776c2a3363952871bbdc24f9890a235a96b99",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/frozen_A_compounds.csv": "8369f0bcdea4df39ebe861c7f84c1e3cf515fe30ba0523ab93d7c1b32771ef13",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/screening-panel-2026-11-28/oral-agreement-v2/manifest.json": "d6ce5ea3655774c44c653d9fbba8e3026c72ec6e52dcf8e39061144025471503",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/screening-panel-2026-11-28/oral-agreement-v2/cases.csv": "f1b256acea1001f8415d8c885863ab89638d86a2bf8c16dcd7b69c580fa7adc5",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/screening-panel-2026-11-28/oral-agreement-v2/selected_review.csv": "ee8f4b840c260d96a04efc000d704e8d950be7eb9a4d3651a2eaf879c812338c",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/oral_lineage_audit.py": "f1cd326f45ac79b756c9324121be933546ad1df863596e6535f9c814f2de741b",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/screening_oral_evidence.py": "507f90efaafa27dc11ba182ccb2de6157eeffddf083357e336df85218fa48021",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_release.py": "e727eef0dec6e323a2bf979af6e1b80d3148123b9b43d66fcb3f9e91e17886f4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/collect_evidence_sources.py": "b16bc4af349835b9984c5de9d79c4116d4551818c3540f754b7e6f3253470a2f",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/data_sprint.py": "dc56de380fd476695973ccf787ac8258aac269c58f587b6655e26a2d56b6bc15",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/sprint_report.py": "3972cd7d730940d6259786d2cc79b98d6986b59f867a80a73ef3f3a2e1d6fe93",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/uv.lock": "55ef6348b2cddb90fb2ebdb5f2726eae4144a6238e4c1f7fa03838f5455655e6",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/outputs/separate-evidence-2026-11-12-v2/manifest.json": "4414111cee796418a727a3f850d13c5f85b89778eb9283b9ad3dc3cf677f8336",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/outputs/separate-evidence-2026-11-12-v2/A_observations.csv": "142b312b1d43d4d9f986481fa60c84b4b91f59ca7a128774a24dd6cbfbe27ad2",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/outputs/separate-evidence-2026-11-12-v2/sources.csv": "d51fc78d80eeafdb8b20b4536ebd0976765247be1753e23cf2c0d662ab32808d",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/external-evidence-2026-11-12-run1/sources/ice-acute-oral.xlsx": "8eb81395116624208ee38cdde79097f5b5785c96f133d8fd4350febbdce50b1e"
+  },
+  "limits": "Provider labels and URL hosts are not original study IDs. No independent study count or study split can be inferred from these fields. No primary source matching, target correction, new training labels or model evaluation. Charge describes the supplied structure, not confirmed test-material form. Error-directed source review uses known outcomes and is not an untouched test.",
+  "products": {
+    "compound_lineage.csv": "89300831318ac1e861a88e8d0001848375ab5eb9c40f8b3298edffd2ab926690",
+    "provider_references.csv": "54307fdcd44ca2e88f856e15c933c9cf768c2c52b64e45a91db84e3f7f5fc795",
+    "source_cells.csv": "5cff9f1db13aa9aed62dbbe816073d98b4b6ffc0d0f0665f4a2443a8314282e8",
+    "source_review.csv": "825a9ee9df7ca7b0dac585682f6346f917593583ec4aeca99c3500e70a50d969",
+    "summary.json": "d1c5b0275b81d77ce4fbd2abf8010bdc0b16362be4aad484366b5911e02ee775"
+  }
+}

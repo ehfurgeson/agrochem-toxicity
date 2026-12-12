@@ -37,7 +37,7 @@ and a 36.80% descriptive upper bound. All eligible additions remain included;
 Model 2 stays frozen and qualification is unrun. Source qualifiers and ChEMBL
 CC BY-SA attribution remain explicit.
 
-The [PPIS sole-listed-ingredient successor](../analysis/docs/model1-data-expansion-progress.md#ppis-sole-listed-ingredient-successor--current-model-1)
+The [PPIS sole-listed-ingredient successor](../analysis/docs/model1-data-expansion-progress.md#ppis-sole-listed-ingredient-successor--preceding-model-1)
 is the preceding Model 1 refit: **239 positives / 634 commercial comparators**, 711
 fitted structures and 162 feature abstentions. It accepts 487 inferred compound
 claims, including 17 unresolved representations, and retains 39 preparations as
@@ -48,7 +48,7 @@ AUROC and recall deteriorate; the fixed-rule FOR is 25.35% with a 35.24%
 descriptive upper bound. No valid data are filtered by performance and Model 2
 stays frozen. Regulatory-category noise remains explicit; qualification is unrun.
 
-The [asparagus source-table successor](../analysis/docs/model1-data-expansion-progress.md#asparagus-source-table-successor--current-model-1)
+The [asparagus source-table successor](../analysis/docs/model1-data-expansion-progress.md#asparagus-source-table-successor--preceding-model-1)
 is the preceding Model 1 refit: **239 positives / 364 commercial comparators**, 589
 fitted structures and 14 feature abstentions. All seven autotoxic-table entries
 are accepted and mapped; four gain positive eligibility after Duke. Under the
@@ -58,7 +58,7 @@ comparison, original-rule risks and source/chemistry stress. The fixed rule stil
 has 9/60 false omissions and a 24.72% descriptive upper bound; no qualified rule
 is promoted. Model 2 stays frozen and data acceptance is independent of scores.
 
-The [Duke source-category successor](../analysis/docs/model1-data-expansion-progress.md#duke-source-category-import--current-model-1)
+The [Duke source-category successor](../analysis/docs/model1-data-expansion-progress.md#duke-source-category-import--preceding-model-1)
 is the preceding Model 1 refit: **235 positives / 364 commercial comparators**, 585
 feature-supported training structures and 14 feature abstentions. It accepts all
 139 plant-activity membership claims; 22 retain unresolved representations.
@@ -68,7 +68,7 @@ fixed original screening-rule diagnostics and source-transfer stress. Observed
 FOR remains 15% with a 24.72% descriptive upper bound. Model 2 stays frozen;
 valid data remain accepted and independent qualification is unrun.
 
-The [complete Sukhoverkov source import](../analysis/docs/model1-data-expansion-progress.md#complete-sukhoverkov-sniff-test-import--current-model-1)
+The [complete Sukhoverkov source import](../analysis/docs/model1-data-expansion-progress.md#complete-sukhoverkov-sniff-test-import--preceding-model-1)
 supplies the preceding Model 1 refit: 144 positives / 364 commercial comparators,
 495 feature-supported training structures and 13 feature abstentions. All 360
 source memberships are accepted; seven retain unresolved representations. Under
@@ -79,7 +79,7 @@ original-fold comparisons and source/chemistry stress. Worse validation results
 remain reported without filtering data. Model 2 stays frozen; qualification is
 unrun and source acquisition is active.
 
-The [verified book-table import](../analysis/docs/model1-data-expansion-progress.md#verified-book-review-import--current-model-1)
+The [verified book-table import](../analysis/docs/model1-data-expansion-progress.md#verified-book-review-import--preceding-model-1)
 is the preceding Model 1 refit. The local
 `experiments/data_acquisition/book-review-2026-12-09/model1-v2/` release contains
 the complete table audit, 115 accepted membership records, policy-v3 labels and
@@ -692,6 +692,10 @@ training-membership comparisons and retained failures. Prior labels, models,
 source holds and dataset snapshots remain unchanged. No remote push was made.
 
 ## Experimental quantitative toxicity expansion — 9 December 2026
+
+The December 10 audit found tested-form mismatches in the oral evidence and
+one new training target supported solely by manufacturing-product observations.
+See the [source trace and implications](repository-review-2026-12-10.md).
 
 The [toxicity expansion record](../analysis/docs/toxicity-expansion-progress.md)
 and [source inventory](../analysis/resources/toxicity_expansion_sources.json)

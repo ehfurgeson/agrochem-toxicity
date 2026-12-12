@@ -1,0 +1,17 @@
+{
+  "inputs": {
+    "experiments/compatible-assays-2026-11-12/transcription-v1/observations.csv": "8437f745406c3f5fb737d693d08379643cd8b1095b89acb73d50b8982a1969fd",
+    "experiments/compatible-assays-2026-11-12/analysis-v2/compounds.csv": "a9e366252c5fb891ef123171bb52e0efb630d92a25ecc204ed086ba4bcdfbbf9"
+  },
+  "panels": 4,
+  "observations": 324,
+  "policy": "Four independent species/endpoint panels; 120h;1/10/100uM. Fixed profiles, no tuning. Hold every dose of a chemical together, plus scaffold/connectivity sensitivity. No prediction clipping. Macro-F1 is secondary on true <=20/>=40 bands; intermediates remain in continuous regression. A >=40 prediction is called high; otherwise low.",
+  "limits": "Retrospective single-publication AI-mapped identities and ratios of rounded means; no new-study transfer, biological replication expansion, natural-origin or safety claim. Cluster intervals condition on fixed predictions, without refitting or multiplicity correction.",
+  "products": {
+    "intervals.csv": "ad30620d2977bc45ccdc5b3bf1f70370b2da9039bdfa4375704896a70e281d7b",
+    "plant_assay_regression.py": "38aa99f269472be08f1c593046eb4b657e998b192450c10b2766c4f77f432f16",
+    "predictions.csv": "68d6d7576b39ea3576b52b2efa88358940ed9759df6e5083b6c77db3757af0b4",
+    "metrics.csv": "86dd2edcbff7dd9d697250f00ebcaccd58f2d968fdc2aabf3e6c2605177e29d1",
+    "split_membership.csv": "67fc6a9bf651d75843bede08ef561e3546080e55b6fd8badb5726b802bcf9275"
+  }
+}

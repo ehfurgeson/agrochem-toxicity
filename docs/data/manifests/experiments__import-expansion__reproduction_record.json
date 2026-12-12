@@ -1,0 +1,31 @@
+{
+  "completed_utc": "2026-11-19T18:21:14.202775+00:00",
+  "git_commit": "93661b82d501bdd60c958a67457ca4d4c2b80b62",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.12.2",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "polars": "2.0.0",
+    "rdkit": "2026.9.1",
+    "marimo": "0.25.2",
+    "altair": "6.3.0"
+  },
+  "counts": {
+    "catalog_structures": 768439,
+    "measured_high_oral": 416,
+    "measured_high_oral_high_pooled_plant": 167,
+    "measured_high_oral_high_root_prediction": 0,
+    "measured_high_oral_quantitative_plant_high_structures": 2,
+    "measured_high_oral_reviewed_plant_structures": 6,
+    "model_only_ab_high_pooled_plant": 12321,
+    "model_only_all_three_high_pooled_plant": 11517,
+    "model_only_all_three_high_root_prediction": 0,
+    "additional_endpoints": 12,
+    "measured_oral_high_and_high_plant_score_with_observed_binary_flags": 14,
+    "measured_oral_high_and_high_plant_score_with_any_binary_flags": 165,
+    "model_only_overlap_with_any_binary_flags": 10390
+  },
+  "note": "Scientific rerun; model-dependent counts differ slightly from prior written checkpoint. See analysis/docs/professor-joint-catalog-brief.md. Initial-cache folders are exploratory outputs, not final notebook inputs."
+}

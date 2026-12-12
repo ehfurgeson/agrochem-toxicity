@@ -1,0 +1,28 @@
+{
+  "inputs": {
+    "experiments/import-expansion/public-models-v2/splits.csv": "d8cfa644067227e76fda140cdf6ddaff5f546a44101265bab5674f0034be669b",
+    "experiments/import-expansion/public-cohorts-v2/manifest.json": "be068539c1ebc8fcc68385b63b58fdce21137ec39389e010cc6916a2bbcf15c2",
+    "experiments/import-expansion/public-models-v2/manifest.json": "e4f00d959a808e46fb3c74dd5562b469ab25d30667e820ff9b29c72e0775dba5",
+    "experiments/import-expansion/npass/manifest.json": "136b391e41f35b33ff0dd80c8f31a5663321fe381417613f27bba17a3457fd14"
+  },
+  "products": {
+    "metrics.csv": "3264cefaa270329f2f81c69437157f8718fa9d77e9656cc20960cfa5ad02e149",
+    "paired_intervals.csv": "58fc355d317d46330072074cf8bfdaf206f7831e96492b572a8c565c0ca473e9",
+    "held_out_predictions.csv": "817221548318f86bf839767a8ebe14b0a1b2fe91fddaa7c5610ea0d7eafeefc4",
+    "training_support.csv": "70528770088e9a811d00b42fbee38abd3065176b66efefcbae878a5f00e0848b",
+    "npass_leads.csv": "b02044b986aa044e5c4c09da2f76545f02570ca1ad2c17e7eb74be0c27376ee5",
+    "label_decisions.csv": "ae7437712677339d7f890a58185fd7d6bb0aaa3838c5af78bc421b27fa52d9a2",
+    "candidate_labels.csv": "960d6a4ee61eb51167a804d207af7fa5eb637743232d81dfa8ac57ce9aaa43b6"
+  },
+  "decisions": {
+    "trusted_exact": 361,
+    "ambiguous_or_conflicting_bounds": 107,
+    "trusted_single_bin_bounds": 207,
+    "identity_hold": 40
+  },
+  "lead_records": 1716,
+  "lead_structures": 715,
+  "linked_records": 0,
+  "linked_structures": 0,
+  "label_policy": "Assume missing NPASS rat LD50 route, acute context and experimental status are compatible with the ICE target."
+}

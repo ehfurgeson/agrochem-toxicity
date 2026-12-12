@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "policy_version": "plant-evidence-v1",
+  "release": "carvacrol-release-v2",
+  "policy_sha256": "14fe35afbe5a36ade3a5f7c7f314e946481a3733e1ac5e2fdbb88e3e78aeaefc",
+  "git_sha": "17970fcdc5b5a06a42a6bd7263c3396c225660dd",
+  "python": "3.12.2",
+  "polars": "2.0.0",
+  "command": [
+    "plant_evidence_release.py",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/carvacrol-review-v2.json",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/cache",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/carvacrol-release-v2"
+  ],
+  "inputs": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/cache/blobs/42d45bc3610275decc10c5b6867e57f6d10027cb6732b5fb804767918c7265ba.bin": "42d45bc3610275decc10c5b6867e57f6d10027cb6732b5fb804767918c7265ba",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/plant_evidence_release.py": "e3746a0e1f7783d18da2617e1d92034831622b04e1cb522a2f2c32c84066461d",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/accepted_plant.py": "2596c75f75a47308ec7e71dd56ca206efa4bcf42adac0cc4f39e5a2dc8443912",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/data_sprint.py": "dc56de380fd476695973ccf787ac8258aac269c58f587b6655e26a2d56b6bc15",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_release.py": "e727eef0dec6e323a2bf979af6e1b80d3148123b9b43d66fcb3f9e91e17886f4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/uv.lock": "55ef6348b2cddb90fb2ebdb5f2726eae4144a6238e4c1f7fa03838f5455655e6",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/pipeline/uv.lock": "61d08370d17795e7b02e23b4910fb4aa4e1996723eb31ede0fc0100ed6466528",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/carvacrol-review-v2.json": "a122e3d48805209275a2e43e0bd51f8b11ec408535d39e6f076495b180c2cf2d",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/resources/plant_evidence_policy_v1.json": "14fe35afbe5a36ade3a5f7c7f314e946481a3733e1ac5e2fdbb88e3e78aeaefc"
+  },
+  "candidate_rows": 8,
+  "accepted_rows": 8,
+  "dispositions": {
+    "accepted": 8
+  },
+  "reasons": {
+    "verified_quantitative_response": 8
+  },
+  "accepted_bands": {
+    "high": 8
+  },
+  "accepted_structure_count": 1,
+  "accepted_lineage_count": 1,
+  "products": {
+    "plant_evidence_decisions.csv": "53d8bc3e3d9ec14a3d99f74a26d46522e1c1fbab56109b9481869da729c42955",
+    "plant_measurements.audit.csv": "e68583bda22995ece31dd8fb93bf6b14f7c1d6565286cfb3aa18eab3ad7408b1",
+    "plant_measurements.parquet": "8adc3ed8b59f906a079147943f6e21b93e441a95ea4ba4bcb742fb43d419fb5e",
+    "plant_studies.csv": "4a3e9f207738cdf354a87a127e8d6bb1cdc4ecd88a95ba7426e8ca99e9cff5e6",
+    "source_registry.jsonl": "f8da7c2bbffeaa0827714b52d6beb583d4a342461ce3d5916d5ad8fc8d21bce2"
+  },
+  "limits": "Review assertions require source adjudication. Bands describe individual assay contexts."
+}

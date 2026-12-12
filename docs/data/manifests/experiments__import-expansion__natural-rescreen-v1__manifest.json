@@ -1,0 +1,42 @@
+{
+  "inputs": {
+    "experiments/import-expansion/public-cohorts-v2/manifest.json": "be068539c1ebc8fcc68385b63b58fdce21137ec39389e010cc6916a2bbcf15c2",
+    "experiments/import-expansion/public-panel-reviewed-v1/manifest.json": "f4586cb4cadca566181b6b314ccd831f148e03fbba23f40deb4abb915ad31cc6",
+    "experiments/import-expansion/other-toxicity-endpoints-v2/manifest.json": "7b72c8b57b62de34f1f15fdd13e4e1a9fa616ec04e24830e2ec5da6b508c7c9d",
+    "experiments/import-expansion/npass-label-trusted-v2/manifest.json": "b3e9f662368d556a2b7c3d2c2085326beaff4ba9eb52cf09deec3b042f3c6540",
+    "experiments/import-expansion/nice-assay-model-v2/manifest.json": "4fe2b2bc84b76688bb7198e0a426544e17953bddce2cdfd7c77c8f74f0321f63",
+    "experiments/import-expansion/coconut/manifest.json": "af1bfad4ace020d45c42409b6d032fdac02e7fd86dcc1dc1cd76e0238392c395",
+    "experiments/import-expansion/npass/manifest.json": "136b391e41f35b33ff0dd80c8f31a5663321fe381417613f27bba17a3457fd14",
+    "experiments/import-expansion/npass-context-v2/manifest.json": "31694f7b1704a9e2035f040c9b798da47cb4c51cd9075c3a6555ac07994763a1",
+    "experiments/import-expansion/integrated-reviewed-v1/manifest.json": "9eb7f48c5610b8987516d726d23cd83080c012c0061ffe05407cbd57b9f1e78e",
+    "experiments/import-expansion/parthenium-review-v2/manifest.json": "d7e4a167d6db1aefdea04fb02304b84122ba3197c1b3cde82e7ceb118ba2680d",
+    "experiments/import-expansion/public-models-v2/manifest.json": "e4f00d959a808e46fb3c74dd5562b469ab25d30667e820ff9b29c72e0775dba5",
+    "experiments/import-expansion/public-models-v2/predictions.csv": "258e10e93d7f29e0fea283fcf3c481ee6a21a0714dab0ae543ebf3bb0e8a02b2",
+    "analysis/resources/natural_rescreen_evidence.csv": "ea95e758780bd1ed36853733a35bf42d5a3137721bfb22ddd6837c53e2af1814",
+    "data_imports/NICE/acute_inhalation.xlsx": "eb15638111e19911321770e0233e2d7bbcb06b28eb3af8685b4d80d5a9e8ca7f",
+    "data_imports/NICE/cancer.xlsx": "0f7ced45b40ad8757d3c6d7c1b2c0872ff6b46ffb989cf3b7222f7f6b56a2ee3",
+    "data_imports/NICE/dart.xlsx": "88cdb4df9bfe81a97a3d8cabb9db0a032451d125f30dd87d506bb0aa54beac6e",
+    "data_imports/NICE/endocrine.xlsx": "6e493897d827dc0653be7465dbc124dbae68f13368767a5778ca31ddd843b83e",
+    "data_imports/NICE/eye_irritation.xlsx": "a368c1bfac179681d53812a9d13e14c5798ad954c546910367cac6ae316c2597",
+    "data_imports/NICE/skin_irritation.xlsx": "8737ad8237bdd27c4de76bf5c4628810f8488ddab575c0612332a4fa1df420f0",
+    "data_imports/NICE/skin_sensitization.xlsx": "1fde74eef72f4130a7fa51e059aa4523ec841de93d154df25c674547b44ca487"
+  },
+  "products": {
+    "compound_summary.csv": "db127fcd91a0cd296fb9d4c473e3b966b04840ab500ab436a053c545be4359fb",
+    "endpoint_screen.csv": "2624c6b23dc732bd4739594eaeeecd79b9bb39faa92bffeae5bdea6ebfd716ba",
+    "oral_scores.csv": "f705f98cf8017c16f9c6944fc8f80c921d3ac976037328d8a2a4729f701995ae",
+    "plant_and_other_evidence.csv": "3a706045d52e97438648e09f9275b36b3db2c2b3021845e7046f68a9da5cb874",
+    "reviewed_natural_products.csv": "e09e27e032beedadd2d0270f16339af285618b394c61a0b1cfdf11d46bf1b72a",
+    "plant_evidence_followup.csv": "670724c3f778cc27ffc55f5fc0ce3cb77e3866dec585f5fe57602920742912d9",
+    "identity_holds.csv": "ea8afc5bc70a982ad639d457f77a0e5b694b1faf7e9106d0c9393ddfe9bddb92",
+    "endpoint_metrics.csv": "f14afe8ac756df21b59b19e955700b293b030b58493c92196ed67a1cdf52a564"
+  },
+  "catalog_links": 7636,
+  "structures": 7964,
+  "endpoint_pairs": 95568,
+  "plant_evidence_kinds": {
+    "literature_review": 9,
+    "high_inhibition_dose_point": 19,
+    "ecotox_identity_and_form_review": 8
+  }
+}

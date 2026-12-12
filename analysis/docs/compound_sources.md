@@ -99,7 +99,7 @@ The cumulative cohort gains **270 comparator identities**, reaching **239 positi
 All prior evidence and Model 2 targets remain unchanged. Worse protected AUROC,
 recall and false-omission results are retained without filtering data. Commands,
 exact coverage, current `ppis-sniff-v3/` artifacts, compatibility fixes and tests
-live in the [progress tracker](model1-data-expansion-progress.md#ppis-sole-listed-ingredient-successor--current-model-1).
+live in the [progress tracker](model1-data-expansion-progress.md#ppis-sole-listed-ingredient-successor--preceding-model-1).
 Official EPA exports remain ignored; agency attribution accompanies derived
 references, without asserting a CC license. Earlier registration-only reviews
 below remain frozen historical evidence.
@@ -127,7 +127,7 @@ independent tested-lot stereochemical identification. Review v1 remains frozen.
 All seven claims are accepted and mapped; four identities gain positive Model 1
 eligibility. The cumulative cohort is **239 positives / 364 comparators** with
 589 fitted structures and 14 feature abstentions. Model 2 and earlier evidence
-remain unchanged. The [progress tracker](model1-data-expansion-progress.md#asparagus-source-table-successor--current-model-1)
+remain unchanged. The [progress tracker](model1-data-expansion-progress.md#asparagus-source-table-successor--preceding-model-1)
 records reproduction commands, current `asparagus-sniff-v2/` outputs, fixed
 original-rule diagnostics, source stress and remaining queue. The 5% upper FOR
 bound is still unmet; eligible data remain included independently of scores.
@@ -159,7 +159,7 @@ independent biological validation.
 The complete cohort gains 91 positive identities, reaching **235 positives /
 364 comparators**, with 585 feature-supported fitted structures and 14 explicit
 feature abstentions. Every previous evidence record and Model 2 target is
-unchanged. The [progress tracker](model1-data-expansion-progress.md#duke-source-category-import--current-model-1)
+unchanged. The [progress tracker](model1-data-expansion-progress.md#duke-source-category-import--preceding-model-1)
 owns reproduction commands, actual artifacts, fixed original-rule diagnostics,
 uncertainty and remaining representation leads. The earlier one-record P1 batch
 below remains frozen historical evidence; its strict holds do not reject these
@@ -194,7 +194,7 @@ identities abstain. All previous evidence is preserved and Model 2 targets are
 unchanged. The new fixed-fold comparison records worse AUROC, recall and FOR;
 these observations do not filter data. Commands, exact counts, diagnostics,
 artifacts and verification are maintained in the
-[progress tracker](model1-data-expansion-progress.md#complete-sukhoverkov-sniff-test-import--current-model-1).
+[progress tracker](model1-data-expansion-progress.md#complete-sukhoverkov-sniff-test-import--preceding-model-1).
 Historical crosschecking results and performance gates below describe earlier
 releases and are not requirements for source-based membership.
 
@@ -209,7 +209,7 @@ The EMA diatom qualifier remains visible. The user subsequently skipped
 o-Coumarin and both acid/salt entries and identified Samphene as camphene with
 an explicit full key.
 
-The [current import and reproduction contract](model1-data-expansion-progress.md#verified-book-review-import--current-model-1)
+The [current import and reproduction contract](model1-data-expansion-progress.md#verified-book-review-import--preceding-model-1)
 records 115 accepted rows, full-key deduplication, 65 positive additions,
 policy v3 and the fixed Model 1 refit. The ignored bundle
 `experiments/data_acquisition/book-review-2026-12-09/` retains provider responses,

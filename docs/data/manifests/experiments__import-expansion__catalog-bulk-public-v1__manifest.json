@@ -1,0 +1,55 @@
+{
+  "inputs": {
+    "experiments/import-expansion/coconut-full-features-v1/manifest.json": "d0cc8baf46c0f7126bec7469e75a1dbb55ecf5619aea19eb3eef14e8e7d9dfc8",
+    "experiments/import-expansion/lotus-v11-features-v1/manifest.json": "a0fdda183e7a5afedc6ca144f9875df0df0bb2099df571694e273e56838a9319",
+    "experiments/import-expansion/lotus-october-features-v1/manifest.json": "89e5ee6b044c21b549ceabdb0e2df5c081ee3d8d14d56e96a74d789790b52007",
+    "experiments/import-expansion/npass-full-features-v1/manifest.json": "c3bc521b813725d5ec9143204d73b012cfc453f5930269445f0fcd9a5c8e47ed",
+    "experiments/import-expansion/public-cohorts-v2/manifest.json": "be068539c1ebc8fcc68385b63b58fdce21137ec39389e010cc6916a2bbcf15c2",
+    "experiments/import-expansion/other-toxicity-endpoints-v2/manifest.json": "7b72c8b57b62de34f1f15fdd13e4e1a9fa616ec04e24830e2ec5da6b508c7c9d",
+    "experiments/import-expansion/npass-label-trusted-v2/manifest.json": "b3e9f662368d556a2b7c3d2c2085326beaff4ba9eb52cf09deec3b042f3c6540",
+    "experiments/import-expansion/public-models-v2/manifest.json": "e4f00d959a808e46fb3c74dd5562b469ab25d30667e820ff9b29c72e0775dba5",
+    "experiments/import-expansion/raw/lotus-v11.csv.gz": "c0744fb4d4395a638739078601836d9472612c1ed6db6c8e4f0b5e8a972ced70",
+    "experiments/import-expansion/public-models-v2/predictions.csv": "258e10e93d7f29e0fea283fcf3c481ee6a21a0714dab0ae543ebf3bb0e8a02b2",
+    "data_imports/NICE/acute_inhalation.xlsx": "eb15638111e19911321770e0233e2d7bbcb06b28eb3af8685b4d80d5a9e8ca7f",
+    "data_imports/NICE/cancer.xlsx": "0f7ced45b40ad8757d3c6d7c1b2c0872ff6b46ffb989cf3b7222f7f6b56a2ee3",
+    "data_imports/NICE/dart.xlsx": "88cdb4df9bfe81a97a3d8cabb9db0a032451d125f30dd87d506bb0aa54beac6e",
+    "data_imports/NICE/endocrine.xlsx": "6e493897d827dc0653be7465dbc124dbae68f13368767a5778ca31ddd843b83e",
+    "data_imports/NICE/eye_irritation.xlsx": "a368c1bfac179681d53812a9d13e14c5798ad954c546910367cac6ae316c2597",
+    "data_imports/NICE/skin_irritation.xlsx": "8737ad8237bdd27c4de76bf5c4628810f8488ddab575c0612332a4fa1df420f0",
+    "data_imports/NICE/skin_sensitization.xlsx": "1fde74eef72f4130a7fa51e059aa4523ec841de93d154df25c674547b44ca487"
+  },
+  "products": {
+    "endpoint_summary.csv": "5e466a5e7f9bc99906b9ce58730d2e025c7cb2dbd05e13f4e3849eeb03704eb5",
+    "lotus_core_unscored.csv": "1acdb55ce9bf70d8f1f23fa7932301de9db89c6de0558f093b900ac9081907e1",
+    "measured_ice_catalog.csv": "7a57a7a75861d8c0dc671a20f77d5b45b0870d7183a56f2985293ed2ddbe5492",
+    "catalog_scores.parquet": "ff9b72f8744ec9e26be378a4c05726081463e40e6b92f2df43ac464da42ee09d",
+    "measured_low_ld50.csv": "d3091e7ad2ada60420624ae621de6b3c7938339c4876127ecc56c43ded07ec4f",
+    "oral_summary.csv": "470dda505184446bcd0c597d4b233b093f100f8e5ddf9efd52a7a2fd6b2bc1eb"
+  },
+  "counts": {
+    "structures_scored": 768439,
+    "coconut_structures": 724233,
+    "lotus_metadata_structures": 227400,
+    "both_structure_inventories": 191026,
+    "npass_structures": 189549,
+    "npass_additional_structures": 7832,
+    "lotus_core_keys": 227319,
+    "lotus_core_keys_scored": 227285,
+    "lotus_core_keys_unscored": 34,
+    "ice_measured_keys": 1632,
+    "ice_measured_low_keys": 707,
+    "other_endpoint_scores": 9221268
+  },
+  "pinned_models": {
+    "experiments/import-expansion/public-cohorts-v2/manifest.json": "be068539c1ebc8fcc68385b63b58fdce21137ec39389e010cc6916a2bbcf15c2",
+    "experiments/import-expansion/other-toxicity-endpoints-v2/manifest.json": "7b72c8b57b62de34f1f15fdd13e4e1a9fa616ec04e24830e2ec5da6b508c7c9d",
+    "experiments/import-expansion/npass-label-trusted-v2/manifest.json": "b3e9f662368d556a2b7c3d2c2085326beaff4ba9eb52cf09deec3b042f3c6540",
+    "experiments/import-expansion/public-models-v2/manifest.json": "e4f00d959a808e46fb3c74dd5562b469ab25d30667e820ff9b29c72e0775dba5",
+    "experiments/import-expansion/public-models-v2/predictions.csv": "258e10e93d7f29e0fea283fcf3c481ee6a21a0714dab0ae543ebf3bb0e8a02b2"
+  },
+  "oral_modes": {
+    "0": "exploratory_full_fit",
+    "1": "scaffold_held_out",
+    "2": "training_structure_without_held_out_prediction"
+  }
+}

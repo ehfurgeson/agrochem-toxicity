@@ -1,0 +1,15 @@
+{
+  "inputs": {
+    "experiments/import-expansion/raw/parthenium-561.xml": "84ea7eb5ac3ddfad8b518d64402b5cc11ea1865b8fcd6b62490f370d99a04456"
+  },
+  "products": {
+    "observations.csv": "d1e8fc3970385e817e07ea807e23049820837d8b500765aab2cf9f48f27a4b66",
+    "panel.csv": "5a44664fdefa26427dd0c55b23bbcb25ec0ad5688f58573ab0d20b40fba716bc"
+  },
+  "counts": {
+    "low": 68,
+    "intermediate": 82,
+    "high": 86,
+    "review_discrepancy": 4
+  }
+}

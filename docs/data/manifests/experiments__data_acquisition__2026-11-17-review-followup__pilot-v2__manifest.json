@@ -1,0 +1,101 @@
+{
+  "created_at": "2026-11-18T19:12:19.997398+00:00",
+  "inputs": {
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/manifest.json": "7500f5c6195bb2ddb3b67f26025776c2a3363952871bbdc24f9890a235a96b99",
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-models-v2/manifest.json": "d7c01635357b3d0a52d15dc6426ba8570d86f4ae5aa5ebd8eeb9f6d1236f752d",
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/plant-v5/manifest.json": "c5217e6a2f05cf6cbf84a0eb75c1b25a92bf8ce2859c6c9010438154101a194a",
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/plant-models-v5/manifest.json": "8600b2a4c27227560c16bf48431edc7392aa577c1830b166cde21a2564847c4f",
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/integrated-screen-v5/manifest.json": "e1d69e1cc688ba06f1c1115f5b4649db91e512bc11f444d68d40650e4c37f721",
+    "experiments/data_acquisition/2026-11-17-data-sprint/baseline/manifest.json": "75694027305f354a5efba87df8bc4651e6c1d647f22e5eb9f79701e725392d18",
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/all_accepted_classification_compounds.csv": "1d722a0f9329fc6a3300db81765778f4c8830d970ae8f17e9b005ee6c8cebf88",
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/frozen_A_compounds.csv": "8369f0bcdea4df39ebe861c7f84c1e3cf515fe30ba0523ab93d7c1b32771ef13",
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-models-v2/split_membership.csv": "df0b7611844c669551c3bec791339de7726a360d35a56359bb76b505d5880155",
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/plant-v5/plant_training_observations.csv": "2573d0cbf99154c83c6b4edb32b5912ab2a81cbf449eab15ecb8f1aa5b7b8e70",
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/integrated-screen-v5/candidate_screen.csv": "f850dbf260b233826496b3c17769e0371953f8ac4a08ad34d065b37cef78be45",
+    "experiments/data_acquisition/2026-11-17-data-sprint/baseline/cohort_membership.csv": "c078d276f13712db65a14219f1b84774d51a70e045bd58960393dd3a7cccba9d",
+    "experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/all_accepted_exact_compounds.csv": "c4eb27ce9bff48675d03f57a08248924c98ceeb2d9fcec27fdb5d44208ef786d",
+    "experiments/data_acquisition/2026-11-17-review-followup/raw/260413_frozen.csv.gz": "c0744fb4d4395a638739078601836d9472612c1ed6db6c8e4f0b5e8a972ced70"
+  },
+  "seed": 20261117,
+  "profiles": [
+    "descriptor7_logistic",
+    "descriptor7_forest",
+    "chemistry_logistic",
+    "chemistry_forest",
+    "morgan_logistic"
+  ],
+  "lotus": {
+    "source_rows": 674454,
+    "matched_rows": 63671,
+    "matched_full_keys": 1212,
+    "source_url": "https://zenodo.org/records/19360665",
+    "release": "v11, 2026-04-13",
+    "license": "CC BY 4.0",
+    "evidence_tier": "database_occurrence_links_unreviewed"
+  },
+  "selection_rows": {
+    "herbicide": 60,
+    "natural_product": 116
+  },
+  "natural_catalog_exact_toxicity_structures": 2596,
+  "natural_class_counts": {
+    "0": 1127,
+    "1": 803,
+    "2": 666
+  },
+  "features": {
+    "descriptor7": [
+      "molecular_weight",
+      "tpsa",
+      "hbd",
+      "hba",
+      "rotatable_bonds",
+      "rings",
+      "fraction_sp3"
+    ],
+    "chemistry": [
+      "molecular_weight",
+      "tpsa",
+      "hbd",
+      "hba",
+      "rotatable_bonds",
+      "rings",
+      "fraction_sp3",
+      "logp",
+      "fluorines",
+      "chlorines",
+      "bromines",
+      "iodines",
+      "formal_charge"
+    ],
+    "morgan": "2048 bits, radius 2, chirality enabled; unscaled binary logistic C=1"
+  },
+  "runtime": {
+    "rdkit": "2026.9.1",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1"
+  },
+  "policy": "Fixed exploratory profiles, no hyperparameter search. Existing chemical toxicity folds; unchanged frozen A evaluation. Quantitative corrected plant responses, equal-structure evaluation, inverse-frequency training weights. Publication and chemical holdouts are separate, not simultaneous. Full-data existing candidate predictions remain exploratory.",
+  "limits": "No universal natural-benign class, no human-safety label, no dose-matched selectivity. Higher LD50 analogue threshold is project-defined 3400 mg/kg; low-class <=1080. Analogue search covers catalog-matched accepted exact-toxicity structures, not full COCONUT. OOB repeated permutations measure descriptive model reliance/stability, not significance. Bootstrap intervals condition on fixed folds/predictions, without refitting or multiplicity correction.",
+  "products": {
+    "coefficients.csv": "9fdd7567baad28decadd1211d6337ea0bd0676cfde7c29a605f512165d2cb169",
+    "paired_intervals.csv": "4045d19e7e390a2b6ebd05407973f2d694b71ed9d446720aa3b017a446fc8eb1",
+    "predictions.csv": "ce2c813ed7834c4e4f848c7e5b236ce98286888ad868830d9ad26da3fd7bcde8",
+    "metrics.csv": "418a2556407678018dd837f88c26761c393be17732c1d7afd467a30d4fd61427",
+    "oob.csv": "a11caf3b90d160aa5fa36d6e9339c42a575cae1336d0ffa7285b241d44d6a023",
+    "group_contrasts.csv": "7cc2c6d17ac9f268dc8f736f8e21d770e43325ff3e9910908bf57e7d0f314929",
+    "split_membership.csv": "12a675df271894a4f032189e2eb8efd6061234ad2e4a4db6655bc7ebdae6e053",
+    "selection_screen.csv": "b0fd98cd8d9d02988d8a78a7227e4de78898d715d5e397020f637b4af4e5164e",
+    "analogues.csv": "245ff9b473df386d3492880964071697fd048b4c5cfded0e1c114feeaebd6847",
+    "natural_toxicity.csv": "9ac39cc51d01faed6a1be4092d85d62e1a9c3b2ef0009aa1814da2a4e524ef8e",
+    "lotus_occurrence_links.csv": "855e198625d6fe7094c574e00a4bbde3d67ca1e0898b68f918f207e79e6e2307",
+    "selection_model_comparison.csv": "726e1ed7972716e342c76067e3ee993228a9c34e4c5059deff5204c511062d64",
+    "reproduction/data_sprint.py": "dc56de380fd476695973ccf787ac8258aac269c58f587b6655e26a2d56b6bc15",
+    "reproduction/evidence_models.py": "b8ee1eebb91a0fdb87c504c3d7663c68184f52fba2cca4db2a353429d2e5e0d0",
+    "reproduction/sprint_report.py": "3972cd7d730940d6259786d2cc79b98d6986b59f867a80a73ef3f3a2e1d6fe93",
+    "reproduction/accepted_plant_models.py": "56bfb0d02a7fdc17f3884a33f63b4a2f861f330faaa5a3af4e5b38843aa46068",
+    "reproduction/research_followup.py": "0b8d0be7e87c2009c4671b0e5198e250351368a7a0d27d75eb62d88ede818d1d",
+    "reproduction/evidence_release.py": "e727eef0dec6e323a2bf979af6e1b80d3148123b9b43d66fcb3f9e91e17886f4",
+    "reproduction/oob.py": "da7a436a6df7c42456ac80c1362831634826502750d7136d47e95757ad2b9eda"
+  }
+}

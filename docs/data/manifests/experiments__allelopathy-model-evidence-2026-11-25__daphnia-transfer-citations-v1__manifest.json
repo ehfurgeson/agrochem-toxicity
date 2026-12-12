@@ -1,0 +1,75 @@
+{
+  "endpoint": "daphnia_immobilization_ec50_48h",
+  "status": "exploratory_no_promotion",
+  "target": "log10(mg/L)",
+  "bulk_audit": {
+    "native_endpoint_rows": 5118,
+    "held_structure_identity": 1535,
+    "held_endpoint_context_or_multiple_slots": 922,
+    "held_study_identity_or_time": 2290,
+    "admitted_nominal": 54,
+    "held_nonstatic": 314,
+    "admitted_measured": 3
+  },
+  "study_series": {
+    "nominal": 46,
+    "measured": 3
+  },
+  "groups": {
+    "measured": {
+      "groups": {
+        "exact_structure": 3,
+        "scaffold_connectivity": 3,
+        "study_lineage": 2,
+        "joint": 2
+      },
+      "status": {
+        "exact_structure": "INFEASIBLE_SPLIT",
+        "scaffold_connectivity": "INFEASIBLE_SPLIT",
+        "study_lineage": "INFEASIBLE_SPLIT",
+        "joint": "INFEASIBLE_SPLIT"
+      }
+    },
+    "nominal": {
+      "groups": {
+        "exact_structure": 45,
+        "scaffold_connectivity": 12,
+        "study_lineage": 15,
+        "joint": 8
+      },
+      "status": {
+        "exact_structure": "assigned",
+        "scaffold_connectivity": "assigned",
+        "study_lineage": "assigned",
+        "joint": "assigned"
+      }
+    }
+  },
+  "external_studies": 1,
+  "external_observations": 5,
+  "inputs": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data/raw/ecotox/2026-09-15/source.zip": "6aba4def7d6e405e8f9f44173e4fe132013f3657bb4b5491f1fcc660fd1454b1",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/outputs/separate-evidence-2026-11-12-v2/B_predictions.csv": "c62246fd57478503b6b77a17034d8b897a7ee4393c2ff7243e68f9ac9015e4a4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/cache/blobs/625a55ea05331e39d9bbe42623e259e5956dc4408a688e953f975cfd5e22c056.bin": "625a55ea05331e39d9bbe42623e259e5956dc4408a688e953f975cfd5e22c056",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/pipeline/examples/ecotox_policies.yaml": "2a0d2a2d679fbce6508a5958929954a20360791555ae9deae6add52e1204d33a",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/resources/daphnia_kuster_holdout_v1.json": "b0fadc0394f792985320d692813d87f84a5048ed0786adde291a84f4fe528fac",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/daphnia_transfer.py": "dfe9aeffbd13b05e591f8466bd7eb8130164a51e3056b3dcf0f3f7ebff30babc",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/plant_splits.py": "89c5d52acdaa34fb2d8da46b08a73e09fc74b52700ef97b377dd92326c751004",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_models.py": "b8ee1eebb91a0fdb87c504c3d7663c68184f52fba2cca4db2a353429d2e5e0d0",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_release.py": "e727eef0dec6e323a2bf979af6e1b80d3148123b9b43d66fcb3f9e91e17886f4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/uv.lock": "55ef6348b2cddb90fb2ebdb5f2726eae4144a6238e4c1f7fa03838f5455655e6",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/pipeline/src/agrotox/ecotox_selected.py": "ddc0a233555ebdbaa20fe874e73ef429c07d026fe13119fdcdc554a89ca6562c",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/pipeline/src/agrotox/ecotox_inventory.py": "8c0e3584c9e4dad02e844d5b10bcaf9cefcc1fabed7d4edaabe83bdf19ec9691",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/resources/daphnia_recovered_citations_v1.json": "e251a9dba08ec18bbf0ebae69f51c6a76f494cbeeb078700bc5cbf49d31897a9"
+  },
+  "products": {
+    "observations.csv": "6a541de8b717e559bec0165bffea6c8b57d9fb78a11f84a29d522647903918a6",
+    "study_series.csv": "cf4f16617ab9169aaa83b28b009d043ab6c72cb431aca11e852a12b9330aa762",
+    "external_holdout.csv": "974bbf6368d0d9388979cad23a3e7a7e18923853dc1b892f77936343a0a09322",
+    "memberships.csv": "a09e6ed3b7fbcd727902edf73af9c9d847e42fcb12701381f70c1259f7980ad6",
+    "fold_support.csv": "e22ce5009e55c3732bdc0d7d17fb4ed93ae8f16fc44889cabeaaebc7f994cbf6",
+    "predictions.csv": "578042477a361f52434d0e90cc51d5af25617b28dda1112d793b1396758de567",
+    "metrics.csv": "254bcb61911fb045a4838283a5f836228bb3885d077d3222a50d932263ada517"
+  },
+  "recovered_citation_rows": 1
+}

@@ -1,0 +1,55 @@
+{
+  "status": "exploratory_only",
+  "promotion": "insufficient_validation",
+  "medium": "filter paper",
+  "family": "germination_emergence",
+  "dose_axis": "volume_per_volume",
+  "normalized_dose_unit": "uL/mL",
+  "fixed_ridge_alpha": 10.0,
+  "folds": 5,
+  "species_holdout_policy": "plant-species-holdout-v1",
+  "models": [
+    "median",
+    "dose_only",
+    "context_only",
+    "pooled_chemistry",
+    "specialist",
+    "shared_context"
+  ],
+  "panel_rows": 8,
+  "protocol_status": {
+    "scaffold_connectivity": "INFEASIBLE_SPLIT",
+    "study_lineage": "INFEASIBLE_SPLIT",
+    "joint": "INFEASIBLE_SPLIT",
+    "leave_species_out": "assigned"
+  },
+  "group_counts": {
+    "exact_structure": 1,
+    "scaffold_connectivity": 1,
+    "study_lineage": 1,
+    "joint": 1,
+    "leave_species_out": 2
+  },
+  "predictions": 8,
+  "limits": "Fixed all-fold diagnostics; no untouched test, uncertainty calibration, or promotion.",
+  "inputs": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/carvacrol-release-v2/plant_measurements.parquet": "8adc3ed8b59f906a079147943f6e21b93e441a95ea4ba4bcb742fb43d419fb5e",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/allelopathy-model-evidence-2026-11-25/carvacrol-release-v2/manifest.json": "022994746d7b4ddc68a5229ec50ccfe5bfc4c68a53bb4f11577845aab3721813",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/resources/plant_task_taxonomy_v1.json": "f0a469919a98fe2f086dab41c9a9552588a28e5f9e3080acd38e5d062bb9610c",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/resources/plant_species_holdout_v1.json": "d3dc4dcada8ff6ba300774a9cfaf7fe30dadc185d84725fa81b0ae4814f044e0",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/plant_response_benchmarks.py": "0bfcbe264cda1a931868e8dceebc2b607442b6182563156f0a85ec7550305f96",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/plant_task_inventory.py": "72e67999f4a7ba46655d4790b433eb8796958ed534ed1c314a905d7289469243",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/plant_splits.py": "89c5d52acdaa34fb2d8da46b08a73e09fc74b52700ef97b377dd92326c751004",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/plant_assay_regression.py": "f6cc023fc2fe9a59c27c3a0c8d8eddcb157eda739f44df280d72ea079d7f3d60",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_models.py": "b8ee1eebb91a0fdb87c504c3d7663c68184f52fba2cca4db2a353429d2e5e0d0",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/evidence_release.py": "e727eef0dec6e323a2bf979af6e1b80d3148123b9b43d66fcb3f9e91e17886f4",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/analysis/uv.lock": "55ef6348b2cddb90fb2ebdb5f2726eae4144a6238e4c1f7fa03838f5455655e6"
+  },
+  "products": {
+    "split_manifest.csv": "00d56b13c1154d220e07ece081e95d467bf7508fffa308768c7fca1fadaf5974",
+    "heldout_predictions.parquet": "354a55aa2a7f3825bbd2c471842e5313079cd72eaf8b95208ecda94adf7490d0",
+    "per_task_metrics.csv": "073ca50f8938701ed70a474c9e5f74944b8a5da4541700e7a066b912cabec2ed",
+    "negative_transfer.csv": "04a778017890955f0f333fdbbcc36693394edd2643d77279c0d9c6487048f1d9",
+    "run_config.json": "f4f118eb923b2f839cca301b290b42416eeee8f38e874dae191c6292627a02d6"
+  }
+}

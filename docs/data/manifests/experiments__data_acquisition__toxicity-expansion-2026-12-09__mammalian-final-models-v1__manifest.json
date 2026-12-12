@@ -1,0 +1,81 @@
+{
+  "inputs": {
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/import-expansion/other-toxicity-endpoints-v2/targets.csv": "66a3f270e443452c61afe4702fe8f5408b4bda66c51d3646cbb8cdbaf06cf346",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/import-expansion/other-toxicity-endpoints-v2/held_out_predictions.csv": "6907673b4008e690b5cdb6ed64512128ed88cbeb9c081a199ec0d553c7604eee",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/import-expansion/public-cohorts-v2/chemical_identity.csv": "37f5685701017d108b3c75abc5445c45ca6b37ce1b6d6a8c646fe824a21984ff",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-v2/frozen_A_compounds.csv": "8369f0bcdea4df39ebe861c7f84c1e3cf515fe30ba0523ab93d7c1b32771ef13",
+    "/Users/ehfurgeson/Documents/GitHub/agrochem-toxicity/experiments/data_acquisition/2026-11-17-accepted-experiments/toxicity-models-v2/split_membership.csv": "df0b7611844c669551c3bec791339de7726a360d35a56359bb76b505d5880155",
+    "experiments/data_acquisition/toxicity-expansion-2026-12-09/mammalian-final-v1/cohorts.csv": "9fd5d1d0744a2ab87d5937c1f6858ab7c733cb12f7dfee85e340e449a8d1ac27"
+  },
+  "models": [
+    {
+      "endpoint": "mouse_llna_ec3",
+      "original_compounds": 315,
+      "expanded_compounds": 315,
+      "new_compounds": 0,
+      "connectivity_groups": 315,
+      "target_min": -7.958607314841775,
+      "target_max": 1.8661968799114843,
+      "training": "evaluated"
+    },
+    {
+      "endpoint": "rabbit_fetal_malformation_loel",
+      "original_compounds": 89,
+      "expanded_compounds": 108,
+      "new_compounds": 19,
+      "connectivity_groups": 107,
+      "target_min": -1.0,
+      "target_max": 3.0791812460476247,
+      "training": "evaluated"
+    },
+    {
+      "endpoint": "rat_dermal_ld50",
+      "original_compounds": 381,
+      "expanded_compounds": 922,
+      "new_compounds": 541,
+      "connectivity_groups": 900,
+      "target_min": -0.12493873660829995,
+      "target_max": 4.6020599913279625,
+      "training": "evaluated"
+    },
+    {
+      "endpoint": "rat_fetal_malformation_loel",
+      "original_compounds": 180,
+      "expanded_compounds": 213,
+      "new_compounds": 33,
+      "connectivity_groups": 211,
+      "target_min": -1.9030899869919435,
+      "target_max": 3.6989700043360187,
+      "training": "evaluated"
+    },
+    {
+      "endpoint": "rat_inhalation_lc50_4h",
+      "original_compounds": 591,
+      "expanded_compounds": 595,
+      "new_compounds": 4,
+      "connectivity_groups": 594,
+      "target_min": -3.3010299956639813,
+      "target_max": 3.8195439355418688,
+      "training": "evaluated"
+    },
+    {
+      "endpoint": "rat_oral_ld50",
+      "original_compounds": 4234,
+      "expanded_compounds": 11606,
+      "new_compounds": 7372,
+      "connectivity_groups": 11152,
+      "target_min": -3.8538719643217605,
+      "target_max": 5.056904851336473,
+      "training": "evaluated"
+    }
+  ],
+  "policy": "Frozen targets and folds unchanged. Expanded training excludes complete transitive scaffold/connectivity groups touching each held-out fold. Historical chemistry validation, not independent study validation. Data retained regardless of metrics; no model promotion.",
+  "products": {
+    "frozen_memberships.csv": "2ce22a2b280d9df9acd3c1a612c3bc3a87dd7871f4398216b059e4acbfff8499",
+    "predictions.csv": "4f5fa32ba2f3e2a9b4ab516f4233b8bd20908f91863d9c694f86ecde855dff59",
+    "metrics.csv": "0706014e006110c4a49075dc41726b10f1a24a519c506cf7d390d6b237788f89",
+    "expanded_cohorts.csv": "c3a26cffae359bd3a6a1452892d7c67ecf6c8e0b03ccf746bc0f03f5015c2126",
+    "support.csv": "e5693df3992b0c7d748179fee80f6125e7f769cffc6ba3afeda5bea6691aba3f",
+    "inventory.csv": "f56cd50d51836311c51a3da69cc953cbcbf17e3dac3d4df2fc7d69e09b6b5419"
+  }
+}
